@@ -49,6 +49,10 @@ for _sister in (
     "polyhedra",
     "model",
     "explorer",
+    "nicomachus",
+    "euler",
+    "gauss",
+    "wildberger",
 ):
     if _sister == repo:
         continue
@@ -64,8 +68,12 @@ site_title = "Primes"
 html_title = f"{site_title} • {org_name}"
 blog_title = site_title
 project = site_title
+author = "phi ARCHITECT • GEOMETOR"
+copyright = "2026 · GEOMETOR"
 html_static_path: list[str] = ["_static"]
+html_css_files = [*globals().get("html_css_files", []), "css/custom.css"]
 autoapi_add_toctree_entry = False
+napoleon_use_ivar = True
 if "intro.rst" not in exclude_patterns:  # noqa: F405
     exclude_patterns.append("intro.rst")  # noqa: F405
 suppress_warnings = ["autoapi.python_import_resolution", "toc.not_included"]

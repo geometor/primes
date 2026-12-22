@@ -2,31 +2,33 @@
 :order: 20
 :nav_title: About
 
+.. _about:
+.. _about-index:
+.. _about-primes:
+
 =====
 About
 =====
 
-.. rubric:: Extracting Historical Semantic Knowledge & Repurposing It for Exact Symbolic Reasoning
+.. rubric:: Exact Symbolic Geometry, Interactive Instruments & Scholarly Lineage for Prime Numbers
 
-About This Edition
+About This Project
 ------------------
 
-Geometric and symbolic explorations of prime numbers in GEOMETOR
+**Primes** (``geometor.primes``) investigates how prime numbers, divisibility, and prime gaps manifest as **exact geometric structures**—concentric rational circles, Rational Trigonometry chord quadrances, parabolic chords, Archimedean and lattice spirals, and complex Gaussian/Eisenstein rings.
 
-``geometor.primes`` is developed and maintained by **phiarchitect** as part of the **GEOMETOR** organization.
-
+``geometor.primes`` is directed and maintained by **phi ARCHITECT** as part of the `GEOMETOR <https://geometor.com/>`_ semantic digital archive.
 
 The GEOMETOR Mission
 --------------------
 
-The GEOMETOR project, directed by **phi ARCHITECT**, is dedicated to the systematic recovery, exact formalization, and dynamic re-expression of foundational geometric and philosophical knowledge:
+* **Exact Symbolic Grounding (``geometor.model``)**: Zero floating-point approximation inside geometric constructions—every coordinate stays exact over :math:`\mathbb{Q}`, radical towers, or symbolic cyclotomic expressions.
+* **Interactive & Visual Pedagogy**: Pairing rigorous mathematical verification with responsive HTML5 Canvas instruments, canonical 5-layer ``geometor.explorer`` SVGs, and archival study plates.
+* **Primary-Source Lineage**: Connecting contemporary explorations directly back to Euclid, Eratosthenes/Nicomachus, Euler, Gauss, Riemann, Klauber, Ulam, Andrica, Sacks, Matiyasevich–Stechkin, Ford, and Wildberger.
 
-- **Extracting Historical Semantic Knowledge**: Recovering the deductive structure of classical geometric, axiomatic, and philosophical works—elevating verbatim primary prose, primary-source folio scans (``publish folio``), and calibrated ``.euclid-graphic`` diagrams into addressable semantic graphs.
-- **Exact Symbolic Grounding (``geometor.model``)**: Anchoring geometric constructions in 100% exact symbolic algebra (``SymPy``) and Rational Trigonometry invariants over closed-form radical fields.
-- **Repurposing Knowledge Across Mediums**: Deploying extracted structures across multi-track **Digital Editions**, EPUB 3 volumes, computable canons, interactive SVG laboratories, and visual broadcasts.
+Explore Further
+---------------
 
-Sources, Provenance & Repository Architecture
----------------------------------------------
-
-- **Python Package**: ``src/geometor/primes/`` (Python 3.13)
-- **Automated Verification**: ``tests/`` (``pytest`` + ``ruff``) and ``docsrc/`` (``publish build``)
+* :doc:`../studies/index` — Interactive visual studies (starting with *One Ring to Rule Them All*)
+* :doc:`../references/index` — Six-lineage scholarly bibliography and source catalog
+* :doc:`../modules/index` — Python 3.13 package API reference

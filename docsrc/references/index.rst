@@ -1,3 +1,10 @@
+:navigation: header
+:order: 10
+:nav_title: References
+:breadcrumb_title: References
+:kicker: Primary Sources & Conjectures · Six Lineages
+:description: Curated bibliography spanning Euclid, Eratosthenes, Euler, Andrica, Ulam, Sacks, Klauber, Matiyasevich–Stechkin, Gauss, Eisenstein, Ford, Wildberger, and Riemann.
+
 Scholarly References & Source Catalog
 =====================================
 
