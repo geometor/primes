@@ -1,0 +1,45 @@
+src.geometor.primes.app
+=======================
+
+.. py:module:: src.geometor.primes.app
+
+.. autoapi-nested-parse::
+
+   Command-line interface for ``geometor.primes``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.app.build_parser
+   src.geometor.primes.app.run
+   src.geometor.primes.app.main
+
+
+Module Contents
+---------------
+
+.. py:function:: build_parser() -> argparse.ArgumentParser
+
+   Construct the command-line argument parser.
+
+   :returns: Configured :class:`argparse.ArgumentParser` instance.
+
+
+.. py:function:: run(argv: collections.abc.Sequence[str] | None = None) -> int
+
+   Execute the command-line workflow.
+
+   :param argv: Optional sequence of CLI arguments (defaults to empty list when ``None``).
+
+   :returns: Exit code (``0`` on success).
+
+
+.. py:function:: main() -> None
+
+   Console-script entry point.
+
+

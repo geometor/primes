@@ -1,0 +1,328 @@
+src.geometor.primes
+===================
+
+.. py:module:: src.geometor.primes
+
+.. autoapi-nested-parse::
+
+   Public package interface for ``geometor.primes``.
+
+
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   /modules/api/src/geometor/primes/__main__/index
+   /modules/api/src/geometor/primes/app/index
+   /modules/api/src/geometor/primes/gaps/index
+   /modules/api/src/geometor/primes/one_ring/index
+   /modules/api/src/geometor/primes/sieves/index
+   /modules/api/src/geometor/primes/spirals/index
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   src.geometor.primes.__version__
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.main
+   src.geometor.primes.run
+   src.geometor.primes.andrica_diff_exact
+   src.geometor.primes.andrica_gap_bound
+   src.geometor.primes.verify_andrica
+   src.geometor.primes.verify_firoozbakht
+   src.geometor.primes.verify_legendre
+   src.geometor.primes.verify_oppermann
+   src.geometor.primes.build_phase_model
+   src.geometor.primes.build_pool_model
+   src.geometor.primes.phase_point_exact
+   src.geometor.primes.prime_factors
+   src.geometor.primes.proper_divisors
+   src.geometor.primes.quadrance_exact
+   src.geometor.primes.ripple_direction
+   src.geometor.primes.ripple_radius_exact
+   src.geometor.primes.silence_product_log
+   src.geometor.primes.build_parabola_sieve_model
+   src.geometor.primes.eratosthenes_primes
+   src.geometor.primes.parabola_chord_intercept
+   src.geometor.primes.is_eisenstein_prime
+   src.geometor.primes.is_gaussian_prime
+   src.geometor.primes.klauber_coords
+   src.geometor.primes.sacks_polar_exact
+   src.geometor.primes.ulam_coords
+
+
+Package Contents
+----------------
+
+.. py:function:: main() -> None
+
+   Console-script entry point.
+
+
+.. py:function:: run(argv: collections.abc.Sequence[str] | None = None) -> int
+
+   Execute the command-line workflow.
+
+   :param argv: Optional sequence of CLI arguments (defaults to empty list when ``None``).
+
+   :returns: Exit code (``0`` on success).
+
+
+.. py:function:: andrica_diff_exact(n: int) -> sympy.Expr
+
+   Return exact symbolic Andrica difference ``sqrt(p_{n+1}) - sqrt(p_n)``.
+
+   :param n: 1-based prime index (``n >= 1``, where ``p_1 = 2``).
+
+   :returns: Exact SymPy expression ``sqrt(p_{n+1}) - sqrt(p_n)``.
+
+
+.. py:function:: andrica_gap_bound(p: int) -> sympy.Expr
+
+   Return exact symbolic Andrica upper bound ``2 * sqrt(p) + 1`` on the next gap.
+
+   :param p: Positive integer prime (or lower bound).
+
+   :returns: Exact SymPy expression ``2 * sqrt(p) + 1``.
+
+
+.. py:function:: verify_andrica(n_max: int) -> tuple[bool, int, float]
+
+   Verify Andrica's conjecture ``sqrt(p_{n+1}) - sqrt(p_n) < 1`` for ``1 <= n <= n_max``.
+
+   :param n_max: Maximum 1-based prime index to check (``n_max >= 1``).
+
+   :returns: Tuple ``(all_hold, argmax_n, max_diff)``.
+
+
+.. py:function:: verify_firoozbakht(n_max: int) -> bool
+
+   Verify Firoozbakht's conjecture ``p_{n+1}^(1/(n+1)) < p_n^(1/n)`` for ``1..n_max``.
+
+   Evaluates strictly in log space ``ln(p_{n+1}) / (n+1) < ln(p_n) / n``.
+
+   :param n_max: Maximum 1-based prime index to check (``n_max >= 1``).
+
+   :returns: ``True`` if the root sequence strictly decreases through ``n_max``.
+
+
+.. py:function:: verify_legendre(n_max: int) -> bool
+
+   Verify Legendre's conjecture (at least one prime in ``(n^2, (n+1)^2)``) for ``1..n_max``.
+
+   :param n_max: Maximum integer ``n`` to test (``n_max >= 1``).
+
+   :returns: ``True`` if every interval contains at least one prime.
+
+
+.. py:function:: verify_oppermann(n_max: int) -> bool
+
+   Verify Oppermann's conjecture for ``2 <= n <= n_max``.
+
+   Checks for at least one prime in ``(n^2, n(n+1))`` and in ``(n(n+1), (n+1)^2)``.
+
+   :param n_max: Maximum integer ``n`` to test (``n_max >= 2``).
+
+   :returns: ``True`` if every half-interval contains at least one prime.
+
+
+.. py:function:: build_phase_model(t: int) -> geometor.model.Model
+
+   Construct the exact symbolic Euler phase-ring :class:`geometor.model.Model` at beat ``t``.
+
+   Skips creating degenerate zero-length segments whenever ``z_k(t) == (1, 0)``.
+
+   :param t: Integer beat (``t >= 2``).
+
+   :returns: Exact symbolic ``Model`` with ``auto_intersect=False`` and zero floats.
+
+
+.. py:function:: build_pool_model(t: int) -> geometor.model.Model
+
+   Construct the exact rational circular-pool :class:`geometor.model.Model` at beat ``t``.
+
+   :param t: Integer beat (``t >= 2``).
+
+   :returns: Exact symbolic ``Model`` with ``auto_intersect=False`` and zero floats.
+
+
+.. py:function:: phase_point_exact(k: int, t: int) -> tuple[sympy.Expr, sympy.Expr]
+
+   Compute the exact symbolic phase point ``z_k(t) = exp(2*pi*i*(t-k)/k)``.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat (``t >= 2``).
+
+   :returns: Exact ``(cos(theta), sin(theta))`` pair as SymPy expressions.
+
+
+.. py:function:: prime_factors(n: int) -> list[int]
+
+   Return distinct prime divisors strictly less than ``n``.
+
+   :param n: Target integer.
+
+   :returns: Sorted list of returning prime wave indices for silence-triggered emission.
+
+
+.. py:function:: proper_divisors(n: int) -> list[int]
+
+   Return all nontrivial proper divisors ``k`` with ``2 <= k <= n - 1``.
+
+   :param n: Target integer.
+
+   :returns: Sorted list of returning ripple indices for blind emission at beat ``n``.
+
+
+.. py:function:: quadrance_exact(k: int, t: int) -> sympy.Expr
+
+   Compute the exact Rational Trigonometry quadrance ``|1 - z_k(t)|^2``.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat.
+
+   :returns: Exact symbolic expression equal to ``4 * sin^2(pi * t / k)``.
+
+
+.. py:function:: ripple_direction(k: int, t: int) -> str
+
+   Classify pulse ``k`` at beat ``t`` as returning, rim, outward, or inward.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat (``t >= k``).
+
+   :returns: One of ``"return"``, ``"rim"``, ``"outward"``, or ``"inward"``.
+
+
+.. py:function:: ripple_radius_exact(k: int, t: int) -> sympy.Rational
+
+   Return the exact rational ripple radius ``r_k(t)`` in ``[0, 1/2]``.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat (``t >= k``).
+
+   :returns: Exact :class:`sympy.Rational` radius on a disk of radius ``1/2``.
+
+
+.. py:function:: silence_product_log(t: int) -> float | None
+
+   Compute ``ln R(t) = sum(ln(4 * sin^2(pi * t / k)))`` safely without underflow.
+
+   Returns ``None`` when ``t`` is composite (at least one factor vanishes).
+
+   :param t: Integer beat (``t >= 2``).
+
+   :returns: Natural log of ``R(t)`` for prime ``t`` (``0.0`` at ``t == 2``), or ``None``.
+
+
+.. py:function:: build_parabola_sieve_model(limit: int) -> geometor.model.Model
+
+   Build an exact symbolic Matiyasevich–Stechkin parabola sieve model up to ``limit``.
+
+   Places lattice points ``(i^2, -i)`` and ``(j^2, j)`` on ``x = y^2``, connects
+   every pair with ``2 <= i <= j`` and ``i * j <= limit``, and registers each
+   composite intercept ``(i * j, 0)`` alongside the untouched prime points ``(p, 0)``.
+
+   :param limit: Inclusive maximum integer abscissa to sieve (``limit >= 4``).
+
+   :returns: Exact symbolic :class:`geometor.model.Model` with ``auto_intersect=False``.
+
+
+.. py:function:: eratosthenes_primes(limit: int) -> list[int]
+
+   Return all prime numbers ``<= limit`` using the Sieve of Eratosthenes.
+
+   :param limit: Inclusive upper integer bound.
+
+   :returns: Sorted list of primes not exceeding ``limit``.
+
+
+.. py:function:: parabola_chord_intercept(i: int, j: int) -> sympy.Integer
+
+   Compute the exact ``x``-intercept of the chord joining ``(i^2, -i)`` and ``(j^2, j)``.
+
+   On the parabola ``x = y^2``, the line through ``(i^2, -i)`` and ``(j^2, j)``
+   always meets ``y = 0`` at ``x = i * j`` for integers ``i, j >= 2``.
+
+   :param i: Lower-branch integer parameter (``i >= 2``).
+   :param j: Upper-branch integer parameter (``j >= 2``).
+
+   :returns: Exact :class:`sympy.Integer` equal to ``i * j``.
+
+
+.. py:function:: is_eisenstein_prime(a: int, b: int) -> bool
+
+   Test whether ``a + b*omega`` is prime in the Eisenstein integers ``Z[omega]``.
+
+   Uses basis ``omega = (-1 + i*sqrt(3)) / 2`` with exact norm ``a^2 - a*b + b^2``.
+
+   :param a: First integer coordinate.
+   :param b: Second integer coordinate.
+
+   :returns: ``True`` if ``a + b*omega`` is an Eisenstein prime, ``False`` otherwise.
+
+
+.. py:function:: is_gaussian_prime(a: int, b: int) -> bool
+
+   Test whether ``a + b*i`` is a prime element in the Gaussian integers ``Z[i]``.
+
+   :param a: Real integer coordinate.
+   :param b: Imaginary integer coordinate.
+
+   :returns: ``True`` if ``a + b*i`` is a Gaussian prime, ``False`` otherwise.
+
+
+.. py:function:: klauber_coords(n: int) -> tuple[int, int]
+
+   Return centered integer coordinates ``(col, row)`` on the Klauber prime triangle.
+
+   Row ``r >= 1`` contains integers from ``(r - 1)^2 + 1`` to ``r^2``, with the
+   central column ``col = 0`` aligned on ``r^2 - r + 1`` (Euler's quadratic family).
+
+   :param n: Positive integer (``n >= 1``).
+
+   :returns: Tuple ``(col, row)`` with ``row >= 1`` and ``-(row - 1) <= col <= row - 1``.
+
+
+.. py:function:: sacks_polar_exact(n: int) -> tuple[sympy.Expr, sympy.Expr]
+
+   Return exact polar coordinates ``(r, theta)`` on the Sacks number spiral.
+
+   Perfect squares ``k^2`` land along the positive real ray ``theta = 2*pi*k``,
+   so every full revolution increases ``sqrt(n)`` by exactly ``1`` — directly linking
+   the Sacks spiral to Andrica's conjecture ``sqrt(p_{n+1}) - sqrt(p_n) < 1``.
+
+   :param n: Non-negative integer (``n >= 0``).
+
+   :returns: Exact SymPy pair ``(sqrt(n), 2 * pi * sqrt(n))``.
+
+
+.. py:function:: ulam_coords(n: int) -> tuple[int, int]
+
+   Return counterclockwise integer grid coordinates ``(x, y)`` on the Ulam spiral.
+
+   Starts with ``1 -> (0, 0)``, ``2 -> (1, 0)``, ``3 -> (1, 1)``, ``4 -> (0, 1)``,
+   ``5 -> (-1, 1)``, ``6 -> (-1, 0)``, ``7 -> (-1, -1)``, ``8 -> (0, -1)``,
+   ``9 -> (1, -1)``.
+
+   :param n: Positive integer (``n >= 1``).
+
+   :returns: Exact integer lattice pair ``(x, y)``.
+
+
+.. py:data:: __version__
+   :value: '0.1.0'
+
+

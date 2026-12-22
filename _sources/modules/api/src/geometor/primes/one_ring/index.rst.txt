@@ -1,0 +1,123 @@
+src.geometor.primes.one_ring
+============================
+
+.. py:module:: src.geometor.primes.one_ring
+
+.. autoapi-nested-parse::
+
+   Exact symbolic modeling for Mac Baconai's *One Ring to Rule Them All*.
+
+   Models a circular pool of radius ``1/2`` emitting pulses at integer beats ``k >= 2``
+   with speed ``1/k``, alongside the coupled Euler phase ring ``z_k(t) = exp(2*pi*i*(t-k)/k)``
+   and Rational Trigonometry chord quadrances ``Q_k(t) = |1 - z_k(t)|^2 = 4*sin^2(pi*t/k)``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.one_ring.ripple_radius_exact
+   src.geometor.primes.one_ring.ripple_direction
+   src.geometor.primes.one_ring.phase_point_exact
+   src.geometor.primes.one_ring.quadrance_exact
+   src.geometor.primes.one_ring.proper_divisors
+   src.geometor.primes.one_ring.prime_factors
+   src.geometor.primes.one_ring.silence_product_log
+   src.geometor.primes.one_ring.build_pool_model
+   src.geometor.primes.one_ring.build_phase_model
+
+
+Module Contents
+---------------
+
+.. py:function:: ripple_radius_exact(k: int, t: int) -> sympy.Rational
+
+   Return the exact rational ripple radius ``r_k(t)`` in ``[0, 1/2]``.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat (``t >= k``).
+
+   :returns: Exact :class:`sympy.Rational` radius on a disk of radius ``1/2``.
+
+
+.. py:function:: ripple_direction(k: int, t: int) -> str
+
+   Classify pulse ``k`` at beat ``t`` as returning, rim, outward, or inward.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat (``t >= k``).
+
+   :returns: One of ``"return"``, ``"rim"``, ``"outward"``, or ``"inward"``.
+
+
+.. py:function:: phase_point_exact(k: int, t: int) -> tuple[sympy.Expr, sympy.Expr]
+
+   Compute the exact symbolic phase point ``z_k(t) = exp(2*pi*i*(t-k)/k)``.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat (``t >= 2``).
+
+   :returns: Exact ``(cos(theta), sin(theta))`` pair as SymPy expressions.
+
+
+.. py:function:: quadrance_exact(k: int, t: int) -> sympy.Expr
+
+   Compute the exact Rational Trigonometry quadrance ``|1 - z_k(t)|^2``.
+
+   :param k: Emission beat / period (``k >= 2``).
+   :param t: Observation beat.
+
+   :returns: Exact symbolic expression equal to ``4 * sin^2(pi * t / k)``.
+
+
+.. py:function:: proper_divisors(n: int) -> list[int]
+
+   Return all nontrivial proper divisors ``k`` with ``2 <= k <= n - 1``.
+
+   :param n: Target integer.
+
+   :returns: Sorted list of returning ripple indices for blind emission at beat ``n``.
+
+
+.. py:function:: prime_factors(n: int) -> list[int]
+
+   Return distinct prime divisors strictly less than ``n``.
+
+   :param n: Target integer.
+
+   :returns: Sorted list of returning prime wave indices for silence-triggered emission.
+
+
+.. py:function:: silence_product_log(t: int) -> float | None
+
+   Compute ``ln R(t) = sum(ln(4 * sin^2(pi * t / k)))`` safely without underflow.
+
+   Returns ``None`` when ``t`` is composite (at least one factor vanishes).
+
+   :param t: Integer beat (``t >= 2``).
+
+   :returns: Natural log of ``R(t)`` for prime ``t`` (``0.0`` at ``t == 2``), or ``None``.
+
+
+.. py:function:: build_pool_model(t: int) -> geometor.model.Model
+
+   Construct the exact rational circular-pool :class:`geometor.model.Model` at beat ``t``.
+
+   :param t: Integer beat (``t >= 2``).
+
+   :returns: Exact symbolic ``Model`` with ``auto_intersect=False`` and zero floats.
+
+
+.. py:function:: build_phase_model(t: int) -> geometor.model.Model
+
+   Construct the exact symbolic Euler phase-ring :class:`geometor.model.Model` at beat ``t``.
+
+   Skips creating degenerate zero-length segments whenever ``z_k(t) == (1, 0)``.
+
+   :param t: Integer beat (``t >= 2``).
+
+   :returns: Exact symbolic ``Model`` with ``auto_intersect=False`` and zero floats.
+
+

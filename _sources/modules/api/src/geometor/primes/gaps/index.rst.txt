@@ -1,0 +1,88 @@
+src.geometor.primes.gaps
+========================
+
+.. py:module:: src.geometor.primes.gaps
+
+.. autoapi-nested-parse::
+
+   Exact symbolic & computational checks for square-root prime gap conjectures.
+
+   Covers **Andrica's conjecture** (1986), **Legendre's conjecture** (1798/1808),
+   **Oppermann's conjecture** (1882), and **Firoozbakht's conjecture** (1982).
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.gaps.andrica_diff_exact
+   src.geometor.primes.gaps.andrica_gap_bound
+   src.geometor.primes.gaps.verify_andrica
+   src.geometor.primes.gaps.verify_legendre
+   src.geometor.primes.gaps.verify_oppermann
+   src.geometor.primes.gaps.verify_firoozbakht
+
+
+Module Contents
+---------------
+
+.. py:function:: andrica_diff_exact(n: int) -> sympy.Expr
+
+   Return exact symbolic Andrica difference ``sqrt(p_{n+1}) - sqrt(p_n)``.
+
+   :param n: 1-based prime index (``n >= 1``, where ``p_1 = 2``).
+
+   :returns: Exact SymPy expression ``sqrt(p_{n+1}) - sqrt(p_n)``.
+
+
+.. py:function:: andrica_gap_bound(p: int) -> sympy.Expr
+
+   Return exact symbolic Andrica upper bound ``2 * sqrt(p) + 1`` on the next gap.
+
+   :param p: Positive integer prime (or lower bound).
+
+   :returns: Exact SymPy expression ``2 * sqrt(p) + 1``.
+
+
+.. py:function:: verify_andrica(n_max: int) -> tuple[bool, int, float]
+
+   Verify Andrica's conjecture ``sqrt(p_{n+1}) - sqrt(p_n) < 1`` for ``1 <= n <= n_max``.
+
+   :param n_max: Maximum 1-based prime index to check (``n_max >= 1``).
+
+   :returns: Tuple ``(all_hold, argmax_n, max_diff)``.
+
+
+.. py:function:: verify_legendre(n_max: int) -> bool
+
+   Verify Legendre's conjecture (at least one prime in ``(n^2, (n+1)^2)``) for ``1..n_max``.
+
+   :param n_max: Maximum integer ``n`` to test (``n_max >= 1``).
+
+   :returns: ``True`` if every interval contains at least one prime.
+
+
+.. py:function:: verify_oppermann(n_max: int) -> bool
+
+   Verify Oppermann's conjecture for ``2 <= n <= n_max``.
+
+   Checks for at least one prime in ``(n^2, n(n+1))`` and in ``(n(n+1), (n+1)^2)``.
+
+   :param n_max: Maximum integer ``n`` to test (``n_max >= 2``).
+
+   :returns: ``True`` if every half-interval contains at least one prime.
+
+
+.. py:function:: verify_firoozbakht(n_max: int) -> bool
+
+   Verify Firoozbakht's conjecture ``p_{n+1}^(1/(n+1)) < p_n^(1/n)`` for ``1..n_max``.
+
+   Evaluates strictly in log space ``ln(p_{n+1}) / (n+1) < ln(p_n) / n``.
+
+   :param n_max: Maximum 1-based prime index to check (``n_max >= 1``).
+
+   :returns: ``True`` if the root sequence strictly decreases through ``n_max``.
+
+

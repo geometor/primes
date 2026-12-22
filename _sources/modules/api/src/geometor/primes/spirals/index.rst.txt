@@ -1,0 +1,90 @@
+src.geometor.primes.spirals
+===========================
+
+.. py:module:: src.geometor.primes.spirals
+
+.. autoapi-nested-parse::
+
+   Spiral integer maps and 2D complex prime lattices.
+
+   Covers the **Klauber triangle** (1932), **Ulam square spiral** (1964),
+   **Sacks Archimedean spiral** (1994), **Gaussian primes** in ``Z[i]`` (Gauss 1832;
+   Gethner–Wagon–Wick 1998), and **Eisenstein primes** in ``Z[omega]`` (1844).
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.spirals.ulam_coords
+   src.geometor.primes.spirals.klauber_coords
+   src.geometor.primes.spirals.sacks_polar_exact
+   src.geometor.primes.spirals.is_gaussian_prime
+   src.geometor.primes.spirals.is_eisenstein_prime
+
+
+Module Contents
+---------------
+
+.. py:function:: ulam_coords(n: int) -> tuple[int, int]
+
+   Return counterclockwise integer grid coordinates ``(x, y)`` on the Ulam spiral.
+
+   Starts with ``1 -> (0, 0)``, ``2 -> (1, 0)``, ``3 -> (1, 1)``, ``4 -> (0, 1)``,
+   ``5 -> (-1, 1)``, ``6 -> (-1, 0)``, ``7 -> (-1, -1)``, ``8 -> (0, -1)``,
+   ``9 -> (1, -1)``.
+
+   :param n: Positive integer (``n >= 1``).
+
+   :returns: Exact integer lattice pair ``(x, y)``.
+
+
+.. py:function:: klauber_coords(n: int) -> tuple[int, int]
+
+   Return centered integer coordinates ``(col, row)`` on the Klauber prime triangle.
+
+   Row ``r >= 1`` contains integers from ``(r - 1)^2 + 1`` to ``r^2``, with the
+   central column ``col = 0`` aligned on ``r^2 - r + 1`` (Euler's quadratic family).
+
+   :param n: Positive integer (``n >= 1``).
+
+   :returns: Tuple ``(col, row)`` with ``row >= 1`` and ``-(row - 1) <= col <= row - 1``.
+
+
+.. py:function:: sacks_polar_exact(n: int) -> tuple[sympy.Expr, sympy.Expr]
+
+   Return exact polar coordinates ``(r, theta)`` on the Sacks number spiral.
+
+   Perfect squares ``k^2`` land along the positive real ray ``theta = 2*pi*k``,
+   so every full revolution increases ``sqrt(n)`` by exactly ``1`` — directly linking
+   the Sacks spiral to Andrica's conjecture ``sqrt(p_{n+1}) - sqrt(p_n) < 1``.
+
+   :param n: Non-negative integer (``n >= 0``).
+
+   :returns: Exact SymPy pair ``(sqrt(n), 2 * pi * sqrt(n))``.
+
+
+.. py:function:: is_gaussian_prime(a: int, b: int) -> bool
+
+   Test whether ``a + b*i`` is a prime element in the Gaussian integers ``Z[i]``.
+
+   :param a: Real integer coordinate.
+   :param b: Imaginary integer coordinate.
+
+   :returns: ``True`` if ``a + b*i`` is a Gaussian prime, ``False`` otherwise.
+
+
+.. py:function:: is_eisenstein_prime(a: int, b: int) -> bool
+
+   Test whether ``a + b*omega`` is prime in the Eisenstein integers ``Z[omega]``.
+
+   Uses basis ``omega = (-1 + i*sqrt(3)) / 2`` with exact norm ``a^2 - a*b + b^2``.
+
+   :param a: First integer coordinate.
+   :param b: Second integer coordinate.
+
+   :returns: ``True`` if ``a + b*omega`` is an Eisenstein prime, ``False`` otherwise.
+
+

@@ -1,0 +1,63 @@
+src.geometor.primes.sieves
+==========================
+
+.. py:module:: src.geometor.primes.sieves
+
+.. autoapi-nested-parse::
+
+   Classical and visual prime sieves with exact symbolic geometry.
+
+   Includes the Sieve of Eratosthenes and the **Matiyasevich–Stechkin parabola sieve**
+   (1999) on ``x = y^2``, where chords connecting ``(i^2, -i)`` and ``(j^2, j)`` cross
+   the ``x``-axis at exact composite abscissae ``i * j``, leaving prime points untouched.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.sieves.eratosthenes_primes
+   src.geometor.primes.sieves.parabola_chord_intercept
+   src.geometor.primes.sieves.build_parabola_sieve_model
+
+
+Module Contents
+---------------
+
+.. py:function:: eratosthenes_primes(limit: int) -> list[int]
+
+   Return all prime numbers ``<= limit`` using the Sieve of Eratosthenes.
+
+   :param limit: Inclusive upper integer bound.
+
+   :returns: Sorted list of primes not exceeding ``limit``.
+
+
+.. py:function:: parabola_chord_intercept(i: int, j: int) -> sympy.Integer
+
+   Compute the exact ``x``-intercept of the chord joining ``(i^2, -i)`` and ``(j^2, j)``.
+
+   On the parabola ``x = y^2``, the line through ``(i^2, -i)`` and ``(j^2, j)``
+   always meets ``y = 0`` at ``x = i * j`` for integers ``i, j >= 2``.
+
+   :param i: Lower-branch integer parameter (``i >= 2``).
+   :param j: Upper-branch integer parameter (``j >= 2``).
+
+   :returns: Exact :class:`sympy.Integer` equal to ``i * j``.
+
+
+.. py:function:: build_parabola_sieve_model(limit: int) -> geometor.model.Model
+
+   Build an exact symbolic Matiyasevich–Stechkin parabola sieve model up to ``limit``.
+
+   Places lattice points ``(i^2, -i)`` and ``(j^2, j)`` on ``x = y^2``, connects
+   every pair with ``2 <= i <= j`` and ``i * j <= limit``, and registers each
+   composite intercept ``(i * j, 0)`` alongside the untouched prime points ``(p, 0)``.
+
+   :param limit: Inclusive maximum integer abscissa to sieve (``limit >= 4``).
+
+   :returns: Exact symbolic :class:`geometor.model.Model` with ``auto_intersect=False``.
+
+
