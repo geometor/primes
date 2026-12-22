@@ -1,0 +1,100 @@
+Comparative Table of All 12 Prime Models
+=========================================
+
+Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.12``.
+
+.. list-table::
+   :widths: 6 22 21 15 9 13 14
+   :header-rows: 1
+
+   * - Index
+     - Canonical Name
+     - Model
+     - Originator(s)
+     - Year
+     - Domain / Field
+     - Module & Plate
+   * - ``P.1``
+     - ``one_ring_pool``
+     - :doc:`One Ring Circular Pool <01-wave-and-circle-sieves/01-one-ring-pool/index>`
+     - Baconai
+     - 2026
+     - Disk :math:`r = \frac{1}{2}`, :math:`\mathbb{Q}`
+     - ``one_ring`` · SVG
+   * - ``P.2``
+     - ``one_ring_phase``
+     - :doc:`Euler Phase Ring & Quadrance <01-wave-and-circle-sieves/02-one-ring-phase/index>`
+     - Baconai, Wildberger
+     - 2026
+     - :math:`S^1`, :math:`\mathbb{Q}(\zeta_k)`
+     - ``one_ring`` · SVG
+   * - ``P.3``
+     - ``ford_circles_farey``
+     - :doc:`Ford Circles & Farey Packing <01-wave-and-circle-sieves/03-ford-circles/index>`
+     - Ford
+     - 1938
+     - :math:`\mathbb{H}`, :math:`\mathbb{Q}`
+     - ``ford`` · SVG + PNG
+   * - ``P.4``
+     - ``sieve_of_eratosthenes``
+     - :doc:`Sieve of Eratosthenes <02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index>`
+     - Eratosthenes, Nicomachus
+     - c. 200 BCE
+     - :math:`\mathbb{N}` grid
+     - ``sieves`` · PNG
+   * - ``P.5``
+     - ``parabola_sieve``
+     - :doc:`Matiyasevich–Stechkin Parabola <02-parabolic-and-classical-sieves/02-parabola-sieve/index>`
+     - Matiyasevich, Stechkin
+     - 1999
+     - :math:`x = y^2`, :math:`\mathbb{Z}`
+     - ``sieves`` · SVG + PNG
+   * - ``P.6``
+     - ``klauber_triangle``
+     - :doc:`Klauber Prime Triangle <03-spirals-and-quadratics/01-klauber-triangle/index>`
+     - Klauber, Euler
+     - 1932
+     - :math:`\mathbb{Z}^2` triangle
+     - ``spirals`` · PNG
+   * - ``P.7``
+     - ``ulam_spiral``
+     - :doc:`Ulam Square Spiral <03-spirals-and-quadratics/02-ulam-spiral/index>`
+     - Stein, Ulam, Wells
+     - 1964
+     - :math:`\mathbb{Z}^2` square
+     - ``spirals`` · PNG
+   * - ``P.8``
+     - ``sacks_spiral``
+     - :doc:`Sacks Archimedean Spiral <03-spirals-and-quadratics/03-sacks-spiral/index>`
+     - Sacks
+     - 1994
+     - :math:`(\sqrt{n}, 2\pi\sqrt{n})`
+     - ``spirals`` · PNG
+   * - ``P.9``
+     - ``andrica_sacks_bound``
+     - :doc:`Andrica’s Conjecture <04-square-root-gap-bounds/01-andrica-conjecture/index>`
+     - Andrica, Wolf, Visser
+     - 1986
+     - :math:`\mathbb{Q}(\sqrt{p_n})`
+     - ``gaps`` · PNG
+   * - ``P.10``
+     - ``gap_conjectures_hierarchy``
+     - :doc:`Gap Conjecture Hierarchy <04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index>`
+     - Legendre, Oppermann, Firoozbakht
+     - 1798–1982
+     - :math:`\mathbb{R}_{>0}`
+     - ``gaps`` · PNG
+   * - ``P.11``
+     - ``complex_primes_moat``
+     - :doc:`Gaussian & Eisenstein Moats <05-complex-lattices-and-spectral/01-complex-primes-moat/index>`
+     - Gauss, Eisenstein, G–W–W
+     - 1832–1998
+     - :math:`\mathbb{Z}[i]`, :math:`\mathbb{Z}[\omega]`
+     - ``spirals`` · PNG
+   * - ``P.12``
+     - ``riemann_explicit_formula``
+     - :doc:`Riemann Spectral Dual <05-complex-lattices-and-spectral/02-riemann-explicit-formula/index>`
+     - Riemann
+     - 1859
+     - :math:`\psi(x)` vs. :math:`\zeta(\rho)`
+     - ``spectral`` · PNG

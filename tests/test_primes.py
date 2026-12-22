@@ -7,12 +7,20 @@ import math
 import sympy as sp
 
 from geometor.primes import (
+    RIEMANN_ZEROS_30,
     andrica_diff_exact,
     andrica_gap_bound,
+    are_ford_tangent,
+    build_ford_circles_model,
     build_parabola_sieve_model,
     build_phase_model,
     build_pool_model,
+    chebyshev_psi_exact,
+    chebyshev_psi_spectral,
     eratosthenes_primes,
+    farey_sequence,
+    ford_circle_params,
+    gaussian_moat_component,
     is_eisenstein_prime,
     is_gaussian_prime,
     klauber_coords,
@@ -143,3 +151,47 @@ def test_cli_run() -> None:
     """Verify the CLI runs cleanly and returns exit code 0."""
     assert run(["--check", "12", "--andrica-max", "50"]) == 0
     assert run(["--check", "13", "--andrica-max", "50"]) == 0
+
+
+def test_ford_circles_and_farey() -> None:
+    """Verify Farey sequences, Ford tangency, and zero-float symbolic models."""
+    seq = farey_sequence(4)
+    assert seq == [
+        sp.Rational(0, 1),
+        sp.Rational(1, 4),
+        sp.Rational(1, 3),
+        sp.Rational(1, 2),
+        sp.Rational(2, 3),
+        sp.Rational(3, 4),
+        sp.Rational(1, 1),
+    ]
+    assert ford_circle_params(sp.Rational(1, 3)) == (
+        sp.Rational(1, 3),
+        sp.Rational(1, 18),
+        sp.Rational(1, 18),
+    )
+    assert are_ford_tangent(sp.Rational(1, 3), sp.Rational(1, 2))
+    assert are_ford_tangent(sp.Rational(1, 4), sp.Rational(1, 3))
+    assert not are_ford_tangent(sp.Rational(1, 4), sp.Rational(1, 2))
+
+    ford_model = build_ford_circles_model(5)
+    _assert_no_floats(ford_model)
+
+
+def test_gaussian_moat_component() -> None:
+    """Verify BFS moat island for step <= sqrt(2) stays trapped within radius < 12."""
+    comp = gaussian_moat_component(math.sqrt(2), max_norm=400)
+    assert (1, 1) in comp
+    max_r = max(math.hypot(a, b) for a, b in comp)
+    assert max_r < 12.0
+
+
+def test_riemann_spectral_psi() -> None:
+    """Verify exact Chebyshev psi(13) and 30-zero spectral agreement."""
+    assert len(RIEMANN_ZEROS_30) == 30
+    expected = math.log(2) + math.log(3) + math.log(2) + math.log(5) + math.log(7)
+    expected += math.log(2) + math.log(3) + math.log(11) + math.log(13)
+    psi_13 = chebyshev_psi_exact(13)
+    assert math.isclose(psi_13, expected, rel_tol=1e-12)
+    approx = chebyshev_psi_spectral(13.5, num_zeros=30)
+    assert math.isclose(approx, psi_13, rel_tol=0.15)

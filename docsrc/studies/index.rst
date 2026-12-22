@@ -1,5 +1,5 @@
 :navigation: header
-:order: 1
+:order: 5
 :nav_title: Studies
 :breadcrumb_title: Studies
 :kicker: Interactive Studies · Exact Symbolic Geometry

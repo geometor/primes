@@ -8,10 +8,12 @@ Gethner–Wagon–Wick 1998), and **Eisenstein primes** in ``Z[omega]`` (1844).
 from __future__ import annotations
 
 import math
+from collections import deque
 
 import sympy as sp
 
 __all__ = [
+    "gaussian_moat_component",
     "is_eisenstein_prime",
     "is_gaussian_prime",
     "klauber_coords",
@@ -135,3 +137,57 @@ def is_eisenstein_prime(a: int, b: int) -> bool:
     # Pure rational-prime associates: norm == p^2 with p == 2 (mod 3)
     root = math.isqrt(norm)
     return root * root == norm and bool(sp.isprime(root)) and root % 3 == 2
+
+
+def gaussian_moat_component(max_step: float, max_norm: int = 2500) -> set[tuple[int, int]]:
+    """Return the connected component of ``(1, 1)`` among Gaussian primes.
+
+    Performs a breadth-first search over Gaussian primes ``a + b*i`` with
+    ``a^2 + b^2 <= max_norm``, connecting two primes whenever their Euclidean
+    distance is at most ``max_step``.
+
+    Args:
+        max_step: Maximum allowed Euclidean jump length between consecutive primes.
+        max_norm: Inclusive upper bound on ``a^2 + b^2`` defining the search disk.
+
+    Returns:
+        Set of reachable integer lattice pairs ``(a, b)`` containing ``(1, 1)``.
+    """
+    if max_step < 0:
+        raise ValueError("max_step must be >= 0")
+    if max_norm < 2:
+        raise ValueError("max_norm must be >= 2")
+
+    radius_bound = math.isqrt(max_norm)
+    step_bound = math.floor(max_step)
+    max_step_sq = max_step * max_step + 1e-12
+
+    primes: set[tuple[int, int]] = set()
+    for a in range(-radius_bound, radius_bound + 1):
+        a2 = a * a
+        b_lim = math.isqrt(max_norm - a2)
+        for b in range(-b_lim, b_lim + 1):
+            if is_gaussian_prime(a, b):
+                primes.add((a, b))
+
+    offsets = [
+        (da, db)
+        for da in range(-step_bound, step_bound + 1)
+        for db in range(-step_bound, step_bound + 1)
+        if (da != 0 or db != 0) and (da * da + db * db <= max_step_sq)
+    ]
+
+    start = (1, 1)
+    if start not in primes:
+        return set()
+
+    visited: set[tuple[int, int]] = {start}
+    queue: deque[tuple[int, int]] = deque([start])
+    while queue:
+        a, b = queue.popleft()
+        for da, db in offsets:
+            nxt = (a + da, b + db)
+            if nxt in primes and nxt not in visited:
+                visited.add(nxt)
+                queue.append(nxt)
+    return visited

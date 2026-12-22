@@ -3,6 +3,12 @@
 from __future__ import annotations
 
 from .app import main, run
+from .ford import (
+    are_ford_tangent,
+    build_ford_circles_model,
+    farey_sequence,
+    ford_circle_params,
+)
 from .gaps import (
     andrica_diff_exact,
     andrica_gap_bound,
@@ -27,7 +33,13 @@ from .sieves import (
     eratosthenes_primes,
     parabola_chord_intercept,
 )
+from .spectral import (
+    RIEMANN_ZEROS_30,
+    chebyshev_psi_exact,
+    chebyshev_psi_spectral,
+)
 from .spirals import (
+    gaussian_moat_component,
     is_eisenstein_prime,
     is_gaussian_prime,
     klauber_coords,
@@ -38,13 +50,21 @@ from .spirals import (
 __version__ = "0.1.0"
 
 __all__ = [
+    "RIEMANN_ZEROS_30",
     "__version__",
     "andrica_diff_exact",
     "andrica_gap_bound",
+    "are_ford_tangent",
+    "build_ford_circles_model",
     "build_parabola_sieve_model",
     "build_phase_model",
     "build_pool_model",
+    "chebyshev_psi_exact",
+    "chebyshev_psi_spectral",
     "eratosthenes_primes",
+    "farey_sequence",
+    "ford_circle_params",
+    "gaussian_moat_component",
     "is_eisenstein_prime",
     "is_gaussian_prime",
     "klauber_coords",
