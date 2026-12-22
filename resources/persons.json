@@ -1,0 +1,152 @@
+{
+  "euclid": {
+    "name": "Euclid of Alexandria",
+    "dates": "fl. c. 300 BCE",
+    "role": "Alexandrian Geometer; Author of the Elements",
+    "bio": "Defined prime numbers in Elements Book VII, Definition 11, and proved the infinitude of primes in Book IX, Proposition 20."
+  },
+  "eratosthenes": {
+    "name": "Eratosthenes of Cyrene",
+    "dates": "c. 276 – c. 194 BCE",
+    "role": "Alexandrian Polymath & Chief Librarian",
+    "bio": "Originator of the classical Sieve of Eratosthenes for isolating prime numbers by iteratively eliminating multiples of each discovered prime."
+  },
+  "nicomachus": {
+    "name": "Nicomachus of Gerasa",
+    "dates": "c. 60 – c. 120 CE",
+    "role": "Neopythagorean Mathematician",
+    "bio": "Preserved the earliest surviving written exposition of the Sieve of Eratosthenes in Introductio Arithmetica Book I, Chapter 13."
+  },
+  "leonhard-euler": {
+    "name": "Leonhard Euler",
+    "dates": "1707 – 1783",
+    "role": "Swiss Mathematician & Physicist",
+    "bio": "Established the Euler product formula connecting the zeta function to prime numbers (1737) and discovered the prime-rich quadratic n² + n + 41 (1772)."
+  },
+  "adrien-marie-legendre": {
+    "name": "Adrien-Marie Legendre",
+    "dates": "1752 – 1833",
+    "role": "French Mathematician",
+    "bio": "Conjectured that there is always at least one prime between n² and (n + 1)² for every positive integer n (Essai sur la théorie des nombres, 1798/1808)."
+  },
+  "carl-friedrich-gauss": {
+    "name": "Carl Friedrich Gauss",
+    "dates": "1777 – 1855",
+    "role": "German Mathematician",
+    "bio": "Introduced the Gaussian integers Z[i] and Gaussian primes (1832), conjectured the asymptotic density 1/ln(x) of primes, and classified constructible regular k-gons via Fermat primes."
+  },
+  "gotthold-eisenstein": {
+    "name": "Gotthold Eisenstein",
+    "dates": "1823 – 1852",
+    "role": "German Mathematician",
+    "bio": "Studied the hexagonal ring of Eisenstein integers Z[ω] (ω = e^{2πi/3}) with exact norm a² − ab + b², giving rise to sixfold-symmetric prime lattices."
+  },
+  "bernhard-riemann": {
+    "name": "Bernhard Riemann",
+    "dates": "1826 – 1866",
+    "role": "German Mathematician",
+    "bio": "Authored the landmark 1859 memoir introducing the Riemann zeta function ζ(s), the Riemann Hypothesis, and the explicit formula expressing π(x) through zeta-zero harmonics."
+  },
+  "ludvig-oppermann": {
+    "name": "Ludvig Oppermann",
+    "dates": "1817 – 1883",
+    "role": "Danish Mathematician",
+    "bio": "Refined Legendre's conjecture in 1882, proposing at least one prime in (n², n(n + 1)) and at least one prime in (n(n + 1), (n + 1)²) for every integer n > 1."
+  },
+  "henri-brocard": {
+    "name": "Henri Brocard",
+    "dates": "1845 – 1922",
+    "role": "French Mathematician",
+    "bio": "Conjectured in 1904 that there are at least four prime numbers between the squares of consecutive primes p_n² and p_{n+1}² for all n ≥ 2."
+  },
+  "g-h-hardy": {
+    "name": "G. H. Hardy",
+    "dates": "1877 – 1947",
+    "role": "English Mathematician",
+    "bio": "Co-authored Partitio Numerorum III (1923), formulating Conjecture F to quantify asymptotic prime densities along quadratic polynomials."
+  },
+  "j-e-littlewood": {
+    "name": "J. E. Littlewood",
+    "dates": "1885 – 1977",
+    "role": "English Mathematician",
+    "bio": "Co-formulated the Hardy–Littlewood prime k-tuple and quadratic conjectures (1923), underpinning diagonal densities in the Ulam and Sacks spirals."
+  },
+  "laurence-klauber": {
+    "name": "Laurence M. Klauber",
+    "dates": "1883 – 1968",
+    "role": "American Engineer, Statistician & Naturalist",
+    "bio": "Published the triangular prime lattice (1932) thirty-one years before the Ulam spiral, aligning quadratic prime polynomials into straight vertical and diagonal columns."
+  },
+  "lester-r-ford": {
+    "name": "Lester R. Ford Sr.",
+    "dates": "1886 – 1967",
+    "role": "American Mathematician",
+    "bio": "Introduced Ford circles (1938), associating each reduced fraction p/q with a circle of radius 1/(2q²) tangent to the real axis and connecting Farey sequences to Apollonian packings."
+  },
+  "harald-cramer": {
+    "name": "Harald Cramér",
+    "dates": "1893 – 1985",
+    "role": "Swedish Mathematician & Statistician",
+    "bio": "Proposed the probabilistic model of prime gaps (1936), predicting that maximal gaps grow asymptotically as O((ln p_n)²)."
+  },
+  "stanislaw-ulam": {
+    "name": "Stanisław M. Ulam",
+    "dates": "1909 – 1984",
+    "role": "Polish-American Mathematician",
+    "bio": "Co-authored the 1964 paper introducing the Ulam square prime spiral, plotting up to 65,000 integers on a Los Alamos MANIAC computer to reveal prime-rich diagonals."
+  },
+  "yuri-matiyasevich": {
+    "name": "Yuri Matiyasevich",
+    "dates": "b. 1947",
+    "role": "Russian Mathematician; Steklov Institute (PDMI RAS)",
+    "bio": "Solved Hilbert's tenth problem (1970) and published the Matiyasevich–Stechkin parabolic visual sieve (1999) based on his 1971 Kvant multiplication nomogram."
+  },
+  "boris-stechkin": {
+    "name": "Boris S. Stechkin",
+    "dates": "b. 1951",
+    "role": "Russian Mathematician",
+    "bio": "Conceived applying the parabolic chord multiplication nomogram on x = y² as a geometric sieve isolating prime numbers on the horizontal axis."
+  },
+  "dorin-andrica": {
+    "name": "Dorin Andrica",
+    "dates": "b. 1956",
+    "role": "Romanian Mathematician; Babeș-Bolyai University",
+    "bio": "Formulated Andrica's conjecture (1986): √p_{n+1} − √p_n < 1 for all n ≥ 1, equivalent to consecutive primes never skipping a full revolution on the Sacks spiral."
+  },
+  "farideh-firoozbakht": {
+    "name": "Farideh Firoozbakht",
+    "dates": "1962 – 2019",
+    "role": "Iranian Mathematician; University of Isfahan",
+    "bio": "Formulated Firoozbakht's conjecture (1982) stating that the sequence p_n^(1/n) is strictly decreasing for all n ≥ 1."
+  },
+  "robert-sacks": {
+    "name": "Robert Sacks",
+    "dates": "fl. 1994 – present",
+    "role": "Software Engineer & Independent Researcher",
+    "bio": "Designed the Sacks Archimedean number spiral (1994) with polar coordinates r = √n, θ = 2π√n, aligning perfect squares along the positive real axis and directly encoding Andrica's bound."
+  },
+  "ellen-gethner": {
+    "name": "Ellen Gethner",
+    "dates": "fl. 1998 – present",
+    "role": "Mathematician & Computer Scientist",
+    "bio": "Co-authored 'A Stroll Through the Gaussian Primes' (1998, MAA Chauvenet Prize 2001), advancing computational and visual exploration of the Gaussian moat problem."
+  },
+  "stan-wagon": {
+    "name": "Stan Wagon",
+    "dates": "b. 1951",
+    "role": "Mathematician; Macalester College",
+    "bio": "Co-authored 'A Stroll Through the Gaussian Primes' (1998, MAA Chauvenet Prize 2001) and pioneered computational experimental visualization in number theory and geometry."
+  },
+  "norman-j-wildberger": {
+    "name": "Norman J. Wildberger",
+    "dates": "b. 1957",
+    "role": "Mathematician; UNSW Sydney",
+    "bio": "Created Rational Trigonometry (Divine Proportions, 2005), replacing transcendental distance and angle with exact polynomial invariants quadrance and spread."
+  },
+  "mac-baconai": {
+    "name": "Mac Baconai",
+    "dates": "fl. 2026",
+    "role": "Artist & Independent Geometric Thinker",
+    "bio": "Created the 'One Ring to Rule Them All' circular-pool wave thought experiment and its dialogue 'A Mathematician and an Architect' (2026), framing primes as silent singularities."
+  }
+}

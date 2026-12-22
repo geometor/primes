@@ -1,0 +1,92 @@
+{
+  "prime-number": {
+    "headword": "Prime Number",
+    "translation": "ἀριθμὸς πρῶτος (Euclid VII.Def.11)",
+    "definition": "An integer p ≥ 2 whose only positive divisors are 1 and p; equivalently, a beat t ≥ 2 with zero returning ripples in the One Ring circular pool."
+  },
+  "silence-product": {
+    "headword": "Silence Product (ℛ(t))",
+    "translation": "∏_{k=2}^{t−1} 4 sin²(πt / k)",
+    "definition": "Mac Baconai's finite trigonometric primality indicator: strictly positive if and only if t is prime. Peaks globally at p = 67 (R ≈ 53,559), first drops below 1 at p = 167, and decays exponentially thereafter."
+  },
+  "quadrance": {
+    "headword": "Quadrance (Q)",
+    "translation": "Q(A, B) = |A − B|²",
+    "definition": "Wildberger's Rational Trigonometry invariant measuring squared separation without square roots. On the Euler phase ring, each factor 4 sin²(πt/k) equals Q(1, z_k(t))."
+  },
+  "sieve-of-eratosthenes": {
+    "headword": "Sieve of Eratosthenes",
+    "translation": "κόσκινον Ἐρατοσθένους (Nicomachus I.13)",
+    "definition": "Classical algorithm that emits multiples only from previously uneliminated prime numbers. In the One Ring pool, silence-triggered emission realizes this sieve and counts distinct prime factors ω(t)."
+  },
+  "parabola-sieve": {
+    "headword": "Parabola Sieve",
+    "translation": "Matiyasevich–Stechkin Visual Sieve (1999)",
+    "definition": "Geometric sieve on x = y²: every straight chord joining (i², −i) to (j², j) for integers i, j ≥ 2 crosses the x-axis at the exact composite abscissa i·j, leaving primes untouched."
+  },
+  "ulam-spiral": {
+    "headword": "Ulam Spiral",
+    "translation": "Square Prime Spiral (Stein–Ulam–Wells, 1964)",
+    "definition": "Counterclockwise mapping of positive integers onto a 2D square lattice starting at (0, 0), revealing diagonal striations governed by prime-rich quadratic polynomials."
+  },
+  "klauber-triangle": {
+    "headword": "Klauber Triangle",
+    "translation": "Prime Triangle (Klauber, 1932)",
+    "definition": "Triangular integer layout where row r contains (r − 1)² + 1 through r² centered on r² − r + 1, aligning quadratic prime sequences into straight vertical and diagonal columns."
+  },
+  "sacks-spiral": {
+    "headword": "Sacks Spiral",
+    "translation": "r = √n, θ = 2π√n (Sacks, 1994)",
+    "definition": "Continuous Archimedean spiral mapping perfect squares onto the positive horizontal ray. Each full revolution increments √n by exactly 1."
+  },
+  "andrica-conjecture": {
+    "headword": "Andrica's Conjecture",
+    "translation": "√p_{n+1} − √p_n < 1 (Andrica, 1986)",
+    "definition": "Open conjecture equivalent to g_n < 2√p_n + 1, and geometrically to consecutive primes never skipping a full turn on the Sacks spiral. Attains its maximum at n = 4 (√11 − √7 ≈ 0.67087)."
+  },
+  "legendre-conjecture": {
+    "headword": "Legendre's Conjecture",
+    "translation": "Prime in (n², (n + 1)²)",
+    "definition": "Conjecture (1798/1808) stating that at least one prime always lies between consecutive integer squares n² and (n + 1)² for all n ≥ 1."
+  },
+  "oppermann-conjecture": {
+    "headword": "Oppermann's Conjecture",
+    "translation": "Primes in (n², n(n+1)) and (n(n+1), (n+1)²)",
+    "definition": "Strengthening of Legendre's conjecture (1882) requiring at least one prime in each half of the interval between consecutive squares for all n > 1."
+  },
+  "brocard-conjecture": {
+    "headword": "Brocard's Conjecture",
+    "translation": "≥ 4 Primes in (p_n², p_{n+1}²)",
+    "definition": "Conjecture (1904) proposing at least four prime numbers between the squares of any two consecutive odd primes (n ≥ 2)."
+  },
+  "firoozbakht-conjecture": {
+    "headword": "Firoozbakht's Conjecture",
+    "translation": "p_{n+1}^{1/(n+1)} < p_n^{1/n} (1982)",
+    "definition": "Strong prime-gap conjecture asserting that the sequence of n-th roots of the n-th primes is strictly decreasing for all n ≥ 1."
+  },
+  "gaussian-prime": {
+    "headword": "Gaussian Prime",
+    "translation": "Irreducible element of Z[i] (Gauss, 1832)",
+    "definition": "A complex integer a + bi where either a, b ≠ 0 and a² + b² is a rational prime, or one coordinate vanishes and the other has prime absolute value congruent to 3 mod 4."
+  },
+  "gaussian-moat": {
+    "headword": "Gaussian Moat Problem",
+    "translation": "Bounded-step walk in Z[i]",
+    "definition": "Open problem asking whether an infinite sequence of distinct Gaussian primes exists such that every consecutive step has Euclidean length below a fixed constant k."
+  },
+  "eisenstein-prime": {
+    "headword": "Eisenstein Prime",
+    "translation": "Irreducible element of Z[ω] (Eisenstein, 1844)",
+    "definition": "A hexagonal complex integer a + bω (ω = e^{2πi/3}) whose norm a² − ab + b² is prime, or equals p² for a rational prime p ≡ 2 mod 3."
+  },
+  "ford-circle": {
+    "headword": "Ford Circle",
+    "translation": "C(p/q), r = 1/(2q²) (Ford, 1938)",
+    "definition": "Circle centered at (p/q, 1/(2q²)) tangent to the real axis at reduced fraction p/q. Two distinct Ford circles are mutually tangent iff |ps − qr| = 1."
+  },
+  "riemann-explicit-formula": {
+    "headword": "Riemann's Explicit Formula",
+    "translation": "Spectral Dual of Prime Counting (1859)",
+    "definition": "Expresses π(x) as a smooth main term li(x) corrected by waves oscillating at the imaginary parts γ_n of the nontrivial zeros ρ_n = ½ + iγ_n of ζ(s)."
+  }
+}
