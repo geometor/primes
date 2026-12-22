@@ -67,6 +67,23 @@ VI. Spectral & Analytic Duals
 * **Jacques Hadamard** & **Charles Jean de la Vallée Poussin** (1896) — Independent proofs of the Prime Number Theorem (:math:`\pi(x) \sim x / \ln x`).
 * **Yitang Zhang** (2013), **James Maynard** (2015) & **Polymath8 / Terence Tao** — Breakthroughs establishing finite bounded gaps between infinitely many primes (:math:`\liminf_{n\to\infty} (p_{n+1} - p_n) \le 246`).
 
+Open-Access Study Library & Canonical Registries
+--------------------------------------------------
+
+Structured machine-readable registries live in ``resources/`` (version-controlled JSON) alongside git-ignored primary PDFs and manuscript scans:
+
+* **Canonical Registries (git-tracked):** ``resources/persons.json`` (25 mathematicians & contributors), ``resources/citations.json`` (24 primary & journal citations), ``resources/concordance.json`` (``geometor.concordance.v2`` cross-corpus links to ``euclid``, ``nicomachus``, ``euler``, ``gauss``, ``wildberger``, ``phyllotaxis``, and ``divine``), ``resources/glossary.json`` (18 terms), and ``resources/sources.json`` (local study manifest).
+* **Collected Open-Access PDFs (git-ignored under ``resources/pdfs/``):**
+
+  * **Riemann (1859, trans. David R. Wilkins)** — `Wilkins Translation (Clay Math Institute, 10 pp.) <https://www.claymath.org/wp-content/uploads/2023/04/Wilkins-translation.pdf>`_
+  * **Marek Wolf (2010)** — `A Note on the Andrica Conjecture (arXiv:1010.3945, 8 pp.) <https://arxiv.org/abs/1010.3945>`_
+  * **Matt Visser (2018)** — `Strong version of Andrica's conjecture (arXiv:1812.02762, 11 pp.) <https://arxiv.org/abs/1812.02762>`_
+  * **Harry K. Hahn (2008)** — `The distribution of prime numbers on the square root spiral (arXiv:0801.1441, 44 pp.) <https://arxiv.org/abs/0801.1441>`_
+  * **Terence Tao (2005)** — `The Gaussian primes contain arbitrarily shaped constellations (arXiv:math/0501314, 58 pp.) <https://arxiv.org/abs/math/0501314>`_
+  * **Siddharth Prasad (2014)** — `Walks on Primes in Imaginary Quadratic Fields (arXiv:1412.2310, 14 pp.) <https://arxiv.org/abs/1412.2310>`_
+
+* **Manuscript Scans (git-ignored under ``resources/mac_baconai/scans/``):** Mac Baconai’s two original pages (*One Ring to Rule Them All* & *A Mathematician and an Architect*, 2026).
+
 Candidate Next Additions
 ------------------------
 

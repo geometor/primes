@@ -82,7 +82,7 @@
       "title": "Glossary",
       "url": "https://geometor.github.io/primes/glossary.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Open-source scholarly and symbolic engineering workspace containing geometor.primes.",
+      "description": "Canonical terms and invariants across geometor.primes (synchronized with resources/glossary.json):",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Glossary"

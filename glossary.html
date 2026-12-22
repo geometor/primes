@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://geometor.github.io/primes/glossary.html" />
-  <meta name="description" content="Open-source scholarly and symbolic engineering workspace containing geometor.primes." />
+  <meta name="description" content="Canonical terms and invariants across geometor.primes (synchronized with resources/glossary.json):" />
   <meta property="og:site_name" content="GEOMETOR" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Glossary — Primes • GEOMETOR" />
-  <meta property="og:description" content="Open-source scholarly and symbolic engineering workspace containing geometor.primes." />
+  <meta property="og:description" content="Canonical terms and invariants across geometor.primes (synchronized with resources/glossary.json):" />
   <meta property="og:url" content="https://geometor.github.io/primes/glossary.html" />
   <meta property="og:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Primes — GEOMETOR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Glossary — Primes • GEOMETOR" />
-  <meta name="twitter:description" content="Open-source scholarly and symbolic engineering workspace containing geometor.primes." />
+  <meta name="twitter:description" content="Canonical terms and invariants across geometor.primes (synchronized with resources/glossary.json):" />
   <meta name="twitter:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Primes — GEOMETOR" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -99,8 +99,43 @@
       <div class="content body book-content" role="main">
         <section class="level-1" id="glossary">
         <h1>Glossary<a class="headerlink" href="#glossary" title="Link to this heading">¶</a></h1>
+        <p>Canonical terms and invariants across <code class="docutils literal notranslate"><span class="pre">geometor.primes</span></code> (synchronized with <code class="docutils literal notranslate"><span class="pre">resources/glossary.json</span></code>):</p>
         <dl class="simple glossary">
-        <dt id="term-GEOMETOR">GEOMETOR<a class="headerlink" href="#term-GEOMETOR" title="Link to this term">¶</a></dt><dd><p>Open-source scholarly and symbolic engineering workspace containing <code class="docutils literal notranslate"><span class="pre">geometor.primes</span></code>.</p>
+        <dt id="term-Prime-Number">Prime Number<a class="headerlink" href="#term-Prime-Number" title="Link to this term">¶</a></dt><dd><p><em>ἀριθμὸς πρῶτος (Euclid VII.Def.11).</em> An integer <span class="math notranslate nohighlight">\(p \ge 2\)</span> whose only positive divisors are <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(p\)</span>; equivalently, a beat <span class="math notranslate nohighlight">\(t \ge 2\)</span> with zero returning ripples in the One Ring circular pool.</p>
+        </dd>
+        <dt id="term-Silence-Product">Silence Product<a class="headerlink" href="#term-Silence-Product" title="Link to this term">¶</a></dt><dd><p><span class="math notranslate nohighlight">\(\mathcal{R}(t) = \prod_{k=2}^{t-1} 4\sin^2(\pi t / k)\)</span>. Mac Baconai’s finite trigonometric primality indicator: strictly positive if and only if <span class="math notranslate nohighlight">\(t\)</span> is prime. Peaks globally at <span class="math notranslate nohighlight">\(p = 67\)</span> (<span class="math notranslate nohighlight">\(\mathcal{R} \approx 53{,}559\)</span>), first drops below <span class="math notranslate nohighlight">\(1\)</span> at <span class="math notranslate nohighlight">\(p = 167\)</span>, and decays exponentially thereafter.</p>
+        </dd>
+        <dt id="term-Quadrance">Quadrance<a class="headerlink" href="#term-Quadrance" title="Link to this term">¶</a></dt><dd><p><span class="math notranslate nohighlight">\(Q(A, B) = |A - B|^2\)</span>. Wildberger’s Rational Trigonometry invariant measuring squared separation without square roots. On the Euler phase ring, each factor <span class="math notranslate nohighlight">\(4\sin^2(\pi t / k)\)</span> equals <span class="math notranslate nohighlight">\(Q(1, z_k(t))\)</span>.</p>
+        </dd>
+        <dt id="term-Sieve-of-Eratosthenes">Sieve of Eratosthenes<a class="headerlink" href="#term-Sieve-of-Eratosthenes" title="Link to this term">¶</a></dt><dd><p><em>κόσκινον Ἐρατοσθένους (Nicomachus I.13).</em> Classical algorithm emitting multiples only from previously uneliminated prime numbers. In the One Ring pool, silence-triggered emission realizes this sieve and counts distinct prime factors <span class="math notranslate nohighlight">\(\omega(t)\)</span>.</p>
+        </dd>
+        <dt id="term-Parabola-Sieve">Parabola Sieve<a class="headerlink" href="#term-Parabola-Sieve" title="Link to this term">¶</a></dt><dd><p><em>Matiyasevich–Stechkin Visual Sieve (1999).</em> Geometric sieve on <span class="math notranslate nohighlight">\(x = y^2\)</span>: every straight chord joining <span class="math notranslate nohighlight">\((i^2, -i)\)</span> to <span class="math notranslate nohighlight">\((j^2, j)\)</span> for integers <span class="math notranslate nohighlight">\(i, j \ge 2\)</span> crosses the <span class="math notranslate nohighlight">\(x\)</span>-axis at the exact composite abscissa <span class="math notranslate nohighlight">\(i \cdot j\)</span>, leaving primes untouched.</p>
+        </dd>
+        <dt id="term-Ulam-Spiral">Ulam Spiral<a class="headerlink" href="#term-Ulam-Spiral" title="Link to this term">¶</a></dt><dd><p><em>Square Prime Spiral (Stein–Ulam–Wells, 1964).</em> Counterclockwise mapping of positive integers onto a 2D square lattice starting at <span class="math notranslate nohighlight">\((0, 0)\)</span>, revealing diagonal striations governed by prime-rich quadratic polynomials.</p>
+        </dd>
+        <dt id="term-Klauber-Triangle">Klauber Triangle<a class="headerlink" href="#term-Klauber-Triangle" title="Link to this term">¶</a></dt><dd><p><em>Prime Triangle (Klauber, 1932).</em> Triangular integer layout where row <span class="math notranslate nohighlight">\(r\)</span> contains <span class="math notranslate nohighlight">\((r - 1)^2 + 1\)</span> through <span class="math notranslate nohighlight">\(r^2\)</span> centered on <span class="math notranslate nohighlight">\(r^2 - r + 1\)</span>, aligning quadratic prime sequences into straight vertical and diagonal columns.</p>
+        </dd>
+        <dt id="term-Sacks-Spiral">Sacks Spiral<a class="headerlink" href="#term-Sacks-Spiral" title="Link to this term">¶</a></dt><dd><p><span class="math notranslate nohighlight">\(r = \sqrt{n},\; \theta = 2\pi\sqrt{n}\)</span> (<em>Sacks, 1994</em>). Continuous Archimedean spiral mapping perfect squares onto the positive horizontal ray. Each full revolution increments <span class="math notranslate nohighlight">\(\sqrt{n}\)</span> by exactly <span class="math notranslate nohighlight">\(1\)</span>.</p>
+        </dd>
+        <dt id="term-Andrica-s-Conjecture">Andrica’s Conjecture<a class="headerlink" href="#term-Andrica-s-Conjecture" title="Link to this term">¶</a></dt><dd><p><span class="math notranslate nohighlight">\(\sqrt{p_{n+1}} - \sqrt{p_n} &lt; 1\)</span> (<em>Andrica, 1986</em>). Open conjecture equivalent to <span class="math notranslate nohighlight">\(g_n &lt; 2\sqrt{p_n} + 1\)</span>, and geometrically to consecutive primes never skipping a full turn on the Sacks spiral. Known maximum at <span class="math notranslate nohighlight">\(n = 4\)</span> (<span class="math notranslate nohighlight">\(\sqrt{11} - \sqrt{7} \approx 0.67087\)</span>).</p>
+        </dd>
+        <dt id="term-Legendre-s-Conjecture">Legendre’s Conjecture<a class="headerlink" href="#term-Legendre-s-Conjecture" title="Link to this term">¶</a></dt><dd><p>Conjecture (1798/1808) stating that at least one prime always lies between consecutive integer squares <span class="math notranslate nohighlight">\(n^2\)</span> and <span class="math notranslate nohighlight">\((n + 1)^2\)</span> for all <span class="math notranslate nohighlight">\(n \ge 1\)</span>.</p>
+        </dd>
+        <dt id="term-Oppermann-s-Conjecture">Oppermann’s Conjecture<a class="headerlink" href="#term-Oppermann-s-Conjecture" title="Link to this term">¶</a></dt><dd><p>Strengthening of Legendre’s conjecture (1882) requiring at least one prime in <span class="math notranslate nohighlight">\((n^2, n(n+1))\)</span> and at least one in <span class="math notranslate nohighlight">\((n(n+1), (n+1)^2)\)</span> for all <span class="math notranslate nohighlight">\(n &gt; 1\)</span>.</p>
+        </dd>
+        <dt id="term-Brocard-s-Conjecture">Brocard’s Conjecture<a class="headerlink" href="#term-Brocard-s-Conjecture" title="Link to this term">¶</a></dt><dd><p>Conjecture (1904) proposing at least four prime numbers between the squares of any two consecutive odd primes <span class="math notranslate nohighlight">\(p_n^2\)</span> and <span class="math notranslate nohighlight">\(p_{n+1}^2\)</span> (<span class="math notranslate nohighlight">\(n \ge 2\)</span>).</p>
+        </dd>
+        <dt id="term-Firoozbakht-s-Conjecture">Firoozbakht’s Conjecture<a class="headerlink" href="#term-Firoozbakht-s-Conjecture" title="Link to this term">¶</a></dt><dd><p><span class="math notranslate nohighlight">\(p_{n+1}^{1/(n+1)} &lt; p_n^{1/n}\)</span> (<em>1982</em>). Strong prime-gap conjecture asserting that the sequence of <span class="math notranslate nohighlight">\(n\)</span>-th roots of the <span class="math notranslate nohighlight">\(n\)</span>-th primes is strictly decreasing for all <span class="math notranslate nohighlight">\(n \ge 1\)</span>.</p>
+        </dd>
+        <dt id="term-Gaussian-Prime">Gaussian Prime<a class="headerlink" href="#term-Gaussian-Prime" title="Link to this term">¶</a></dt><dd><p>Irreducible element of <span class="math notranslate nohighlight">\(\mathbb{Z}[i]\)</span> (<em>Gauss, 1832</em>): either <span class="math notranslate nohighlight">\(a, b \ne 0\)</span> with <span class="math notranslate nohighlight">\(a^2 + b^2\)</span> prime, or one coordinate vanishes and the other has prime absolute value congruent to <span class="math notranslate nohighlight">\(3 \pmod 4\)</span>.</p>
+        </dd>
+        <dt id="term-Gaussian-Moat-Problem">Gaussian Moat Problem<a class="headerlink" href="#term-Gaussian-Moat-Problem" title="Link to this term">¶</a></dt><dd><p>Open problem asking whether an infinite sequence of distinct Gaussian primes exists such that every consecutive step has Euclidean length below a fixed constant <span class="math notranslate nohighlight">\(k\)</span>.</p>
+        </dd>
+        <dt id="term-Eisenstein-Prime">Eisenstein Prime<a class="headerlink" href="#term-Eisenstein-Prime" title="Link to this term">¶</a></dt><dd><p>Irreducible element of <span class="math notranslate nohighlight">\(\mathbb{Z}[\omega]\)</span> (<em>Eisenstein, 1844</em>, <span class="math notranslate nohighlight">\(\omega = e^{2\pi i/3}\)</span>): norm <span class="math notranslate nohighlight">\(a^2 - ab + b^2\)</span> is prime, or equals <span class="math notranslate nohighlight">\(p^2\)</span> for a rational prime <span class="math notranslate nohighlight">\(p \equiv 2 \pmod 3\)</span>.</p>
+        </dd>
+        <dt id="term-Ford-Circle">Ford Circle<a class="headerlink" href="#term-Ford-Circle" title="Link to this term">¶</a></dt><dd><p>Circle centered at <span class="math notranslate nohighlight">\((p/q,\; 1/(2q^2))\)</span> tangent to the real axis at reduced fraction <span class="math notranslate nohighlight">\(p/q\)</span> (<em>Ford, 1938</em>). Two distinct Ford circles are mutually tangent iff <span class="math notranslate nohighlight">\(|ps - qr| = 1\)</span>.</p>
+        </dd>
+        <dt id="term-Riemann-s-Explicit-Formula">Riemann’s Explicit Formula<a class="headerlink" href="#term-Riemann-s-Explicit-Formula" title="Link to this term">¶</a></dt><dd><p>Spectral dual of prime counting (<em>1859</em>): expresses <span class="math notranslate nohighlight">\(\pi(x)\)</span> as a smooth main term <span class="math notranslate nohighlight">\(\operatorname{li}(x)\)</span> corrected by waves oscillating at the imaginary parts <span class="math notranslate nohighlight">\(\gamma_n\)</span> of the nontrivial zeros <span class="math notranslate nohighlight">\(\rho_n = \frac{1}{2} + i\gamma_n\)</span> of <span class="math notranslate nohighlight">\(\zeta(s)\)</span>.</p>
         </dd>
         </dl>
         </section>
@@ -199,6 +234,8 @@
   <script src="_static/js/geometor_interactive.js?v=171809dd"></script>
   <script src="_static/js/margin_notes.js?v=b3cd3304"></script>
   <script src="_static/js/book_outline.js?v=d1e92592"></script>
+  <script>window.MathJax = {"options": {"ignoreHtmlClass": ".*|etc-lazy-math", "processHtmlClass": "math|arithmatex", "enableComplexity": true, "makeCollapsible": true, "menuOptions": {"settings": {"zoom": "Click", "zscale": "200%", "collapsible": true, "enrich": true, "speech": false, "braille": false, "assistiveMml": false}}}, "output": {"displayOverflow": "linebreak", "linebreaks": {"inline": true}}}</script>
+  <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
   <script src="_static/js/search_highlight.js"></script>
 
 </body>
