@@ -8,9 +8,12 @@ and Rational Trigonometry chord quadrances ``Q_k(t) = |1 - z_k(t)|^2 = 4*sin^2(p
 from __future__ import annotations
 
 import math
+from typing import TYPE_CHECKING
 
 import sympy as sp
-from geometor.model import Model
+
+if TYPE_CHECKING:
+    from geometor.model import Model
 
 __all__ = [
     "build_phase_model",
@@ -157,6 +160,8 @@ def build_pool_model(t: int) -> Model:
     """
     if t < 2:
         raise ValueError("t must be >= 2")
+    from geometor.model import Model
+
     model = Model(name=f"one_ring_pool_t{t}", auto_intersect=False)
     origin = model.given_point(sp.Integer(0), sp.Integer(0), ID="O")
     rim_pt = model.given_point(sp.Rational(1, 2), sp.Integer(0), ID="R")
@@ -193,6 +198,8 @@ def build_phase_model(t: int) -> Model:
     """
     if t < 2:
         raise ValueError("t must be >= 2")
+    from geometor.model import Model
+
     model = Model(name=f"one_ring_phase_t{t}", auto_intersect=False)
     origin = model.given_point(sp.Integer(0), sp.Integer(0), ID="O")
     apex = model.given_point(sp.Integer(1), sp.Integer(0), ID="1")

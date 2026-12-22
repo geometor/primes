@@ -7,8 +7,12 @@ the ``x``-axis at exact composite abscissae ``i * j``, leaving prime points unto
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
 import sympy as sp
-from geometor.model import Model
+
+if TYPE_CHECKING:
+    from geometor.model import Model
 
 __all__ = [
     "build_parabola_sieve_model",
@@ -77,6 +81,8 @@ def build_parabola_sieve_model(limit: int) -> Model:
     """
     if limit < 4:
         raise ValueError("limit must be >= 4")
+    from geometor.model import Model
+
     model = Model(name=f"parabola_sieve_{limit}", auto_intersect=False)
     origin = model.given_point(sp.Integer(0), sp.Integer(0), ID="O")
     unit = model.given_point(sp.Integer(1), sp.Integer(0), ID="U")

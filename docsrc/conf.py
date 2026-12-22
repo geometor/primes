@@ -11,6 +11,7 @@ _WORKSPACE_ROOT = _REPO_ROOT.parent
 for _extra_path in (
     _REPO_ROOT / "src",
     _WORKSPACE_ROOT / "model" / "src",
+    _WORKSPACE_ROOT / "explorer" / "src",
     _WORKSPACE_ROOT / ".venv" / "lib" / "python3.13" / "site-packages",
 ):
     if _extra_path.exists() and str(_extra_path) not in sys.path:
