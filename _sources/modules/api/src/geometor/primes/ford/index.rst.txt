@@ -1,0 +1,72 @@
+src.geometor.primes.ford
+========================
+
+.. py:module:: src.geometor.primes.ford
+
+.. autoapi-nested-parse::
+
+   Exact symbolic Farey sequences and Ford circles.
+
+   Models **Lester R. Ford Sr.**'s tangent circle packing (1938), where each reduced
+   rational ``p/q`` corresponds to a circle centered at ``(p/q, 1/(2*q^2))`` of radius
+   ``1/(2*q^2)`` tangent to the real axis. Two distinct Ford circles ``C(p/q)`` and
+   ``C(r/s)`` are mutually tangent if and only if ``|p*s - q*r| == 1``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.ford.farey_sequence
+   src.geometor.primes.ford.ford_circle_params
+   src.geometor.primes.ford.are_ford_tangent
+   src.geometor.primes.ford.build_ford_circles_model
+
+
+Module Contents
+---------------
+
+.. py:function:: farey_sequence(max_q: int) -> list[sympy.Rational]
+
+   Return the Farey sequence ``F_{max_q}`` of reduced rationals in ``[0, 1]``.
+
+   :param max_q: Maximum positive denominator (``max_q >= 1``).
+
+   :returns: Sorted list of exact :class:`sympy.Rational` fractions ``p/q`` with
+             ``0 <= p <= q <= max_q`` and ``gcd(p, q) == 1``.
+
+
+.. py:function:: ford_circle_params(frac: sympy.Rational) -> tuple[sympy.Rational, sympy.Rational, sympy.Rational]
+
+   Return exact center ``(cx, cy)`` and radius ``r`` of the Ford circle at ``frac``.
+
+   :param frac: Exact rational number ``p/q``.
+
+   :returns: Tuple ``(cx, cy, r)`` equal to ``(p/q, 1/(2*q^2), 1/(2*q^2))``.
+
+
+.. py:function:: are_ford_tangent(f1: sympy.Rational, f2: sympy.Rational) -> bool
+
+   Return ``True`` iff the Ford circles of ``f1`` and ``f2`` are mutually tangent.
+
+   :param f1: First reduced rational.
+   :param f2: Second reduced rational.
+
+   :returns: ``True`` when ``|p1*q2 - p2*q1| == 1``.
+
+
+.. py:function:: build_ford_circles_model(max_q: int) -> geometor.model.Model
+
+   Construct an exact symbolic Ford-circles :class:`geometor.model.Model` on ``[0, 1]``.
+
+   Places the baseline ``y = 0``, each Ford circle ``C(p/q)`` for ``p/q`` in
+   ``F_{max_q}``, each base tangency point ``(p/q, 0)``, and the exact pairwise
+   tangency points between adjacent Farey fractions. Contains zero ``sp.Float`` values.
+
+   :param max_q: Maximum denominator order ``max_q >= 1``.
+
+   :returns: Exact symbolic :class:`geometor.model.Model` with ``auto_intersect=False``.
+
+

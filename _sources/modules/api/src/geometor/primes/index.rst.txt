@@ -17,9 +17,11 @@ Submodules
 
    /modules/api/src/geometor/primes/__main__/index
    /modules/api/src/geometor/primes/app/index
+   /modules/api/src/geometor/primes/ford/index
    /modules/api/src/geometor/primes/gaps/index
    /modules/api/src/geometor/primes/one_ring/index
    /modules/api/src/geometor/primes/sieves/index
+   /modules/api/src/geometor/primes/spectral/index
    /modules/api/src/geometor/primes/spirals/index
 
 
@@ -28,6 +30,7 @@ Attributes
 
 .. autoapisummary::
 
+   src.geometor.primes.RIEMANN_ZEROS_30
    src.geometor.primes.__version__
 
 
@@ -38,6 +41,10 @@ Functions
 
    src.geometor.primes.main
    src.geometor.primes.run
+   src.geometor.primes.are_ford_tangent
+   src.geometor.primes.build_ford_circles_model
+   src.geometor.primes.farey_sequence
+   src.geometor.primes.ford_circle_params
    src.geometor.primes.andrica_diff_exact
    src.geometor.primes.andrica_gap_bound
    src.geometor.primes.verify_andrica
@@ -56,6 +63,9 @@ Functions
    src.geometor.primes.build_parabola_sieve_model
    src.geometor.primes.eratosthenes_primes
    src.geometor.primes.parabola_chord_intercept
+   src.geometor.primes.chebyshev_psi_exact
+   src.geometor.primes.chebyshev_psi_spectral
+   src.geometor.primes.gaussian_moat_component
    src.geometor.primes.is_eisenstein_prime
    src.geometor.primes.is_gaussian_prime
    src.geometor.primes.klauber_coords
@@ -78,6 +88,48 @@ Package Contents
    :param argv: Optional sequence of CLI arguments (defaults to empty list when ``None``).
 
    :returns: Exit code (``0`` on success).
+
+
+.. py:function:: are_ford_tangent(f1: sympy.Rational, f2: sympy.Rational) -> bool
+
+   Return ``True`` iff the Ford circles of ``f1`` and ``f2`` are mutually tangent.
+
+   :param f1: First reduced rational.
+   :param f2: Second reduced rational.
+
+   :returns: ``True`` when ``|p1*q2 - p2*q1| == 1``.
+
+
+.. py:function:: build_ford_circles_model(max_q: int) -> geometor.model.Model
+
+   Construct an exact symbolic Ford-circles :class:`geometor.model.Model` on ``[0, 1]``.
+
+   Places the baseline ``y = 0``, each Ford circle ``C(p/q)`` for ``p/q`` in
+   ``F_{max_q}``, each base tangency point ``(p/q, 0)``, and the exact pairwise
+   tangency points between adjacent Farey fractions. Contains zero ``sp.Float`` values.
+
+   :param max_q: Maximum denominator order ``max_q >= 1``.
+
+   :returns: Exact symbolic :class:`geometor.model.Model` with ``auto_intersect=False``.
+
+
+.. py:function:: farey_sequence(max_q: int) -> list[sympy.Rational]
+
+   Return the Farey sequence ``F_{max_q}`` of reduced rationals in ``[0, 1]``.
+
+   :param max_q: Maximum positive denominator (``max_q >= 1``).
+
+   :returns: Sorted list of exact :class:`sympy.Rational` fractions ``p/q`` with
+             ``0 <= p <= q <= max_q`` and ``gcd(p, q) == 1``.
+
+
+.. py:function:: ford_circle_params(frac: sympy.Rational) -> tuple[sympy.Rational, sympy.Rational, sympy.Rational]
+
+   Return exact center ``(cx, cy)`` and radius ``r`` of the Ford circle at ``frac``.
+
+   :param frac: Exact rational number ``p/q``.
+
+   :returns: Tuple ``(cx, cy, r)`` equal to ``(p/q, 1/(2*q^2), 1/(2*q^2))``.
 
 
 .. py:function:: andrica_diff_exact(n: int) -> sympy.Expr
@@ -260,6 +312,49 @@ Package Contents
    :param j: Upper-branch integer parameter (``j >= 2``).
 
    :returns: Exact :class:`sympy.Integer` equal to ``i * j``.
+
+
+.. py:data:: RIEMANN_ZEROS_30
+   :type:  tuple[float, ...]
+   :value: (14.134725141734693, 21.022039638771556, 25.01085758014569, 30.424876125859512,...
+
+
+.. py:function:: chebyshev_psi_exact(x: int) -> float
+
+   Compute the exact Chebyshev function ``psi(x) = sum_{p^k <= x} ln(p)``.
+
+   :param x: Upper integer threshold.
+
+   :returns: Floating-point value of ``psi(x)`` (``0.0`` when ``x < 2``).
+
+
+.. py:function:: chebyshev_psi_spectral(x: float, num_zeros: int = 30) -> float
+
+   Approximate ``psi(x)`` using the truncated von Mangoldt explicit formula.
+
+   Uses the first ``num_zeros`` nontrivial zeta zeros from :data:`RIEMANN_ZEROS_30`:
+
+   ``psi(x) ≈ x - sum_{k=1}^{K} 2*sqrt(x)*cos(gamma_k*ln(x) - atan(2*gamma_k))``
+   ``/ sqrt(1/4 + gamma_k^2) - ln(2*pi)``.
+
+   :param x: Positive evaluation point (``x > 1``).
+   :param num_zeros: Number of zeta-zero pairs to include (``1 <= num_zeros <= 30``).
+
+   :returns: Spectral approximation to ``psi(x)``.
+
+
+.. py:function:: gaussian_moat_component(max_step: float, max_norm: int = 2500) -> set[tuple[int, int]]
+
+   Return the connected component of ``(1, 1)`` among Gaussian primes.
+
+   Performs a breadth-first search over Gaussian primes ``a + b*i`` with
+   ``a^2 + b^2 <= max_norm``, connecting two primes whenever their Euclidean
+   distance is at most ``max_step``.
+
+   :param max_step: Maximum allowed Euclidean jump length between consecutive primes.
+   :param max_norm: Inclusive upper bound on ``a^2 + b^2`` defining the search disk.
+
+   :returns: Set of reachable integer lattice pairs ``(a, b)`` containing ``(1, 1)``.
 
 
 .. py:function:: is_eisenstein_prime(a: int, b: int) -> bool

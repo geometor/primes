@@ -23,6 +23,7 @@ Functions
    src.geometor.primes.spirals.sacks_polar_exact
    src.geometor.primes.spirals.is_gaussian_prime
    src.geometor.primes.spirals.is_eisenstein_prime
+   src.geometor.primes.spirals.gaussian_moat_component
 
 
 Module Contents
@@ -86,5 +87,19 @@ Module Contents
    :param b: Second integer coordinate.
 
    :returns: ``True`` if ``a + b*omega`` is an Eisenstein prime, ``False`` otherwise.
+
+
+.. py:function:: gaussian_moat_component(max_step: float, max_norm: int = 2500) -> set[tuple[int, int]]
+
+   Return the connected component of ``(1, 1)`` among Gaussian primes.
+
+   Performs a breadth-first search over Gaussian primes ``a + b*i`` with
+   ``a^2 + b^2 <= max_norm``, connecting two primes whenever their Euclidean
+   distance is at most ``max_step``.
+
+   :param max_step: Maximum allowed Euclidean jump length between consecutive primes.
+   :param max_norm: Inclusive upper bound on ``a^2 + b^2`` defining the search disk.
+
+   :returns: Set of reachable integer lattice pairs ``(a, b)`` containing ``(1, 1)``.
 
 

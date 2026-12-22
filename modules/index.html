@@ -56,6 +56,9 @@
       <label for="nav-Header-toggle" >Header</label>
       <ul>
         <li>
+          <a href="../catalog/index.html"  >Catalog</a>
+        </li>
+        <li>
           <a href="../studies/index.html"  >Studies</a>
         </li>
         <li>
@@ -103,9 +106,11 @@
         <ul class="simple">
         <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes</span></code> — Public package interface exporting <code class="docutils literal notranslate"><span class="pre">__version__</span></code>, core builders, predicates, and verifiers.</p></li>
         <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.one_ring</span></code> — Exact rational circular pool &amp; Euler phase-ring <code class="docutils literal notranslate"><span class="pre">geometor.model</span></code> constructors, quadrances, and underflow-free <code class="docutils literal notranslate"><span class="pre">silence_product_log</span></code>.</p></li>
+        <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.ford</span></code> — Exact symbolic <strong>Farey sequences</strong>, <strong>Ford circles</strong>, tangency predicate, and zero-float <code class="docutils literal notranslate"><span class="pre">geometor.model</span></code> builder.</p></li>
         <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.sieves</span></code> — Sieve of Eratosthenes and exact symbolic <strong>Matiyasevich–Stechkin parabola sieve</strong> (<span class="math notranslate nohighlight">\(x = y^2\)</span>).</p></li>
-        <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.spirals</span></code> — <strong>Ulam</strong> square spiral, <strong>Klauber</strong> triangle, exact polar <strong>Sacks</strong> spiral, and <strong>Gaussian</strong> / <strong>Eisenstein</strong> prime predicates.</p></li>
+        <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.spirals</span></code> — <strong>Ulam</strong> square spiral, <strong>Klauber</strong> triangle, exact polar <strong>Sacks</strong> spiral, <strong>Gaussian</strong> / <strong>Eisenstein</strong> prime predicates, and <strong>Gaussian moat</strong> BFS solver.</p></li>
         <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.gaps</span></code> — Exact symbolic <strong>Andrica</strong> differences/bounds and verifiers for <strong>Andrica</strong>, <strong>Legendre</strong>, <strong>Oppermann</strong>, and <strong>Firoozbakht</strong>.</p></li>
+        <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.spectral</span></code> — Exact Chebyshev <span class="math notranslate nohighlight">\(\psi(x)\)</span> and <strong>Riemann explicit-formula</strong> harmonic reconstruction from the first 30 nontrivial zeta zeros.</p></li>
         <li><p><code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.app</span></code> — Command-line parser (<code class="xref py py-func docutils literal notranslate"><span class="pre">build_parser()</span></code>) and entry point (<code class="xref py py-func docutils literal notranslate"><span class="pre">main()</span></code>).</p></li>
         </ul>
         </section>
@@ -155,20 +160,63 @@
     <aside class="aside-tags">
       <h3>Tags</h3>
       <ul>
+        <li><a href="../tags/andrica.html">andrica</a></li>
+        <li><a href="../tags/archimedean-spiral.html">archimedean-spiral</a></li>
+        <li><a href="../tags/baconai.html">baconai</a></li>
+        <li><a href="../tags/brocard.html">brocard</a></li>
+        <li><a href="../tags/classical-sieve.html">classical-sieve</a></li>
+        <li><a href="../tags/cramer.html">cramer</a></li>
+        <li><a href="../tags/eisenstein-primes.html">eisenstein-primes</a></li>
+        <li><a href="../tags/eratosthenes.html">eratosthenes</a></li>
+        <li><a href="../tags/euler.html">euler</a></li>
+        <li><a href="../tags/exact-model.html">exact-model</a></li>
+        <li><a href="../tags/farey.html">farey</a></li>
+        <li><a href="../tags/firoozbakht.html">firoozbakht</a></li>
+        <li><a href="../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../tags/gaussian-primes.html">gaussian-primes</a></li>
+        <li><a href="../tags/hardy-littlewood.html">hardy-littlewood</a></li>
         <li><a href="../tags/init.html">init</a></li>
+        <li><a href="../tags/klauber.html">klauber</a></li>
+        <li><a href="../tags/legendre.html">legendre</a></li>
+        <li><a href="../tags/matiyasevich.html">matiyasevich</a></li>
+        <li><a href="../tags/moat-problem.html">moat-problem</a></li>
+        <li><a href="../tags/nicomachus.html">nicomachus</a></li>
         <li><a href="../tags/one-ring.html">one-ring</a></li>
+        <li><a href="../tags/oppermann.html">oppermann</a></li>
+        <li><a href="../tags/parabola-sieve.html">parabola-sieve</a></li>
+        <li><a href="../tags/phase-ring.html">phase-ring</a></li>
+        <li><a href="../tags/prime-gaps.html">prime-gaps</a></li>
+        <li><a href="../tags/quadrance.html">quadrance</a></li>
+        <li><a href="../tags/quadratics.html">quadratics</a></li>
+        <li><a href="../tags/rational-model.html">rational-model</a></li>
         <li><a href="../tags/references.html">references</a></li>
+        <li><a href="../tags/riemann.html">riemann</a></li>
+        <li><a href="../tags/sacks.html">sacks</a></li>
+        <li><a href="../tags/spectral-dual.html">spectral-dual</a></li>
+        <li><a href="../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../tags/ulam.html">ulam</a></li>
+        <li><a href="../tags/wave-sieve.html">wave-sieve</a></li>
+        <li><a href="../tags/wildberger.html">wildberger</a></li>
+        <li><a href="../tags/zeta-zeros.html">zeta-zeros</a></li>
       </ul>
     </aside>
     <aside class="aside-categories">
       <h3>Categories</h3>
       <ul>
+        <li><a href="../categories/01-wave-and-circle-sieves.html">01-wave-and-circle-sieves</a></li>
+        <li><a href="../categories/02-parabolic-and-classical-sieves.html">02-parabolic-and-classical-sieves</a></li>
+        <li><a href="../categories/03-spirals-and-quadratics.html">03-spirals-and-quadratics</a></li>
+        <li><a href="../categories/04-square-root-gap-bounds.html">04-square-root-gap-bounds</a></li>
+        <li><a href="../categories/05-complex-lattices-and-spectral.html">05-complex-lattices-and-spectral</a></li>
         <li><a href="../categories/release.html">release</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
       <h3>Types</h3>
       <ul>
+        <li><a href="../types/book.html">book</a></li>
+        <li><a href="../types/construction.html">construction</a></li>
+        <li><a href="../types/family.html">family</a></li>
         <li><a href="../types/log.html">log</a></li>
       </ul>
     </aside>

@@ -56,6 +56,9 @@
       <label for="nav-Header-toggle" >Header</label>
       <ul>
         <li>
+          <a href="../../../../../catalog/index.html"  >Catalog</a>
+        </li>
+        <li>
           <a href="../../../../../studies/index.html"  >Studies</a>
         </li>
         <li>
@@ -98,9 +101,11 @@
         <ul>
         <li class="toctree-l1"><a class="reference internal" href="__main__/index.html">src.geometor.primes.__main__</a></li>
         <li class="toctree-l1"><a class="reference internal" href="app/index.html">src.geometor.primes.app</a></li>
+        <li class="toctree-l1"><a class="reference internal" href="ford/index.html">src.geometor.primes.ford</a></li>
         <li class="toctree-l1"><a class="reference internal" href="gaps/index.html">src.geometor.primes.gaps</a></li>
         <li class="toctree-l1"><a class="reference internal" href="one_ring/index.html">src.geometor.primes.one_ring</a></li>
         <li class="toctree-l1"><a class="reference internal" href="sieves/index.html">src.geometor.primes.sieves</a></li>
+        <li class="toctree-l1"><a class="reference internal" href="spectral/index.html">src.geometor.primes.spectral</a></li>
         <li class="toctree-l1"><a class="reference internal" href="spirals/index.html">src.geometor.primes.spirals</a></li>
         </ul>
         </div>
@@ -109,7 +114,10 @@
         <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
         <table class="autosummary longtable docutils align-default">
         <tbody>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.__version__" title="src.geometor.primes.__version__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__version__</span></code></a></p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.RIEMANN_ZEROS_30" title="src.geometor.primes.RIEMANN_ZEROS_30"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RIEMANN_ZEROS_30</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.__version__" title="src.geometor.primes.__version__"><code class="xref py py-obj docutils literal notranslate"><span class="pre">__version__</span></code></a></p></td>
         <td><p></p></td>
         </tr>
         </tbody>
@@ -124,6 +132,18 @@
         </tr>
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.run" title="src.geometor.primes.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>([argv]) → int</p></td>
         <td><p>Execute the command-line workflow.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.are_ford_tangent" title="src.geometor.primes.are_ford_tangent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">are_ford_tangent</span></code></a>(f1, f2) → bool</p></td>
+        <td><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> iff the Ford circles of <code class="docutils literal notranslate"><span class="pre">f1</span></code> and <code class="docutils literal notranslate"><span class="pre">f2</span></code> are mutually tangent.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.build_ford_circles_model" title="src.geometor.primes.build_ford_circles_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_ford_circles_model</span></code></a>(max_q) → geometor.model.Model</p></td>
+        <td><p>Construct an exact symbolic Ford-circles <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> on <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.farey_sequence" title="src.geometor.primes.farey_sequence"><code class="xref py py-obj docutils literal notranslate"><span class="pre">farey_sequence</span></code></a>(max_q) → list[sympy.Rational]</p></td>
+        <td><p>Return the Farey sequence <code class="docutils literal notranslate"><span class="pre">F_{max_q}</span></code> of reduced rationals in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.ford_circle_params" title="src.geometor.primes.ford_circle_params"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ford_circle_params</span></code></a>(frac) → tuple[sympy.Rational, sympy.Rational, sympy.Rational]</p></td>
+        <td><p>Return exact center <code class="docutils literal notranslate"><span class="pre">(cx,</span> <span class="pre">cy)</span></code> and radius <code class="docutils literal notranslate"><span class="pre">r</span></code> of the Ford circle at <code class="docutils literal notranslate"><span class="pre">frac</span></code>.</p></td>
         </tr>
         <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.andrica_diff_exact" title="src.geometor.primes.andrica_diff_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">andrica_diff_exact</span></code></a>(n) → sympy.Expr</p></td>
         <td><p>Return exact symbolic Andrica difference <code class="docutils literal notranslate"><span class="pre">sqrt(p_{n+1})</span> <span class="pre">-</span> <span class="pre">sqrt(p_n)</span></code>.</p></td>
@@ -179,19 +199,28 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.parabola_chord_intercept" title="src.geometor.primes.parabola_chord_intercept"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parabola_chord_intercept</span></code></a>(i, j) → sympy.Integer</p></td>
         <td><p>Compute the exact <code class="docutils literal notranslate"><span class="pre">x</span></code>-intercept of the chord joining <code class="docutils literal notranslate"><span class="pre">(i^2,</span> <span class="pre">-i)</span></code> and <code class="docutils literal notranslate"><span class="pre">(j^2,</span> <span class="pre">j)</span></code>.</p></td>
         </tr>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.is_eisenstein_prime" title="src.geometor.primes.is_eisenstein_prime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_eisenstein_prime</span></code></a>(a, b) → bool</p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.chebyshev_psi_exact" title="src.geometor.primes.chebyshev_psi_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chebyshev_psi_exact</span></code></a>(x) → float</p></td>
+        <td><p>Compute the exact Chebyshev function <code class="docutils literal notranslate"><span class="pre">psi(x)</span> <span class="pre">=</span> <span class="pre">sum_{p^k</span> <span class="pre">&lt;=</span> <span class="pre">x}</span> <span class="pre">ln(p)</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.chebyshev_psi_spectral" title="src.geometor.primes.chebyshev_psi_spectral"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chebyshev_psi_spectral</span></code></a>(x[, num_zeros]) → float</p></td>
+        <td><p>Approximate <code class="docutils literal notranslate"><span class="pre">psi(x)</span></code> using the truncated von Mangoldt explicit formula.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.gaussian_moat_component" title="src.geometor.primes.gaussian_moat_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gaussian_moat_component</span></code></a>(max_step[, max_norm]) → set[tuple[int, int]]</p></td>
+        <td><p>Return the connected component of <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">1)</span></code> among Gaussian primes.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.is_eisenstein_prime" title="src.geometor.primes.is_eisenstein_prime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_eisenstein_prime</span></code></a>(a, b) → bool</p></td>
         <td><p>Test whether <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b*omega</span></code> is prime in the Eisenstein integers <code class="docutils literal notranslate"><span class="pre">Z[omega]</span></code>.</p></td>
         </tr>
-        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.is_gaussian_prime" title="src.geometor.primes.is_gaussian_prime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_gaussian_prime</span></code></a>(a, b) → bool</p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.is_gaussian_prime" title="src.geometor.primes.is_gaussian_prime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_gaussian_prime</span></code></a>(a, b) → bool</p></td>
         <td><p>Test whether <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b*i</span></code> is a prime element in the Gaussian integers <code class="docutils literal notranslate"><span class="pre">Z[i]</span></code>.</p></td>
         </tr>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.klauber_coords" title="src.geometor.primes.klauber_coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">klauber_coords</span></code></a>(n) → tuple[int, int]</p></td>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.klauber_coords" title="src.geometor.primes.klauber_coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">klauber_coords</span></code></a>(n) → tuple[int, int]</p></td>
         <td><p>Return centered integer coordinates <code class="docutils literal notranslate"><span class="pre">(col,</span> <span class="pre">row)</span></code> on the Klauber prime triangle.</p></td>
         </tr>
-        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.sacks_polar_exact" title="src.geometor.primes.sacks_polar_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sacks_polar_exact</span></code></a>(n) → tuple[sympy.Expr, sympy.Expr]</p></td>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.sacks_polar_exact" title="src.geometor.primes.sacks_polar_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">sacks_polar_exact</span></code></a>(n) → tuple[sympy.Expr, sympy.Expr]</p></td>
         <td><p>Return exact polar coordinates <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">theta)</span></code> on the Sacks number spiral.</p></td>
         </tr>
-        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.ulam_coords" title="src.geometor.primes.ulam_coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ulam_coords</span></code></a>(n) → tuple[int, int]</p></td>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.ulam_coords" title="src.geometor.primes.ulam_coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ulam_coords</span></code></a>(n) → tuple[int, int]</p></td>
         <td><p>Return counterclockwise integer grid coordinates <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code> on the Ulam spiral.</p></td>
         </tr>
         </tbody>
@@ -215,6 +244,69 @@
         </dd>
         <dt class="field-even">Returns<span class="colon">:</span></dt>
         <dd class="field-even"><p>Exit code (<code class="docutils literal notranslate"><span class="pre">0</span></code> on success).</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.are_ford_tangent">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">are_ford_tangent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">f1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">sympy.Rational</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">f2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">sympy.Rational</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#src.geometor.primes.are_ford_tangent" title="Link to this definition">¶</a></dt>
+        <dd><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> iff the Ford circles of <code class="docutils literal notranslate"><span class="pre">f1</span></code> and <code class="docutils literal notranslate"><span class="pre">f2</span></code> are mutually tangent.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>f1</strong> – First reduced rational.</p></li>
+        <li><p><strong>f2</strong> – Second reduced rational.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">True</span></code> when <code class="docutils literal notranslate"><span class="pre">|p1*q2</span> <span class="pre">-</span> <span class="pre">p2*q1|</span> <span class="pre">==</span> <span class="pre">1</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.build_ford_circles_model">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">build_ford_circles_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#src.geometor.primes.build_ford_circles_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Construct an exact symbolic Ford-circles <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> on <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
+        <p>Places the baseline <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">0</span></code>, each Ford circle <code class="docutils literal notranslate"><span class="pre">C(p/q)</span></code> for <code class="docutils literal notranslate"><span class="pre">p/q</span></code> in
+        <code class="docutils literal notranslate"><span class="pre">F_{max_q}</span></code>, each base tangency point <code class="docutils literal notranslate"><span class="pre">(p/q,</span> <span class="pre">0)</span></code>, and the exact pairwise
+        tangency points between adjacent Farey fractions. Contains zero <code class="docutils literal notranslate"><span class="pre">sp.Float</span></code> values.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>max_q</strong> – Maximum denominator order <code class="docutils literal notranslate"><span class="pre">max_q</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Exact symbolic <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> with <code class="docutils literal notranslate"><span class="pre">auto_intersect=False</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.farey_sequence">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">farey_sequence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">sympy.Rational</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.farey_sequence" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the Farey sequence <code class="docutils literal notranslate"><span class="pre">F_{max_q}</span></code> of reduced rationals in <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>max_q</strong> – Maximum positive denominator (<code class="docutils literal notranslate"><span class="pre">max_q</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Sorted list of exact <code class="xref py py-class docutils literal notranslate"><span class="pre">sympy.Rational</span></code> fractions <code class="docutils literal notranslate"><span class="pre">p/q</span></code> with
+        <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">&lt;=</span> <span class="pre">p</span> <span class="pre">&lt;=</span> <span class="pre">q</span> <span class="pre">&lt;=</span> <span class="pre">max_q</span></code> and <code class="docutils literal notranslate"><span class="pre">gcd(p,</span> <span class="pre">q)</span> <span class="pre">==</span> <span class="pre">1</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.ford_circle_params">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">ford_circle_params</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frac</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">sympy.Rational</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">sympy.Rational</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">sympy.Rational</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">sympy.Rational</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.ford_circle_params" title="Link to this definition">¶</a></dt>
+        <dd><p>Return exact center <code class="docutils literal notranslate"><span class="pre">(cx,</span> <span class="pre">cy)</span></code> and radius <code class="docutils literal notranslate"><span class="pre">r</span></code> of the Ford circle at <code class="docutils literal notranslate"><span class="pre">frac</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>frac</strong> – Exact rational number <code class="docutils literal notranslate"><span class="pre">p/q</span></code>.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Tuple <code class="docutils literal notranslate"><span class="pre">(cx,</span> <span class="pre">cy,</span> <span class="pre">r)</span></code> equal to <code class="docutils literal notranslate"><span class="pre">(p/q,</span> <span class="pre">1/(2*q^2),</span> <span class="pre">1/(2*q^2))</span></code>.</p>
         </dd>
         </dl>
         </dd></dl>
@@ -495,6 +587,65 @@
         </dl>
         </dd></dl>
 
+        <dl class="py data">
+        <dt class="sig sig-object py" id="src.geometor.primes.RIEMANN_ZEROS_30">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">RIEMANN_ZEROS_30</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(14.134725141734693,</span> <span class="pre">21.022039638771556,</span> <span class="pre">25.01085758014569,</span> <span class="pre">30.424876125859512,...</span></span><a class="headerlink" href="#src.geometor.primes.RIEMANN_ZEROS_30" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.chebyshev_psi_exact">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">chebyshev_psi_exact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.chebyshev_psi_exact" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute the exact Chebyshev function <code class="docutils literal notranslate"><span class="pre">psi(x)</span> <span class="pre">=</span> <span class="pre">sum_{p^k</span> <span class="pre">&lt;=</span> <span class="pre">x}</span> <span class="pre">ln(p)</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>x</strong> – Upper integer threshold.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Floating-point value of <code class="docutils literal notranslate"><span class="pre">psi(x)</span></code> (<code class="docutils literal notranslate"><span class="pre">0.0</span></code> when <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&lt;</span> <span class="pre">2</span></code>).</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.chebyshev_psi_spectral">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">chebyshev_psi_spectral</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_zeros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.chebyshev_psi_spectral" title="Link to this definition">¶</a></dt>
+        <dd><p>Approximate <code class="docutils literal notranslate"><span class="pre">psi(x)</span></code> using the truncated von Mangoldt explicit formula.</p>
+        <p>Uses the first <code class="docutils literal notranslate"><span class="pre">num_zeros</span></code> nontrivial zeta zeros from <a class="reference internal" href="#src.geometor.primes.RIEMANN_ZEROS_30" title="src.geometor.primes.RIEMANN_ZEROS_30"><code class="xref py py-data docutils literal notranslate"><span class="pre">RIEMANN_ZEROS_30</span></code></a>:</p>
+        <p><code class="docutils literal notranslate"><span class="pre">psi(x)</span> <span class="pre">≈</span> <span class="pre">x</span> <span class="pre">-</span> <span class="pre">sum_{k=1}^{K}</span> <span class="pre">2*sqrt(x)*cos(gamma_k*ln(x)</span> <span class="pre">-</span> <span class="pre">atan(2*gamma_k))</span></code>
+        <code class="docutils literal notranslate"><span class="pre">/</span> <span class="pre">sqrt(1/4</span> <span class="pre">+</span> <span class="pre">gamma_k^2)</span> <span class="pre">-</span> <span class="pre">ln(2*pi)</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>x</strong> – Positive evaluation point (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>).</p></li>
+        <li><p><strong>num_zeros</strong> – Number of zeta-zero pairs to include (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">num_zeros</span> <span class="pre">&lt;=</span> <span class="pre">30</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Spectral approximation to <code class="docutils literal notranslate"><span class="pre">psi(x)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.gaussian_moat_component">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">gaussian_moat_component</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_step</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_norm</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">2500</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.gaussian_moat_component" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the connected component of <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">1)</span></code> among Gaussian primes.</p>
+        <p>Performs a breadth-first search over Gaussian primes <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">+</span> <span class="pre">b*i</span></code> with
+        <code class="docutils literal notranslate"><span class="pre">a^2</span> <span class="pre">+</span> <span class="pre">b^2</span> <span class="pre">&lt;=</span> <span class="pre">max_norm</span></code>, connecting two primes whenever their Euclidean
+        distance is at most <code class="docutils literal notranslate"><span class="pre">max_step</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>max_step</strong> – Maximum allowed Euclidean jump length between consecutive primes.</p></li>
+        <li><p><strong>max_norm</strong> – Inclusive upper bound on <code class="docutils literal notranslate"><span class="pre">a^2</span> <span class="pre">+</span> <span class="pre">b^2</span></code> defining the search disk.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Set of reachable integer lattice pairs <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b)</span></code> containing <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">1)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
         <dl class="py function">
         <dt class="sig sig-object py" id="src.geometor.primes.is_eisenstein_prime">
         <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">is_eisenstein_prime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#src.geometor.primes.is_eisenstein_prime" title="Link to this definition">¶</a></dt>
@@ -631,20 +782,63 @@
     <aside class="aside-tags">
       <h3>Tags</h3>
       <ul>
+        <li><a href="../../../../../tags/andrica.html">andrica</a></li>
+        <li><a href="../../../../../tags/archimedean-spiral.html">archimedean-spiral</a></li>
+        <li><a href="../../../../../tags/baconai.html">baconai</a></li>
+        <li><a href="../../../../../tags/brocard.html">brocard</a></li>
+        <li><a href="../../../../../tags/classical-sieve.html">classical-sieve</a></li>
+        <li><a href="../../../../../tags/cramer.html">cramer</a></li>
+        <li><a href="../../../../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
+        <li><a href="../../../../../tags/eratosthenes.html">eratosthenes</a></li>
+        <li><a href="../../../../../tags/euler.html">euler</a></li>
+        <li><a href="../../../../../tags/exact-model.html">exact-model</a></li>
+        <li><a href="../../../../../tags/farey.html">farey</a></li>
+        <li><a href="../../../../../tags/firoozbakht.html">firoozbakht</a></li>
+        <li><a href="../../../../../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../../../../../tags/gaussian-primes.html">gaussian-primes</a></li>
+        <li><a href="../../../../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
         <li><a href="../../../../../tags/init.html">init</a></li>
+        <li><a href="../../../../../tags/klauber.html">klauber</a></li>
+        <li><a href="../../../../../tags/legendre.html">legendre</a></li>
+        <li><a href="../../../../../tags/matiyasevich.html">matiyasevich</a></li>
+        <li><a href="../../../../../tags/moat-problem.html">moat-problem</a></li>
+        <li><a href="../../../../../tags/nicomachus.html">nicomachus</a></li>
         <li><a href="../../../../../tags/one-ring.html">one-ring</a></li>
+        <li><a href="../../../../../tags/oppermann.html">oppermann</a></li>
+        <li><a href="../../../../../tags/parabola-sieve.html">parabola-sieve</a></li>
+        <li><a href="../../../../../tags/phase-ring.html">phase-ring</a></li>
+        <li><a href="../../../../../tags/prime-gaps.html">prime-gaps</a></li>
+        <li><a href="../../../../../tags/quadrance.html">quadrance</a></li>
+        <li><a href="../../../../../tags/quadratics.html">quadratics</a></li>
+        <li><a href="../../../../../tags/rational-model.html">rational-model</a></li>
         <li><a href="../../../../../tags/references.html">references</a></li>
+        <li><a href="../../../../../tags/riemann.html">riemann</a></li>
+        <li><a href="../../../../../tags/sacks.html">sacks</a></li>
+        <li><a href="../../../../../tags/spectral-dual.html">spectral-dual</a></li>
+        <li><a href="../../../../../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../../../../../tags/ulam.html">ulam</a></li>
+        <li><a href="../../../../../tags/wave-sieve.html">wave-sieve</a></li>
+        <li><a href="../../../../../tags/wildberger.html">wildberger</a></li>
+        <li><a href="../../../../../tags/zeta-zeros.html">zeta-zeros</a></li>
       </ul>
     </aside>
     <aside class="aside-categories">
       <h3>Categories</h3>
       <ul>
+        <li><a href="../../../../../categories/01-wave-and-circle-sieves.html">01-wave-and-circle-sieves</a></li>
+        <li><a href="../../../../../categories/02-parabolic-and-classical-sieves.html">02-parabolic-and-classical-sieves</a></li>
+        <li><a href="../../../../../categories/03-spirals-and-quadratics.html">03-spirals-and-quadratics</a></li>
+        <li><a href="../../../../../categories/04-square-root-gap-bounds.html">04-square-root-gap-bounds</a></li>
+        <li><a href="../../../../../categories/05-complex-lattices-and-spectral.html">05-complex-lattices-and-spectral</a></li>
         <li><a href="../../../../../categories/release.html">release</a></li>
       </ul>
     </aside>
     <aside class="aside-types">
       <h3>Types</h3>
       <ul>
+        <li><a href="../../../../../types/book.html">book</a></li>
+        <li><a href="../../../../../types/construction.html">construction</a></li>
+        <li><a href="../../../../../types/family.html">family</a></li>
         <li><a href="../../../../../types/log.html">log</a></li>
       </ul>
     </aside>

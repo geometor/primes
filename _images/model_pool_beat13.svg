@@ -1,0 +1,985 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="geometor-svg euclid-graphic" viewBox="-0.85333 -0.64 1.70667 1.28" data-initial-viewbox="-0.85333 -0.64 1.70667 1.28" data-coord-space="math" data-graphic-id="one_ring_pool_t13" data-geom-theme="parchment">
+  <style>
+/* =========================================================================
+   GEOMETOR Canonical Geometric SVG Stylesheet (geometor-svg.css)
+   Single Source of Truth — owned by geometor/explorer
+   Consumed by: explorer, publish (Sphinx + folio_review), studio, clerk (svxiv)
+
+   Canonical Layer Paint Order (Explorer Method, bottom -> top):
+     1. [data-layer="graphics"]   / #graphics   (polygons, segments, sections, chains, wedges)
+     2. [data-layer="highlights"] / #highlights (back-rings, defining segments, .geom-overlay)
+     3. [data-layer="elements"]   / #elements   (lines, circles, arcs, polynomials)
+     4. [data-layer="points"]     / #points     (vertex dots)
+     5. [data-layer="labels"]     / #labels     (point and element labels)
+   ========================================================================= */
+
+/* -------------------------------------------------------------------------
+   1. Unified --geom-* Theme Tokens
+   ------------------------------------------------------------------------- */
+:root,
+:host,
+[data-geom-theme="dark"],
+[data-theme="dark"],
+html.dark {
+  --geom-font-sans: 'Fira Sans Condensed', 'Fira Sans', system-ui, -apple-system, sans-serif;
+  --geom-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Core Codex and Surface Palette (Dark Default) */
+  --geom-bg: #1e1e1e;
+  --geom-canvas-bg: #1e1e1e;
+  --geom-fg: #e0e0e0;
+  --geom-muted: #a1a1aa;
+  --geom-border: #333333;
+  --geom-point-stroke: #121212;
+  --geom-poly-fill: #d6cfc5;
+  --geom-label-halo: var(--geom-canvas-bg, #1e1e1e);
+
+  /* Scholarly Accent and Proof Tokens */
+  --geom-accent: #e8b85a;
+  --geom-accent-bg: rgba(232, 184, 90, 0.12);
+  --geom-accent-border: rgba(232, 184, 90, 0.55);
+  --geom-assert: #5ec27e;
+  --geom-assert-bg: rgba(94, 194, 126, 0.12);
+  --geom-assert-border: rgba(94, 194, 126, 0.55);
+  --geom-coincide: #38bdf8;
+  --geom-coincide-bg: rgba(56, 189, 248, 0.14);
+  --geom-coincide-border: rgba(56, 189, 248, 0.60);
+  --geom-hyper: #60a5fa;
+  --geom-rose: #fb7185;
+
+  /* Corpus Token Aliases */
+  --geom-primary: var(--geom-fg);
+  --geom-secondary: var(--geom-muted);
+  --geom-text: var(--geom-fg);
+  --geom-label: var(--geom-fg);
+  --geom-point-fill: var(--geom-fg);
+  --geom-point: var(--geom-fg);
+  --geom-highlight: var(--geom-accent);
+  --geom-accent-fill: var(--geom-accent-bg);
+  --geom-carrier: var(--geom-muted);
+  --geom-stroke-primary: var(--geom-fg);
+  --geom-stroke-secondary: var(--geom-muted);
+
+  /* Constructive Geometry Tokens (Explorer Vocabulary) */
+  --geom-line: #999999;
+  --geom-circle: #cc0099;
+  --geom-given: #66ff66;
+  --geom-given-label: #88ff88;
+  --geom-guide: #ffa500;
+  --geom-guide-label: #ffb74d;
+  --geom-golden: #ffd700;
+  --geom-golden-dim: rgba(255, 215, 0, 0.12);
+  --geom-polygon-stroke: rgba(51, 102, 204, 0.6);
+  --geom-polygon-fill: rgba(51, 102, 204, 0.2);
+  --geom-segment: #90ee90;
+  --geom-section-dim: rgba(51, 102, 204, 0.12);
+  --geom-section-active: rgba(51, 102, 204, 0.6);
+  --geom-polynomial: #90ee90;
+  --geom-select: #00ffff;
+}
+
+/* Light Theme */
+:root[data-theme="light"],
+[data-theme="light"],
+body.light-mode,
+body.light-mode .book-layout,
+body.light-mode .book-reading-pane,
+[data-theme="light"] .book-layout,
+[data-theme="light"] .book-reading-pane,
+.geometor-svg.light-theme,
+.geometor-stage.light-theme,
+[data-geom-theme="light"] {
+  --geom-bg: #ffffff;
+  --geom-canvas-bg: #ffffff;
+  --geom-fg: #18181b;
+  --geom-muted: #71717a;
+  --geom-border: #d4d4d8;
+  --geom-point-stroke: #ffffff;
+  --geom-poly-fill: #000000;
+  --geom-label-halo: #ffffff;
+
+  --geom-accent: #c88a1e;
+  --geom-accent-bg: rgba(200, 138, 30, 0.12);
+  --geom-accent-border: rgba(200, 138, 30, 0.55);
+  --geom-assert: #16a34a;
+  --geom-assert-bg: rgba(22, 163, 74, 0.10);
+  --geom-assert-border: rgba(22, 163, 74, 0.50);
+  --geom-coincide: #0891b2;
+  --geom-coincide-bg: rgba(8, 145, 178, 0.12);
+  --geom-coincide-border: rgba(8, 145, 178, 0.55);
+  --geom-hyper: #2563eb;
+  --geom-rose: #be123c;
+
+  --geom-primary: var(--geom-fg);
+  --geom-secondary: var(--geom-muted);
+  --geom-text: var(--geom-fg);
+  --geom-label: var(--geom-fg);
+  --geom-point-fill: var(--geom-fg);
+  --geom-point: var(--geom-fg);
+  --geom-highlight: var(--geom-accent);
+  --geom-accent-fill: var(--geom-accent-bg);
+  --geom-carrier: var(--geom-muted);
+  --geom-stroke-primary: var(--geom-fg);
+  --geom-stroke-secondary: var(--geom-muted);
+
+  --geom-line: #666666;
+  --geom-circle: #ff00cc;
+  --geom-given: #009900;
+  --geom-given-label: #009900;
+  --geom-guide: #d97706;
+  --geom-guide-label: #d97706;
+  --geom-golden: #b07f10;
+  --geom-golden-dim: rgba(204, 153, 0, 0.14);
+  --geom-polygon-stroke: #3366cc;
+  --geom-polygon-fill: rgba(51, 102, 204, 0.2);
+  --geom-segment: #16a34a;
+  --geom-section-dim: rgba(51, 102, 204, 0.12);
+  --geom-section-active: #3366cc;
+  --geom-polynomial: #16a34a;
+  --geom-select: #00a8b5;
+}
+
+/* Warm Archival Parchment Theme */
+[data-geom-theme="parchment"] {
+  --geom-bg: #f8f5ee;
+  --geom-canvas-bg: #f8f5ee;
+  --geom-fg: #231f1a;
+  --geom-muted: #6b6358;
+  --geom-border: #d6cbb8;
+  --geom-point-stroke: #f8f5ee;
+  --geom-poly-fill: #231f1a;
+  --geom-label-halo: #f8f5ee;
+  --geom-accent: #b07f10;
+  --geom-accent-bg: rgba(176, 127, 16, 0.12);
+  --geom-assert: #15803d;
+  --geom-coincide: #0e7490;
+  --geom-hyper: #1d4ed8;
+  --geom-rose: #9f1239;
+  --geom-primary: var(--geom-fg);
+  --geom-secondary: var(--geom-muted);
+  --geom-text: var(--geom-fg);
+  --geom-label: var(--geom-fg);
+  --geom-point-fill: var(--geom-fg);
+  --geom-point: var(--geom-fg);
+  --geom-highlight: var(--geom-accent);
+  --geom-accent-fill: var(--geom-accent-bg);
+  --geom-carrier: var(--geom-muted);
+  --geom-stroke-primary: var(--geom-fg);
+  --geom-stroke-secondary: var(--geom-muted);
+  --geom-line: #57534e;
+  --geom-circle: #a21caf;
+  --geom-given: #15803d;
+  --geom-given-label: #15803d;
+  --geom-guide: #c2410c;
+  --geom-guide-label: #c2410c;
+  --geom-golden: #b07f10;
+  --geom-select: #0e7490;
+}
+
+/* Studio High-Contrast Broadcast Theme */
+[data-geom-theme="broadcast"] {
+  --geom-bg: transparent;
+  --geom-canvas-bg: #0b0e15;
+  --geom-fg: #d6cfc5;
+  --geom-muted: #94a3b8;
+  --geom-border: #2c3446;
+  --geom-point-stroke: #0b0e15;
+  --geom-poly-fill: #d6cfc5;
+  --geom-label-halo: #0b0e15;
+  --geom-accent: #e8b85a;
+  --geom-accent-bg: rgba(232, 184, 90, 0.12);
+  --geom-assert: #5ec27e;
+  --geom-coincide: #38bdf8;
+  --geom-primary: var(--geom-fg);
+  --geom-secondary: var(--geom-muted);
+  --geom-text: var(--geom-fg);
+  --geom-label: var(--geom-fg);
+  --geom-point-fill: var(--geom-fg);
+  --geom-point: var(--geom-fg);
+  --geom-highlight: var(--geom-accent);
+  --geom-accent-fill: var(--geom-accent-bg);
+  --geom-carrier: var(--geom-muted);
+  --geom-stroke-primary: var(--geom-fg);
+  --geom-stroke-secondary: var(--geom-muted);
+  --geom-line: #cbd5e1;
+  --geom-circle: #e879f9;
+  --geom-given: #5ec27e;
+  --geom-given-label: #5ec27e;
+  --geom-guide: #fb923c;
+  --geom-guide-label: #fb923c;
+  --geom-golden: #e8b85a;
+  --geom-select: #e8b85a;
+}
+
+/* Print Theme */
+[data-geom-theme="print"] {
+  --geom-bg: #ffffff;
+  --geom-canvas-bg: #ffffff;
+  --geom-fg: #000000;
+  --geom-muted: #52525b;
+  --geom-border: #a1a1aa;
+  --geom-point-stroke: #ffffff;
+  --geom-poly-fill: #000000;
+  --geom-label-halo: #ffffff;
+  --geom-accent: #b47814;
+  --geom-accent-bg: rgba(180, 120, 40, 0.10);
+  --geom-assert: #15803d;
+  --geom-coincide: #0e7490;
+  --geom-hyper: #1d4ed8;
+  --geom-rose: #9f1239;
+  --geom-primary: var(--geom-fg);
+  --geom-secondary: var(--geom-muted);
+  --geom-text: var(--geom-fg);
+  --geom-label: var(--geom-fg);
+  --geom-point-fill: var(--geom-fg);
+  --geom-point: var(--geom-fg);
+  --geom-highlight: var(--geom-accent);
+  --geom-accent-fill: var(--geom-accent-bg);
+  --geom-carrier: var(--geom-muted);
+  --geom-stroke-primary: var(--geom-fg);
+  --geom-stroke-secondary: var(--geom-muted);
+  --geom-line: #333333;
+  --geom-circle: #444444;
+  --geom-given: #000000;
+  --geom-given-label: #000000;
+  --geom-guide: #666666;
+  --geom-golden: #b47814;
+  --geom-select: #000000;
+}
+
+@media print {
+  :root,
+  [data-geom-theme],
+  body.light-mode,
+  [data-theme="light"] {
+    --geom-bg: #ffffff;
+    --geom-canvas-bg: #ffffff;
+    --geom-fg: #000000;
+    --geom-muted: #52525b;
+    --geom-border: #a1a1aa;
+    --geom-point-stroke: #ffffff;
+    --geom-poly-fill: #000000;
+    --geom-label-halo: #ffffff;
+    --geom-accent: #b47814;
+    --geom-accent-bg: rgba(180, 120, 40, 0.10);
+    --geom-assert: #15803d;
+    --geom-coincide: #0e7490;
+    --geom-primary: var(--geom-fg);
+    --geom-secondary: var(--geom-muted);
+    --geom-text: var(--geom-fg);
+    --geom-label: var(--geom-fg);
+    --geom-point-fill: var(--geom-fg);
+    --geom-point: var(--geom-fg);
+    --geom-highlight: var(--geom-accent);
+    --geom-accent-fill: var(--geom-accent-bg);
+    --geom-carrier: var(--geom-muted);
+    --geom-stroke-primary: var(--geom-fg);
+    --geom-stroke-secondary: var(--geom-muted);
+    --geom-line: #333333;
+    --geom-circle: #444444;
+  }
+
+  .geometor-stage-toolbar,
+  .geom-step-player {
+    display: none !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
+   2. Root SVG Canvas
+   ------------------------------------------------------------------------- */
+.geometor-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: default;
+  background-color: var(--geom-canvas-bg);
+  transition: background-color 0.25s ease;
+  user-select: none;
+  touch-action: none;
+}
+
+.geometor-svg.is-panning {
+  cursor: grabbing;
+}
+
+/* Inside Book Codex figures, preserve natural aspect ratio and transparent surface */
+figure.photon-svg .geometor-svg,
+.euclid-figure-container .geometor-svg {
+  height: auto;
+}
+
+figure.photon-svg .geometor-svg:not(.light-theme):not([data-geom-theme]),
+.euclid-figure-container .geometor-svg:not(.light-theme):not([data-geom-theme]) {
+  background-color: transparent;
+}
+
+/* -------------------------------------------------------------------------
+   3. Layer 1 — Graphics (Math-Space Explorer Constructive Styling)
+   Scoped to non-pixel SVGs so calibrated archival print graphics retain
+   their native woodcut/copperplate styling while sharing interaction states.
+   ------------------------------------------------------------------------- */
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline {
+  stroke: var(--geom-polygon-stroke);
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.segment,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.segment,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.segment,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.segment {
+  stroke: var(--geom-segment);
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polygon,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polygon {
+  stroke: var(--geom-polygon-stroke);
+  fill: var(--geom-polygon-fill);
+  stroke-width: 8;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.wedge,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.wedge {
+  stroke: var(--geom-accent);
+  fill: var(--geom-accent-bg);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.section,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.section,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.section,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.section {
+  stroke: var(--geom-section-dim);
+  fill: none;
+  stroke-width: 8;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.section.golden,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.section.golden,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.section.golden,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.section.golden {
+  stroke: var(--geom-golden-dim);
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polygon:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polygon.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polygon:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polygon.hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.segment:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.segment.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.segment:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.segment.hover {
+  stroke: var(--geom-select);
+  stroke-opacity: 1;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.section:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.section.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.section:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.section.hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.section:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.section.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.section:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.section.hover {
+  stroke: var(--geom-section-active);
+  stroke-opacity: 1;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.section.golden:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] polyline.section.golden.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.section.golden:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics polyline.section.golden.hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.section.golden:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="graphics"] path.section.golden.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.section.golden:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #graphics path.section.golden.hover {
+  stroke: var(--geom-golden);
+  stroke-opacity: 1;
+}
+
+/* -------------------------------------------------------------------------
+   4. Layer 2 — Highlights (Back-Rings, Defining Segments, Proof Overlays)
+   ------------------------------------------------------------------------- */
+.geometor-svg [data-layer="highlights"],
+.geometor-svg #highlights {
+  pointer-events: none;
+}
+
+.geometor-svg [data-layer="highlights"] .highlight-segment,
+.geometor-svg #highlights .highlight-segment {
+  stroke: var(--geom-select);
+  fill: none;
+  stroke-width: 8;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg [data-layer="highlights"] circle.highlight-point,
+.geometor-svg #highlights circle.highlight-point {
+  fill: var(--geom-select);
+  stroke: none;
+  pointer-events: none;
+}
+
+.geometor-svg [data-layer="highlights"] circle.highlight-point.golden,
+.geometor-svg #highlights circle.highlight-point.golden {
+  fill: var(--geom-golden);
+}
+
+.geometor-svg [data-layer="highlights"] circle.highlight-point.section-ring,
+.geometor-svg #highlights circle.highlight-point.section-ring {
+  fill: var(--geom-section-active);
+}
+
+.geometor-svg [data-layer="highlights"] circle.highlight-point.segment-ring,
+.geometor-svg #highlights circle.highlight-point.segment-ring {
+  fill: var(--geom-segment);
+}
+
+.geometor-svg .geom-overlay {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.geometor-svg .geom-ang-arc {
+  fill: none;
+  stroke: var(--geom-assert);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.geometor-svg .geom-tick-mark,
+svg.euclid-graphic .geom-tick-mark {
+  stroke: var(--geom-assert);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* -------------------------------------------------------------------------
+   5. Layer 3 — Elements (Math-Space Explorer Constructive Styling)
+   ------------------------------------------------------------------------- */
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] line,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] path.line,
+.geometor-svg:not([data-coord-space="pixel"]) #elements line,
+.geometor-svg:not([data-coord-space="pixel"]) #elements path.line {
+  fill: none;
+  stroke: var(--geom-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] circle,
+.geometor-svg:not([data-coord-space="pixel"]) #elements circle,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] path.arc,
+.geometor-svg:not([data-coord-space="pixel"]) #elements path.arc {
+  fill: none;
+  stroke: var(--geom-circle);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] polyline.polynomial,
+.geometor-svg:not([data-coord-space="pixel"]) #elements polyline.polynomial {
+  stroke: var(--geom-polynomial);
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] .golden,
+.geometor-svg:not([data-coord-space="pixel"]) #elements .golden {
+  stroke: var(--geom-golden);
+}
+
+.geometor-svg .bisector {
+  stroke-dasharray: 8, 4, 2, 4;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] .guide,
+.geometor-svg:not([data-coord-space="pixel"]) #elements .guide {
+  stroke: var(--geom-guide);
+  stroke-dasharray: 2, 4;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] line:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] line.hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] path.line:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] path.line.hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] circle:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] circle.hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] polyline.polynomial:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="elements"] polyline.polynomial.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements line:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements line.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements path.line:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements path.line.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements circle:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements circle.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements polyline.polynomial:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #elements polyline.polynomial.hover {
+  stroke: var(--geom-select);
+  stroke-opacity: 1;
+}
+
+/* -------------------------------------------------------------------------
+   6. Layer 4 — Points (Math-Space Explorer Constructive Styling)
+   ------------------------------------------------------------------------- */
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="points"] circle,
+.geometor-svg:not([data-coord-space="pixel"]) #points circle {
+  fill: var(--geom-fg);
+  stroke: var(--geom-point-stroke);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="points"] circle.given,
+.geometor-svg:not([data-coord-space="pixel"]) #points circle.given {
+  fill: var(--geom-given);
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="points"] circle.guide,
+.geometor-svg:not([data-coord-space="pixel"]) #points circle.guide {
+  fill: var(--geom-guide);
+  stroke-dasharray: none;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="points"] circle.selected,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="points"] circle.given.selected,
+.geometor-svg:not([data-coord-space="pixel"]) #points circle.selected,
+.geometor-svg:not([data-coord-space="pixel"]) #points circle.given.selected {
+  stroke: var(--geom-select);
+  fill: var(--geom-bg);
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="points"] circle:hover,
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="points"] circle.hover,
+.geometor-svg:not([data-coord-space="pixel"]) #points circle:hover,
+.geometor-svg:not([data-coord-space="pixel"]) #points circle.hover {
+  fill: var(--geom-select);
+}
+
+/* -------------------------------------------------------------------------
+   7. Layer 5 — Labels (Anti-Crowding, Halo, Hover-Reveal)
+   ------------------------------------------------------------------------- */
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="labels"] text,
+.geometor-svg:not([data-coord-space="pixel"]) #labels text {
+  fill: var(--geom-fg);
+  font-family: var(--geom-font-mono);
+  font-weight: 600;
+  paint-order: stroke fill;
+  stroke: var(--geom-label-halo);
+  stroke-width: 0.24em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  user-select: none;
+  pointer-events: none;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="labels"] tspan,
+.geometor-svg:not([data-coord-space="pixel"]) #labels tspan {
+  paint-order: stroke fill;
+  stroke: var(--geom-label-halo);
+  stroke-width: 0.24em;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="labels"] text.given-label,
+.geometor-svg:not([data-coord-space="pixel"]) #labels text.given-label {
+  fill: var(--geom-given-label);
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="labels"] text.guide-label,
+.geometor-svg:not([data-coord-space="pixel"]) #labels text.guide-label {
+  fill: var(--geom-guide-label);
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="labels"] text.target-label,
+.geometor-svg:not([data-coord-space="pixel"]) #labels text.target-label {
+  fill: var(--geom-golden);
+  font-weight: 700;
+}
+
+.geometor-svg [data-layer="labels"] text.dense-label,
+.geometor-svg #labels text.dense-label {
+  opacity: 0;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="labels"] text.hover-label,
+.geometor-svg:not([data-coord-space="pixel"]) #labels text.hover-label {
+  fill: var(--geom-select) !important;
+  font-weight: 700;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.geometor-svg:not([data-coord-space="pixel"]) [data-layer="labels"] text.hover-label.golden-label,
+.geometor-svg:not([data-coord-space="pixel"]) #labels text.hover-label.golden-label {
+  fill: var(--geom-golden) !important;
+}
+
+/* -------------------------------------------------------------------------
+   8. Proof Highlight, Equality Assert, Coincidence and Step Visibility States
+   ------------------------------------------------------------------------- */
+.geometor-svg .geom-highlight-active,
+svg.euclid-graphic .geom-highlight-active {
+  stroke: var(--geom-accent) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.geometor-svg circle.geom-highlight-active,
+.geometor-svg text.geom-highlight-active,
+svg.euclid-graphic circle.geom-point.geom-highlight-active,
+svg.euclid-graphic text.geom-highlight-active {
+  fill: var(--geom-accent) !important;
+}
+
+.geometor-svg .geom-assert-active,
+svg.euclid-graphic .geom-assert-active {
+  stroke: var(--geom-assert) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.geometor-svg circle.geom-point.geom-assert-active,
+.geometor-svg text.geom-assert-active,
+svg.euclid-graphic circle.geom-point.geom-assert-active,
+svg.euclid-graphic text.geom-assert-active {
+  fill: var(--geom-assert) !important;
+}
+
+.geometor-svg .geom-coincide-active,
+svg.euclid-graphic .geom-coincide-active {
+  stroke: var(--geom-coincide) !important;
+  stroke-dasharray: 5, 3.5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.geometor-svg circle.geom-point.geom-coincide-active,
+.geometor-svg text.geom-coincide-active,
+svg.euclid-graphic circle.geom-point.geom-coincide-active,
+svg.euclid-graphic text.geom-coincide-active {
+  fill: var(--geom-coincide) !important;
+  stroke-dasharray: none !important;
+}
+
+.geometor-svg .geom-coincide-ring,
+svg.euclid-graphic .geom-coincide-ring {
+  fill: none;
+  stroke: var(--geom-coincide);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* Studio / ETC 9-Color Semantic Highlight Tokens */
+.geometor-svg .geom-color-gold   { stroke: #e8b85a !important; }
+.geometor-svg .geom-color-orange { stroke: #fb923c !important; }
+.geometor-svg .geom-color-teal   { stroke: #2dd4bf !important; }
+.geometor-svg .geom-color-blue   { stroke: #38bdf8 !important; }
+.geometor-svg .geom-color-purple { stroke: #a855f7 !important; }
+.geometor-svg .geom-color-orchid { stroke: #e879f9 !important; }
+.geometor-svg .geom-color-pink   { stroke: #f472b6 !important; }
+.geometor-svg .geom-color-green  { stroke: #5ec27e !important; }
+.geometor-svg .geom-color-lime   { stroke: #a3e635 !important; }
+
+.geometor-svg [data-layer="points"] circle.geom-color-gold,
+.geometor-svg [data-layer="labels"] text.geom-color-gold     { fill: #e8b85a !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-orange,
+.geometor-svg [data-layer="labels"] text.geom-color-orange   { fill: #fb923c !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-teal,
+.geometor-svg [data-layer="labels"] text.geom-color-teal     { fill: #2dd4bf !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-blue,
+.geometor-svg [data-layer="labels"] text.geom-color-blue     { fill: #38bdf8 !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-purple,
+.geometor-svg [data-layer="labels"] text.geom-color-purple   { fill: #a855f7 !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-orchid,
+.geometor-svg [data-layer="labels"] text.geom-color-orchid   { fill: #e879f9 !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-pink,
+.geometor-svg [data-layer="labels"] text.geom-color-pink     { fill: #f472b6 !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-green,
+.geometor-svg [data-layer="labels"] text.geom-color-green    { fill: #5ec27e !important; stroke: var(--geom-point-stroke); }
+.geometor-svg [data-layer="points"] circle.geom-color-lime,
+.geometor-svg [data-layer="labels"] text.geom-color-lime     { fill: #a3e635 !important; stroke: var(--geom-point-stroke); }
+
+/* Opacity-Based Hover-Only Category Hiding (WebKit2GTK Safe) */
+.geometor-svg.hide-points .point,
+.geometor-svg.hide-points .geom-point,
+.geometor-svg.hide-lines .line,
+.geometor-svg.hide-lines .geom-line,
+.geometor-svg.hide-circles .circle,
+.geometor-svg.hide-circles .geom-circle,
+.geometor-svg.hide-sections .section,
+.geometor-svg.hide-polygons .polygon,
+.geometor-svg.hide-guides .guide,
+.geometor-svg.hide-guides .guide-label,
+.geometor-svg.hide-structures .line,
+.geometor-svg.hide-structures .circle,
+.geometor-svg.hide-graphics .section,
+.geometor-svg.hide-graphics .polygon,
+.geometor-svg.hide-graphics .polyline,
+.geometor-svg.hide-graphics .segment,
+.geometor-svg.hide-labels [data-layer="labels"] text,
+.geometor-svg.hide-labels #labels text {
+  opacity: 0 !important;
+}
+
+.geometor-svg .hover-target.hover-target,
+.geometor-svg .hover.hover {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Progressive Step Player and Ancestor Isolation Visibility */
+.geometor-svg .geom-step-hidden:not(.geom-highlight-active):not(.geom-highlight-secondary):not(.geom-assert-active):not(.geom-assert-secondary):not(.geom-coincide-active):not(.hover-target),
+svg.euclid-graphic .geom-step-hidden:not(.geom-highlight-active):not(.geom-highlight-secondary):not(.geom-assert-active):not(.geom-assert-secondary):not(.geom-coincide-active) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.geometor-svg .geom-step-ghost,
+svg.euclid-graphic .geom-step-ghost {
+  opacity: 0.14 !important;
+}
+
+.geometor-svg .geom-ancestor-dim {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* -------------------------------------------------------------------------
+   9. Optional Stage Chrome Toolbar and Fullscreen Container
+   ------------------------------------------------------------------------- */
+.geometor-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+figure.photon-svg.geometor-stage,
+.euclid-figure-container.geometor-stage {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.geometor-stage.is-fullscreen,
+.geometor-stage:fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  z-index: 9999;
+  background-color: var(--geom-canvas-bg);
+  padding: 0.5rem;
+  box-sizing: border-box;
+}
+
+.geometor-stage.is-fullscreen .geometor-svg,
+.geometor-stage:fullscreen .geometor-svg {
+  flex: 1 1 auto;
+  height: 100% !important;
+  max-height: none !important;
+}
+
+.geometor-stage-toolbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 20;
+  opacity: 0.3;
+  transition: opacity 0.16s ease;
+}
+
+.geometor-stage:hover .geometor-stage-toolbar,
+.geometor-stage:focus-within .geometor-stage-toolbar,
+.geometor-stage.is-fullscreen .geometor-stage-toolbar {
+  opacity: 0.96;
+}
+
+.geometor-stage-btn {
+  appearance: none;
+  background: rgba(18, 18, 22, 0.84);
+  color: var(--geom-fg);
+  border: 1px solid var(--geom-border);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-family: var(--geom-font-mono);
+  font-size: 11.5px;
+  line-height: 1.35;
+  cursor: pointer;
+  user-select: none;
+}
+
+body.light-mode .geometor-stage-btn,
+[data-theme="light"] .geometor-stage-btn,
+[data-geom-theme="light"] .geometor-stage-btn {
+  background: rgba(255, 255, 255, 0.9);
+  color: #18181b;
+  border-color: #d4d4d8;
+}
+
+.geometor-stage-btn:hover,
+.geometor-stage-btn.is-active {
+  border-color: var(--geom-accent);
+  color: var(--geom-accent);
+}
+
+/* -------------------------------------------------------------------------
+   10. Archival / Pixel-Space Geometric Primitives (`svg.euclid-graphic`)
+   Scoped to non-math coordinate SVGs so Explorer math-space styling above is untouched.
+   ------------------------------------------------------------------------- */
+svg.euclid-graphic:not([data-coord-space="math"]) {
+  color: var(--geom-fg);
+  font-family: var(--geom-font-sans, "Fira Sans Condensed", "Fira Sans", sans-serif);
+}
+
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-line,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-bold,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-circle,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-curve,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-ellipse,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-arc {
+  stroke: var(--geom-fg);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-dashed,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-aux,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-dotted,
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-faint {
+  stroke: var(--geom-muted, var(--geom-fg));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-polygon {
+  fill: none;
+  stroke: none;
+}
+
+svg.euclid-graphic:not([data-coord-space="math"]) .wedge {
+  fill: var(--geom-accent-bg);
+  stroke: none;
+}
+
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-point {
+  fill: var(--geom-point-fill, var(--geom-fg));
+  stroke: var(--geom-point-stroke);
+}
+
+svg.euclid-graphic:not([data-coord-space="math"]) .geom-label {
+  fill: var(--geom-label, var(--geom-fg));
+}
+
+  </style>
+  <defs>
+    <marker id="marker" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-polygon-stroke, #36c9)"/></marker>
+    <marker id="marker-section-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="rgba(51, 102, 204, 0.25)"/></marker>
+    <marker id="marker-section" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-section-active, #36c9)"/></marker>
+    <marker id="marker-gold-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="rgba(255, 215, 0, 0.25)"/></marker>
+    <marker id="marker-gold" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-golden, gold)"/></marker>
+    <marker id="marker-gold-light" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="#cc6"/></marker>
+    <marker id="marker-segment" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-segment, #90ee90)"/></marker>
+    <marker id="marker-select" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.04053" markerHeight="0.04053" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-select, #0ff)"/></marker>
+    <marker id="geom-tick-1" viewBox="-6 -6 12 12" refX="0" refY="0" markerWidth="0.02987" markerHeight="0.02987" markerUnits="userSpaceOnUse" orient="auto" data-geom-tick-marker="1"><line x1="0" y1="-4.5" x2="0" y2="4.5" class="geom-tick-mark"/></marker>
+    <marker id="geom-tick-2" viewBox="-6 -6 12 12" refX="0" refY="0" markerWidth="0.02987" markerHeight="0.02987" markerUnits="userSpaceOnUse" orient="auto" data-geom-tick-marker="1"><line x1="-1.8" y1="-4.5" x2="-1.8" y2="4.5" class="geom-tick-mark"/><line x1="1.8" y1="-4.5" x2="1.8" y2="4.5" class="geom-tick-mark"/></marker>
+    <marker id="geom-tick-3" viewBox="-6 -6 12 12" refX="0" refY="0" markerWidth="0.02987" markerHeight="0.02987" markerUnits="userSpaceOnUse" orient="auto" data-geom-tick-marker="1"><line x1="-3.2" y1="-4.5" x2="-3.2" y2="4.5" class="geom-tick-mark"/><line x1="0" y1="-4.5" x2="0" y2="4.5" class="geom-tick-mark"/><line x1="3.2" y1="-4.5" x2="3.2" y2="4.5" class="geom-tick-mark"/></marker>
+  </defs>
+  <g data-layer="graphics" id="graphics">
+  </g>
+  <g data-layer="highlights" id="highlights" style="pointer-events: none;">
+    <circle data-highlight-for="O" cx="0" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="r_2" cx="0.5" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="rim" class="highlight-segment" points="0,0 0.5,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_3" cx="0.33333" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_3" class="highlight-segment" points="0,0 0.33333,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_4" cx="0.25" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_4" class="highlight-segment" points="0,0 0.25,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_5" cx="0.4" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_5" class="highlight-segment" points="0,0 0.4,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_6" cx="0.16667" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_6" class="highlight-segment" points="0,0 0.16667,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_7" cx="0.14286" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_7" class="highlight-segment" points="0,0 0.14286,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_8" cx="0.375" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_8" class="highlight-segment" points="0,0 0.375,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_9" cx="0.44444" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_9" class="highlight-segment" points="0,0 0.44444,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_10" cx="0.3" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_10" class="highlight-segment" points="0,0 0.3,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_11" cx="0.18182" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_11" class="highlight-segment" points="0,0 0.18182,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="r_12" cx="0.08333" cy="0" r="0.02027" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="w_12" class="highlight-segment" points="0,0 0.08333,0" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+  </g>
+  <g data-layer="elements" id="elements">
+    <circle data-id="rim" data-ref="rim" data-type="circle" data-step-index="2" class="circle given rim" data-category="elements" cx="0" cy="0" r="0.5" fill="none"/>
+    <circle data-id="w_3" data-ref="w_3" data-type="circle" data-step-index="4" class="circle outward" data-category="elements" cx="0" cy="0" r="0.33333" fill="none"/>
+    <circle data-id="w_4" data-ref="w_4" data-type="circle" data-step-index="6" class="circle outward" data-category="elements" cx="0" cy="0" r="0.25" fill="none"/>
+    <circle data-id="w_5" data-ref="w_5" data-type="circle" data-step-index="8" class="circle inward guide" data-category="elements" cx="0" cy="0" r="0.4" fill="none"/>
+    <circle data-id="w_6" data-ref="w_6" data-type="circle" data-step-index="10" class="circle outward" data-category="elements" cx="0" cy="0" r="0.16667" fill="none"/>
+    <circle data-id="w_7" data-ref="w_7" data-type="circle" data-step-index="12" class="circle inward guide" data-category="elements" cx="0" cy="0" r="0.14286" fill="none"/>
+    <circle data-id="w_8" data-ref="w_8" data-type="circle" data-step-index="14" class="circle inward guide" data-category="elements" cx="0" cy="0" r="0.375" fill="none"/>
+    <circle data-id="w_9" data-ref="w_9" data-type="circle" data-step-index="16" class="circle outward" data-category="elements" cx="0" cy="0" r="0.44444" fill="none"/>
+    <circle data-id="w_10" data-ref="w_10" data-type="circle" data-step-index="18" class="circle outward" data-category="elements" cx="0" cy="0" r="0.3" fill="none"/>
+    <circle data-id="w_11" data-ref="w_11" data-type="circle" data-step-index="20" class="circle outward" data-category="elements" cx="0" cy="0" r="0.18182" fill="none"/>
+    <circle data-id="w_12" data-ref="w_12" data-type="circle" data-step-index="22" class="circle outward" data-category="elements" cx="0" cy="0" r="0.08333" fill="none"/>
+  </g>
+  <g data-layer="points" id="points">
+    <circle data-id="O" data-ref="O" data-type="point" data-step-index="0" class="point given" data-category="points" cx="0" cy="0" r="0.01067" data-latex-x="0" data-latex-y="0"/>
+    <circle data-id="r_2" data-ref="r_2" data-type="point" data-step-index="1" class="point given" data-category="points" cx="0.5" cy="0" r="0.01067" data-latex-x="\frac{1}{2}" data-latex-y="0"/>
+    <circle data-id="r_3" data-ref="r_3" data-type="point" data-step-index="3" class="point guide" data-category="points" cx="0.33333" cy="0" r="0.01067" data-latex-x="\frac{1}{3}" data-latex-y="0"/>
+    <circle data-id="r_4" data-ref="r_4" data-type="point" data-step-index="5" class="point guide" data-category="points" cx="0.25" cy="0" r="0.01067" data-latex-x="\frac{1}{4}" data-latex-y="0"/>
+    <circle data-id="r_5" data-ref="r_5" data-type="point" data-step-index="7" class="point guide" data-category="points" cx="0.4" cy="0" r="0.01067" data-latex-x="\frac{2}{5}" data-latex-y="0"/>
+    <circle data-id="r_6" data-ref="r_6" data-type="point" data-step-index="9" class="point guide" data-category="points" cx="0.16667" cy="0" r="0.01067" data-latex-x="\frac{1}{6}" data-latex-y="0"/>
+    <circle data-id="r_7" data-ref="r_7" data-type="point" data-step-index="11" class="point guide" data-category="points" cx="0.14286" cy="0" r="0.01067" data-latex-x="\frac{1}{7}" data-latex-y="0"/>
+    <circle data-id="r_8" data-ref="r_8" data-type="point" data-step-index="13" class="point guide" data-category="points" cx="0.375" cy="0" r="0.01067" data-latex-x="\frac{3}{8}" data-latex-y="0"/>
+    <circle data-id="r_9" data-ref="r_9" data-type="point" data-step-index="15" class="point guide" data-category="points" cx="0.44444" cy="0" r="0.01067" data-latex-x="\frac{4}{9}" data-latex-y="0"/>
+    <circle data-id="r_10" data-ref="r_10" data-type="point" data-step-index="17" class="point guide" data-category="points" cx="0.3" cy="0" r="0.01067" data-latex-x="\frac{3}{10}" data-latex-y="0"/>
+    <circle data-id="r_11" data-ref="r_11" data-type="point" data-step-index="19" class="point guide" data-category="points" cx="0.18182" cy="0" r="0.01067" data-latex-x="\frac{2}{11}" data-latex-y="0"/>
+    <circle data-id="r_12" data-ref="r_12" data-type="point" data-step-index="21" class="point guide" data-category="points" cx="0.08333" cy="0" r="0.01067" data-latex-x="\frac{1}{12}" data-latex-y="0"/>
+  </g>
+  <g data-layer="labels" id="labels">
+    <text data-point-id="O" data-ref="O" data-anchor-x="0" data-anchor-y="0" x="0.02347" y="-0.02133" text-anchor="start" font-size="0.03413" class="point-label given-label">O</text>
+    <text data-point-id="r_2" data-ref="r_2" data-anchor-x="0.5" data-anchor-y="0" x="0.52347" y="-0.02133" text-anchor="start" font-size="0.03413" class="point-label given-label">r<tspan dy="0.28em" font-size="0.72em">2</tspan></text>
+    <text data-point-id="r_3" data-ref="r_3" data-anchor-x="0.33333" data-anchor-y="0" x="0.33333" y="-0.02987" text-anchor="middle" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">3</tspan></text>
+    <text data-point-id="r_4" data-ref="r_4" data-anchor-x="0.25" data-anchor-y="0" x="0.25" y="-0.02987" text-anchor="middle" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">4</tspan></text>
+    <text data-point-id="r_5" data-ref="r_5" data-anchor-x="0.4" data-anchor-y="0" x="0.4" y="-0.02987" text-anchor="middle" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">5</tspan></text>
+    <text data-point-id="r_6" data-ref="r_6" data-anchor-x="0.16667" data-anchor-y="0" x="0.16667" y="-0.02987" text-anchor="middle" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">6</tspan></text>
+    <text data-point-id="r_7" data-ref="r_7" data-anchor-x="0.14286" data-anchor-y="0" x="0.11939" y="-0.02133" text-anchor="end" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">7</tspan></text>
+    <text data-point-id="r_8" data-ref="r_8" data-anchor-x="0.375" data-anchor-y="0" x="0.40273" y="0.01067" text-anchor="start" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">8</tspan></text>
+    <text data-point-id="r_9" data-ref="r_9" data-anchor-x="0.44444" data-anchor-y="0" x="0.46791" y="0.0384" text-anchor="start" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">9</tspan></text>
+    <text data-point-id="r_10" data-ref="r_10" data-anchor-x="0.3" data-anchor-y="0" x="0.27227" y="0.01067" text-anchor="end" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">10</tspan></text>
+    <text data-point-id="r_11" data-ref="r_11" data-anchor-x="0.18182" data-anchor-y="0" x="0.18182" y="0.0448" text-anchor="middle" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">11</tspan></text>
+    <text data-point-id="r_12" data-ref="r_12" data-anchor-x="0.08333" data-anchor-y="0" x="0.08333" y="0.0448" text-anchor="middle" font-size="0.02987" class="point-label guide-label">r<tspan dy="0.28em" font-size="0.72em">12</tspan></text>
+  </g>
+  <script type="application/json" class="geometor-model-data">{"name": "one_ring_pool_t13", "elements": [{"ID": "O", "classes": ["given"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 0.0, "y": 0.0, "latex_x": "0", "latex_y": "0"}, {"ID": "r_2", "classes": ["given"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 0.5, "y": 0.0, "latex_x": "\\frac{1}{2}", "latex_y": "0"}, {"ID": "rim", "classes": ["given", "rim"], "parents": ["O", "r_2"], "ancestors": {}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_2", "radius": 0.5, "decimal_radius": "0.5000", "latex_radius": "\\frac{1}{2}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 1/4", "latex_equation": "x^{2} + y^{2} - \\frac{1}{4}"}, {"ID": "r_3", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.3333333333333333, "y": 0.0, "latex_x": "\\frac{1}{3}", "latex_y": "0"}, {"ID": "w_3", "classes": ["outward"], "parents": ["O", "r_3"], "ancestors": {"O": {}, "r_3": {}}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_3", "radius": 0.3333333333333333, "decimal_radius": "0.3333", "latex_radius": "\\frac{1}{3}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 1/9", "latex_equation": "x^{2} + y^{2} - \\frac{1}{9}"}, {"ID": "r_4", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.25, "y": 0.0, "latex_x": "\\frac{1}{4}", "latex_y": "0"}, {"ID": "w_4", "classes": ["outward"], "parents": ["O", "r_4"], "ancestors": {"O": {}, "r_4": {}}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_4", "radius": 0.25, "decimal_radius": "0.2500", "latex_radius": "\\frac{1}{4}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 1/16", "latex_equation": "x^{2} + y^{2} - \\frac{1}{16}"}, {"ID": "r_5", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.4, "y": 0.0, "latex_x": "\\frac{2}{5}", "latex_y": "0"}, {"ID": "w_5", "classes": ["inward"], "parents": ["O", "r_5"], "ancestors": {"O": {}, "r_5": {}}, "guide": true, "type": "circle", "center": "O", "radius_pt": "r_5", "radius": 0.4, "decimal_radius": "0.4000", "latex_radius": "\\frac{2}{5}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 4/25", "latex_equation": "x^{2} + y^{2} - \\frac{4}{25}"}, {"ID": "r_6", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.16666666666666666, "y": 0.0, "latex_x": "\\frac{1}{6}", "latex_y": "0"}, {"ID": "w_6", "classes": ["outward"], "parents": ["O", "r_6"], "ancestors": {"O": {}, "r_6": {}}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_6", "radius": 0.16666666666666666, "decimal_radius": "0.1667", "latex_radius": "\\frac{1}{6}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 1/36", "latex_equation": "x^{2} + y^{2} - \\frac{1}{36}"}, {"ID": "r_7", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.14285714285714285, "y": 0.0, "latex_x": "\\frac{1}{7}", "latex_y": "0"}, {"ID": "w_7", "classes": ["inward"], "parents": ["O", "r_7"], "ancestors": {"O": {}, "r_7": {}}, "guide": true, "type": "circle", "center": "O", "radius_pt": "r_7", "radius": 0.14285714285714285, "decimal_radius": "0.1429", "latex_radius": "\\frac{1}{7}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 1/49", "latex_equation": "x^{2} + y^{2} - \\frac{1}{49}"}, {"ID": "r_8", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.375, "y": 0.0, "latex_x": "\\frac{3}{8}", "latex_y": "0"}, {"ID": "w_8", "classes": ["inward"], "parents": ["O", "r_8"], "ancestors": {"O": {}, "r_8": {}}, "guide": true, "type": "circle", "center": "O", "radius_pt": "r_8", "radius": 0.375, "decimal_radius": "0.3750", "latex_radius": "\\frac{3}{8}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 9/64", "latex_equation": "x^{2} + y^{2} - \\frac{9}{64}"}, {"ID": "r_9", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.4444444444444444, "y": 0.0, "latex_x": "\\frac{4}{9}", "latex_y": "0"}, {"ID": "w_9", "classes": ["outward"], "parents": ["O", "r_9"], "ancestors": {"O": {}, "r_9": {}}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_9", "radius": 0.4444444444444444, "decimal_radius": "0.4444", "latex_radius": "\\frac{4}{9}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 16/81", "latex_equation": "x^{2} + y^{2} - \\frac{16}{81}"}, {"ID": "r_10", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.3, "y": 0.0, "latex_x": "\\frac{3}{10}", "latex_y": "0"}, {"ID": "w_10", "classes": ["outward"], "parents": ["O", "r_10"], "ancestors": {"O": {}, "r_10": {}}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_10", "radius": 0.3, "decimal_radius": "0.3000", "latex_radius": "\\frac{3}{10}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 9/100", "latex_equation": "x^{2} + y^{2} - \\frac{9}{100}"}, {"ID": "r_11", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.18181818181818182, "y": 0.0, "latex_x": "\\frac{2}{11}", "latex_y": "0"}, {"ID": "w_11", "classes": ["outward"], "parents": ["O", "r_11"], "ancestors": {"O": {}, "r_11": {}}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_11", "radius": 0.18181818181818182, "decimal_radius": "0.1818", "latex_radius": "\\frac{2}{11}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 4/121", "latex_equation": "x^{2} + y^{2} - \\frac{4}{121}"}, {"ID": "r_12", "classes": [], "parents": [], "ancestors": {}, "guide": true, "type": "point", "x": 0.08333333333333333, "y": 0.0, "latex_x": "\\frac{1}{12}", "latex_y": "0"}, {"ID": "w_12", "classes": ["outward"], "parents": ["O", "r_12"], "ancestors": {"O": {}, "r_12": {}}, "guide": false, "type": "circle", "center": "O", "radius_pt": "r_12", "radius": 0.08333333333333333, "decimal_radius": "0.0833", "latex_radius": "\\frac{1}{12}", "h": 0.0, "decimal_h": "0.0000", "latex_h": "0", "k": 0.0, "decimal_k": "0.0000", "latex_k": "0", "equation": "x**2 + y**2 - 1/144", "latex_equation": "x^{2} + y^{2} - \\frac{1}{144}"}]}</script>
+</svg>

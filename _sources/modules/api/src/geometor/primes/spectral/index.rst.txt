@@ -1,0 +1,65 @@
+src.geometor.primes.spectral
+============================
+
+.. py:module:: src.geometor.primes.spectral
+
+.. autoapi-nested-parse::
+
+   Riemann explicit-formula spectral duality and Chebyshev psi functions.
+
+   Connects **Bernhard Riemann**'s 1859 explicit formula to the discrete jumps of
+   the Chebyshev prime-power counting function ``psi(x) = sum_{p^k <= x} ln(p)`` via
+   harmonic superposition over the first 30 nontrivial zeros ``rho_k = 1/2 + i*gamma_k``
+   of the Riemann zeta function ``zeta(s)``.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   src.geometor.primes.spectral.RIEMANN_ZEROS_30
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.spectral.chebyshev_psi_exact
+   src.geometor.primes.spectral.chebyshev_psi_spectral
+
+
+Module Contents
+---------------
+
+.. py:data:: RIEMANN_ZEROS_30
+   :type:  tuple[float, ...]
+   :value: (14.134725141734693, 21.022039638771556, 25.01085758014569, 30.424876125859512,...
+
+
+.. py:function:: chebyshev_psi_exact(x: int) -> float
+
+   Compute the exact Chebyshev function ``psi(x) = sum_{p^k <= x} ln(p)``.
+
+   :param x: Upper integer threshold.
+
+   :returns: Floating-point value of ``psi(x)`` (``0.0`` when ``x < 2``).
+
+
+.. py:function:: chebyshev_psi_spectral(x: float, num_zeros: int = 30) -> float
+
+   Approximate ``psi(x)`` using the truncated von Mangoldt explicit formula.
+
+   Uses the first ``num_zeros`` nontrivial zeta zeros from :data:`RIEMANN_ZEROS_30`:
+
+   ``psi(x) ≈ x - sum_{k=1}^{K} 2*sqrt(x)*cos(gamma_k*ln(x) - atan(2*gamma_k))``
+   ``/ sqrt(1/4 + gamma_k^2) - ln(2*pi)``.
+
+   :param x: Positive evaluation point (``x > 1``).
+   :param num_zeros: Number of zeta-zero pairs to include (``1 <= num_zeros <= 30``).
+
+   :returns: Spectral approximation to ``psi(x)``.
+
+

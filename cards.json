@@ -28,6 +28,516 @@
         "about-primes"
       ]
     },
+    "catalog/01-wave-and-circle-sieves/01-one-ring-pool/index": {
+      "id": "catalog/01-wave-and-circle-sieves/01-one-ring-pool/index",
+      "docname": "catalog/01-wave-and-circle-sieves/01-one-ring-pool/index",
+      "type": "construction",
+      "title": "P.1 · One Ring Circular Wave Pool",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/01-one-ring-pool/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: one_ring_pool | Originator: Mac Baconai | Date: 2026 | Field: \\mathbb{Q} | Module: geometor.primes.one_ring",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/01-one-ring-pool/model_pool_beat13.svg",
+      "image_alt": "P.1 — Exact symbolic One Ring circular pool at prime beat t = 13",
+      "facets": {
+        "tags": [
+          "wave-sieve",
+          "rational-model",
+          "baconai"
+        ],
+        "categories": [
+          "01-wave-and-circle-sieves"
+        ]
+      },
+      "labels": [
+        "one_ring_pool",
+        "p.1"
+      ]
+    },
+    "catalog/01-wave-and-circle-sieves/02-one-ring-phase/index": {
+      "id": "catalog/01-wave-and-circle-sieves/02-one-ring-phase/index",
+      "docname": "catalog/01-wave-and-circle-sieves/02-one-ring-phase/index",
+      "type": "construction",
+      "title": "P.2 · Euler Phase Ring & Quadrance Product",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/02-one-ring-phase/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: one_ring_phase | Originators: Mac Baconai, Norman J. Wildberger | Date: 2026 | Field: \\mathbb{Q}(\\zeta_k) | Module: geometor.primes.one_ring",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/02-one-ring-phase/model_phase_beat13.svg",
+      "image_alt": "P.2 — Exact symbolic Euler phase ring and quadrance chords at beat t = 13",
+      "facets": {
+        "tags": [
+          "phase-ring",
+          "quadrance",
+          "baconai",
+          "wildberger"
+        ],
+        "categories": [
+          "01-wave-and-circle-sieves"
+        ]
+      },
+      "labels": [
+        "one_ring_phase",
+        "p.2"
+      ]
+    },
+    "catalog/01-wave-and-circle-sieves/03-ford-circles/index": {
+      "id": "catalog/01-wave-and-circle-sieves/03-ford-circles/index",
+      "docname": "catalog/01-wave-and-circle-sieves/03-ford-circles/index",
+      "type": "construction",
+      "title": "P.3 · Ford Circles & Farey Sequence Packing",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/03-ford-circles/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: ford_circles_farey | Originator: Lester R. Ford Sr. | Date: 1938 | Field: \\mathbb{Q} | Module: geometor.primes.ford",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/03-ford-circles/ford_circles_q6.svg",
+      "image_alt": "P.3 — Interactive Explorer SVG of exact rational Ford circles F6",
+      "facets": {
+        "tags": [
+          "ford-circles",
+          "farey",
+          "rational-model"
+        ],
+        "categories": [
+          "01-wave-and-circle-sieves"
+        ]
+      },
+      "labels": [
+        "ford_circles_farey",
+        "p.3"
+      ]
+    },
+    "catalog/01-wave-and-circle-sieves/index": {
+      "id": "catalog/01-wave-and-circle-sieves/index",
+      "docname": "catalog/01-wave-and-circle-sieves/index",
+      "type": "family",
+      "title": "Family 01 · Wave, Phase & Circle Sieves",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Concentric wave pools, Euler phase rings with Rational Trigonometry quadrances, and tangent Ford circles encoding exact rational divisibility and coprimality.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/ford_circles_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/ford_circles_plate_thumb_a6a0b52fc4.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 297,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/ford_circles_plate_hero_3a01a77972.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 594,
+      "image_alt": "Wave, Phase & Circle Sieves"
+    },
+    "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index": {
+      "id": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
+      "docname": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
+      "type": "construction",
+      "title": "P.4 · Sieve of Eratosthenes",
+      "url": "https://geometor.github.io/primes/catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: sieve_of_eratosthenes | Originators: Eratosthenes, Nicomachus | Date: c. 200 BCE | Domain: \\mathbb{N} | Module: geometor.primes.sieves",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/eratosthenes_grid.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/eratosthenes_grid_thumb_dbbf8e176f.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 491,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/eratosthenes_grid_hero_1a315727a5.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 982,
+      "image_alt": "P.4 — Sieve of Eratosthenes 10x10 grid for integers 1 to 100",
+      "facets": {
+        "tags": [
+          "classical-sieve",
+          "eratosthenes",
+          "nicomachus"
+        ],
+        "categories": [
+          "02-parabolic-and-classical-sieves"
+        ]
+      },
+      "labels": [
+        "sieve_of_eratosthenes",
+        "p.4"
+      ]
+    },
+    "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index": {
+      "id": "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index",
+      "docname": "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index",
+      "type": "construction",
+      "title": "P.5 · Matiyasevich–Stechkin Parabola Sieve",
+      "url": "https://geometor.github.io/primes/catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: parabola_sieve | Originators: Yuri Matiyasevich, Boris Stechkin | Date: 1999 (nomogram 1971) | Field: \\mathbb{Q} | Module: geometor.primes.sieves",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/parabola_sieve_12.svg",
+      "image_alt": "P.5 — Interactive Explorer SVG of exact symbolic parabola sieve up to x = 12",
+      "facets": {
+        "tags": [
+          "parabola-sieve",
+          "exact-model",
+          "matiyasevich",
+          "stechkin"
+        ],
+        "categories": [
+          "02-parabolic-and-classical-sieves"
+        ]
+      },
+      "labels": [
+        "parabola_sieve",
+        "p.5"
+      ]
+    },
+    "catalog/02-parabolic-and-classical-sieves/index": {
+      "id": "catalog/02-parabolic-and-classical-sieves/index",
+      "docname": "catalog/02-parabolic-and-classical-sieves/index",
+      "type": "family",
+      "title": "Family 02 · Parabolic & Classical Sieves",
+      "url": "https://geometor.github.io/primes/catalog/02-parabolic-and-classical-sieves/",
+      "kicker": "GEOMETOR • primes",
+      "description": "From Eratosthenes’ iterative elimination grid to Matiyasevich and Stechkin’s straight-line chord sieve on the parabola x = y².",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/parabola_sieve_plate_thumb_81d09a02ae.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 290,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/parabola_sieve_plate_hero_f534a86f56.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 580,
+      "image_alt": "Parabolic & Classical Sieves"
+    },
+    "catalog/03-spirals-and-quadratics/01-klauber-triangle/index": {
+      "id": "catalog/03-spirals-and-quadratics/01-klauber-triangle/index",
+      "docname": "catalog/03-spirals-and-quadratics/01-klauber-triangle/index",
+      "type": "construction",
+      "title": "P.6 · Klauber Prime Triangle",
+      "url": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/01-klauber-triangle/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: klauber_triangle | Originator: Laurence M. Klauber | Date: 1932 | Domain: \\mathbb{Z}^2 | Module: geometor.primes.spirals",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/klauber_triangle.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/klauber_triangle_thumb_264347a0e5.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 301,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/klauber_triangle_hero_3366b94c7b.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 602,
+      "image_alt": "P.6 — Klauber prime triangle rows 1 through 30",
+      "facets": {
+        "tags": [
+          "klauber",
+          "euler",
+          "quadratics"
+        ],
+        "categories": [
+          "03-spirals-and-quadratics"
+        ]
+      },
+      "labels": [
+        "klauber_triangle",
+        "p.6"
+      ]
+    },
+    "catalog/03-spirals-and-quadratics/02-ulam-spiral/index": {
+      "id": "catalog/03-spirals-and-quadratics/02-ulam-spiral/index",
+      "docname": "catalog/03-spirals-and-quadratics/02-ulam-spiral/index",
+      "type": "construction",
+      "title": "P.7 · Ulam Square Prime Spiral",
+      "url": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/02-ulam-spiral/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: ulam_spiral | Originators: Stanisław M. Ulam, M. L. Stein, M. B. Wells | Date: 1964 | Domain: \\mathbb{Z}^2 | Module: geometor.primes.spirals",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/ulam_spiral.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/ulam_spiral_thumb_2eaf472d8e.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 502,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/ulam_spiral_hero_df9978658b.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 1005,
+      "image_alt": "P.7 — Ulam square prime spiral 51x51 (n <= 2,601)",
+      "facets": {
+        "tags": [
+          "ulam",
+          "hardy-littlewood",
+          "quadratics"
+        ],
+        "categories": [
+          "03-spirals-and-quadratics"
+        ]
+      },
+      "labels": [
+        "ulam_spiral",
+        "p.7"
+      ]
+    },
+    "catalog/03-spirals-and-quadratics/03-sacks-spiral/index": {
+      "id": "catalog/03-spirals-and-quadratics/03-sacks-spiral/index",
+      "docname": "catalog/03-spirals-and-quadratics/03-sacks-spiral/index",
+      "type": "construction",
+      "title": "P.8 · Sacks Archimedean Prime Spiral",
+      "url": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/03-sacks-spiral/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: sacks_spiral | Originator: Robert Sacks | Date: 1994 | Domain: (\\sqrt{n}, 2\\pi\\sqrt{n}) | Module: geometor.primes.spirals",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/sacks_spiral.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/sacks_spiral_thumb_32570f3cc4.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 502,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/sacks_spiral_hero_adb7961e14.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 1005,
+      "image_alt": "P.8 — Sacks Archimedean prime spiral (n <= 1,600, 40 turns)",
+      "facets": {
+        "tags": [
+          "sacks",
+          "archimedean-spiral",
+          "andrica"
+        ],
+        "categories": [
+          "03-spirals-and-quadratics"
+        ]
+      },
+      "labels": [
+        "sacks_spiral",
+        "p.8"
+      ]
+    },
+    "catalog/03-spirals-and-quadratics/index": {
+      "id": "catalog/03-spirals-and-quadratics/index",
+      "docname": "catalog/03-spirals-and-quadratics/index",
+      "type": "family",
+      "title": "Family 03 · Spirals & Quadratic Alignments",
+      "url": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Triangular, square-spiral, and continuous Archimedean embeddings of the natural numbers exposing prime-rich quadratic polynomials.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/sacks_spiral.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/sacks_spiral_thumb_32570f3cc4.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 502,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/sacks_spiral_hero_adb7961e14.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 1005,
+      "image_alt": "Spirals & Quadratic Alignments"
+    },
+    "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index": {
+      "id": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
+      "docname": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
+      "type": "construction",
+      "title": "P.9 · Andrica’s Conjecture & Sacks One-Turn Bound",
+      "url": "https://geometor.github.io/primes/catalog/04-square-root-gap-bounds/01-andrica-conjecture/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: andrica_sacks_bound | Originators: Dorin Andrica, Marek Wolf, Matt Visser | Date: 1986 | Field: \\mathbb{Q}(\\sqrt{p_n}) | Module: geometor.primes.gaps",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/andrica_sacks_gap.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/andrica_sacks_gap_thumb_a535faefd0.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 227,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/andrica_sacks_gap_hero_8b1d353462.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 455,
+      "image_alt": "P.9 — Andrica difference sequence A_n and Sacks revolution jump from 7 to 11",
+      "facets": {
+        "tags": [
+          "andrica",
+          "prime-gaps",
+          "sacks"
+        ],
+        "categories": [
+          "04-square-root-gap-bounds"
+        ]
+      },
+      "labels": [
+        "andrica_sacks_bound",
+        "p.9"
+      ]
+    },
+    "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index": {
+      "id": "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index",
+      "docname": "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index",
+      "type": "construction",
+      "title": "P.10 · Prime-Gap Conjecture Hierarchy",
+      "url": "https://geometor.github.io/primes/catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: gap_conjectures_hierarchy | Originators: Adrien-Marie Legendre, Ludvig Oppermann, Henri Brocard, Farideh Firoozbakht | Date: 1798–1982 | Domain: \\mathbb{R}_{>0} | Module: geometor.primes.gaps",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/gap_conjectures_hierarchy.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/gap_conjectures_hierarchy_thumb_fe5fa6aebd.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 227,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/gap_conjectures_hierarchy_hero_15b78c7a1d.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 455,
+      "image_alt": "P.10 — Legendre/Oppermann prime counts and Firoozbakht monotonic decay",
+      "facets": {
+        "tags": [
+          "legendre",
+          "oppermann",
+          "brocard",
+          "firoozbakht",
+          "cramer"
+        ],
+        "categories": [
+          "04-square-root-gap-bounds"
+        ]
+      },
+      "labels": [
+        "gap_conjectures_hierarchy",
+        "p.10"
+      ]
+    },
+    "catalog/04-square-root-gap-bounds/index": {
+      "id": "catalog/04-square-root-gap-bounds/index",
+      "docname": "catalog/04-square-root-gap-bounds/index",
+      "type": "family",
+      "title": "Family 04 · Square-Root Gap Bounds & Conjectures",
+      "url": "https://geometor.github.io/primes/catalog/04-square-root-gap-bounds/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Conjectural ceilings on prime gaps connecting Legendre’s consecutive squares, Oppermann’s half-squares, Andrica’s one-turn Sacks bound, and Firoozbakht’s monotonic roots.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/andrica_sacks_gap.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/andrica_sacks_gap_thumb_a535faefd0.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 227,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/andrica_sacks_gap_hero_8b1d353462.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 455,
+      "image_alt": "Square-Root Gap Bounds & Conjectures"
+    },
+    "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index": {
+      "id": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
+      "docname": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
+      "type": "construction",
+      "title": "P.11 · Gaussian & Eisenstein Prime Lattices & Moat Problem",
+      "url": "https://geometor.github.io/primes/catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: complex_primes_moat | Originators: Carl Friedrich Gauss, Gotthold Eisenstein, Ellen Gethner, Stan Wagon | Date: 1832–1998 | Domain: \\mathbb{Z}[i], \\mathbb{Z}[\\omega] | Module: geometor.primes.spirals",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/complex_primes_moat.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/complex_primes_moat_thumb_03a5fd7195.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 266,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/complex_primes_moat_hero_5eb0a4d8c5.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 531,
+      "image_alt": "P.11 — Gaussian moat island (step <= sqrt(2)) and Eisenstein hexagonal prime lattice",
+      "facets": {
+        "tags": [
+          "gaussian-primes",
+          "eisenstein-primes",
+          "moat-problem"
+        ],
+        "categories": [
+          "05-complex-lattices-and-spectral"
+        ]
+      },
+      "labels": [
+        "complex_primes_moat",
+        "p.11"
+      ]
+    },
+    "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index": {
+      "id": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",
+      "docname": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",
+      "type": "construction",
+      "title": "P.12 · Riemann Explicit Formula (Spectral Dual)",
+      "url": "https://geometor.github.io/primes/catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: riemann_explicit_formula | Originator: Bernhard Riemann | Date: 1859 | Domain: \\psi(x) vs. \\zeta(\\rho) | Module: geometor.primes.spectral",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/riemann_spectral_dual.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/riemann_spectral_dual_thumb_bb67d1e718.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 227,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/riemann_spectral_dual_hero_83d9318a7f.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 455,
+      "image_alt": "P.12 — Chebyshev psi(x) vs. 30-zero spectral sum and first 10 zeta harmonics",
+      "facets": {
+        "tags": [
+          "riemann",
+          "zeta-zeros",
+          "spectral-dual"
+        ],
+        "categories": [
+          "05-complex-lattices-and-spectral"
+        ]
+      },
+      "labels": [
+        "riemann_explicit_formula",
+        "p.12"
+      ]
+    },
+    "catalog/05-complex-lattices-and-spectral/index": {
+      "id": "catalog/05-complex-lattices-and-spectral/index",
+      "docname": "catalog/05-complex-lattices-and-spectral/index",
+      "type": "family",
+      "title": "Family 05 · Complex Lattices & Spectral Duality",
+      "url": "https://geometor.github.io/primes/catalog/05-complex-lattices-and-spectral/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Extending primality into 2D Gaussian and Eisenstein integer rings and into the frequency domain of Riemann’s nontrivial zeta zeros.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/riemann_spectral_dual.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/riemann_spectral_dual_thumb_bb67d1e718.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 227,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/riemann_spectral_dual_hero_83d9318a7f.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 455,
+      "image_alt": "Complex Lattices & Spectral Duality"
+    },
+    "catalog/comparative_table": {
+      "id": "catalog/comparative_table",
+      "docname": "catalog/comparative_table",
+      "type": "article",
+      "title": "Comparative Table of All 12 Prime Models",
+      "url": "https://geometor.github.io/primes/catalog/comparative_table.html",
+      "kicker": "GEOMETOR • primes",
+      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.12.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Comparative Table of All 12 Prime Models"
+    },
+    "catalog/index": {
+      "id": "catalog/index",
+      "docname": "catalog/index",
+      "type": "book",
+      "title": "Catalog of Geometric Prime Models",
+      "url": "https://geometor.github.io/primes/catalog/",
+      "subtitle": "Five Families in Exact Symbolic Algebra & Visual Number Theory",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "Primes Index · P.1–P.12 · 5 Geometric Families",
+      "description": "Twelve geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, Gaussian moats, and Riemann’s spectral dual.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/parabola_sieve_plate_thumb_81d09a02ae.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 290,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/parabola_sieve_plate_hero_f534a86f56.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 580,
+      "image_alt": "Catalog of Geometric Prime Models",
+      "facets": {
+        "author": "Euclid, Gauss, Riemann & Contemporary Geometers",
+        "year": "2026",
+        "year_sort": 2026,
+        "year_display": "2026"
+      }
+    },
     "changelog": {
       "id": "changelog",
       "docname": "changelog",
@@ -160,6 +670,18 @@
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.app"
     },
+    "modules/api/src/geometor/primes/ford/index": {
+      "id": "modules/api/src/geometor/primes/ford/index",
+      "docname": "modules/api/src/geometor/primes/ford/index",
+      "type": "article",
+      "title": "src.geometor.primes.ford",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/ford/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Exact symbolic Farey sequences and Ford circles.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.ford"
+    },
     "modules/api/src/geometor/primes/gaps/index": {
       "id": "modules/api/src/geometor/primes/gaps/index",
       "docname": "modules/api/src/geometor/primes/gaps/index",
@@ -207,6 +729,18 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.sieves"
+    },
+    "modules/api/src/geometor/primes/spectral/index": {
+      "id": "modules/api/src/geometor/primes/spectral/index",
+      "docname": "modules/api/src/geometor/primes/spectral/index",
+      "type": "article",
+      "title": "src.geometor.primes.spectral",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/spectral/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Riemann explicit-formula spectral duality and Chebyshev psi functions.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.spectral"
     },
     "modules/api/src/geometor/primes/spirals/index": {
       "id": "modules/api/src/geometor/primes/spirals/index",
@@ -313,6 +847,30 @@
   "labels": {
     "about": "about/index",
     "about-index": "about/index",
-    "about-primes": "about/index"
+    "about-primes": "about/index",
+    "one_ring_pool": "catalog/01-wave-and-circle-sieves/01-one-ring-pool/index",
+    "p.1": "catalog/01-wave-and-circle-sieves/01-one-ring-pool/index",
+    "one_ring_phase": "catalog/01-wave-and-circle-sieves/02-one-ring-phase/index",
+    "p.2": "catalog/01-wave-and-circle-sieves/02-one-ring-phase/index",
+    "ford_circles_farey": "catalog/01-wave-and-circle-sieves/03-ford-circles/index",
+    "p.3": "catalog/01-wave-and-circle-sieves/03-ford-circles/index",
+    "sieve_of_eratosthenes": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
+    "p.4": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
+    "parabola_sieve": "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index",
+    "p.5": "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index",
+    "klauber_triangle": "catalog/03-spirals-and-quadratics/01-klauber-triangle/index",
+    "p.6": "catalog/03-spirals-and-quadratics/01-klauber-triangle/index",
+    "ulam_spiral": "catalog/03-spirals-and-quadratics/02-ulam-spiral/index",
+    "p.7": "catalog/03-spirals-and-quadratics/02-ulam-spiral/index",
+    "sacks_spiral": "catalog/03-spirals-and-quadratics/03-sacks-spiral/index",
+    "p.8": "catalog/03-spirals-and-quadratics/03-sacks-spiral/index",
+    "andrica_sacks_bound": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
+    "p.9": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
+    "gap_conjectures_hierarchy": "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index",
+    "p.10": "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index",
+    "complex_primes_moat": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
+    "p.11": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
+    "riemann_explicit_formula": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",
+    "p.12": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index"
   }
 }
