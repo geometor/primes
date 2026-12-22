@@ -8,7 +8,7 @@
     "title": "Primes",
     "base_url": "https://geometor.github.io/primes",
     "github_url": "https://github.com/geometor/primes",
-    "emblem": "https://geometor.github.io/primes/_static/logo.png"
+    "emblem": "https://geometor.github.io/primes/_static/medallion.svg"
   },
   "cards": {
     "about/index": {
@@ -18,10 +18,15 @@
       "title": "About",
       "url": "https://geometor.github.io/primes/about/",
       "kicker": "GEOMETOR • primes",
-      "description": "Geometric and symbolic explorations of prime numbers in GEOMETOR",
+      "description": "Primes (geometor.primes) investigates how prime numbers, divisibility, and prime gaps manifest as exact geometric structures—concentric rational circles, Rational Trigonometry chord quadrances, parabolic chords, Archimedean and lattice…",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
-      "image_alt": "About"
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "About",
+      "labels": [
+        "about",
+        "about-index",
+        "about-primes"
+      ]
     },
     "changelog": {
       "id": "changelog",
@@ -32,7 +37,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Initialize geometor.primes (code archetype): Geometric and symbolic explorations of prime numbers in GEOMETOR.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "changelog"
     },
     "connect": {
@@ -44,7 +49,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Join the discussion, report issues, or contribute via GitHub:",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Connect"
     },
     "demos/demo": {
@@ -55,7 +60,7 @@
       "url": "https://geometor.github.io/primes/demos/demo.html",
       "kicker": "GEOMETOR • primes",
       "description_source": "empty",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Demo"
     },
     "demos/index": {
@@ -65,9 +70,9 @@
       "title": "Demos",
       "url": "https://geometor.github.io/primes/demos/",
       "kicker": "GEOMETOR • primes",
-      "description": "Executable demonstration scripts in demos/:",
+      "description": "Runnable demonstration and asset-generation scripts in demos/:",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Demos"
     },
     "glossary": {
@@ -79,7 +84,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Open-source scholarly and symbolic engineering workspace containing geometor.primes.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Glossary"
     },
     "index": {
@@ -89,38 +94,33 @@
       "title": "Primes",
       "url": "https://geometor.github.io/primes/",
       "kicker": "GEOMETOR • primes",
-      "description": "Primes (geometor.primes) explores how prime numbers, divisibility, and prime gaps emerge as exact symbolic geometry—circles, parabolas, spirals, lattices, and Rational Trigonometry quadrances—inside the GEOMETOR archive.",
+      "description": "geometor.primes explores how prime numbers, divisibility, and prime gaps emerge as exact symbolic geometry—concentric rational circles, Rational Trigonometry chord quadrances, parabolic chords, spirals, and complex Gaussian/Eisenstein…",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
-      "image": "https://geometor.github.io/primes/_images/plate_01_pool_evolution.png",
-      "image_thumb": "https://geometor.github.io/primes/_thumbs/plate_01_pool_evolution_thumb_40876ad327.webp",
-      "image_thumb_width": 480,
-      "image_thumb_height": 378,
-      "image_hero": "https://geometor.github.io/primes/_thumbs/plate_01_pool_evolution_hero_77b5c4efb4.webp",
-      "image_hero_width": 960,
-      "image_hero_height": 756,
-      "image_alt": "Plate I showing twelve snapshots of the circular pool for beats 2 through 13"
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Primes Medallion"
     },
     "log/26.356-000000/index": {
       "id": "log/26.356-000000/index",
       "docname": "log/26.356-000000/index",
       "type": "log",
-      "title": "Initialize primes (code)",
+      "title": "Inaugural Release: geometor.primes v0.1.0",
       "url": "https://geometor.github.io/primes/log/26.356-000000/",
       "kicker": "GEOMETOR • primes",
-      "description": "Initialized geometor.primes (code archetype) via clerk init: Geometric and symbolic explorations of prime numbers in GEOMETOR.",
+      "description": "December 22, 2026 — Launched `geometor/primes`, unifying exact symbolic prime-geometry modules, interactive visualization, and a six-lineage scholarly reference library inside the GEOMETOR ecosystem.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
-      "image_alt": "Initialize primes (code)",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Inaugural Release: geometor.primes v0.1.0",
       "facets": {
-        "author": "phiarchitect",
+        "author": "phi ARCHITECT",
         "date": "26.356-000000",
         "tags": [
           "init",
-          "code"
+          "one-ring",
+          "references"
         ],
         "categories": [
-          "initialization"
+          "release"
         ]
       }
     },
@@ -133,7 +133,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Chronological development and research log for geometor.primes.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Log"
     },
     "modules/api/src/geometor/primes/__main__/index": {
@@ -145,7 +145,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Package entry point for python -m geometor.primes.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.__main__"
     },
     "modules/api/src/geometor/primes/app/index": {
@@ -157,7 +157,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Command-line interface for geometor.primes.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.app"
     },
     "modules/api/src/geometor/primes/gaps/index": {
@@ -169,7 +169,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Exact symbolic & computational checks for square-root prime gap conjectures.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.gaps"
     },
     "modules/api/src/geometor/primes/index": {
@@ -181,7 +181,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Public package interface for geometor.primes.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes"
     },
     "modules/api/src/geometor/primes/one_ring/index": {
@@ -193,7 +193,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Exact symbolic modeling for Mac Baconai’s One Ring to Rule Them All.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.one_ring"
     },
     "modules/api/src/geometor/primes/sieves/index": {
@@ -205,7 +205,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Classical and visual prime sieves with exact symbolic geometry.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.sieves"
     },
     "modules/api/src/geometor/primes/spirals/index": {
@@ -217,7 +217,7 @@
       "kicker": "GEOMETOR • primes",
       "description": "Spiral integer maps and 2D complex prime lattices.",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.spirals"
     },
     "modules/index": {
@@ -227,9 +227,9 @@
       "title": "Modules",
       "url": "https://geometor.github.io/primes/modules/",
       "kicker": "GEOMETOR • primes",
-      "description": "API summary for geometor.primes:",
+      "description": "Complete Python 3.13 API reference for geometor.primes:",
       "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Modules"
     },
     "references/index": {
@@ -239,9 +239,10 @@
       "title": "Scholarly References & Source Catalog",
       "url": "https://geometor.github.io/primes/references/",
       "kicker": "GEOMETOR • primes",
-      "description": "A curated bibliography of primary sources, geometric constructions, conjectures, and visual sieves informing geometor.primes—organized into six interconnected lineages.",
-      "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "hero_kicker": "Primary Sources & Conjectures · Six Lineages",
+      "description": "Curated bibliography spanning Euclid, Eratosthenes, Euler, Andrica, Ulam, Sacks, Klauber, Matiyasevich–Stechkin, Gauss, Eisenstein, Ford, Wildberger, and Riemann.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Scholarly References & Source Catalog"
     },
     "studies/index": {
@@ -251,17 +252,18 @@
       "title": "Studies",
       "url": "https://geometor.github.io/primes/studies/",
       "kicker": "GEOMETOR • primes",
-      "description": "Exact symbolic studies, interactive visual instruments, and archival plates exploring how prime numbers emerge geometrically.",
-      "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
-      "image": "https://geometor.github.io/primes/_images/plate_01_pool_evolution.png",
-      "image_thumb": "https://geometor.github.io/primes/_thumbs/plate_01_pool_evolution_thumb_40876ad327.webp",
+      "hero_kicker": "Interactive Studies · Exact Symbolic Geometry",
+      "description": "Exact symbolic constructions, unbounded interactive ripple & phase-ring instrumentation, and archival plates exploring prime geometry.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/plate_02_beat12_vs_beat13.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/plate_02_beat12_vs_beat13_thumb_41d5bb790f.webp",
       "image_thumb_width": 480,
-      "image_thumb_height": 378,
-      "image_hero": "https://geometor.github.io/primes/_thumbs/plate_01_pool_evolution_hero_77b5c4efb4.webp",
+      "image_thumb_height": 418,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/plate_02_beat12_vs_beat13_hero_5a0d0b18db.webp",
       "image_hero_width": 960,
-      "image_hero_height": 756,
-      "image_alt": "Plate I showing twelve snapshots of the circular pool for beats 2 through 13"
+      "image_hero_height": 835,
+      "image_alt": "Studies"
     },
     "studies/one_ring/index": {
       "id": "studies/one_ring/index",
@@ -270,17 +272,18 @@
       "title": "One Ring to Rule Them All: Modeling Mac Baconai’s Prime Ripples",
       "url": "https://geometor.github.io/primes/studies/one_ring/",
       "kicker": "GEOMETOR • primes",
-      "description": "December 20, 2026 — A GEOMETOR symbolic, visual, and acoustic study of Mac Baconai’s circular-pool thought experiment (“One Ring to Rule Them All” and its companion dialogue, “A Mathematician and an Architect”): touch the center of a…",
-      "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
-      "image": "https://geometor.github.io/primes/_images/plate_01_pool_evolution.png",
-      "image_thumb": "https://geometor.github.io/primes/_thumbs/plate_01_pool_evolution_thumb_40876ad327.webp",
+      "hero_kicker": "Mac Baconai · Circular Pool & Euler Phase Ring",
+      "description": "Unbounded interactive ripple and quadrance instrument (t = 250, 1,299,709+), six archival plates, four Explorer SVGs, and 12-page Development Log PDF.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/plate_02_beat12_vs_beat13.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/plate_02_beat12_vs_beat13_thumb_41d5bb790f.webp",
       "image_thumb_width": 480,
-      "image_thumb_height": 378,
-      "image_hero": "https://geometor.github.io/primes/_thumbs/plate_01_pool_evolution_hero_77b5c4efb4.webp",
+      "image_thumb_height": 418,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/plate_02_beat12_vs_beat13_hero_5a0d0b18db.webp",
       "image_hero_width": 960,
-      "image_hero_height": 756,
-      "image_alt": "Plate I showing twelve snapshots of the circular pool for beats 2 through 13"
+      "image_hero_height": 835,
+      "image_alt": "One Ring to Rule Them All: Modeling Mac Baconai’s Prime Ripples"
     },
     "todos/index": {
       "id": "todos/index",
@@ -290,7 +293,7 @@
       "url": "https://geometor.github.io/primes/todos/",
       "kicker": "GEOMETOR • primes",
       "description_source": "empty",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Todos"
     },
     "usage/index": {
@@ -300,11 +303,16 @@
       "title": "Usage",
       "url": "https://geometor.github.io/primes/usage/",
       "kicker": "GEOMETOR • primes",
-      "description": "Run the primes command-line interface or verify the repository locally with uv on Python 3.13:",
-      "description_source": "fallback",
-      "emblem": "https://geometor.github.io/primes/_static/logo.png",
+      "hero_kicker": "Python 3.13 Symbolic API & CLI",
+      "description": "Build exact rational pools, parabola sieves, prime spirals, and square-root gap verifications in Python.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Usage"
     }
   },
-  "labels": {}
+  "labels": {
+    "about": "about/index",
+    "about-index": "about/index",
+    "about-primes": "about/index"
+  }
 }

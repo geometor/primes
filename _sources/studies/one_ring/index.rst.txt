@@ -1,3 +1,7 @@
+:kicker: Mac Baconai · Circular Pool & Euler Phase Ring
+:description: Unbounded interactive ripple and quadrance instrument (t = 250, 1,299,709+), six archival plates, four Explorer SVGs, and 12-page Development Log PDF.
+:card_image: studies/one_ring/plate_02_beat12_vs_beat13.png
+
 One Ring to Rule Them All: Modeling Mac Baconai’s Prime Ripples
 ===============================================================
 
