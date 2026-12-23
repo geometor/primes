@@ -63,3 +63,12 @@ Canonical terms and invariants across ``geometor.primes`` (synchronized with ``r
 
    Riemann's Explicit Formula
       Spectral dual of prime counting (*1859*): expresses :math:`\pi(x)` as a smooth main term :math:`\operatorname{li}(x)` corrected by waves oscillating at the imaginary parts :math:`\gamma_n` of the nontrivial zeros :math:`\rho_n = \frac{1}{2} + i\gamma_n` of :math:`\zeta(s)`.
+
+   ATG Solid
+      :math:`K_n = \operatorname{conv}\{(k, m, km) : 2 \le k \le m,\; km \le n\}` (*Baconai, 2026*). Three-dimensional convex hull of composite rectangle factorizations decomposed into Roof, B-Fan, and Opposite Shell. For :math:`n \ge 13`, primality equals zero volume gain (:math:`K_n = K_{n-1}`).
+
+   Jagged Surface
+      Odd-time waterline profile :math:`z_k(t) = k\bigl(2\lfloor(t/k - 1)/2\rfloor + 1\bigr)` for odd :math:`k = 3, 5, \dots \le \lfloor\sqrt{t}\rfloor + 1` (*Baconai, 2026*), tracking the deepest negative gap :math:`D(t) = \max_k (t - z_k(t))` and non-accumulating roughness :math:`R(t)`.
+
+   Tilted Ruler
+      :math:`T(t) = \min_k (z_k(t) + 2k)` (*Baconai, 2026*). Raising the line :math:`z = T - 2k` from below until first contact with the odd jagged profile determines the next occupied odd time (:math:`T(t) > t + 2 \iff t + 2` is prime).

@@ -18,6 +18,21 @@
       "excerpt": "Two-page treatise and dialogue introducing the circular-pool pulse thought experiment and silence product R(t)."
     },
     {
+      "id": "mac-baconai-2026-jagged-surface",
+      "title": "ATG Andrica / The jagged surface",
+      "author": "Mac Baconai",
+      "year": "2026",
+      "era": "Contemporary Study Input",
+      "languages": ["English"],
+      "site_url": "https://geometor.github.io/primes/studies/jagged_surface/",
+      "local_path": "resources/mac_baconai/ATG_Andrica___The_jagged_surface.pdf",
+      "companion_path": "docsrc/_static/simulations/atg_andrica_simulation.html",
+      "pages": 29,
+      "publisher": "Author geometric research notebook (Perplexity Computer)",
+      "rights": "Published study PDF & self-contained HTML simulator with author permission",
+      "excerpt": "29-page notebook and live 3D simulator modeling K_n = conv{(k,m,km)}, completed volume T_h(x), 1/6 deficit bound, integer ruler H, odd-time jagged surface D(t), tilted ruler T(t), and river-stone erosion metaphor."
+    },
+    {
       "id": "riemann-1859-wilkins-en",
       "title": "On the Number of Prime Numbers Less Than a Given Quantity (trans. David R. Wilkins)",
       "author": "Bernhard Riemann",

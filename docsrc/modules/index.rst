@@ -14,5 +14,6 @@ Complete Python 3.13 API reference for ``geometor.primes``:
 * :mod:`geometor.primes.sieves` — Sieve of Eratosthenes and exact symbolic **Matiyasevich–Stechkin parabola sieve** (:math:`x = y^2`).
 * :mod:`geometor.primes.spirals` — **Ulam** square spiral, **Klauber** triangle, exact polar **Sacks** spiral, **Gaussian** / **Eisenstein** prime predicates, and **Gaussian moat** BFS solver.
 * :mod:`geometor.primes.gaps` — Exact symbolic **Andrica** differences/bounds and verifiers for **Andrica**, **Legendre**, **Oppermann**, and **Firoozbakht**.
+* :mod:`geometor.primes.jagged_surface` — **Mac Baconai’s ATG solid** (:math:`K_n`), completed volume :math:`T_h(n)`, diameter budget :math:`B(n)`, integer ruler :math:`H`, jagged profile :math:`z_k(t)`, tilted ruler :math:`T(t)`, roughness :math:`R(t)`, and zero-float :math:`k`–:math:`z` ``geometor.model``.
 * :mod:`geometor.primes.spectral` — Exact Chebyshev :math:`\psi(x)` and **Riemann explicit-formula** harmonic reconstruction from the first 30 nontrivial zeta zeros.
 * :mod:`geometor.primes.app` — Command-line parser (:func:`~geometor.primes.app.build_parser`) and entry point (:func:`~geometor.primes.app.main`).

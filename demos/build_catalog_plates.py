@@ -34,6 +34,15 @@ from geometor.primes.ford import (  # noqa: E402
     farey_sequence,
     ford_circle_params,
 )
+from geometor.primes.jagged_surface import (  # noqa: E402
+    atg_integer_ruler,
+    build_atg_kz_model,
+    jagged_depth,
+    jagged_profile,
+    jagged_roughness,
+    odd_return_count,
+    tilted_ruler_next,
+)
 from geometor.primes.sieves import build_parabola_sieve_model, eratosthenes_primes  # noqa: E402
 from geometor.primes.spectral import (  # noqa: E402
     RIEMANN_ZEROS_30,
@@ -176,6 +185,22 @@ def copy_and_build_svgs() -> None:
     write_model_svg(
         parabola_model,
         parabola_svg,
+        theme="parchment",
+        include_style=True,
+        embed_model_json=True,
+        smart_labels=True,
+    )
+
+    atg_model = build_atg_kz_model(113)
+    atg_svg = _ensure_dir(
+        CATALOG_DIR
+        / "04-square-root-gap-bounds"
+        / "03-atg-jagged-surface"
+        / "atg_kz_projection_113.svg"
+    )
+    write_model_svg(
+        atg_model,
+        atg_svg,
         theme="parchment",
         include_style=True,
         embed_model_json=True,
@@ -1126,6 +1151,226 @@ def build_riemann_spectral_plate() -> None:
     plt.close(fig)
 
 
+def build_jagged_surface_plate() -> None:
+    """Plate P.13: Two-panel ATG jagged-surface odd profile and roughness ledger."""
+    t_now = 113
+    prof = jagged_profile(t_now)
+    ks = np.array([row[0] for row in prof])
+    zs = np.array([row[1] for row in prof])
+    shadows = [row[3] for row in prof]
+    d_val = jagged_depth(t_now)
+    t_next = tilted_ruler_next(t_now)
+    _, big_h, _ = atg_integer_ruler(t_now)
+
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(11.6, 5.6), gridspec_kw={"width_ratios": [1.05, 1.25]}
+    )
+    fig.subplots_adjust(left=0.065, right=0.96, top=0.80, bottom=0.15, wspace=0.24)
+    _add_plate_header(
+        fig,
+        "GEOMETOR Primes · Catalog P.13",
+        "ATG Andrica & The Jagged Surface (p = 113 → 127)",
+        "Odd-time waterline profile z_k(t), tilted ruler T(t) = min(z_k + 2k), "
+        "and non-accumulating roughness R(t)",
+    )
+
+    # Left panel: jagged profile at t = 113
+    bar_colors = [GOLD if sh else TEAL for sh in shadows]
+    ax1.bar(
+        ks,
+        zs - 92,
+        bottom=92,
+        width=1.05,
+        color=bar_colors,
+        edgecolor=INK,
+        linewidth=0.75,
+        alpha=0.86,
+        zorder=2,
+    )
+    ax1.axhline(t_now, color=INK, linewidth=1.25, zorder=3, label=f"Waterline t = {t_now}")
+
+    # Tilted ruler z = T - 2k touching first return k = 5 at z = 105
+    k_line = np.linspace(2.2, 11.8, 100)
+    ruler_z = t_next - 2.0 * k_line
+    ax1.plot(
+        k_line,
+        ruler_z,
+        color=ROSE,
+        linestyle="--",
+        linewidth=1.55,
+        zorder=4,
+        label=f"Tilted ruler z = {t_next} − 2k",
+    )
+
+    for k, z, u, sh in prof:
+        fc = ROSE if u == t_next else PANEL_BG
+        ax1.plot(
+            k,
+            u,
+            "o",
+            markersize=7.2,
+            markerfacecolor=fc,
+            markeredgecolor=ROSE,
+            markeredgewidth=1.4,
+            zorder=5,
+        )
+        ax1.text(
+            k,
+            u + 0.9,
+            str(u),
+            ha="center",
+            va="bottom",
+            fontsize=7.6,
+            color=ROSE,
+            fontweight="bold",
+        )
+        z_text_y = z - 0.3 if k == 3 else (z - 0.85 if k != 9 else z - 1.7)
+        ax1.text(
+            k,
+            z_text_y,
+            str(z),
+            ha="center",
+            va="top",
+            fontsize=7.2,
+            color=PANEL_BG if not sh else INK,
+            fontweight="bold",
+            zorder=6,
+        )
+
+    ax1.annotate(
+        f"D(113) = {d_val}\n(113 − 99)",
+        xy=(9, 99),
+        xytext=(4.3, 94.4),
+        arrowprops={"arrowstyle": "->", "color": MUTED, "lw": 0.9},
+        fontsize=7.2,
+        color=INK,
+        bbox={"boxstyle": "round,pad=0.25", "facecolor": PANEL_BG, "edgecolor": BORDER, "lw": 0.7},
+    )
+    ax1.set_xticks(ks)
+    ax1.set_xticklabels([f"{k}*" if sh else str(k) for k, sh in zip(ks, shadows)])
+    ax1.set_xlim(1.9, 12.1)
+    ax1.set_ylim(92, 125.0)
+    ax1.set_xlabel("Odd column k  (* = folded shadow)")
+    ax1.set_ylabel("Height z")
+    ax1.set_title("Odd Profile & Tilted Ruler (t = 113)", fontsize=10.5, pad=8)
+    ax1.grid(axis="y", color=BORDER, linestyle=":", linewidth=0.6)
+    ax1.legend(
+        loc="upper left",
+        frameon=True,
+        facecolor=PANEL_BG,
+        edgecolor=BORDER,
+        fontsize=7.4,
+    )
+
+    # Right panel: Roughness R(t) & contact counts c(t) across 113..135
+    ts = list(range(113, 113 + 2 * big_h + 1, 2))
+    r_vals = [jagged_roughness(t) for t in ts]
+    c_vals = [odd_return_count(t) for t in ts]
+
+    ax2_r = ax2.twinx()
+    bar_cols = [EMERALD_SOFT if c == 0 else GOLD_SOFT for c in c_vals]
+    bar_ecs = [EMERALD if c == 0 else BORDER for c in c_vals]
+    ax2_r.bar(
+        ts,
+        c_vals,
+        width=1.45,
+        color=bar_cols,
+        edgecolor=bar_ecs,
+        linewidth=0.8,
+        alpha=0.85,
+        zorder=1,
+    )
+    ax2_r.set_ylim(0, 5.2)
+    ax2_r.set_ylabel("Odd return count c(t)", color=MUTED, fontsize=9.0)
+    ax2_r.tick_params(axis="y", colors=MUTED)
+    ax2_r.spines["top"].set_visible(False)
+    ax2_r.spines["right"].set_color(BORDER)
+
+    ax2.set_zorder(ax2_r.get_zorder() + 1)
+    ax2.patch.set_visible(False)
+    ax2.plot(ts, r_vals, color=TEAL, linewidth=1.8, marker="o", markersize=5.2, zorder=4)
+    for t, r_v, c_v in zip(ts, r_vals, c_vals):
+        if c_v == 0:
+            ax2.plot(
+                t,
+                r_v,
+                "o",
+                markersize=7.6,
+                markerfacecolor=EMERALD,
+                markeredgecolor=PANEL_BG,
+                markeredgewidth=0.9,
+                zorder=5,
+            )
+            y_off, va = (2.2, "bottom") if t == 127 else (-2.6, "top")
+            ax2.text(
+                t,
+                r_v + y_off,
+                f"p={t}",
+                ha="center",
+                va=va,
+                fontsize=6.9,
+                color=EMERALD,
+                fontweight="bold",
+            )
+        elif t in (117, 121):
+            y_off, va = (2.0, "bottom") if t == 117 else (-2.5, "top")
+            ax2.text(
+                t,
+                r_v + y_off,
+                f"R={r_v}",
+                ha="center",
+                va=va,
+                fontsize=7.0,
+                color=ROSE if t == 117 else TEAL,
+                fontweight="bold",
+            )
+
+    ax2.set_xticks(ts)
+    ax2.set_xticklabels([str(t) for t in ts], fontsize=7.2, rotation=25)
+    ax2.set_xlim(111.5, 136.5)
+    ax2.set_ylim(0, 50)
+    ax2.set_xlabel("Odd time t across H = 11 integer-ruler window")
+    ax2.set_ylabel("Roughness R(t) = Σ|z_{k+2} − z_k|")
+    ax2.set_title("Roughness Resets: Not an Accumulating Cost", fontsize=10.5, pad=8)
+    ax2.grid(axis="y", color=BORDER, linestyle=":", linewidth=0.6)
+
+    legend_r = [
+        Line2D([0], [0], color=TEAL, marker="o", lw=1.6, label="Roughness R(t)"),
+        patches.Patch(facecolor=GOLD_SOFT, edgecolor=BORDER, label="Contacts c(t)"),
+        Line2D(
+            [0],
+            [0],
+            marker="o",
+            color="none",
+            markerfacecolor=EMERALD,
+            markersize=6.8,
+            label="Silent prime (c = 0)",
+        ),
+    ]
+    ax2.legend(
+        handles=legend_r,
+        loc="upper right",
+        frameon=True,
+        facecolor=PANEL_BG,
+        edgecolor=BORDER,
+        fontsize=7.2,
+    )
+
+    _add_plate_footer(
+        fig,
+        "Mac Baconai (2026) · ATG Andrica / The jagged surface · "
+        "geometor.primes.jagged_surface · 121 = 11² resets R to 12",
+    )
+    out = _ensure_dir(
+        CATALOG_DIR
+        / "04-square-root-gap-bounds"
+        / "03-atg-jagged-surface"
+        / "atg_jagged_surface_plate.png"
+    )
+    fig.savefig(out)
+    plt.close(fig)
+
+
 def main() -> None:
     """Build all catalog SVGs and archival parchment plates."""
     copy_and_build_svgs()
@@ -1139,7 +1384,8 @@ def main() -> None:
     build_gap_hierarchy_plate()
     build_complex_moat_plate()
     build_riemann_spectral_plate()
-    print("Generated 4 catalog SVGs and 10 archival parchment plates.")
+    build_jagged_surface_plate()
+    print("Generated 5 catalog SVGs and 11 archival parchment plates.")
 
 
 if __name__ == "__main__":

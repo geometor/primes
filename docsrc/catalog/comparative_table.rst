@@ -1,7 +1,7 @@
-Comparative Table of All 12 Prime Models
+Comparative Table of All 13 Prime Models
 =========================================
 
-Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.12``.
+Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.13``.
 
 .. list-table::
    :widths: 6 22 21 15 9 13 14
@@ -98,3 +98,10 @@ Side-by-side comparison of geometric families, domains, exact algebraic number f
      - 1859
      - :math:`\psi(x)` vs. :math:`\zeta(\rho)`
      - ``spectral`` · PNG
+   * - ``P.13``
+     - ``atg_jagged_surface``
+     - :doc:`ATG Solid & Jagged Surface <04-square-root-gap-bounds/03-atg-jagged-surface/index>`
+     - Baconai
+     - 2026
+     - :math:`K_n \subset \mathbb{Z}^3`, :math:`\mathbb{Q}`
+     - ``jagged_surface`` · SVG + PNG

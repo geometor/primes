@@ -88,5 +88,20 @@
     "headword": "Riemann's Explicit Formula",
     "translation": "Spectral Dual of Prime Counting (1859)",
     "definition": "Expresses π(x) as a smooth main term li(x) corrected by waves oscillating at the imaginary parts γ_n of the nontrivial zeros ρ_n = ½ + iγ_n of ζ(s)."
+  },
+  "atg-solid": {
+    "headword": "ATG Solid",
+    "translation": "K_n = conv{(k, m, km) : 2 ≤ k ≤ m, km ≤ n} (Baconai, 2026)",
+    "definition": "Three-dimensional convex hull of composite rectangle factorizations decomposed into Roof, B-Fan, and Opposite Shell. For n ≥ 13, primality equals zero volume gain (K_n = K_{n−1})."
+  },
+  "jagged-surface": {
+    "headword": "Jagged Surface",
+    "translation": "z_k(t) = k[2⌊(t/k − 1)/2⌋ + 1] (Baconai, 2026)",
+    "definition": "Odd-time waterline profile for odd k = 3, 5, … ≤ ⌊√t⌋ + 1 tracking deepest negative gap D(t) = max_k (t − z_k(t)) and non-accumulating roughness R(t)."
+  },
+  "tilted-ruler": {
+    "headword": "Tilted Ruler",
+    "translation": "T(t) = min_k [z_k(t) + 2k] (Baconai, 2026)",
+    "definition": "Raising the line z = T − 2k from below until first contact with the odd jagged profile yields the next occupied odd time; T(t) > t + 2 iff t + 2 is prime."
   }
 }

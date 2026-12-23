@@ -11,6 +11,12 @@ from geometor.primes import (
     andrica_diff_exact,
     andrica_gap_bound,
     are_ford_tangent,
+    atg_birth,
+    atg_completed_volume_exact,
+    atg_diameter_budget,
+    atg_integer_ruler,
+    atg_last_return,
+    build_atg_kz_model,
     build_ford_circles_model,
     build_parabola_sieve_model,
     build_phase_model,
@@ -23,7 +29,11 @@ from geometor.primes import (
     gaussian_moat_component,
     is_eisenstein_prime,
     is_gaussian_prime,
+    jagged_depth,
+    jagged_profile,
+    jagged_roughness,
     klauber_coords,
+    odd_return_count,
     parabola_chord_intercept,
     phase_point_exact,
     prime_factors,
@@ -34,6 +44,7 @@ from geometor.primes import (
     run,
     sacks_polar_exact,
     silence_product_log,
+    tilted_ruler_next,
     ulam_coords,
     verify_andrica,
     verify_firoozbakht,
@@ -195,3 +206,39 @@ def test_riemann_spectral_psi() -> None:
     assert math.isclose(psi_13, expected, rel_tol=1e-12)
     approx = chebyshev_psi_spectral(13.5, num_zeros=30)
     assert math.isclose(approx, psi_13, rel_tol=0.15)
+
+
+def test_jagged_surface_ledger_and_model() -> None:
+    """Verify ATG Andrica & Jagged Surface invariants against the 29-page notebook."""
+    assert atg_birth(10) == (sp.Integer(10), sp.Integer(10), sp.Integer(100))
+    assert atg_last_return(10, 113) == (sp.Integer(10), sp.Integer(11), sp.Integer(110))
+
+    t113 = float(atg_completed_volume_exact(113))
+    assert math.isclose(t113, 5447.332672, abs_tol=1e-5)
+    assert math.isclose(atg_diameter_budget(113), 3421.7697, abs_tol=1e-3)
+
+    assert atg_integer_ruler(113) == (10, 11, (10, 11, 110))
+    assert atg_integer_ruler(523) == (22, 23, (22, 23, 506))
+
+    prof = jagged_profile(113)
+    assert [row[0] for row in prof] == [3, 5, 7, 9, 11]
+    assert [row[1] for row in prof] == [111, 105, 105, 99, 99]
+    assert [row[2] for row in prof] == [117, 115, 119, 117, 121]
+    assert [row[3] for row in prof] == [False, False, False, False, True]
+
+    assert jagged_depth(113) == 14
+    assert tilted_ruler_next(115) == 117
+    assert tilted_ruler_next(125) == 129
+    assert odd_return_count(127) == 0
+    assert odd_return_count(135) == 3
+
+    roughness = [jagged_roughness(t) for t in range(113, 129, 2)]
+    assert roughness == [12, 20, 42, 26, 12, 18, 14, 14]
+
+    for p in (13, 113, 523, 1009):
+        h = math.isqrt(p)
+        d = jagged_depth(p)
+        assert 2 * h - 6 * math.sqrt(2 * h) <= d <= 2 * h
+
+    kz_model = build_atg_kz_model(113)
+    _assert_no_floats(kz_model)

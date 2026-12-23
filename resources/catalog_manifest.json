@@ -24,7 +24,7 @@
       "id": "04-square-root-gap-bounds",
       "order": 4,
       "title": "Square-Root Gap Bounds & Conjectures",
-      "entries": ["P.9", "P.10"]
+      "entries": ["P.9", "P.10", "P.13"]
     },
     {
       "id": "05-complex-lattices-and-spectral",
@@ -141,6 +141,15 @@
       "module": "geometor.primes.spectral",
       "exact_model": false,
       "assets": ["riemann_spectral_dual.png"]
+    },
+    {
+      "canonical_id": "P.13",
+      "canonical_name": "atg_jagged_surface",
+      "family": "04-square-root-gap-bounds",
+      "path": "catalog/04-square-root-gap-bounds/03-atg-jagged-surface/index",
+      "module": "geometor.primes.jagged_surface",
+      "exact_model": true,
+      "assets": ["atg_kz_projection_113.svg", "atg_jagged_surface_plate.png"]
     }
   ]
 }

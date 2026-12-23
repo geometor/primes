@@ -8,9 +8,9 @@
 :book_subtitle: Five Families in Exact Symbolic Algebra & Visual Number Theory
 :author: Euclid, Gauss, Riemann & Contemporary Geometers
 :year: 2026
-:excerpt: A machine-verified catalog of 12 geometric models of prime numbers, sieves, spirals, gap bounds, and complex/spectral lattices across five families.
-:kicker: Primes Index · P.1–P.12 · 5 Geometric Families
-:description: Twelve geometric models of prime numbers organized across five families—from Mac Baconai's One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, Gaussian moats, and Riemann's spectral dual.
+:excerpt: A machine-verified catalog of 13 geometric models of prime numbers, sieves, spirals, gap bounds, 3D convex hulls, and complex/spectral lattices across five families.
+:kicker: Primes Index · P.1–P.13 · 5 Geometric Families
+:description: Thirteen geometric models of prime numbers organized across five families—from Mac Baconai's One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, the ATG jagged surface, Gaussian moats, and Riemann's spectral dual.
 :card_image: catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/parabola_sieve_plate.png
 
 Catalog of Geometric Prime Models
@@ -24,18 +24,18 @@ Catalog of Geometric Prime Models
    | *Curated & Modeled in GEOMETOR*
    |
    | *Source*: Classical Treatises, Visual Number Theory Literature & Mac Baconai (2026)
-   | *GEOMETOR Digital Edition*: 12 Cataloged Models (P.1–P.12) in Five Geometric Families
+   | *GEOMETOR Digital Edition*: 13 Cataloged Models (P.1–P.13) in Five Geometric Families
 
-A machine-verified symbolic and visual catalog of **12 geometric models of prime numbers** organized across **5 geometric families**, spanning concentric rational wave pools, Ford circle packings, classical and parabolic sieves, quadratic spirals, square-root gap bounds, complex integer lattices, and Riemann’s explicit spectral formula.
+A machine-verified symbolic and visual catalog of **13 geometric models of prime numbers** organized across **5 geometric families**, spanning concentric rational wave pools, Ford circle packings, classical and parabolic sieves, quadratic spirals, square-root gap bounds, 3D composite-rectangle convex hulls, complex integer lattices, and Riemann’s explicit spectral formula.
 
 Cataloging Ethos & Methodology
 ------------------------------
 
 Following the GEOMETOR Digital Scriptorium catalog tradition established in ``geometor/divine`` and ``geometor/polyhedra``, each entry pairs an exact formal statement with machine-checked computation:
 
-1. **Exact Symbolic Models**: Where geometry lives in :math:`\mathbb{Q}` or cyclotomic extensions—the One Ring pool (**P.1**), Euler phase ring (**P.2**), Ford circles (**P.3**), and Matiyasevich–Stechkin parabola sieve (**P.5**)—constructions run in :mod:`geometor.model` with zero floating-point values and export interactive theme-adaptive ``.euclid-graphic`` SVGs.
+1. **Exact Symbolic Models**: Where geometry lives in :math:`\mathbb{Q}` or cyclotomic extensions—the One Ring pool (**P.1**), Euler phase ring (**P.2**), Ford circles (**P.3**), Matiyasevich–Stechkin parabola sieve (**P.5**), and ATG :math:`k`–:math:`z` projection (**P.13**)—constructions run in :mod:`geometor.model` with zero floating-point values and export interactive theme-adaptive ``.euclid-graphic`` SVGs.
 2. **Archival Parchment Plates**: All five families include publication-grade 200 DPI parchment plates generated reproducibly by ``demos/build_catalog_plates.py``.
-3. **Executable Python 3.13 Library**: Every model maps directly to tested functions in :mod:`geometor.primes` (``one_ring``, ``ford``, ``sieves``, ``spirals``, ``gaps``, and ``spectral``).
+3. **Executable Python 3.13 Library**: Every model maps directly to tested functions in :mod:`geometor.primes` (``one_ring``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, and ``spectral``).
 4. **Full Scholarly Provenance**: Every entry cross-links primary treatises, archival papers, biographies, and glossary headwords across ``resources/*.json``.
 
 Table of Contents
@@ -48,7 +48,7 @@ Table of Contents
 Scholarly Apparatus
 -------------------
 
-- :doc:`comparative_table` — Complete side-by-side matrix across all 12 models (domain, algebraic field, complexity, exact symbolic status, and governing module).
+- :doc:`comparative_table` — Complete side-by-side matrix across all 13 models (domain, algebraic field, complexity, exact symbolic status, and governing module).
 - :doc:`../references/index` — Six-lineage bibliography and open-access study library.
 - :doc:`../glossary` — Definitions of quadrance, silence product, parabola sieve, spirals, gap bounds, complex primes, and spectral formulas.
 

@@ -190,5 +190,13 @@
     "year": "2026",
     "url": "https://geometor.github.io/primes/studies/one_ring/",
     "note": "Circular-pool pulse reflection thought experiment proving t prime ⇔ t silent ⇔ R(t) = ∏ 4 sin²(πt/k) > 0."
+  },
+  "baconai-2026-jagged-surface": {
+    "author": "Mac Baconai",
+    "work": "ATG Andrica / The jagged surface",
+    "locus": "29-page geometric research notebook, interactive 3D HTML simulator & river-stone correspondence",
+    "year": "2026",
+    "url": "https://geometor.github.io/primes/studies/jagged_surface/",
+    "note": "3D convex hull K_n of composite rectangles (k, m, km), proved 1/6 deficit bound T(n) - V(n) < B(n)/6, centroid rise theorem, exact integer ruler H = floor(p / floor(sqrt(p))), jagged surface D(t), and tilted ruler T(t)."
   }
 }
