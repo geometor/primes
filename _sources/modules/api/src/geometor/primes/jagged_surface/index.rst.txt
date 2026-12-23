@@ -1,0 +1,106 @@
+src.geometor.primes.jagged_surface
+==================================
+
+.. py:module:: src.geometor.primes.jagged_surface
+
+.. autoapi-nested-parse::
+
+   Exact symbolic geometry and diagnostics for Mac Baconai's *ATG Andrica / The jagged surface*.
+
+   Models the 3D convex hull ``K_n = conv{(k, m, km) : 2 <= k <= m, km <= n}``, its
+   continuous ceiling completion ``T_h(x)``, diameter volume budget ``B(n)``, integer
+   ruler ``H = floor(p / floor(sqrt(p)))``, and odd-time jagged profile ``z_k(t)``,
+   depth ``D(t)``, tilted ruler ``T(t)``, and non-accumulating roughness ``R(t)``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.jagged_surface.atg_birth
+   src.geometor.primes.jagged_surface.atg_last_return
+   src.geometor.primes.jagged_surface.atg_completed_volume_exact
+   src.geometor.primes.jagged_surface.atg_diameter_budget
+   src.geometor.primes.jagged_surface.atg_integer_ruler
+   src.geometor.primes.jagged_surface.odd_return_count
+   src.geometor.primes.jagged_surface.jagged_profile
+   src.geometor.primes.jagged_surface.jagged_depth
+   src.geometor.primes.jagged_surface.tilted_ruler_next
+   src.geometor.primes.jagged_surface.jagged_roughness
+   src.geometor.primes.jagged_surface.build_atg_kz_model
+
+
+Module Contents
+---------------
+
+.. py:function:: atg_birth(k: int) -> tuple[sympy.Integer, sympy.Integer, sympy.Integer]
+
+   Return the exact parabolic birth vertex ``P_k = (k, k, k^2)``.
+
+
+.. py:function:: atg_last_return(k: int, n: int) -> tuple[sympy.Integer, sympy.Integer, sympy.Integer]
+
+   Return the exact last-return vertex ``Q_k(n) = (k, floor(n/k), k*floor(n/k))``.
+
+
+.. py:function:: atg_completed_volume_exact(n: int, h: int | None = None) -> sympy.Rational
+
+   Return the exact completed hull volume ``T_h(n) = (n - 4)*(n*alpha - C) / 12``.
+
+   :param n: Target integer height (``n >= h^2``).
+   :param h: Optional frozen maximum column index (defaults to ``floor(sqrt(n))``).
+
+   :returns: Exact :class:`sympy.Rational` volume ``T_h(n)``.
+
+
+.. py:function:: atg_diameter_budget(n: int) -> float
+
+   Return the one-unit root-diameter volume budget ``B(n) = T_h(n + s) - T_h(n)``.
+
+   Uses ``s = 2*sqrt(n) + 1`` with frozen columns ``3 <= k <= floor(sqrt(n))``.
+
+
+.. py:function:: atg_integer_ruler(p: int) -> tuple[int, int, tuple[int, int, int]]
+
+   Return ``(h, H, (h, H, h*H))`` for ``h = floor(sqrt(p))`` and ``H = floor(p/h)``.
+
+
+.. py:function:: odd_return_count(t: int) -> int
+
+   Count distinct odd rectangle factorizations ``3 <= k <= m`` with ``k*m == t``.
+
+
+.. py:function:: jagged_profile(t: int) -> list[tuple[int, int, int, bool]]
+
+   Return the odd jagged-surface profile ``[(k, z_k, u_k, is_shadow), ...]`` at odd ``t``.
+
+   Each entry covers odd ``k = 3, 5, ..., <= floor(sqrt(t)) + 1``:
+   ``z_k = k * (2 * floor((floor(t/k) - 1) / 2) + 1)``, ``u_k = z_k + 2*k``,
+   and ``is_shadow`` marks folded columns with ``k > floor(sqrt(t))``.
+
+
+.. py:function:: jagged_depth(t: int) -> int
+
+   Return the maximum negative gap depth ``D(t) = max_k (t - z_k(t))`` at odd ``t``.
+
+
+.. py:function:: tilted_ruler_next(t: int) -> int
+
+   Return the next occupied odd time ``T(t) = min_k (z_k(t) + 2*k)``.
+
+
+.. py:function:: jagged_roughness(t: int) -> int
+
+   Return adjacent-tooth roughness ``R(t) = sum |z_{k+2}(t) - z_k(t)|`` at odd ``t``.
+
+
+.. py:function:: build_atg_kz_model(n: int) -> geometor.model.Model
+
+   Build an exact symbolic ``k``–``z`` projection of the ATG solid up to height ``n``.
+
+   Plots the parabolic births ``P_k = (k, k^2)``, last returns ``Q_k = (k, k*floor(n/k))``,
+   vertical column segments ``col_k``, and horizontal waterline ``z = n``. Contains zero floats.
+
+

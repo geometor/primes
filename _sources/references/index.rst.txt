@@ -30,6 +30,7 @@ Implemented in ``geometor.primes.gaps`` (``andrica_diff_exact``, ``andrica_gap_b
 * **Henri Brocard** (1904) — At least four primes between :math:`p_n^2` and :math:`p_{n+1}^2` for every :math:`n \ge 2`.
 * **Farideh Firoozbakht** (1982) — Conjecture that :math:`p_n^{1/n}` is strictly decreasing for all :math:`n \ge 1` (equivalent in log space to :math:`\ln(p_{n+1})/(n+1) < \ln(p_n)/n`).
 * **Harald Cramér** (1936) — *"On the order of magnitude of the difference between consecutive prime numbers"*, *Acta Arithmetica* **2**, pp. 23–46. Probabilistic random model predicting :math:`g_n = O((\ln p_n)^2)`.
+* **Mac Baconai** (2026) — *"ATG Andrica / The jagged surface"* (29-page geometric research notebook & standalone 3D HTML simulator). Reformulates Andrica’s bound via the convex hull :math:`K_n = \operatorname{conv}\{(k,m,km)\}`, the proved one-sixth deficit bound :math:`T(n) - V(n) < B(n)/6`, the exact integer ruler :math:`H = \lfloor p/\lfloor\sqrt{p}\rfloor\rfloor`, and the odd-time jagged surface & tilted ruler. See :doc:`../studies/jagged_surface/index`.
 
 III. Spirals & Quadratic Lattices (Ulam Family)
 -----------------------------------------------
@@ -72,7 +73,7 @@ Open-Access Study Library & Canonical Registries
 
 Structured machine-readable registries live in ``resources/`` (version-controlled JSON) alongside git-ignored primary PDFs and manuscript scans:
 
-* **Canonical Registries (git-tracked):** ``resources/persons.json`` (25 mathematicians & contributors), ``resources/citations.json`` (24 primary & journal citations), ``resources/concordance.json`` (``geometor.concordance.v2`` cross-corpus links to ``euclid``, ``nicomachus``, ``euler``, ``gauss``, ``wildberger``, ``phyllotaxis``, and ``divine``), ``resources/glossary.json`` (18 terms), and ``resources/sources.json`` (local study manifest).
+* **Canonical Registries (git-tracked):** ``resources/persons.json`` (25 mathematicians & contributors), ``resources/citations.json`` (25 primary & journal citations), ``resources/concordance.json`` (``geometor.concordance.v2`` cross-corpus links to ``euclid``, ``nicomachus``, ``euler``, ``gauss``, ``wildberger``, ``phyllotaxis``, and ``divine``), ``resources/glossary.json`` (21 terms), ``resources/catalog_manifest.json`` (13 models), and ``resources/sources.json`` (local study manifest).
 * **Collected Open-Access PDFs (git-ignored under ``resources/pdfs/``):**
 
   * **Riemann (1859, trans. David R. Wilkins)** — `Wilkins Translation (Clay Math Institute, 10 pp.) <https://www.claymath.org/wp-content/uploads/2023/04/Wilkins-translation.pdf>`_
@@ -82,7 +83,7 @@ Structured machine-readable registries live in ``resources/`` (version-controlle
   * **Terence Tao (2005)** — `The Gaussian primes contain arbitrarily shaped constellations (arXiv:math/0501314, 58 pp.) <https://arxiv.org/abs/math/0501314>`_
   * **Siddharth Prasad (2014)** — `Walks on Primes in Imaginary Quadratic Fields (arXiv:1412.2310, 14 pp.) <https://arxiv.org/abs/1412.2310>`_
 
-* **Manuscript Scans (git-ignored under ``resources/mac_baconai/scans/``):** Mac Baconai’s two original pages (*One Ring to Rule Them All* & *A Mathematician and an Architect*, 2026).
+* **Manuscript Scans & Notebooks (git-ignored under ``resources/mac_baconai/``):** Mac Baconai’s two original *One Ring* pages (*One Ring to Rule Them All* & *A Mathematician and an Architect*, 2026) and his 29-page *ATG Andrica / The jagged surface* PDF (also published as a downloadable edition at :doc:`../studies/jagged_surface/index`).
 
 Candidate Next Additions
 ------------------------

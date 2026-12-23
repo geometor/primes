@@ -395,6 +395,35 @@
         "p.10"
       ]
     },
+    "catalog/04-square-root-gap-bounds/03-atg-jagged-surface/index": {
+      "id": "catalog/04-square-root-gap-bounds/03-atg-jagged-surface/index",
+      "docname": "catalog/04-square-root-gap-bounds/03-atg-jagged-surface/index",
+      "type": "construction",
+      "title": "P.13 · ATG Solid & Jagged Surface (Tilted Ruler)",
+      "url": "https://geometor.github.io/primes/catalog/04-square-root-gap-bounds/03-atg-jagged-surface/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: atg_jagged_surface | Originator: Mac Baconai | Date: 2026 | Field: \\mathbb{Q} (hull & k–z projection) | Module: geometor.primes.jagged_surface",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/catalog/04-square-root-gap-bounds/03-atg-jagged-surface/atg_kz_projection_113.svg",
+      "image_alt": "P.13 — Exact symbolic k–z projection of parabolic births and last returns at n = 113",
+      "facets": {
+        "tags": [
+          "andrica",
+          "atg-solid",
+          "jagged-surface",
+          "baconai",
+          "exact-model"
+        ],
+        "categories": [
+          "04-square-root-gap-bounds"
+        ]
+      },
+      "labels": [
+        "atg_jagged_surface",
+        "p.13"
+      ]
+    },
     "catalog/04-square-root-gap-bounds/index": {
       "id": "catalog/04-square-root-gap-bounds/index",
       "docname": "catalog/04-square-root-gap-bounds/index",
@@ -402,7 +431,7 @@
       "title": "Family 04 · Square-Root Gap Bounds & Conjectures",
       "url": "https://geometor.github.io/primes/catalog/04-square-root-gap-bounds/",
       "kicker": "GEOMETOR • primes",
-      "description": "Conjectural ceilings on prime gaps connecting Legendre’s consecutive squares, Oppermann’s half-squares, Andrica’s one-turn Sacks bound, and Firoozbakht’s monotonic roots.",
+      "description": "Conjectural ceilings on prime gaps connecting Legendre’s consecutive squares, Oppermann’s half-squares, Andrica’s one-turn Sacks bound, Firoozbakht’s monotonic roots, and Mac Baconai’s 3D ATG jagged surface.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/andrica_sacks_gap.png",
@@ -503,13 +532,13 @@
       "id": "catalog/comparative_table",
       "docname": "catalog/comparative_table",
       "type": "article",
-      "title": "Comparative Table of All 12 Prime Models",
+      "title": "Comparative Table of All 13 Prime Models",
       "url": "https://geometor.github.io/primes/catalog/comparative_table.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.12.",
+      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.13.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image_alt": "Comparative Table of All 12 Prime Models"
+      "image_alt": "Comparative Table of All 13 Prime Models"
     },
     "catalog/index": {
       "id": "catalog/index",
@@ -519,8 +548,8 @@
       "url": "https://geometor.github.io/primes/catalog/",
       "subtitle": "Five Families in Exact Symbolic Algebra & Visual Number Theory",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Primes Index · P.1–P.12 · 5 Geometric Families",
-      "description": "Twelve geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, Gaussian moats, and Riemann’s spectral dual.",
+      "hero_kicker": "Primes Index · P.1–P.13 · 5 Geometric Families",
+      "description": "Thirteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, the ATG jagged surface, Gaussian moats, and…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
@@ -706,6 +735,18 @@
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes"
     },
+    "modules/api/src/geometor/primes/jagged_surface/index": {
+      "id": "modules/api/src/geometor/primes/jagged_surface/index",
+      "docname": "modules/api/src/geometor/primes/jagged_surface/index",
+      "type": "article",
+      "title": "src.geometor.primes.jagged_surface",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/jagged_surface/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Exact symbolic geometry and diagnostics for Mac Baconai’s ATG Andrica / The jagged surface.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.jagged_surface"
+    },
     "modules/api/src/geometor/primes/one_ring/index": {
       "id": "modules/api/src/geometor/primes/one_ring/index",
       "docname": "modules/api/src/geometor/primes/one_ring/index",
@@ -787,7 +828,7 @@
       "url": "https://geometor.github.io/primes/studies/",
       "kicker": "GEOMETOR • primes",
       "hero_kicker": "Interactive Studies · Exact Symbolic Geometry",
-      "description": "Exact symbolic constructions, unbounded interactive ripple & phase-ring instrumentation, and archival plates exploring prime geometry.",
+      "description": "Exact symbolic constructions, unbounded interactive instruments, Mac Baconai’s 3D ATG solid & river-stone poetry, and archival plates exploring prime geometry.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/plate_02_beat12_vs_beat13.png",
@@ -798,6 +839,26 @@
       "image_hero_width": 960,
       "image_hero_height": 835,
       "image_alt": "Studies"
+    },
+    "studies/jagged_surface/index": {
+      "id": "studies/jagged_surface/index",
+      "docname": "studies/jagged_surface/index",
+      "type": "article",
+      "title": "ATG Andrica & The Jagged Surface: The Stone in the River",
+      "url": "https://geometor.github.io/primes/studies/jagged_surface/",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "Mac Baconai · 3D Convex Hull, River-Stone Poetry & Live Simulator",
+      "description": "Mac Baconai’s 29-page ATG Andrica / The jagged surface notebook, self-contained 3D interactive simulator, river-stone poetic intuition, and exact Python verification.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/mac_river_stone_sketch.jpg",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/mac_river_stone_sketch_thumb_382ec64569.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 334,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/mac_river_stone_sketch_hero_3374b96088.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 668,
+      "image_alt": "ATG Andrica & The Jagged Surface: The Stone in the River"
     },
     "studies/one_ring/index": {
       "id": "studies/one_ring/index",
@@ -868,6 +929,8 @@
     "p.9": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
     "gap_conjectures_hierarchy": "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index",
     "p.10": "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index",
+    "atg_jagged_surface": "catalog/04-square-root-gap-bounds/03-atg-jagged-surface/index",
+    "p.13": "catalog/04-square-root-gap-bounds/03-atg-jagged-surface/index",
     "complex_primes_moat": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
     "p.11": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
     "riemann_explicit_formula": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",

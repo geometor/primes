@@ -19,6 +19,7 @@ Submodules
    /modules/api/src/geometor/primes/app/index
    /modules/api/src/geometor/primes/ford/index
    /modules/api/src/geometor/primes/gaps/index
+   /modules/api/src/geometor/primes/jagged_surface/index
    /modules/api/src/geometor/primes/one_ring/index
    /modules/api/src/geometor/primes/sieves/index
    /modules/api/src/geometor/primes/spectral/index
@@ -51,6 +52,17 @@ Functions
    src.geometor.primes.verify_firoozbakht
    src.geometor.primes.verify_legendre
    src.geometor.primes.verify_oppermann
+   src.geometor.primes.atg_birth
+   src.geometor.primes.atg_completed_volume_exact
+   src.geometor.primes.atg_diameter_budget
+   src.geometor.primes.atg_integer_ruler
+   src.geometor.primes.atg_last_return
+   src.geometor.primes.build_atg_kz_model
+   src.geometor.primes.jagged_depth
+   src.geometor.primes.jagged_profile
+   src.geometor.primes.jagged_roughness
+   src.geometor.primes.odd_return_count
+   src.geometor.primes.tilted_ruler_next
    src.geometor.primes.build_phase_model
    src.geometor.primes.build_pool_model
    src.geometor.primes.phase_point_exact
@@ -188,6 +200,75 @@ Package Contents
    :param n_max: Maximum integer ``n`` to test (``n_max >= 2``).
 
    :returns: ``True`` if every half-interval contains at least one prime.
+
+
+.. py:function:: atg_birth(k: int) -> tuple[sympy.Integer, sympy.Integer, sympy.Integer]
+
+   Return the exact parabolic birth vertex ``P_k = (k, k, k^2)``.
+
+
+.. py:function:: atg_completed_volume_exact(n: int, h: int | None = None) -> sympy.Rational
+
+   Return the exact completed hull volume ``T_h(n) = (n - 4)*(n*alpha - C) / 12``.
+
+   :param n: Target integer height (``n >= h^2``).
+   :param h: Optional frozen maximum column index (defaults to ``floor(sqrt(n))``).
+
+   :returns: Exact :class:`sympy.Rational` volume ``T_h(n)``.
+
+
+.. py:function:: atg_diameter_budget(n: int) -> float
+
+   Return the one-unit root-diameter volume budget ``B(n) = T_h(n + s) - T_h(n)``.
+
+   Uses ``s = 2*sqrt(n) + 1`` with frozen columns ``3 <= k <= floor(sqrt(n))``.
+
+
+.. py:function:: atg_integer_ruler(p: int) -> tuple[int, int, tuple[int, int, int]]
+
+   Return ``(h, H, (h, H, h*H))`` for ``h = floor(sqrt(p))`` and ``H = floor(p/h)``.
+
+
+.. py:function:: atg_last_return(k: int, n: int) -> tuple[sympy.Integer, sympy.Integer, sympy.Integer]
+
+   Return the exact last-return vertex ``Q_k(n) = (k, floor(n/k), k*floor(n/k))``.
+
+
+.. py:function:: build_atg_kz_model(n: int) -> geometor.model.Model
+
+   Build an exact symbolic ``k``–``z`` projection of the ATG solid up to height ``n``.
+
+   Plots the parabolic births ``P_k = (k, k^2)``, last returns ``Q_k = (k, k*floor(n/k))``,
+   vertical column segments ``col_k``, and horizontal waterline ``z = n``. Contains zero floats.
+
+
+.. py:function:: jagged_depth(t: int) -> int
+
+   Return the maximum negative gap depth ``D(t) = max_k (t - z_k(t))`` at odd ``t``.
+
+
+.. py:function:: jagged_profile(t: int) -> list[tuple[int, int, int, bool]]
+
+   Return the odd jagged-surface profile ``[(k, z_k, u_k, is_shadow), ...]`` at odd ``t``.
+
+   Each entry covers odd ``k = 3, 5, ..., <= floor(sqrt(t)) + 1``:
+   ``z_k = k * (2 * floor((floor(t/k) - 1) / 2) + 1)``, ``u_k = z_k + 2*k``,
+   and ``is_shadow`` marks folded columns with ``k > floor(sqrt(t))``.
+
+
+.. py:function:: jagged_roughness(t: int) -> int
+
+   Return adjacent-tooth roughness ``R(t) = sum |z_{k+2}(t) - z_k(t)|`` at odd ``t``.
+
+
+.. py:function:: odd_return_count(t: int) -> int
+
+   Count distinct odd rectangle factorizations ``3 <= k <= m`` with ``k*m == t``.
+
+
+.. py:function:: tilted_ruler_next(t: int) -> int
+
+   Return the next occupied odd time ``T(t) = min_k (z_k(t) + 2*k)``.
 
 
 .. py:function:: build_phase_model(t: int) -> geometor.model.Model

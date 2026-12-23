@@ -1,0 +1,372 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>src.geometor.primes.jagged_surface — Primes • GEOMETOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://geometor.github.io/primes/modules/api/src/geometor/primes/jagged_surface/" />
+  <meta name="description" content="Exact symbolic geometry and diagnostics for Mac Baconai’s ATG Andrica / The jagged surface." />
+  <meta property="og:site_name" content="GEOMETOR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="src.geometor.primes.jagged_surface — Primes • GEOMETOR" />
+  <meta property="og:description" content="Exact symbolic geometry and diagnostics for Mac Baconai’s ATG Andrica / The jagged surface." />
+  <meta property="og:url" content="https://geometor.github.io/primes/modules/api/src/geometor/primes/jagged_surface/" />
+  <meta property="og:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Primes — GEOMETOR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="src.geometor.primes.jagged_surface — Primes • GEOMETOR" />
+  <meta name="twitter:description" content="Exact symbolic geometry and diagnostics for Mac Baconai’s ATG Andrica / The jagged surface." />
+  <meta name="twitter:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Primes — GEOMETOR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/styles.css?v=13d04dd5" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/geometor-svg.css?v=59938cd4" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/custom.css?v=0159f5f3" />
+  <link rel="stylesheet" href="../../../../../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../../../../../_static/favicon.ico" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../../../../../index.html" title="Home">
+        <img src="../../../../../../_static/logo.png" class="logo" alt="GEOMETOR primes"/>
+        <div class="org-repo">
+          <span class="org">GEOMETOR</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">primes</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../../../../../catalog/index.html"  >Catalog</a>
+        </li>
+        <li>
+          <a href="../../../../../../studies/index.html"  >Studies</a>
+        </li>
+        <li>
+          <a href="../../../../../../references/index.html"  >References</a>
+        </li>
+        <li>
+          <a href="../../../../../../glossary.html"  >Glossary</a>
+        </li>
+        <li>
+          <a href="../../../../../../about/index.html"  >About</a>
+        </li>
+        <li>
+          <a href="../../../../../../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../../../../../index.html">Modules</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <a class="book-crumb-link" href="../index.html">src.geometor.primes</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">src.geometor.primes.jagged_surface</span>
+          </nav>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="module-src.geometor.primes.jagged_surface">
+        <span id="src-geometor-primes-jagged-surface"></span><h1>src.geometor.primes.jagged_surface<a class="headerlink" href="#module-src.geometor.primes.jagged_surface" title="Link to this heading">¶</a></h1>
+        <p>Exact symbolic geometry and diagnostics for Mac Baconai’s <em>ATG Andrica / The jagged surface</em>.</p>
+        <p>Models the 3D convex hull <code class="docutils literal notranslate"><span class="pre">K_n</span> <span class="pre">=</span> <span class="pre">conv{(k,</span> <span class="pre">m,</span> <span class="pre">km)</span> <span class="pre">:</span> <span class="pre">2</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;=</span> <span class="pre">m,</span> <span class="pre">km</span> <span class="pre">&lt;=</span> <span class="pre">n}</span></code>, its
+        continuous ceiling completion <code class="docutils literal notranslate"><span class="pre">T_h(x)</span></code>, diameter volume budget <code class="docutils literal notranslate"><span class="pre">B(n)</span></code>, integer
+        ruler <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">=</span> <span class="pre">floor(p</span> <span class="pre">/</span> <span class="pre">floor(sqrt(p)))</span></code>, and odd-time jagged profile <code class="docutils literal notranslate"><span class="pre">z_k(t)</span></code>,
+        depth <code class="docutils literal notranslate"><span class="pre">D(t)</span></code>, tilted ruler <code class="docutils literal notranslate"><span class="pre">T(t)</span></code>, and non-accumulating roughness <code class="docutils literal notranslate"><span class="pre">R(t)</span></code>.</p>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.atg_birth" title="src.geometor.primes.jagged_surface.atg_birth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atg_birth</span></code></a>(k) → tuple[sympy.Integer, sympy.Integer, sympy.Integer]</p></td>
+        <td><p>Return the exact parabolic birth vertex <code class="docutils literal notranslate"><span class="pre">P_k</span> <span class="pre">=</span> <span class="pre">(k,</span> <span class="pre">k,</span> <span class="pre">k^2)</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.atg_last_return" title="src.geometor.primes.jagged_surface.atg_last_return"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atg_last_return</span></code></a>(k, n) → tuple[sympy.Integer, sympy.Integer, sympy.Integer]</p></td>
+        <td><p>Return the exact last-return vertex <code class="docutils literal notranslate"><span class="pre">Q_k(n)</span> <span class="pre">=</span> <span class="pre">(k,</span> <span class="pre">floor(n/k),</span> <span class="pre">k*floor(n/k))</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.atg_completed_volume_exact" title="src.geometor.primes.jagged_surface.atg_completed_volume_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atg_completed_volume_exact</span></code></a>(n[, h]) → sympy.Rational</p></td>
+        <td><p>Return the exact completed hull volume <code class="docutils literal notranslate"><span class="pre">T_h(n)</span> <span class="pre">=</span> <span class="pre">(n</span> <span class="pre">-</span> <span class="pre">4)*(n*alpha</span> <span class="pre">-</span> <span class="pre">C)</span> <span class="pre">/</span> <span class="pre">12</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.atg_diameter_budget" title="src.geometor.primes.jagged_surface.atg_diameter_budget"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atg_diameter_budget</span></code></a>(n) → float</p></td>
+        <td><p>Return the one-unit root-diameter volume budget <code class="docutils literal notranslate"><span class="pre">B(n)</span> <span class="pre">=</span> <span class="pre">T_h(n</span> <span class="pre">+</span> <span class="pre">s)</span> <span class="pre">-</span> <span class="pre">T_h(n)</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.atg_integer_ruler" title="src.geometor.primes.jagged_surface.atg_integer_ruler"><code class="xref py py-obj docutils literal notranslate"><span class="pre">atg_integer_ruler</span></code></a>(p) → tuple[int, int, tuple[int, int, int]]</p></td>
+        <td><p>Return <code class="docutils literal notranslate"><span class="pre">(h,</span> <span class="pre">H,</span> <span class="pre">(h,</span> <span class="pre">H,</span> <span class="pre">h*H))</span></code> for <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">floor(sqrt(p))</span></code> and <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">=</span> <span class="pre">floor(p/h)</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.odd_return_count" title="src.geometor.primes.jagged_surface.odd_return_count"><code class="xref py py-obj docutils literal notranslate"><span class="pre">odd_return_count</span></code></a>(t) → int</p></td>
+        <td><p>Count distinct odd rectangle factorizations <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;=</span> <span class="pre">m</span></code> with <code class="docutils literal notranslate"><span class="pre">k*m</span> <span class="pre">==</span> <span class="pre">t</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.jagged_profile" title="src.geometor.primes.jagged_surface.jagged_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">jagged_profile</span></code></a>(t) → list[tuple[int, int, int, bool]]</p></td>
+        <td><p>Return the odd jagged-surface profile <code class="docutils literal notranslate"><span class="pre">[(k,</span> <span class="pre">z_k,</span> <span class="pre">u_k,</span> <span class="pre">is_shadow),</span> <span class="pre">...]</span></code> at odd <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.jagged_depth" title="src.geometor.primes.jagged_surface.jagged_depth"><code class="xref py py-obj docutils literal notranslate"><span class="pre">jagged_depth</span></code></a>(t) → int</p></td>
+        <td><p>Return the maximum negative gap depth <code class="docutils literal notranslate"><span class="pre">D(t)</span> <span class="pre">=</span> <span class="pre">max_k</span> <span class="pre">(t</span> <span class="pre">-</span> <span class="pre">z_k(t))</span></code> at odd <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.tilted_ruler_next" title="src.geometor.primes.jagged_surface.tilted_ruler_next"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tilted_ruler_next</span></code></a>(t) → int</p></td>
+        <td><p>Return the next occupied odd time <code class="docutils literal notranslate"><span class="pre">T(t)</span> <span class="pre">=</span> <span class="pre">min_k</span> <span class="pre">(z_k(t)</span> <span class="pre">+</span> <span class="pre">2*k)</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.jagged_roughness" title="src.geometor.primes.jagged_surface.jagged_roughness"><code class="xref py py-obj docutils literal notranslate"><span class="pre">jagged_roughness</span></code></a>(t) → int</p></td>
+        <td><p>Return adjacent-tooth roughness <code class="docutils literal notranslate"><span class="pre">R(t)</span> <span class="pre">=</span> <span class="pre">sum</span> <span class="pre">|z_{k+2}(t)</span> <span class="pre">-</span> <span class="pre">z_k(t)|</span></code> at odd <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.jagged_surface.build_atg_kz_model" title="src.geometor.primes.jagged_surface.build_atg_kz_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_atg_kz_model</span></code></a>(n) → geometor.model.Model</p></td>
+        <td><p>Build an exact symbolic <code class="docutils literal notranslate"><span class="pre">k</span></code>–<code class="docutils literal notranslate"><span class="pre">z</span></code> projection of the ATG solid up to height <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="module-contents">
+        <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.atg_birth">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">atg_birth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">sympy.Integer</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">sympy.Integer</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">sympy.Integer</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.atg_birth" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the exact parabolic birth vertex <code class="docutils literal notranslate"><span class="pre">P_k</span> <span class="pre">=</span> <span class="pre">(k,</span> <span class="pre">k,</span> <span class="pre">k^2)</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.atg_last_return">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">atg_last_return</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">k</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">sympy.Integer</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">sympy.Integer</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">sympy.Integer</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.atg_last_return" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the exact last-return vertex <code class="docutils literal notranslate"><span class="pre">Q_k(n)</span> <span class="pre">=</span> <span class="pre">(k,</span> <span class="pre">floor(n/k),</span> <span class="pre">k*floor(n/k))</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.atg_completed_volume_exact">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">atg_completed_volume_exact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">sympy.Rational</span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.atg_completed_volume_exact" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the exact completed hull volume <code class="docutils literal notranslate"><span class="pre">T_h(n)</span> <span class="pre">=</span> <span class="pre">(n</span> <span class="pre">-</span> <span class="pre">4)*(n*alpha</span> <span class="pre">-</span> <span class="pre">C)</span> <span class="pre">/</span> <span class="pre">12</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>n</strong> – Target integer height (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&gt;=</span> <span class="pre">h^2</span></code>).</p></li>
+        <li><p><strong>h</strong> – Optional frozen maximum column index (defaults to <code class="docutils literal notranslate"><span class="pre">floor(sqrt(n))</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Exact <code class="xref py py-class docutils literal notranslate"><span class="pre">sympy.Rational</span></code> volume <code class="docutils literal notranslate"><span class="pre">T_h(n)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.atg_diameter_budget">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">atg_diameter_budget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.atg_diameter_budget" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the one-unit root-diameter volume budget <code class="docutils literal notranslate"><span class="pre">B(n)</span> <span class="pre">=</span> <span class="pre">T_h(n</span> <span class="pre">+</span> <span class="pre">s)</span> <span class="pre">-</span> <span class="pre">T_h(n)</span></code>.</p>
+        <p>Uses <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">2*sqrt(n)</span> <span class="pre">+</span> <span class="pre">1</span></code> with frozen columns <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;=</span> <span class="pre">floor(sqrt(n))</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.atg_integer_ruler">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">atg_integer_ruler</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.atg_integer_ruler" title="Link to this definition">¶</a></dt>
+        <dd><p>Return <code class="docutils literal notranslate"><span class="pre">(h,</span> <span class="pre">H,</span> <span class="pre">(h,</span> <span class="pre">H,</span> <span class="pre">h*H))</span></code> for <code class="docutils literal notranslate"><span class="pre">h</span> <span class="pre">=</span> <span class="pre">floor(sqrt(p))</span></code> and <code class="docutils literal notranslate"><span class="pre">H</span> <span class="pre">=</span> <span class="pre">floor(p/h)</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.odd_return_count">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">odd_return_count</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.odd_return_count" title="Link to this definition">¶</a></dt>
+        <dd><p>Count distinct odd rectangle factorizations <code class="docutils literal notranslate"><span class="pre">3</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;=</span> <span class="pre">m</span></code> with <code class="docutils literal notranslate"><span class="pre">k*m</span> <span class="pre">==</span> <span class="pre">t</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.jagged_profile">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">jagged_profile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.jagged_profile" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the odd jagged-surface profile <code class="docutils literal notranslate"><span class="pre">[(k,</span> <span class="pre">z_k,</span> <span class="pre">u_k,</span> <span class="pre">is_shadow),</span> <span class="pre">...]</span></code> at odd <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
+        <p>Each entry covers odd <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">3,</span> <span class="pre">5,</span> <span class="pre">...,</span> <span class="pre">&lt;=</span> <span class="pre">floor(sqrt(t))</span> <span class="pre">+</span> <span class="pre">1</span></code>:
+        <code class="docutils literal notranslate"><span class="pre">z_k</span> <span class="pre">=</span> <span class="pre">k</span> <span class="pre">*</span> <span class="pre">(2</span> <span class="pre">*</span> <span class="pre">floor((floor(t/k)</span> <span class="pre">-</span> <span class="pre">1)</span> <span class="pre">/</span> <span class="pre">2)</span> <span class="pre">+</span> <span class="pre">1)</span></code>, <code class="docutils literal notranslate"><span class="pre">u_k</span> <span class="pre">=</span> <span class="pre">z_k</span> <span class="pre">+</span> <span class="pre">2*k</span></code>,
+        and <code class="docutils literal notranslate"><span class="pre">is_shadow</span></code> marks folded columns with <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">&gt;</span> <span class="pre">floor(sqrt(t))</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.jagged_depth">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">jagged_depth</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.jagged_depth" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the maximum negative gap depth <code class="docutils literal notranslate"><span class="pre">D(t)</span> <span class="pre">=</span> <span class="pre">max_k</span> <span class="pre">(t</span> <span class="pre">-</span> <span class="pre">z_k(t))</span></code> at odd <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.tilted_ruler_next">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">tilted_ruler_next</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.tilted_ruler_next" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the next occupied odd time <code class="docutils literal notranslate"><span class="pre">T(t)</span> <span class="pre">=</span> <span class="pre">min_k</span> <span class="pre">(z_k(t)</span> <span class="pre">+</span> <span class="pre">2*k)</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.jagged_roughness">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">jagged_roughness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.jagged_roughness" title="Link to this definition">¶</a></dt>
+        <dd><p>Return adjacent-tooth roughness <code class="docutils literal notranslate"><span class="pre">R(t)</span> <span class="pre">=</span> <span class="pre">sum</span> <span class="pre">|z_{k+2}(t)</span> <span class="pre">-</span> <span class="pre">z_k(t)|</span></code> at odd <code class="docutils literal notranslate"><span class="pre">t</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.jagged_surface.build_atg_kz_model">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.jagged_surface.</span></span><span class="sig-name descname"><span class="pre">build_atg_kz_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#src.geometor.primes.jagged_surface.build_atg_kz_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build an exact symbolic <code class="docutils literal notranslate"><span class="pre">k</span></code>–<code class="docutils literal notranslate"><span class="pre">z</span></code> projection of the ATG solid up to height <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+        <p>Plots the parabolic births <code class="docutils literal notranslate"><span class="pre">P_k</span> <span class="pre">=</span> <span class="pre">(k,</span> <span class="pre">k^2)</span></code>, last returns <code class="docutils literal notranslate"><span class="pre">Q_k</span> <span class="pre">=</span> <span class="pre">(k,</span> <span class="pre">k*floor(n/k))</span></code>,
+        vertical column segments <code class="docutils literal notranslate"><span class="pre">col_k</span></code>, and horizontal waterline <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span> <span class="pre">n</span></code>. Contains zero floats.</p>
+        </dd></dl>
+
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../../../../../index.html">Modules</a>
+          </div>
+          <div class="book-nav-next">
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../../../../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../../../../../../log/26.356-000000/index.html">Inaugural Release: geometor.primes v0.1.0</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../../../../../tags/andrica.html">andrica</a></li>
+        <li><a href="../../../../../../tags/archimedean-spiral.html">archimedean-spiral</a></li>
+        <li><a href="../../../../../../tags/atg-solid.html">atg-solid</a></li>
+        <li><a href="../../../../../../tags/baconai.html">baconai</a></li>
+        <li><a href="../../../../../../tags/brocard.html">brocard</a></li>
+        <li><a href="../../../../../../tags/classical-sieve.html">classical-sieve</a></li>
+        <li><a href="../../../../../../tags/cramer.html">cramer</a></li>
+        <li><a href="../../../../../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
+        <li><a href="../../../../../../tags/eratosthenes.html">eratosthenes</a></li>
+        <li><a href="../../../../../../tags/euler.html">euler</a></li>
+        <li><a href="../../../../../../tags/exact-model.html">exact-model</a></li>
+        <li><a href="../../../../../../tags/farey.html">farey</a></li>
+        <li><a href="../../../../../../tags/firoozbakht.html">firoozbakht</a></li>
+        <li><a href="../../../../../../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../../../../../../tags/gaussian-primes.html">gaussian-primes</a></li>
+        <li><a href="../../../../../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
+        <li><a href="../../../../../../tags/init.html">init</a></li>
+        <li><a href="../../../../../../tags/jagged-surface.html">jagged-surface</a></li>
+        <li><a href="../../../../../../tags/klauber.html">klauber</a></li>
+        <li><a href="../../../../../../tags/legendre.html">legendre</a></li>
+        <li><a href="../../../../../../tags/matiyasevich.html">matiyasevich</a></li>
+        <li><a href="../../../../../../tags/moat-problem.html">moat-problem</a></li>
+        <li><a href="../../../../../../tags/nicomachus.html">nicomachus</a></li>
+        <li><a href="../../../../../../tags/one-ring.html">one-ring</a></li>
+        <li><a href="../../../../../../tags/oppermann.html">oppermann</a></li>
+        <li><a href="../../../../../../tags/parabola-sieve.html">parabola-sieve</a></li>
+        <li><a href="../../../../../../tags/phase-ring.html">phase-ring</a></li>
+        <li><a href="../../../../../../tags/prime-gaps.html">prime-gaps</a></li>
+        <li><a href="../../../../../../tags/quadrance.html">quadrance</a></li>
+        <li><a href="../../../../../../tags/quadratics.html">quadratics</a></li>
+        <li><a href="../../../../../../tags/rational-model.html">rational-model</a></li>
+        <li><a href="../../../../../../tags/references.html">references</a></li>
+        <li><a href="../../../../../../tags/riemann.html">riemann</a></li>
+        <li><a href="../../../../../../tags/sacks.html">sacks</a></li>
+        <li><a href="../../../../../../tags/spectral-dual.html">spectral-dual</a></li>
+        <li><a href="../../../../../../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../../../../../../tags/ulam.html">ulam</a></li>
+        <li><a href="../../../../../../tags/wave-sieve.html">wave-sieve</a></li>
+        <li><a href="../../../../../../tags/wildberger.html">wildberger</a></li>
+        <li><a href="../../../../../../tags/zeta-zeros.html">zeta-zeros</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../../../../../categories/01-wave-and-circle-sieves.html">01-wave-and-circle-sieves</a></li>
+        <li><a href="../../../../../../categories/02-parabolic-and-classical-sieves.html">02-parabolic-and-classical-sieves</a></li>
+        <li><a href="../../../../../../categories/03-spirals-and-quadratics.html">03-spirals-and-quadratics</a></li>
+        <li><a href="../../../../../../categories/04-square-root-gap-bounds.html">04-square-root-gap-bounds</a></li>
+        <li><a href="../../../../../../categories/05-complex-lattices-and-spectral.html">05-complex-lattices-and-spectral</a></li>
+        <li><a href="../../../../../../categories/release.html">release</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../../../../../types/book.html">book</a></li>
+        <li><a href="../../../../../../types/construction.html">construction</a></li>
+        <li><a href="../../../../../../types/family.html">family</a></li>
+        <li><a href="../../../../../../types/log.html">log</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../../../../../usage/index.html"  >Usage</a></li>
+        <li><a href="../../../../../../changelog.html"  >Changelog</a></li>
+        <li><a href="../../../../../../demos/index.html"  >Demos</a></li>
+        <li><a href="../../../../../../connect.html"  >Connect</a></li>
+        <li><a href="../../../../../../todos/index.html"  >Todos</a></li>
+        <li><a href="https://github.com/geometor/primes" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/geometor/primes/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026 · GEOMETOR.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=01f34227"></script>
+  <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../../../../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../../../../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../../../../../_static/js/book_outline.js?v=d1e92592"></script>
+  <script src="../../../../../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>
