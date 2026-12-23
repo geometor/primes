@@ -663,6 +663,30 @@
         ]
       }
     },
+    "log/26.356-180500/index": {
+      "id": "log/26.356-180500/index",
+      "docname": "log/26.356-180500/index",
+      "type": "log",
+      "title": "Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface",
+      "url": "https://geometor.github.io/primes/log/26.356-180500/",
+      "kicker": "GEOMETOR • primes",
+      "description": "December 22, 2026 — Rolls up the Catalog of Geometric Prime Models (P.1–P.13 across five families), canonical scholarly registries, expanded Python 3.13 symbolic modules, and Mac Baconai’s ATG Andrica / The jagged surface study and…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface",
+      "facets": {
+        "author": "phi ARCHITECT & Gnomon",
+        "date": "26.356-180500",
+        "tags": [
+          "catalog",
+          "jagged-surface",
+          "release"
+        ],
+        "categories": [
+          "release"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
