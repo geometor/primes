@@ -14,11 +14,15 @@ Mission
 Capabilities & Interactive Docs
 -------------------------------
 
-- `Online Documentation & Studies <https://geometor.github.io/primes/>`_ — Interactive *One Ring* ripple instrument, scholarly references (Andrica, Ulam, Sacks, Klauber, Matiyasevich–Stechkin, Gauss, Eisenstein, Ford, Riemann), and API reference.
+- `Catalog of Geometric Prime Models (P.1–P.13) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs, and 11 archival 200 DPI parchment plates.
+- `Interactive Studies <https://geometor.github.io/primes/studies/>`_ — Mac Baconai’s *One Ring to Rule Them All* (unbounded ripple instrument, Web Audio, 12-page PDF) and *ATG Andrica & The Jagged Surface* (live 3D convex-hull simulator, 29-page notebook PDF, and *The Three-Surfaced Stone* poem).
 - ``geometor.primes.one_ring`` — Exact rational circular pool & Euler phase-ring ``geometor.model`` constructors.
+- ``geometor.primes.ford`` — Exact symbolic Farey sequences, Ford circles, and zero-float tangency models.
 - ``geometor.primes.sieves`` — Sieve of Eratosthenes & Matiyasevich–Stechkin parabola sieve (``x = y^2``).
-- ``geometor.primes.spirals`` — Ulam, Klauber & Sacks spirals, plus Gaussian (``Z[i]``) and Eisenstein (``Z[omega]``) primes.
+- ``geometor.primes.spirals`` — Ulam, Klauber & Sacks spirals, Gaussian (``Z[i]``) & Eisenstein (``Z[omega]``) primes, and Gaussian moat BFS solver.
 - ``geometor.primes.gaps`` — Exact symbolic Andrica expressions & verifiers for Andrica, Legendre, Oppermann, and Firoozbakht.
+- ``geometor.primes.jagged_surface`` — ATG solid ``K_n``, completed volume ``T_h``, diameter budget ``B``, integer ruler ``H``, jagged profile ``z_k``, tilted ruler ``T``, roughness ``R``, and zero-float ``k``–``z`` model.
+- ``geometor.primes.spectral`` — Exact Chebyshev ``psi(x)`` and Riemann explicit-formula harmonic reconstruction (30 nontrivial zeta zeros).
 
 Repository Contents
 -------------------

@@ -7,7 +7,9 @@ Geometric and symbolic explorations of prime numbers in GEOMETOR
 ## 1. Repository Identity & Archetype
 
 - **Organization**: `geometor` (`GEOMETOR`)
-- **Package**: `geometor.primes` (`src/geometor/primes/`)
+- **Package**: `geometor.primes` (`src/geometor/primes/` — 7 core modules: `one_ring`, `ford`, `sieves`, `spirals`, `gaps`, `jagged_surface`, `spectral`, plus CLI `app`)
+- **Catalog Book**: `docsrc/catalog/` (`P.1–P.13` across 5 geometric families + `comparative_table.rst` + `resources/catalog_manifest.json`)
+- **Interactive Studies**: `docsrc/studies/one_ring/` and `docsrc/studies/jagged_surface/`
 - **Archetype**: `code`
 
 ---

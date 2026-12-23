@@ -8,23 +8,33 @@
 - [x] Curate scholarly references across Classical, Andrica, Ulam/Klauber/Sacks, Matiyasevich–Stechkin, Gauss/Eisenstein/Ford, and Riemann lineages.
 - [x] Pass `pytest`, `ruff`, and `publish build` verification gates.
 
-## Phase 2 — Matiyasevich–Stechkin Parabola Sieve
+## Phase 2 — Matiyasevich–Stechkin Parabola Sieve (`v0.2.0`)
 
-- [ ] Export canonical `geometor.explorer` 5-layer SVGs for the parabola sieve (`x = y^2`).
-- [ ] Add interactive chord-building viewer & archival plate highlighting composite intercepts vs. untouched primes.
+- [x] Export canonical `geometor.explorer` 5-layer SVG for the parabola sieve (`x = y^2`, `parabola_sieve_12.svg`).
+- [x] Generate archival parchment plate highlighting composite intercepts vs. untouched primes (`P.5`).
 
-## Phase 3 — Andrica ↔ Sacks Spiral & Ulam/Klauber Studies
+## Phase 3 — Andrica ↔ Sacks Spiral & Ulam/Klauber Studies (`v0.2.0`)
 
-- [ ] Render exact Sacks spiral study demonstrating the geometric equivalence of Andrica’s conjecture ($\sqrt{p_{n+1}} - \sqrt{p_n} < 1$ = no skipped full revolution).
-- [ ] Generate comparative Ulam square spiral vs. Klauber triangle plates highlighting Euler’s $n^2 + n + 41$ prime-rich trajectories.
-- [ ] Add interactive gap-bound explorer comparing Andrica, Legendre, Oppermann, Brocard, and Firoozbakht.
+- [x] Render Sacks spiral & Andrica one-revolution equivalence plates (`P.8`, `P.9`).
+- [x] Generate comparative Ulam square spiral and Klauber triangle plates highlighting Euler’s $n^2 + n + 41$ trajectories (`P.6`, `P.7`).
+- [x] Publish prime-gap conjecture hierarchy plate comparing Legendre, Oppermann, Brocard, and Firoozbakht (`P.10`).
 
-## Phase 4 — Complex Prime Lattices & Ford Circles
+## Phase 4 — Complex Prime Lattices & Ford Circles (`v0.2.0`)
 
-- [ ] Model Gaussian prime moat walks in $\mathbb{Z}[i]$ and hexagonal Eisenstein primes in $\mathbb{Z}[\omega]$.
-- [ ] Construct exact rational Ford circle packings and Farey-sequence tangencies via `geometor.model`.
+- [x] Model Gaussian prime moat BFS islands in $\mathbb{Z}[i]$ and hexagonal Eisenstein primes in $\mathbb{Z}[\omega]$ (`P.11`).
+- [x] Construct exact rational Ford circle packings and Farey-sequence tangencies via `geometor.model` (`P.3`).
 
-## Phase 5 — Spectral Dual & YouTube/Studio Media
+## Phase 5 — Spectral Dual, Catalog Book & *The Jagged Surface* (`v0.2.0`)
 
-- [ ] Build visual comparison between Mac’s direct-space waves ($1/k$) and Riemann’s Explicit Formula zeta-zero harmonics ($\gamma_n$).
+- [x] Build visual comparison between direct-space models and Riemann’s Explicit Formula zeta-zero harmonics ($\gamma_1 \dots \gamma_{30}$, `P.12`).
+- [x] Publish 13-entry **Catalog of Geometric Prime Models** (`P.1–P.13`) across 5 geometric families with Master Comparative Table and canonical `resources/` registries.
+- [x] Integrate Mac Baconai’s 29-page *ATG Andrica / The jagged surface* notebook, live 3D simulator, river-stone poetry, `geometor.primes.jagged_surface`, and Catalog `P.13`.
 - [ ] Route QHD `2560x1440` narrated animations through `photon-platform/studio` for YouTube broadcast.
+
+## Phase 6 — Unified Bridges & Dwelling (`v0.3.0`)
+
+- [ ] **Crossroads ("One Integer Across All 13 Worlds")**: Build `bridges.py` and an interactive single-integer explorer linking `P.1–P.13` side by side (`113`, `121`, `127`, `529`, `6,251`).
+- [ ] **Divisor Hyperbola Triad (`P.1 ↔ P.5 ↔ P.13`)**: Unified visual study showing One Ring (`n/k mod 1`), Parabola Sieve (`x = y^2`), and Mac’s 3D ATG solid (`K_n`) as three projections of `km = n`.
+- [ ] **Square-Root Clock (`P.6–P.8 ↔ P.9–P.10 ↔ P.13`)**: Connect each full Sacks revolution ($\Delta\sqrt{n} = 1$) to Legendre’s square interval, Andrica’s bound, and ATG zero-area roof collapses (`121 = 11²`, `529 = 23²`).
+- [ ] **Farey–Franel–Riemann Bridge (`P.2 ↔ P.3 ↔ P.12`)**: Link Euler phase fractions, Ford circle tangencies, Franel–Landau discrepancy (RH equivalence), and Riemann’s spectral dual.
+- [ ] **Jagged-Surface Sonification & Ecosystem Registration**: Audio mapping of roughness $R(t)$ spikes/resets, plus registering `primes` in `geometor/pyproject.toml`, `geometor/press`, and `geometor.com`.
