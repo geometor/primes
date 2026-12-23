@@ -16,4 +16,5 @@ Complete Python 3.13 API reference for ``geometor.primes``:
 * :mod:`geometor.primes.gaps` — Exact symbolic **Andrica** differences/bounds and verifiers for **Andrica**, **Legendre**, **Oppermann**, and **Firoozbakht**.
 * :mod:`geometor.primes.jagged_surface` — **Mac Baconai’s ATG solid** (:math:`K_n`), completed volume :math:`T_h(n)`, diameter budget :math:`B(n)`, integer ruler :math:`H`, jagged profile :math:`z_k(t)`, tilted ruler :math:`T(t)`, roughness :math:`R(t)`, and zero-float :math:`k`–:math:`z` ``geometor.model``.
 * :mod:`geometor.primes.spectral` — Exact Chebyshev :math:`\psi(x)` and **Riemann explicit-formula** harmonic reconstruction from the first 30 nontrivial zeta zeros.
+* :mod:`geometor.primes.bridges` — Cross-family bridges: ``divisor_hyperbola_pairs``, Franel–Landau ``franel_discrepancy``, zero-float ``build_hyperbola_triad_model``, and ``inspect_integer_across_worlds``.
 * :mod:`geometor.primes.app` — Command-line parser (:func:`~geometor.primes.app.build_parser`) and entry point (:func:`~geometor.primes.app.main`).

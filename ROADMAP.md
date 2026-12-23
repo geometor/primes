@@ -33,8 +33,9 @@
 
 ## Phase 6 — Unified Bridges & Dwelling (`v0.3.0`)
 
-- [ ] **Crossroads ("One Integer Across All 13 Worlds")**: Build `bridges.py` and an interactive single-integer explorer linking `P.1–P.13` side by side (`113`, `121`, `127`, `529`, `6,251`).
-- [ ] **Divisor Hyperbola Triad (`P.1 ↔ P.5 ↔ P.13`)**: Unified visual study showing One Ring (`n/k mod 1`), Parabola Sieve (`x = y^2`), and Mac’s 3D ATG solid (`K_n`) as three projections of `km = n`.
-- [ ] **Square-Root Clock (`P.6–P.8 ↔ P.9–P.10 ↔ P.13`)**: Connect each full Sacks revolution ($\Delta\sqrt{n} = 1$) to Legendre’s square interval, Andrica’s bound, and ATG zero-area roof collapses (`121 = 11²`, `529 = 23²`).
-- [ ] **Farey–Franel–Riemann Bridge (`P.2 ↔ P.3 ↔ P.12`)**: Link Euler phase fractions, Ford circle tangencies, Franel–Landau discrepancy (RH equivalence), and Riemann’s spectral dual.
-- [ ] **Jagged-Surface Sonification & Ecosystem Registration**: Audio mapping of roughness $R(t)$ spikes/resets, plus registering `primes` in `geometor/pyproject.toml`, `geometor/press`, and `geometor.com`.
+- [x] **Crossroads ("One Integer Across All 13 Worlds")**: Built `bridges.py` and an interactive single-integer explorer (`docsrc/catalog/crossroads.rst`) linking `P.1–P.13` side by side (`12`, `13`, `113`, `121`, `127`, `523`, `529`, `6,251`).
+- [x] **Divisor Hyperbola Triad (`P.1 ↔ P.5 ↔ P.13`)**: Published `bridge_01_hyperbola_triad.png` & exact symbolic `hyperbola_triad_12.svg` showing One Ring (`n/k mod 1`), Parabola Sieve (`x = y^2`), and Mac’s 3D ATG solid (`K_n`) as three projections of `km = n`.
+- [x] **Square-Root Clock (`P.6–P.8 ↔ P.9–P.10 ↔ P.13`)**: Published `bridge_02_sqrt_clock.png` connecting each full Sacks revolution ($\Delta\sqrt{n} = 1$) to Legendre’s square interval, Andrica’s bound, and ATG zero-area roof collapses (`121 = 11²`, `169 = 13²`).
+- [x] **Farey–Franel–Riemann Bridge (`P.2 ↔ P.3 ↔ P.12`)**: Implemented exact-rational `franel_discrepancy` and published `bridge_03_farey_riemann_spectral.png` linking Ford circles, Franel–Landau discrepancy (RH equivalence), and Riemann’s 30-zero spectral spikes.
+- [x] **Jagged-Surface River Sonification**: Added live Web Audio river-teeth sonification inside Crossroads.
+- [ ] **Ecosystem Registration**: Register `primes` in `geometor/pyproject.toml`, `geometor/press/scripts/deploy_repo_medallions.py`, and cross-link from `geometor.com`.

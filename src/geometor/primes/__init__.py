@@ -3,6 +3,12 @@
 from __future__ import annotations
 
 from .app import main, run
+from .bridges import (
+    build_hyperbola_triad_model,
+    divisor_hyperbola_pairs,
+    franel_discrepancy,
+    inspect_integer_across_worlds,
+)
 from .ford import (
     are_ford_tangent,
     build_ford_circles_model,
@@ -60,7 +66,7 @@ from .spirals import (
     ulam_coords,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "RIEMANN_ZEROS_30",
@@ -75,15 +81,19 @@ __all__ = [
     "atg_last_return",
     "build_atg_kz_model",
     "build_ford_circles_model",
+    "build_hyperbola_triad_model",
     "build_parabola_sieve_model",
     "build_phase_model",
     "build_pool_model",
     "chebyshev_psi_exact",
     "chebyshev_psi_spectral",
+    "divisor_hyperbola_pairs",
     "eratosthenes_primes",
     "farey_sequence",
     "ford_circle_params",
+    "franel_discrepancy",
     "gaussian_moat_component",
+    "inspect_integer_across_worlds",
     "is_eisenstein_prime",
     "is_gaussian_prime",
     "jagged_depth",

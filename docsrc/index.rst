@@ -19,7 +19,7 @@ Catalog, Studies & References
 
 .. card:: catalog/index
    :layout: hero
-   :highlights: P.1–P.13 Across 5 Geometric Families <catalog/index>, Master Comparative Table <catalog/comparative_table>
+   :highlights: Crossroads: All 13 Worlds <catalog/crossroads>, P.1–P.13 Across 5 Families <catalog/index>, Master Comparative Table <catalog/comparative_table>
 
 .. card:: studies/one_ring/index
    :layout: hero
@@ -65,7 +65,7 @@ Reference & Project
 
       .. rubric:: Scholarly Apparatus
 
-      * :doc:`Catalog <catalog/index>` — 13 geometric prime models (``P.1``–``P.13``) across 5 families with Explorer SVGs and archival plates
+      * :doc:`Catalog <catalog/index>` — 13 geometric prime models (``P.1``–``P.13``) across 5 families, plus :doc:`Crossroads <catalog/crossroads>` uniting all 13 worlds
       * :doc:`Studies <studies/index>` — Interactive instruments, archival 220 DPI plates, and canonical 5-layer Explorer SVGs
       * :doc:`References <references/index>` — Curated six-lineage bibliography across classical, visual, complex, and analytic number theory
       * :doc:`Glossary <glossary>` — Core definitions for quadrance, silence product, trial division, and prime-gap bounds
@@ -76,7 +76,7 @@ Reference & Project
 
       * :doc:`About This Project <about/index>` — Scope, symbolic methodology, and links across the GEOMETOR ecosystem
       * :doc:`Usage & Quick Start <usage/index>` — Python 3.13 symbolic API examples, CLI usage, and local verification gates
-      * :doc:`Modules <modules/index>` — Complete API reference for ``one_ring``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, ``spectral``, and ``app``
+      * :doc:`Modules <modules/index>` — Complete API reference for ``one_ring``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, ``spectral``, ``bridges``, and ``app``
       * :doc:`Log <log/index>` — Chronological development chronicle and release history
 
 .. toctree::

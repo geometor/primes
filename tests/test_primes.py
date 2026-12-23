@@ -18,15 +18,19 @@ from geometor.primes import (
     atg_last_return,
     build_atg_kz_model,
     build_ford_circles_model,
+    build_hyperbola_triad_model,
     build_parabola_sieve_model,
     build_phase_model,
     build_pool_model,
     chebyshev_psi_exact,
     chebyshev_psi_spectral,
+    divisor_hyperbola_pairs,
     eratosthenes_primes,
     farey_sequence,
     ford_circle_params,
+    franel_discrepancy,
     gaussian_moat_component,
+    inspect_integer_across_worlds,
     is_eisenstein_prime,
     is_gaussian_prime,
     jagged_depth,
@@ -242,3 +246,34 @@ def test_jagged_surface_ledger_and_model() -> None:
 
     kz_model = build_atg_kz_model(113)
     _assert_no_floats(kz_model)
+
+
+def test_bridges_crossroads_and_franel() -> None:
+    """Verify hyperbola pairs, Franel-Landau discrepancy, and 13-world inspector."""
+    assert divisor_hyperbola_pairs(12) == [(2, 6), (3, 4)]
+    assert divisor_hyperbola_pairs(13) == []
+
+    assert math.isclose(franel_discrepancy(1), 0.0, abs_tol=1e-12)
+    assert math.isclose(franel_discrepancy(4), 1.0 / 6.0, rel_tol=1e-12)
+    assert franel_discrepancy(10) > 0.0
+
+    w113 = inspect_integer_across_worlds(113)
+    assert w113["primality"]["is_prime"] is True
+    assert w113["jagged_surface"]["H"] == 11
+    assert w113["jagged_surface"]["depth_D"] == 14
+    assert w113["complex_lattices"]["gaussian_inert"] is False
+
+    w121 = inspect_integer_across_worlds(121)
+    assert w121["gaps"]["at_square_boundary"] is True
+    assert w121["jagged_surface"]["roof_collapses_to_point"] is True
+
+    w127 = inspect_integer_across_worlds(127)
+    assert w127["primality"]["is_prime"] is True
+    assert w127["complex_lattices"]["gaussian_inert"] is True
+
+    w6251 = inspect_integer_across_worlds(6251)
+    assert w6251["jagged_surface"]["odd_return_count"] == 3
+    assert w6251["hyperbola_pairs"] == [(7, 893), (19, 329), (47, 133)]
+
+    _assert_no_floats(build_hyperbola_triad_model(12))
+    _assert_no_floats(build_hyperbola_triad_model(120))

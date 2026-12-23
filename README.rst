@@ -23,6 +23,7 @@ Capabilities & Interactive Docs
 - ``geometor.primes.gaps`` — Exact symbolic Andrica expressions & verifiers for Andrica, Legendre, Oppermann, and Firoozbakht.
 - ``geometor.primes.jagged_surface`` — ATG solid ``K_n``, completed volume ``T_h``, diameter budget ``B``, integer ruler ``H``, jagged profile ``z_k``, tilted ruler ``T``, roughness ``R``, and zero-float ``k``–``z`` model.
 - ``geometor.primes.spectral`` — Exact Chebyshev ``psi(x)`` and Riemann explicit-formula harmonic reconstruction (30 nontrivial zeta zeros).
+- ``geometor.primes.bridges`` — Unified 13-world integer inspector, Franel–Landau Farey discrepancy, and exact divisor-hyperbola triad models (`Crossroads <https://geometor.github.io/primes/catalog/crossroads.html>`_).
 
 Repository Contents
 -------------------
