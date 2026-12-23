@@ -101,6 +101,7 @@
         <ul>
         <li class="toctree-l1"><a class="reference internal" href="__main__/index.html">src.geometor.primes.__main__</a></li>
         <li class="toctree-l1"><a class="reference internal" href="app/index.html">src.geometor.primes.app</a></li>
+        <li class="toctree-l1"><a class="reference internal" href="bridges/index.html">src.geometor.primes.bridges</a></li>
         <li class="toctree-l1"><a class="reference internal" href="ford/index.html">src.geometor.primes.ford</a></li>
         <li class="toctree-l1"><a class="reference internal" href="gaps/index.html">src.geometor.primes.gaps</a></li>
         <li class="toctree-l1"><a class="reference internal" href="jagged_surface/index.html">src.geometor.primes.jagged_surface</a></li>
@@ -133,6 +134,18 @@
         </tr>
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.run" title="src.geometor.primes.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>([argv]) → int</p></td>
         <td><p>Execute the command-line workflow.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.build_hyperbola_triad_model" title="src.geometor.primes.build_hyperbola_triad_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_hyperbola_triad_model</span></code></a>(n) → geometor.model.Model</p></td>
+        <td><p>Build an exact symbolic <code class="docutils literal notranslate"><span class="pre">k</span></code>–<code class="docutils literal notranslate"><span class="pre">m</span></code> divisor-hyperbola model at integer <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.divisor_hyperbola_pairs" title="src.geometor.primes.divisor_hyperbola_pairs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">divisor_hyperbola_pairs</span></code></a>(n) → list[tuple[int, int]]</p></td>
+        <td><p>Return all ordered integer pairs <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">m)</span></code> with <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;=</span> <span class="pre">m</span></code> and <code class="docutils literal notranslate"><span class="pre">k*m</span> <span class="pre">==</span> <span class="pre">n</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.franel_discrepancy" title="src.geometor.primes.franel_discrepancy"><code class="xref py py-obj docutils literal notranslate"><span class="pre">franel_discrepancy</span></code></a>(max_q) → float</p></td>
+        <td><p>Compute the Franel–Landau Farey spacing discrepancy for order <code class="docutils literal notranslate"><span class="pre">max_q</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.inspect_integer_across_worlds" title="src.geometor.primes.inspect_integer_across_worlds"><code class="xref py py-obj docutils literal notranslate"><span class="pre">inspect_integer_across_worlds</span></code></a>(n) → dict[str, Any]</p></td>
+        <td><p>Return a unified multi-family ledger for integer <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&gt;=</span> <span class="pre">13</span></code> across P.1–P.13.</p></td>
         </tr>
         <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.are_ford_tangent" title="src.geometor.primes.are_ford_tangent"><code class="xref py py-obj docutils literal notranslate"><span class="pre">are_ford_tangent</span></code></a>(f1, f2) → bool</p></td>
         <td><p>Return <code class="docutils literal notranslate"><span class="pre">True</span></code> iff the Ford circles of <code class="docutils literal notranslate"><span class="pre">f1</span></code> and <code class="docutils literal notranslate"><span class="pre">f2</span></code> are mutually tangent.</p></td>
@@ -280,6 +293,37 @@
         <dd class="field-even"><p>Exit code (<code class="docutils literal notranslate"><span class="pre">0</span></code> on success).</p>
         </dd>
         </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.build_hyperbola_triad_model">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">build_hyperbola_triad_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#src.geometor.primes.build_hyperbola_triad_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build an exact symbolic <code class="docutils literal notranslate"><span class="pre">k</span></code>–<code class="docutils literal notranslate"><span class="pre">m</span></code> divisor-hyperbola model at integer <code class="docutils literal notranslate"><span class="pre">n</span></code>.</p>
+        <p>Places the parabolic birth diagonal <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">m</span></code>, all exact divisor points
+        <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">m)</span></code> on <code class="docutils literal notranslate"><span class="pre">k*m</span> <span class="pre">=</span> <span class="pre">n</span></code>, and their axis projections <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">0)</span></code> and <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">m)</span></code>.
+        Contains zero <code class="docutils literal notranslate"><span class="pre">sp.Float</span></code> values.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.divisor_hyperbola_pairs">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">divisor_hyperbola_pairs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.divisor_hyperbola_pairs" title="Link to this definition">¶</a></dt>
+        <dd><p>Return all ordered integer pairs <code class="docutils literal notranslate"><span class="pre">(k,</span> <span class="pre">m)</span></code> with <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;=</span> <span class="pre">m</span></code> and <code class="docutils literal notranslate"><span class="pre">k*m</span> <span class="pre">==</span> <span class="pre">n</span></code>.</p>
+        <p>Empty if and only if <code class="docutils literal notranslate"><span class="pre">n</span></code> is prime (for <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code>).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.franel_discrepancy">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">franel_discrepancy</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.franel_discrepancy" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute the Franel–Landau Farey spacing discrepancy for order <code class="docutils literal notranslate"><span class="pre">max_q</span></code>.</p>
+        <p>For <code class="docutils literal notranslate"><span class="pre">F_Q</span> <span class="pre">=</span> <span class="pre">{r_0</span> <span class="pre">=</span> <span class="pre">0</span> <span class="pre">&lt;</span> <span class="pre">r_1</span> <span class="pre">&lt;</span> <span class="pre">...</span> <span class="pre">&lt;</span> <span class="pre">r_M</span> <span class="pre">=</span> <span class="pre">1}</span></code> with <code class="docutils literal notranslate"><span class="pre">M</span> <span class="pre">=</span> <span class="pre">|F_Q|</span> <span class="pre">-</span> <span class="pre">1</span></code>, returns
+        <code class="docutils literal notranslate"><span class="pre">sum_{j=1}^{M}</span> <span class="pre">|r_j</span> <span class="pre">-</span> <span class="pre">j</span> <span class="pre">/</span> <span class="pre">M|</span></code>. By Franel–Landau (1924), the Riemann Hypothesis
+        is equivalent to <code class="docutils literal notranslate"><span class="pre">D_F(Q)</span> <span class="pre">=</span> <span class="pre">O(Q^(1/2</span> <span class="pre">+</span> <span class="pre">eps))</span></code> for every <code class="docutils literal notranslate"><span class="pre">eps</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.inspect_integer_across_worlds">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">inspect_integer_across_worlds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.inspect_integer_across_worlds" title="Link to this definition">¶</a></dt>
+        <dd><p>Return a unified multi-family ledger for integer <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&gt;=</span> <span class="pre">13</span></code> across P.1–P.13.</p>
         </dd></dl>
 
         <dl class="py function">
@@ -850,7 +894,7 @@
 
         <dl class="py data">
         <dt class="sig sig-object py" id="src.geometor.primes.__version__">
-        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.2.0'</span></span><a class="headerlink" href="#src.geometor.primes.__version__" title="Link to this definition">¶</a></dt>
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.3.0'</span></span><a class="headerlink" href="#src.geometor.primes.__version__" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         </section>
@@ -893,6 +937,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../log/26.357-045000/index.html">Release geometor.primes v0.3.0: Crossroads & Unified Bridges</a></li>
         <li><a href="../../../../../log/26.356-180500/index.html">Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface</a></li>
         <li><a href="../../../../../log/26.356-000000/index.html">Inaugural Release: geometor.primes v0.1.0</a></li>
       </ul>
@@ -904,10 +949,12 @@
         <li><a href="../../../../../tags/archimedean-spiral.html">archimedean-spiral</a></li>
         <li><a href="../../../../../tags/atg-solid.html">atg-solid</a></li>
         <li><a href="../../../../../tags/baconai.html">baconai</a></li>
+        <li><a href="../../../../../tags/bridges.html">bridges</a></li>
         <li><a href="../../../../../tags/brocard.html">brocard</a></li>
         <li><a href="../../../../../tags/catalog.html">catalog</a></li>
         <li><a href="../../../../../tags/classical-sieve.html">classical-sieve</a></li>
         <li><a href="../../../../../tags/cramer.html">cramer</a></li>
+        <li><a href="../../../../../tags/crossroads.html">crossroads</a></li>
         <li><a href="../../../../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
         <li><a href="../../../../../tags/eratosthenes.html">eratosthenes</a></li>
         <li><a href="../../../../../tags/euler.html">euler</a></li>
@@ -936,6 +983,7 @@
         <li><a href="../../../../../tags/release.html">release</a></li>
         <li><a href="../../../../../tags/riemann.html">riemann</a></li>
         <li><a href="../../../../../tags/sacks.html">sacks</a></li>
+        <li><a href="../../../../../tags/sonification.html">sonification</a></li>
         <li><a href="../../../../../tags/spectral-dual.html">spectral-dual</a></li>
         <li><a href="../../../../../tags/stechkin.html">stechkin</a></li>
         <li><a href="../../../../../tags/ulam.html">ulam</a></li>
@@ -987,7 +1035,7 @@
 
   <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../_static/documentation_options.js?v=938c9ccc"></script>
+  <script src="../../../../../_static/documentation_options.js?v=e259d695"></script>
   <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>

@@ -17,6 +17,7 @@ Submodules
 
    /modules/api/src/geometor/primes/__main__/index
    /modules/api/src/geometor/primes/app/index
+   /modules/api/src/geometor/primes/bridges/index
    /modules/api/src/geometor/primes/ford/index
    /modules/api/src/geometor/primes/gaps/index
    /modules/api/src/geometor/primes/jagged_surface/index
@@ -42,6 +43,10 @@ Functions
 
    src.geometor.primes.main
    src.geometor.primes.run
+   src.geometor.primes.build_hyperbola_triad_model
+   src.geometor.primes.divisor_hyperbola_pairs
+   src.geometor.primes.franel_discrepancy
+   src.geometor.primes.inspect_integer_across_worlds
    src.geometor.primes.are_ford_tangent
    src.geometor.primes.build_ford_circles_model
    src.geometor.primes.farey_sequence
@@ -100,6 +105,36 @@ Package Contents
    :param argv: Optional sequence of CLI arguments (defaults to empty list when ``None``).
 
    :returns: Exit code (``0`` on success).
+
+
+.. py:function:: build_hyperbola_triad_model(n: int) -> geometor.model.Model
+
+   Build an exact symbolic ``k``–``m`` divisor-hyperbola model at integer ``n``.
+
+   Places the parabolic birth diagonal ``k = m``, all exact divisor points
+   ``(k, m)`` on ``k*m = n``, and their axis projections ``(k, 0)`` and ``(0, m)``.
+   Contains zero ``sp.Float`` values.
+
+
+.. py:function:: divisor_hyperbola_pairs(n: int) -> list[tuple[int, int]]
+
+   Return all ordered integer pairs ``(k, m)`` with ``2 <= k <= m`` and ``k*m == n``.
+
+   Empty if and only if ``n`` is prime (for ``n >= 2``).
+
+
+.. py:function:: franel_discrepancy(max_q: int) -> float
+
+   Compute the Franel–Landau Farey spacing discrepancy for order ``max_q``.
+
+   For ``F_Q = {r_0 = 0 < r_1 < ... < r_M = 1}`` with ``M = |F_Q| - 1``, returns
+   ``sum_{j=1}^{M} |r_j - j / M|``. By Franel–Landau (1924), the Riemann Hypothesis
+   is equivalent to ``D_F(Q) = O(Q^(1/2 + eps))`` for every ``eps > 0``.
+
+
+.. py:function:: inspect_integer_across_worlds(n: int) -> dict[str, Any]
+
+   Return a unified multi-family ledger for integer ``n >= 13`` across P.1–P.13.
 
 
 .. py:function:: are_ford_tangent(f1: sympy.Rational, f2: sympy.Rational) -> bool
@@ -499,6 +534,6 @@ Package Contents
 
 
 .. py:data:: __version__
-   :value: '0.2.0'
+   :value: '0.3.0'
 
 

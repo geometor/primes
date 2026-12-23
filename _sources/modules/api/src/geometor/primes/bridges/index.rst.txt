@@ -1,0 +1,66 @@
+src.geometor.primes.bridges
+===========================
+
+.. py:module:: src.geometor.primes.bridges
+
+.. autoapi-nested-parse::
+
+   Cross-family geometric bridges uniting all 13 models in ``geometor.primes``.
+
+   Connects the three structural invariants shared across Families 01–05:
+
+   1. **The Divisor Hyperbola Triad** (``P.1 ↔ P.5 ↔ P.13``): exact factorizations
+      ``(k, m)`` on ``k*m = n`` underlying One Ring returns, Matiyasevich–Stechkin
+      parabolic chords, and Mac Baconai's 3D ATG solid ``K_n``.
+   2. **The Square-Root Clock** (``P.6–P.8 ↔ P.9–P.10 ↔ P.13``): Sacks revolutions,
+      Legendre/Andrica intervals, and ATG column births / zero-area roof collapses.
+   3. **The Rational-to-Spectral Bridge** (``P.2 ↔ P.3 ↔ P.12``): Franel–Landau
+      Farey discrepancy (equivalent to RH) linking Ford circles and Euler phase
+      fractions to Riemann's explicit formula.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.bridges.divisor_hyperbola_pairs
+   src.geometor.primes.bridges.franel_discrepancy
+   src.geometor.primes.bridges.build_hyperbola_triad_model
+   src.geometor.primes.bridges.inspect_integer_across_worlds
+
+
+Module Contents
+---------------
+
+.. py:function:: divisor_hyperbola_pairs(n: int) -> list[tuple[int, int]]
+
+   Return all ordered integer pairs ``(k, m)`` with ``2 <= k <= m`` and ``k*m == n``.
+
+   Empty if and only if ``n`` is prime (for ``n >= 2``).
+
+
+.. py:function:: franel_discrepancy(max_q: int) -> float
+
+   Compute the Franel–Landau Farey spacing discrepancy for order ``max_q``.
+
+   For ``F_Q = {r_0 = 0 < r_1 < ... < r_M = 1}`` with ``M = |F_Q| - 1``, returns
+   ``sum_{j=1}^{M} |r_j - j / M|``. By Franel–Landau (1924), the Riemann Hypothesis
+   is equivalent to ``D_F(Q) = O(Q^(1/2 + eps))`` for every ``eps > 0``.
+
+
+.. py:function:: build_hyperbola_triad_model(n: int) -> geometor.model.Model
+
+   Build an exact symbolic ``k``–``m`` divisor-hyperbola model at integer ``n``.
+
+   Places the parabolic birth diagonal ``k = m``, all exact divisor points
+   ``(k, m)`` on ``k*m = n``, and their axis projections ``(k, 0)`` and ``(0, m)``.
+   Contains zero ``sp.Float`` values.
+
+
+.. py:function:: inspect_integer_across_worlds(n: int) -> dict[str, Any]
+
+   Return a unified multi-family ledger for integer ``n >= 13`` across P.1–P.13.
+
+

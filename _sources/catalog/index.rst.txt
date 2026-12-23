@@ -35,7 +35,7 @@ Following the GEOMETOR Digital Scriptorium catalog tradition established in ``ge
 
 1. **Exact Symbolic Models**: Where geometry lives in :math:`\mathbb{Q}` or cyclotomic extensions—the One Ring pool (**P.1**), Euler phase ring (**P.2**), Ford circles (**P.3**), Matiyasevich–Stechkin parabola sieve (**P.5**), and ATG :math:`k`–:math:`z` projection (**P.13**)—constructions run in :mod:`geometor.model` with zero floating-point values and export interactive theme-adaptive ``.euclid-graphic`` SVGs.
 2. **Archival Parchment Plates**: All five families include publication-grade 200 DPI parchment plates generated reproducibly by ``demos/build_catalog_plates.py``.
-3. **Executable Python 3.13 Library**: Every model maps directly to tested functions in :mod:`geometor.primes` (``one_ring``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, and ``spectral``).
+3. **Executable Python 3.13 Library**: Every model maps directly to tested functions in :mod:`geometor.primes` (``one_ring``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, ``spectral``, and ``bridges``).
 4. **Full Scholarly Provenance**: Every entry cross-links primary treatises, archival papers, biographies, and glossary headwords across ``resources/*.json``.
 
 Table of Contents
@@ -48,6 +48,7 @@ Table of Contents
 Scholarly Apparatus
 -------------------
 
+- :doc:`crossroads` — Interactive **"One Integer Across All 13 Worlds"** observatory, river-teeth Web Audio sonification, and three structural bridge plates (Hyperbola Triad, Square-Root Clock, and Farey–Franel–Riemann).
 - :doc:`comparative_table` — Complete side-by-side matrix across all 13 models (domain, algebraic field, complexity, exact symbolic status, and governing module).
 - :doc:`../references/index` — Six-lineage bibliography and open-access study library.
 - :doc:`../glossary` — Definitions of quadrance, silence product, parabola sieve, spirals, gap bounds, complex primes, and spectral formulas.
@@ -55,4 +56,5 @@ Scholarly Apparatus
 .. toctree::
    :hidden:
 
+   crossroads
    comparative_table
