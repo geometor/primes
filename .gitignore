@@ -27,6 +27,7 @@ docsrc/.doctrees/
 *.pdf
 !docsrc/studies/one_ring/one_ring_development_log.pdf
 !docsrc/studies/jagged_surface/ATG_Andrica___The_jagged_surface.pdf
+!docsrc/studies/jagged_surface/HPIM-ATG-3D.pdf
 resources/**/scans/*.png
 resources/**/scans/*.jpg
 resources/**/scans/*.tif

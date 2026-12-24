@@ -7,7 +7,7 @@ ATG Andrica & The Jagged Surface: The Stone in the River
 
 *December 22, 2026* — Following *One Ring to Rule Them All*, **Mac Baconai** extended the circular wave pool into a closed three-dimensional convex solid—the :term:`ATG solid <atg-solid>` :math:`K_n`—accompanied by a 29-page geometric research notebook (*ATG Andrica / The jagged surface*), a self-contained interactive 3D simulator, and a disarmingly poetic physical metaphor: **a pebble sitting in a river with its uppermost surface at the waterline**.
 
-:download:`Download the 29-Page Research Notebook PDF (1.4 MB) <ATG_Andrica___The_jagged_surface.pdf>`
+:download:`Download the 29-Page Research Notebook PDF (1.4 MB) <ATG_Andrica___The_jagged_surface.pdf>` · :download:`Download the 9-Page HPIM-ATG-3D Treatise PDF (290 KB) <HPIM-ATG-3D.pdf>`
 
 1. The Pebble in the River — Mac Baconai’s Poetic Intuition
 -----------------------------------------------------------
@@ -127,7 +127,7 @@ Mac’s companion simulation (**December 24, 2026**) places the submerged 3D sto
      })();
    </script>
 
-:download:`Download the 29-Page Research Notebook PDF (1.4 MB) <ATG_Andrica___The_jagged_surface.pdf>`
+:download:`Download the 29-Page Research Notebook PDF (1.4 MB) <ATG_Andrica___The_jagged_surface.pdf>` · :download:`Download the 9-Page HPIM-ATG-3D Treatise PDF (290 KB) <HPIM-ATG-3D.pdf>`
 
 Three-Step Experiment Guide (Notebook p. 27)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

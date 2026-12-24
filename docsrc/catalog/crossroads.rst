@@ -659,7 +659,7 @@ Exact Symbolic Stone & Water Shortfalls (:math:`n = 113`)
 
 .. note::
 
-   **Interactive Companion & Primary Notebook:** Explore Mac Baconai’s live 3D **Continuous Water Surface** simulator (*ATG / Stone & Water*) and **ATG Andrica 3D Simulation** inside :doc:`../studies/jagged_surface/index`, or :download:`download the 29-page Research Notebook PDF (1.4 MB) <../studies/jagged_surface/ATG_Andrica___The_jagged_surface.pdf>`.
+   **Interactive Companion & Primary Notebooks:** Explore Mac Baconai’s live 3D **Continuous Water Surface** simulator (*ATG / Stone & Water*) and **ATG Andrica 3D Simulation** inside :doc:`../studies/jagged_surface/index`, or download the :download:`29-page Research Notebook PDF (1.4 MB) <../studies/jagged_surface/ATG_Andrica___The_jagged_surface.pdf>` and the :download:`9-page HPIM-ATG-3D Treatise PDF (290 KB) <../studies/jagged_surface/HPIM-ATG-3D.pdf>`.
 
 7. Bridge 6 · Hofstadter’s Butterfly on the Ford Baseline (``P.14 ↔ P.3 ↔ P.2``)
 --------------------------------------------------------------------------------

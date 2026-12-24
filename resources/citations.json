@@ -202,9 +202,9 @@
   "baconai-2026-hpim": {
     "author": "Mac Baconai",
     "work": "HPIM-ATG-3D: The geometric residual and the infinitude of primes",
-    "locus": "9-page geometric treatise (shared via X correspondence, Dec. 2026)",
+    "locus": "9-page geometric treatise (bundled in docsrc/studies/jagged_surface/HPIM-ATG-3D.pdf)",
     "year": "2026",
-    "url": "https://geometor.github.io/primes/catalog/crossroads.html",
+    "url": "https://geometor.github.io/primes/studies/jagged_surface/",
     "note": "Continuous hyperbolic area A(t) = t ln(t/4) - t + 4, symmetric lattice count L(t), residual R(t) = A(t) - L(t), logarithmic flattening w = u + v, volume plateaus J(p) = 0, and Page 8 identity δ_k(n) = φ_k(n)."
   },
   "hofstadter-1976": {

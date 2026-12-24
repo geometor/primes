@@ -76,6 +76,6 @@ Python Snippet
 Attribution & Cross-References
 ------------------------------
 
-- **Primary Source**: :cite:`ATG Andrica / The jagged surface <baconai-2026-jagged-surface>`
+- **Primary Sources**: :cite:`ATG Andrica / The jagged surface <baconai-2026-jagged-surface>` · :cite:`HPIM-ATG-3D: The geometric residual <baconai-2026-hpim>`
 - **Interactive Companion & Poetry**: :doc:`../../../studies/jagged_surface/index` (live 3D simulator, 29-page PDF, and *The Three-Surfaced Stone*)
 - **Concepts**: :term:`ATG Solid <atg-solid>` · :term:`Jagged Surface <jagged-surface>` · :term:`Tilted Ruler <tilted-ruler>` · :term:`Andrica’s Conjecture <andrica-conjecture>`
