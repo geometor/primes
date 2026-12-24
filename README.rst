@@ -15,7 +15,7 @@ Capabilities & Interactive Docs
 -------------------------------
 
 - `Catalog of Geometric Prime Models (P.1–P.14) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs, and 12 archival 200 DPI parchment plates.
-- `Interactive Studies <https://geometor.github.io/primes/studies/>`_ — Mac Baconai’s *One Ring to Rule Them All* (unbounded ripple instrument, Web Audio, 12-page PDF) and *ATG Andrica & The Jagged Surface* (live 3D convex-hull simulator, 29-page notebook PDF, and *The Three-Surfaced Stone* poem).
+- `Interactive Studies <https://geometor.github.io/primes/studies/>`_ — Mac Baconai’s *One Ring to Rule Them All* (unbounded ripple instrument, Web Audio, 12-page PDF) and *ATG Andrica & The Jagged Surface* (live 3D convex-hull simulator, *ATG / Stone & Water* continuous water surface simulator, 29-page notebook PDF, and *The Three-Surfaced Stone* poem).
 - ``geometor.primes.one_ring`` — Exact rational circular pool & Euler phase-ring ``geometor.model`` constructors.
 - ``geometor.primes.ford`` — Exact symbolic Farey sequences, Ford circles, zero-float tangency models, ``ford_prime_comb``, and ``ford_water_drops``.
 - ``geometor.primes.sieves`` — Sieve of Eratosthenes & Matiyasevich–Stechkin parabola sieve (``x = y^2``).

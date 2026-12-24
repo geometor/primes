@@ -40,21 +40,21 @@ PLATES_DIR = Path(__file__).resolve().parent / "output"
 PLATES_DIR.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Official GEOMETOR Parchment Theme Palette (geometor-svg.css)
+# Official GEOMETOR Dark Observatory Palette (geometor-svg.css)
 # ---------------------------------------------------------------------------
-BG = "#f8f5ee"
-PANEL_BG = "#fdfbf6"
-INK = "#231f1a"
-MUTED = "#6b6358"
-BORDER = "#d6cbb8"
-GOLD = "#b07f10"
-GOLD_SOFT = "#f2e4bd"
-TEAL = "#0e7490"
-ROSE = "#9f1239"
-ROSE_SOFT = "#f4dce2"
-EMERALD = "#15803d"
-EMERALD_SOFT = "#dcf0e2"
-BLUE = "#1d4ed8"
+BG = "#0e1217"
+PANEL_BG = "#141a22"
+INK = "#ece7dc"
+MUTED = "#98a4b5"
+BORDER = "#2c3646"
+GOLD = "#f0be59"
+GOLD_SOFT = "#2b2416"
+TEAL = "#38bdf8"
+ROSE = "#fb7185"
+ROSE_SOFT = "#351721"
+EMERALD = "#4ade80"
+EMERALD_SOFT = "#132e20"
+BLUE = "#60a5fa"
 
 plt.rcParams.update(
     {
@@ -247,7 +247,7 @@ def export_canonical_svgs() -> list[Path]:
         write_model_svg(
             pool_model,
             p_pool,
-            theme="parchment",
+            theme="dark",
             include_style=True,
             embed_model_json=True,
             smart_labels=True,
@@ -259,7 +259,7 @@ def export_canonical_svgs() -> list[Path]:
         write_model_svg(
             phase_model,
             p_phase,
-            theme="parchment",
+            theme="dark",
             include_style=True,
             embed_model_json=True,
             smart_labels=True,
@@ -292,7 +292,7 @@ def make_plate_01() -> Path:
         ax.axis("off")
 
         # Subtle background card tint
-        card_face = "#f6f9f3" if prime else "#fbf5f6"
+        card_face = "#13201b" if prime else "#23171d"
         card_edge = EMERALD if prime else BORDER
         card = patches.FancyBboxPatch(
             (-0.60, -0.60),
@@ -307,7 +307,7 @@ def make_plate_01() -> Path:
         ax.add_patch(card)
 
         # Pool rim r = 1/2
-        rim_fill = "#eef5f2" if prime else "#f8f4ee"
+        rim_fill = "#122428" if prime else "#1a1f28"
         pool_bg = patches.Circle((0, 0), 0.5, facecolor=rim_fill, edgecolor=INK, linewidth=1.6, zorder=1)
         ax.add_patch(pool_bg)
 
@@ -411,7 +411,7 @@ def draw_detailed_pool(ax, t: int):
     ax.set_ylim(-0.80, 0.80)
     ax.axis("off")
 
-    pool_face = "#f3f7f2" if prime else "#fbf5f6"
+    pool_face = "#122428" if prime else "#23171d"
     pool = patches.Circle((0, 0), 0.5, facecolor=pool_face, edgecolor=INK, linewidth=2.0, zorder=1)
     ax.add_patch(pool)
 
@@ -771,7 +771,7 @@ def make_plate_04() -> Path:
         if k <= 6:
             col, lw, alpha = TEAL if k % 2 == 0 else BLUE, 1.55, 0.80
         elif k <= 12:
-            col, lw, alpha = "#506a78", 1.05, 0.50
+            col, lw, alpha = "#8aa4b8", 1.05, 0.58
         else:
             col, lw, alpha = MUTED, 0.65, 0.28
         ax_top.plot(ts, rs, color=col, lw=lw, alpha=alpha, zorder=2)

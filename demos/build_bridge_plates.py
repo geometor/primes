@@ -56,19 +56,21 @@ HOFSTADTER_DIR = (
 )
 HOFSTADTER_DIR.mkdir(parents=True, exist_ok=True)
 
-BG = "#f8f5ee"
-PANEL_BG = "#fdfbf6"
-INK = "#231f1a"
-MUTED = "#6b6358"
-BORDER = "#d6cbb8"
-GOLD = "#b07f10"
-GOLD_SOFT = "#f2e4bd"
-TEAL = "#0e7490"
-TEAL_SOFT = "#d6eef5"
-ROSE = "#9f1239"
-ROSE_SOFT = "#f4dce2"
-EMERALD = "#15803d"
-EMERALD_SOFT = "#dcf0e2"
+BG = "#0e1217"
+PANEL_BG = "#141a22"
+INK = "#ece7dc"
+MUTED = "#98a4b5"
+BORDER = "#2c3646"
+GOLD = "#f0be59"
+GOLD_SOFT = "#2b2416"
+TEAL = "#38bdf8"
+TEAL_SOFT = "#112a38"
+ROSE = "#fb7185"
+ROSE_SOFT = "#351721"
+EMERALD = "#4ade80"
+EMERALD_SOFT = "#132e20"
+BLUE = "#60a5fa"
+SKYLINE = "#566882"
 
 plt.rcParams.update(
     {
@@ -134,7 +136,7 @@ def build_svg() -> None:
     write_model_svg(
         model,
         CROSSROADS_DIR / "hyperbola_triad_12.svg",
-        theme="parchment",
+        theme="dark",
         include_style=True,
         embed_model_json=True,
         smart_labels=True,
@@ -143,7 +145,7 @@ def build_svg() -> None:
     write_model_svg(
         hpim_model,
         CROSSROADS_DIR / "hpim_stone_water_113.svg",
-        theme="parchment",
+        theme="dark",
         include_style=True,
         embed_model_json=True,
         smart_labels=True,
@@ -482,10 +484,10 @@ def _draw_ford_skyline(
     max_q: int,
     *,
     y_max: float = 0.56,
-    base_alpha: float = 0.55,
-    base_lw: float = 0.85,
+    base_alpha: float = 0.78,
+    base_lw: float = 0.90,
 ) -> None:
-    """Draw Farey/Ford circles ``F_{max_q}`` on ``[0, 1]`` in archival parchment style."""
+    """Draw Farey/Ford circles ``F_{max_q}`` on ``[0, 1]`` in Dark Observatory style."""
     for frac in farey_sequence(max_q):
         cx, cy, r = ford_circle_params(frac)
         cxf, cyf, rf = float(cx), float(cy), float(r)
@@ -493,7 +495,7 @@ def _draw_ford_skyline(
             (cxf, cyf),
             rf,
             facecolor=TEAL_SOFT if int(frac.q) <= 3 else "none",
-            edgecolor=BORDER if int(frac.q) > 4 else MUTED,
+            edgecolor="#475569" if int(frac.q) > 4 else "#64748b",
             linewidth=base_lw,
             alpha=base_alpha,
             zorder=1,
@@ -519,7 +521,7 @@ def build_bridge_04_ford_rosetta() -> None:
     # Top row: Prime Comb n = 12 vs n = 13 (magnified y in [0, 0.28] to show eclipsed beams)
     for col_idx, n_val in enumerate((12, 13)):
         ax = axes[0, col_idx]
-        _draw_ford_skyline(ax, n_val, y_max=0.30, base_alpha=0.42, base_lw=0.75)
+        _draw_ford_skyline(ax, n_val, y_max=0.30, base_alpha=0.72, base_lw=0.85)
         comb = ford_prime_comb(n_val)
         fresh_x: list[float] = []
         eclip_x: list[float] = []
@@ -609,7 +611,7 @@ def build_bridge_04_ford_rosetta() -> None:
     # Bottom row: Water Drops delta_k(n) = (n mod k) / k on Ford skyline
     for col_idx, n_val in enumerate((12, 13)):
         ax = axes[1, col_idx]
-        _draw_ford_skyline(ax, n_val, y_max=0.30, base_alpha=0.45, base_lw=0.75)
+        _draw_ford_skyline(ax, n_val, y_max=0.30, base_alpha=0.75, base_lw=0.85)
         drops = ford_water_drops(n_val)
         hit_ks: list[int] = []
         free_x: list[float] = []
@@ -872,9 +874,9 @@ def build_hofstadter_ford_plate() -> None:
     ax_top.scatter(
         alphas,
         energies,
-        s=1.05,
+        s=1.15,
         c=INK,
-        alpha=0.72,
+        alpha=0.82,
         edgecolors="none",
         rasterized=True,
         zorder=3,

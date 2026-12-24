@@ -63,18 +63,71 @@ Explore Mac’s full standalone interactive simulation below—featuring the 3D 
 
 .. raw:: html
 
-   <div style="margin: 0.75rem 0 1rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
-     <a href="../../_static/simulations/atg_andrica_simulation.html" target="_blank" rel="noopener"
-        style="display: inline-block; padding: 0.55rem 1.05rem; border-radius: 6px; background: #0e7490; color: #f8f5ee; font-weight: 600; text-decoration: none;">
-       Open Full-Screen ATG Andrica Simulation &#8599;
-     </a>
-     <span style="color: #6b6358; font-size: 0.9rem;">Self-contained 1.4 MB HTML5/WebGL app bundled offline inside this archive.</span>
+   <div id="sim-atg-solid" class="sim-applet-wrap">
+     <div class="sim-applet-bar">
+       <span class="sim-applet-title">ATG Andrica 3D Solid &amp; Jagged-Surface Simulator</span>
+       <div class="sim-applet-actions">
+         <button type="button" class="sim-btn" data-fs-target="sim-atg-solid">⛶ Fullscreen</button>
+         <a href="../../_static/simulations/atg_andrica_simulation.html" target="_blank" rel="noopener" class="sim-btn sim-btn--accent">Open in New Tab &#8599;</a>
+       </div>
+     </div>
+     <iframe src="../../_static/simulations/atg_andrica_simulation.html"
+             title="ATG Andrica Interactive 3D Simulation"
+             class="sim-applet-frame"
+             allow="fullscreen"
+             allowfullscreen
+             loading="lazy">
+     </iframe>
    </div>
-   <iframe src="../../_static/simulations/atg_andrica_simulation.html"
-           title="ATG Andrica Interactive 3D Simulation"
-           loading="lazy"
-           style="width: 100%; height: 880px; border: 1px solid #2b3542; border-radius: 10px; background: #0b1117;">
-   </iframe>
+
+Interactive Continuous Water Surface (*ATG / Stone & Water*)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Mac’s companion simulation (**December 24, 2026**) places the submerged 3D stone beneath an adaptive horizontal water sheet rising with the highest vertex, complete with streamlines, flow tracers, opacity slider, and top-view orbit—bundled offline inside this archive.
+
+.. raw:: html
+
+   <div id="sim-atg-water" class="sim-applet-wrap">
+     <div class="sim-applet-bar">
+       <span class="sim-applet-title">ATG / Stone &amp; Water — Continuous Water Surface</span>
+       <div class="sim-applet-actions">
+         <button type="button" class="sim-btn" data-fs-target="sim-atg-water">⛶ Fullscreen</button>
+         <a href="../../_static/simulations/atg_continuous_water_surface.html" target="_blank" rel="noopener" class="sim-btn sim-btn--accent">Open in New Tab &#8599;</a>
+       </div>
+     </div>
+     <iframe src="../../_static/simulations/atg_continuous_water_surface.html"
+             title="ATG Continuous Water Surface Simulation"
+             class="sim-applet-frame sim-applet-frame--compact"
+             allow="fullscreen"
+             allowfullscreen
+             loading="lazy">
+     </iframe>
+   </div>
+   <script>
+     (() => {
+       document.querySelectorAll('[data-fs-target]').forEach((btn) => {
+         if (btn.dataset.fsBound) return;
+         btn.dataset.fsBound = '1';
+         btn.addEventListener('click', () => {
+           const target = document.getElementById(btn.dataset.fsTarget);
+           if (!target) return;
+           if (!document.fullscreenElement) {
+             target.requestFullscreen && target.requestFullscreen();
+           } else {
+             document.exitFullscreen && document.exitFullscreen();
+           }
+         });
+       });
+       document.addEventListener('fullscreenchange', () => {
+         document.querySelectorAll('[data-fs-target]').forEach((btn) => {
+           const active = document.fullscreenElement && document.fullscreenElement.id === btn.dataset.fsTarget;
+           btn.textContent = active ? '⤫ Exit Fullscreen' : '⛶ Fullscreen';
+         });
+       });
+     })();
+   </script>
+
+:download:`Download the 29-Page Research Notebook PDF (1.4 MB) <ATG_Andrica___The_jagged_surface.pdf>`
 
 Three-Step Experiment Guide (Notebook p. 27)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

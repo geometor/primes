@@ -17,32 +17,51 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
    <div id="crossroads-app" class="xr-app">
      <style>
        #crossroads-app {
-         --xr-bg: #14181f;
-         --xr-panel: #1b212b;
-         --xr-card: #151a22;
-         --xr-ink: #e8e3d8;
-         --xr-muted: #98a2b3;
-         --xr-border: #2e3746;
+         --xr-bg: #0e1217;
+         --xr-panel: #141a22;
+         --xr-card: #10151c;
+         --xr-ink: #ece7dc;
+         --xr-muted: #a8b4c6;
+         --xr-border: #2c3646;
+         --xr-skyline: #566882;
          --xr-teal: #38bdf8;
-         --xr-gold: #e8b85a;
+         --xr-gold: #f0be59;
          --xr-emerald: #4ade80;
          --xr-rose: #fb7185;
          background: var(--xr-panel);
          border: 1px solid var(--xr-border);
          border-radius: 12px;
          padding: 14px;
-         margin: 1.2rem 0 1.8rem 0;
+         width: 100%;
+         max-width: min(68rem, 100%);
+         margin: 1.4rem auto 2rem auto;
+         box-sizing: border-box;
          color: var(--xr-ink);
          font-family: system-ui, -apple-system, sans-serif;
          font-size: 13px;
+       }
+       #crossroads-app:fullscreen,
+       #crossroads-app:-webkit-full-screen {
+         width: 100vw;
+         height: 100vh;
+         max-width: none !important;
+         margin: 0 !important;
+         border-radius: 0;
+         overflow: auto;
+         padding: 18px 24px;
+       }
+       #crossroads-app:fullscreen #xr-ford,
+       #crossroads-app:-webkit-full-screen #xr-ford {
+         height: 40vh;
        }
        #crossroads-app.xr-light {
          --xr-bg: #f8f5ee;
          --xr-panel: #fdfbf6;
          --xr-card: #f6f1e6;
          --xr-ink: #231f1a;
-         --xr-muted: #6b6358;
+         --xr-muted: #5a5248;
          --xr-border: #d6cbb8;
+         --xr-skyline: #7a7266;
          --xr-teal: #0e7490;
          --xr-gold: #b07f10;
          --xr-emerald: #15803d;
@@ -52,11 +71,11 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
        }
        #crossroads-app button, #crossroads-app input[type="number"] {
-         background: var(--xr-card); color: var(--xr-ink); border: 1px solid var(--xr-border);
+         background: var(--xr-bg) !important; color: var(--xr-ink) !important; border: 1px solid var(--xr-border) !important;
          border-radius: 6px; padding: 5px 9px; font-size: 12.5px; cursor: pointer;
        }
-       #crossroads-app button:hover { border-color: var(--xr-teal); }
-       #crossroads-app button.xr-active { background: var(--xr-teal); color: #0c1218; border-color: var(--xr-teal); font-weight: 600; }
+       #crossroads-app button:hover { border-color: var(--xr-teal) !important; }
+       #crossroads-app button.xr-active { background: var(--xr-teal) !important; color: #0c1218 !important; border-color: var(--xr-teal) !important; font-weight: 600; }
        #crossroads-app input[type="number"] { width: 92px; cursor: text; font-weight: 600; }
        #crossroads-app .xr-badge {
          display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 12px;
@@ -89,6 +108,7 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        <button id="xr-np">Next Prime</button>
        <button id="xr-play">▶ Play</button>
        <button id="xr-audio">🔇 River Audio</button>
+       <button id="xr-fs" style="margin-left:auto;" title="Toggle fullscreen observatory">⛶ Fullscreen</button>
        <span id="xr-status"></span>
      </div>
 
@@ -153,8 +173,8 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
 
      function syncTheme() {
        const dt = document.documentElement.getAttribute('data-theme');
-       const isLight = dt === 'light' || (!dt && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
-       app.classList.toggle('xr-light', !!isLight);
+       const isLight = dt === 'light';
+       app.classList.toggle('xr-light', isLight);
      }
      syncTheme();
      new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -222,8 +242,8 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        const scaleX = W - padL - padR;
        const scaleY = (H - padT - padB) / yMax;
 
-       ctx.strokeStyle = st.getPropertyValue('--xr-border');
-       ctx.lineWidth = 0.85;
+       ctx.strokeStyle = st.getPropertyValue('--xr-skyline') || '#566882';
+       ctx.lineWidth = 1.05;
        for (let q = 1; q <= maxQ; q++) {
          const r = 1 / (2 * q * q);
          for (let p = 0; p <= q; p++) {
@@ -380,8 +400,8 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        ctx.clearRect(0, 0, W, H);
        const rMin = Math.max(1, h - 1), rMax = h + 1;
        const scale = R / (rMax - rMin + 1.2);
-       ctx.strokeStyle = st.getPropertyValue('--xr-border');
-       ctx.lineWidth = 1;
+       ctx.strokeStyle = st.getPropertyValue('--xr-skyline') || '#566882';
+       ctx.lineWidth = 1.15;
        for (const rr of [h, h + 1]) {
          ctx.beginPath(); ctx.arc(cx, cy, (rr - rMin + 0.6) * scale, 0, Math.PI * 2); ctx.stroke();
        }
@@ -425,7 +445,8 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        const Y = z => H - 24 - ((z - minZ) / (maxZ - minZ)) * (H - 42);
        const dx = (W - 28) / show.length;
 
-       ctx.strokeStyle = st.getPropertyValue('--xr-muted');
+       ctx.strokeStyle = st.getPropertyValue('--xr-ink');
+       ctx.lineWidth = 1.3;
        ctx.beginPath(); ctx.moveTo(10, Y(t)); ctx.lineTo(W - 10, Y(t)); ctx.stroke();
 
        ctx.strokeStyle = st.getPropertyValue('--xr-rose');
@@ -532,6 +553,21 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        app.querySelectorAll('.xr-fmode').forEach(x => x.classList.toggle('xr-active', x === b));
        render(false);
      });
+     const fsBtn = document.getElementById('xr-fs');
+     if (fsBtn) {
+       fsBtn.onclick = () => {
+         if (!document.fullscreenElement) {
+           app.requestFullscreen && app.requestFullscreen();
+         } else {
+           document.exitFullscreen && document.exitFullscreen();
+         }
+       };
+       document.addEventListener('fullscreenchange', () => {
+         const active = document.fullscreenElement === app;
+         fsBtn.textContent = active ? '⤫ Exit Fullscreen' : '⛶ Fullscreen';
+         render(false);
+       });
+     }
      render(false);
    })();
    </script>
@@ -620,6 +656,10 @@ Exact Symbolic Stone & Water Shortfalls (:math:`n = 113`)
 
 .. picture:: crossroads/hpim_stone_water_113.svg
    :alt: Exact symbolic HPIM Stone ceiling, Waterline, and shortfall segments at n = 113
+
+.. note::
+
+   **Interactive Companion & Primary Notebook:** Explore Mac Baconai’s live 3D **Continuous Water Surface** simulator (*ATG / Stone & Water*) and **ATG Andrica 3D Simulation** inside :doc:`../studies/jagged_surface/index`, or :download:`download the 29-page Research Notebook PDF (1.4 MB) <../studies/jagged_surface/ATG_Andrica___The_jagged_surface.pdf>`.
 
 7. Bridge 6 · Hofstadter’s Butterfly on the Ford Baseline (``P.14 ↔ P.3 ↔ P.2``)
 --------------------------------------------------------------------------------

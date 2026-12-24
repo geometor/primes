@@ -60,21 +60,21 @@ from geometor.primes.spirals import (  # noqa: E402
 CATALOG_DIR = REPO_ROOT / "docsrc" / "catalog"
 ONE_RING_DIR = REPO_ROOT / "docsrc" / "studies" / "one_ring"
 
-# Official GEOMETOR Parchment Palette
-BG = "#f8f5ee"
-PANEL_BG = "#fdfbf6"
-INK = "#231f1a"
-MUTED = "#6b6358"
-BORDER = "#d6cbb8"
-GOLD = "#b07f10"
-GOLD_SOFT = "#f2e4bd"
-TEAL = "#0e7490"
-TEAL_SOFT = "#d6eef5"
-ROSE = "#9f1239"
-ROSE_SOFT = "#f4dce2"
-EMERALD = "#15803d"
-EMERALD_SOFT = "#dcf0e2"
-BLUE = "#1d4ed8"
+# Official GEOMETOR Dark Observatory Palette
+BG = "#0e1217"
+PANEL_BG = "#141a22"
+INK = "#ece7dc"
+MUTED = "#98a4b5"
+BORDER = "#2c3646"
+GOLD = "#f0be59"
+GOLD_SOFT = "#2b2416"
+TEAL = "#38bdf8"
+TEAL_SOFT = "#112a38"
+ROSE = "#fb7185"
+ROSE_SOFT = "#351721"
+EMERALD = "#4ade80"
+EMERALD_SOFT = "#132e20"
+BLUE = "#60a5fa"
 
 plt.rcParams.update(
     {
@@ -169,7 +169,7 @@ def copy_and_build_svgs() -> None:
     write_model_svg(
         ford_model,
         ford_svg,
-        theme="parchment",
+        theme="dark",
         include_style=True,
         embed_model_json=True,
         smart_labels=True,
@@ -185,7 +185,7 @@ def copy_and_build_svgs() -> None:
     write_model_svg(
         parabola_model,
         parabola_svg,
-        theme="parchment",
+        theme="dark",
         include_style=True,
         embed_model_json=True,
         smart_labels=True,
@@ -201,7 +201,7 @@ def copy_and_build_svgs() -> None:
     write_model_svg(
         atg_model,
         atg_svg,
-        theme="parchment",
+        theme="dark",
         include_style=True,
         embed_model_json=True,
         smart_labels=True,
@@ -230,7 +230,7 @@ def build_ford_plate() -> None:
         elif sp.isprime(q):
             ec, fc, lw = TEAL, TEAL_SOFT, 1.25
         else:
-            ec, fc, lw = GOLD, "#f8efd4", 0.95
+            ec, fc, lw = GOLD, GOLD_SOFT, 1.05
         circ = patches.Circle((cx, cy), rad, facecolor=fc, edgecolor=ec, linewidth=lw, alpha=0.88)
         ax.add_patch(circ)
         ax.plot(cx, 0, "o", color=ec, markersize=3.5 if q <= 5 else 2.2, zorder=4)
@@ -298,7 +298,7 @@ def build_ford_plate() -> None:
             [0],
             color=GOLD,
             marker="o",
-            markerfacecolor="#f8efd4",
+            markerfacecolor=GOLD_SOFT,
             lw=1.0,
             label="Composite denominator q",
         ),
@@ -348,10 +348,10 @@ def build_eratosthenes_plate() -> None:
     )
 
     spf_colors = {
-        2: ("#dcebf5", TEAL),
-        3: ("#f2e4bd", GOLD),
-        5: ("#f4dce2", ROSE),
-        7: ("#e4dff2", "#5b21b6"),
+        2: (TEAL_SOFT, TEAL),
+        3: (GOLD_SOFT, GOLD),
+        5: (ROSE_SOFT, ROSE),
+        7: ("#251d3a", "#a78bfa"),
     }
     primes = set(eratosthenes_primes(100))
 
@@ -361,7 +361,7 @@ def build_eratosthenes_plate() -> None:
         x = col
         y = 9 - row
         if n == 1:
-            fc, ec, tc, weight = "#ece7dc", BORDER, MUTED, "normal"
+            fc, ec, tc, weight = "#1b232e", BORDER, MUTED, "normal"
         elif n in primes:
             fc, ec, tc, weight = EMERALD_SOFT, EMERALD, EMERALD, "bold"
         else:
@@ -396,11 +396,11 @@ def build_eratosthenes_plate() -> None:
 
     legend_items = [
         patches.Patch(facecolor=EMERALD_SOFT, edgecolor=EMERALD, lw=1.4, label="Prime (25)"),
-        patches.Patch(facecolor="#dcebf5", edgecolor=TEAL, label="Multiple of 2"),
-        patches.Patch(facecolor="#f2e4bd", edgecolor=GOLD, label="SPF = 3"),
-        patches.Patch(facecolor="#f4dce2", edgecolor=ROSE, label="SPF = 5"),
-        patches.Patch(facecolor="#e4dff2", edgecolor="#5b21b6", label="SPF = 7"),
-        patches.Patch(facecolor="#ece7dc", edgecolor=BORDER, label="Unit (1)"),
+        patches.Patch(facecolor=TEAL_SOFT, edgecolor=TEAL, label="Multiple of 2"),
+        patches.Patch(facecolor=GOLD_SOFT, edgecolor=GOLD, label="SPF = 3"),
+        patches.Patch(facecolor=ROSE_SOFT, edgecolor=ROSE, label="SPF = 5"),
+        patches.Patch(facecolor="#251d3a", edgecolor="#a78bfa", label="SPF = 7"),
+        patches.Patch(facecolor="#1b232e", edgecolor=BORDER, label="Unit (1)"),
     ]
     ax.legend(
         handles=legend_items,
@@ -584,7 +584,7 @@ def build_klauber_plate() -> None:
             xs_c.append(col)
             ys_c.append(y)
 
-    ax.scatter(xs_c, ys_c, s=16, c="#e5dfd1", marker="s", linewidths=0, zorder=1, label="Composite")
+    ax.scatter(xs_c, ys_c, s=16, c="#222b38", marker="s", linewidths=0, zorder=1, label="Composite")
     ax.scatter(xs_p, ys_p, s=26, c=TEAL, marker="s", linewidths=0, zorder=2, label="Prime")
     ax.scatter(
         xs_e,
@@ -660,7 +660,7 @@ def build_ulam_plate() -> None:
 
     from matplotlib.colors import ListedColormap
 
-    cmap = ListedColormap(["#f3eee2", TEAL, GOLD])
+    cmap = ListedColormap(["#1b222c", TEAL, GOLD])
     ax.imshow(
         grid,
         origin="lower",
@@ -676,7 +676,7 @@ def build_ulam_plate() -> None:
     legend_items = [
         patches.Patch(facecolor=TEAL, label=f"Prime ({int(np.sum(grid >= 1))})"),
         patches.Patch(facecolor=GOLD, edgecolor=INK, lw=0.5, label="Euler family (n² + n + 41)"),
-        patches.Patch(facecolor="#f3eee2", edgecolor=BORDER, label="Composite / 1"),
+        patches.Patch(facecolor="#1b222c", edgecolor=BORDER, label="Composite / 1"),
         Line2D(
             [0],
             [0],
@@ -1108,11 +1108,11 @@ def build_riemann_spectral_plate() -> None:
         ROSE,
         EMERALD,
         BLUE,
-        "#7c3aed",
-        "#b45309",
-        "#0f766e",
-        "#be123c",
-        "#475569",
+        "#a78bfa",
+        "#fbbf24",
+        "#2dd4bf",
+        "#fb7185",
+        "#94a3b8",
     ]
     for idx in range(10):
         gamma = RIEMANN_ZEROS_30[idx]
@@ -1269,7 +1269,7 @@ def build_jagged_surface_plate() -> None:
 
     ax2_r = ax2.twinx()
     bar_cols = [EMERALD_SOFT if c == 0 else GOLD_SOFT for c in c_vals]
-    bar_ecs = [EMERALD if c == 0 else BORDER for c in c_vals]
+    bar_ecs = [EMERALD if c == 0 else GOLD for c in c_vals]
     ax2_r.bar(
         ts,
         c_vals,
@@ -1336,7 +1336,7 @@ def build_jagged_surface_plate() -> None:
 
     legend_r = [
         Line2D([0], [0], color=TEAL, marker="o", lw=1.6, label="Roughness R(t)"),
-        patches.Patch(facecolor=GOLD_SOFT, edgecolor=BORDER, label="Contacts c(t)"),
+        patches.Patch(facecolor=GOLD_SOFT, edgecolor=GOLD, label="Contacts c(t)"),
         Line2D(
             [0],
             [0],

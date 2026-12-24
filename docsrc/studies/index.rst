@@ -18,7 +18,7 @@ Exact symbolic studies, interactive visual instruments, and archival plates expl
 
 .. card:: jagged_surface/index
    :layout: hero
-   :highlights: Live 3D Solid & Tilted-Ruler Simulator <jagged_surface/index>, River-Stone Poetry & 29-Page PDF <jagged_surface/index>
+   :highlights: Live 3D Solid & Tilted-Ruler Simulator <jagged_surface/index>, Continuous Water Surface Simulator <jagged_surface/index>, River-Stone Poetry & 29-Page PDF <jagged_surface/index>
 
 .. toctree::
    :maxdepth: 2

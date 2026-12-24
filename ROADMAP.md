@@ -46,3 +46,10 @@
 - [x] **HPIM-ATG-3D Stone & Water (`geometor.primes.hpim`)**: Implemented `A(t)`, `L(t)`, `R(t)`, `J(n)`, log flattening `(ln k, ln m)`, Page 8 exact identity (`< 1e-12`), and zero-float `build_hpim_stone_water_model`; published `bridge_05_stone_water_hpim.png` & `hpim_stone_water_113.svg`.
 - [x] **Hofstadter's Butterfly (`geometor.primes.hofstadter`, `P.14`)**: Proved exact Harper–One Ring quadrance identity, solved band edges over `F_48`, and locked `hofstadter_ford_plate.png` over Ford circles `F_12`.
 - [x] **Crossroads 14-World Upgrade**: Added interactive **Ford Circle Rosetta Canvas** (`Prime Comb`, `Water Drops`, `Butterfly & 4sin²`) and live HPIM `L / R / J` readouts in `docsrc/catalog/crossroads.rst`.
+
+## Phase 8 — Dark Observatory Style, Fullscreen Applets & Stone–Water Simulator (`v0.5.0`)
+
+- [x] **Unified Dark Observatory Graphics**: Migrated all 23 archival plates and 9 Explorer SVGs (`theme="dark"`) to a single dark palette with verified contrast across all 3 plate builders.
+- [x] **Centered Layout & Fullscreen Applets**: Fixed centering and dark input/canvas contrast in `custom.css`, `crossroads.rst`, and `one_ring/index.rst`; enabled native fullscreen on all 4 interactive applets.
+- [x] **Continuous Water Surface Integration**: Bundled Mac Baconai's `ATG_Continuous_Water_Surface.html` offline inside `docsrc/studies/jagged_surface/index.rst` alongside prominent PDF links.
+- [ ] **Presentation Graphic Style, Exploratory UI & Time Controls**: Design a unified visual grammar for live presentations, exploratory parameter instruments, and continuous/discrete time-control scrubbing across all 14 models.

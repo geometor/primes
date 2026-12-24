@@ -85,7 +85,7 @@ from .spirals import (
     ulam_coords,
 )
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 __all__ = [
     "RIEMANN_ZEROS_30",
