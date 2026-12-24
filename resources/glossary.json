@@ -103,5 +103,20 @@
     "headword": "Tilted Ruler",
     "translation": "T(t) = min_k [z_k(t) + 2k] (Baconai, 2026)",
     "definition": "Raising the line z = T − 2k from below until first contact with the odd jagged profile yields the next occupied odd time; T(t) > t + 2 iff t + 2 is prime."
+  },
+  "hofstadter-butterfly": {
+    "headword": "Hofstadter Butterfly",
+    "translation": "Harper–Bloch Fractal Spectrum (Hofstadter, 1976)",
+    "definition": "Self-similar energy spectrum of a 2D square-lattice electron in rational magnetic flux α = p/q. Its potential 2 − 2cos(2πn/k) equals the One Ring quadrance factor 4sin²(πn/k), and its major gaps align with Farey/Ford tangency |ps − qr| = 1."
+  },
+  "hpim-residual": {
+    "headword": "HPIM Residual",
+    "translation": "R(t) = A(t) − L(t) (Baconai, 2026)",
+    "definition": "The geometric difference between continuous hyperbolic area A(t) = t ln(t/4) − t + 4 (Water) and discrete divisor-lattice count L(t) (Stone). By the Page 8 identity, every dropped shortfall δ_k(n) = n/k − ⌊n/k⌋ is preserved as exact One Ring phase."
+  },
+  "ford-prime-comb": {
+    "headword": "Ford Prime Comb",
+    "translation": "C(k/n) Fresh vs. Eclipsed Slots (1 ≤ k < n)",
+    "definition": "Visual primality signature on the Ford circle skyline: slot k/n blooms fresh at height 1/(2n²) iff gcd(k, n) = 1, and is eclipsed by an ancestor circle C(p/d) otherwise. All n − 1 slots survive unbroken iff n is prime."
   }
 }

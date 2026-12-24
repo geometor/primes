@@ -21,6 +21,8 @@ __all__ = [
     "build_ford_circles_model",
     "farey_sequence",
     "ford_circle_params",
+    "ford_prime_comb",
+    "ford_water_drops",
 ]
 
 
@@ -138,3 +140,58 @@ def build_ford_circles_model(max_q: int) -> Model:
                 model.set_point(tx, ty, ID=t_id, classes=["tangent"])
 
     return model
+
+
+def ford_prime_comb(n: int) -> list[dict[str, object]]:
+    """Return the Ford Prime Comb decomposition for slots ``k/n`` (``1 <= k < n``).
+
+    Each slot ``k/n`` reduces to ``p/q`` with ``q <= n``. A slot is *fresh*
+    when ``q == n`` (surviving at height ``1/(2n^2)``); otherwise it is
+    *eclipsed* by an ancestor Ford circle ``C(p/q)`` strictly above it.
+    All ``n - 1`` slots are fresh if and only if ``n`` is prime
+    (``phi(n) == n - 1``).
+    """
+    if n < 2:
+        raise ValueError("n must be >= 2")
+    slot_y = sp.Rational(1, 2 * n * n)
+    comb: list[dict[str, object]] = []
+    for k in range(1, n):
+        frac = sp.Rational(k, n)
+        q_red = int(frac.q)
+        comb.append(
+            {
+                "k": k,
+                "fraction": frac,
+                "reduced_q": q_red,
+                "is_fresh": q_red == n,
+                "ancestor_circle": ford_circle_params(frac),
+                "slot_y": slot_y,
+            }
+        )
+    return comb
+
+
+def ford_water_drops(n: int) -> list[dict[str, object]]:
+    """Map every HPIM shortfall / One Ring phase ``delta_k(n)`` onto its Ford circle.
+
+    For each divisor-test modulus ``k = 2 .. n - 1``, computes
+    ``delta = (n mod k) / k``, places it at ``C(delta)``, flags whether it
+    collapses onto ``C(0/1)`` (a composite return), and records the One Ring
+    quadrance ``4 * sin^2(pi * n / k)``. Zero entries hit ``C(0/1)`` if and
+    only if ``n`` is prime.
+    """
+    if n < 3:
+        raise ValueError("n must be >= 3")
+    drops: list[dict[str, object]] = []
+    for k in range(2, n):
+        delta = sp.Rational(n % k, k)
+        drops.append(
+            {
+                "k": k,
+                "delta": delta,
+                "circle": ford_circle_params(delta),
+                "is_zero_return": (n % k == 0),
+                "quadrance": 4.0 * math.sin(math.pi * n / k) ** 2,
+            }
+        )
+    return drops

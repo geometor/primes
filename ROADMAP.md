@@ -39,3 +39,10 @@
 - [x] **Farey–Franel–Riemann Bridge (`P.2 ↔ P.3 ↔ P.12`)**: Implemented exact-rational `franel_discrepancy` and published `bridge_03_farey_riemann_spectral.png` linking Ford circles, Franel–Landau discrepancy (RH equivalence), and Riemann’s 30-zero spectral spikes.
 - [x] **Jagged-Surface River Sonification**: Added live Web Audio river-teeth sonification inside Crossroads.
 - [ ] **Ecosystem Registration**: Register `primes` in `geometor/pyproject.toml`, `geometor/press/scripts/deploy_repo_medallions.py`, and cross-link from `geometor.com`.
+
+## Phase 7 — Ford Circle Rosetta Stone, HPIM & Hofstadter's Butterfly (`v0.4.0`)
+
+- [x] **Ford Circle Correspondence (`geometor.primes.ford`)**: Added `ford_prime_comb` (fresh vs. eclipsed ancestor slots) and `ford_water_drops` (shortfall / One Ring phase `δ_k(n)` on Ford circles); published `bridge_04_ford_rosetta.png`.
+- [x] **HPIM-ATG-3D Stone & Water (`geometor.primes.hpim`)**: Implemented `A(t)`, `L(t)`, `R(t)`, `J(n)`, log flattening `(ln k, ln m)`, Page 8 exact identity (`< 1e-12`), and zero-float `build_hpim_stone_water_model`; published `bridge_05_stone_water_hpim.png` & `hpim_stone_water_113.svg`.
+- [x] **Hofstadter's Butterfly (`geometor.primes.hofstadter`, `P.14`)**: Proved exact Harper–One Ring quadrance identity, solved band edges over `F_48`, and locked `hofstadter_ford_plate.png` over Ford circles `F_12`.
+- [x] **Crossroads 14-World Upgrade**: Added interactive **Ford Circle Rosetta Canvas** (`Prime Comb`, `Water Drops`, `Butterfly & 4sin²`) and live HPIM `L / R / J` readouts in `docsrc/catalog/crossroads.rst`.

@@ -14,6 +14,8 @@ from .ford import (
     build_ford_circles_model,
     farey_sequence,
     ford_circle_params,
+    ford_prime_comb,
+    ford_water_drops,
 )
 from .gaps import (
     andrica_diff_exact,
@@ -22,6 +24,23 @@ from .gaps import (
     verify_firoozbakht,
     verify_legendre,
     verify_oppermann,
+)
+from .hofstadter import (
+    farey_mediant,
+    harper_potential_quadrance_exact,
+    hofstadter_bands,
+    hofstadter_butterfly_points,
+    hofstadter_ford_gap_triples,
+)
+from .hpim import (
+    build_hpim_stone_water_model,
+    hpim_continuous_area,
+    hpim_divisor_jump,
+    hpim_lattice_count,
+    hpim_log_coords,
+    hpim_page8_residual_identity,
+    hpim_residual,
+    hpim_tip_shortfall_exact,
 )
 from .jagged_surface import (
     atg_birth,
@@ -66,7 +85,7 @@ from .spirals import (
     ulam_coords,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "RIEMANN_ZEROS_30",
@@ -81,6 +100,7 @@ __all__ = [
     "atg_last_return",
     "build_atg_kz_model",
     "build_ford_circles_model",
+    "build_hpim_stone_water_model",
     "build_hyperbola_triad_model",
     "build_parabola_sieve_model",
     "build_phase_model",
@@ -89,10 +109,24 @@ __all__ = [
     "chebyshev_psi_spectral",
     "divisor_hyperbola_pairs",
     "eratosthenes_primes",
+    "farey_mediant",
     "farey_sequence",
     "ford_circle_params",
+    "ford_prime_comb",
+    "ford_water_drops",
     "franel_discrepancy",
     "gaussian_moat_component",
+    "harper_potential_quadrance_exact",
+    "hofstadter_bands",
+    "hofstadter_butterfly_points",
+    "hofstadter_ford_gap_triples",
+    "hpim_continuous_area",
+    "hpim_divisor_jump",
+    "hpim_lattice_count",
+    "hpim_log_coords",
+    "hpim_page8_residual_identity",
+    "hpim_residual",
+    "hpim_tip_shortfall_exact",
     "inspect_integer_across_worlds",
     "is_eisenstein_prime",
     "is_gaussian_prime",

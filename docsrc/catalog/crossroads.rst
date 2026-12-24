@@ -1,13 +1,13 @@
-:kicker: Unified Observatory · P.1–P.13 · Three Structural Bridges
-:description: Explore a single integer simultaneously across all 13 geometric prime models, with river-teeth Web Audio sonification and three archival bridge plates.
-:card_image: catalog/crossroads/bridge_03_farey_riemann_spectral.png
+:kicker: Unified Observatory · P.1–P.14 · Six Structural Bridges
+:description: Explore a single integer simultaneously across all 14 geometric prime models, with an interactive Ford Circle Rosetta lens (Prime Comb, Water Drops, Butterfly/Quadrance), river-teeth Web Audio sonification, and six archival bridge plates.
+:card_image: catalog/crossroads/bridge_04_ford_rosetta.png
 
-Crossroads: How All 13 Prime Models Intersect
+Crossroads: How All 14 Prime Models Intersect
 =============================================
 
-*We learn when we dwell.* Across five geometric families (**P.1–P.13**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an untouched abscissa on Matiyasevich–Stechkin’s parabola, an empty hyperbola slice in the 3D ATG stone, a point inside one revolution on Sacks’s spiral, and a constructive spike in Riemann’s zeta-zero harmonics.
+*We learn when we dwell.* Across five geometric families (**P.1–P.14**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an unbroken **Ford Prime Comb** on :math:`[0, 1]`, an untouched abscissa on Matiyasevich–Stechkin’s parabola, a **volume plateau** :math:`J(p) = 0` in HPIM-ATG-3D, a point inside one revolution on Sacks’s spiral, a resonance of Harper’s potential inside Hofstadter’s butterfly, and a constructive spike in Riemann’s zeta-zero harmonics.
 
-1. Interactive Observatory: One Integer Across All 13 Worlds
+1. Interactive Observatory: One Integer Across All 14 Worlds
 ------------------------------------------------------------
 
 Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, **529**, or Mac’s river-stone frame **6,251**), type any integer :math:`n \ge 4`, step odd beats or jump between primes, and toggle **River Audio** to hear returning teeth ripple across the stone versus crystalline silence at every prime.
@@ -77,6 +77,8 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        #crossroads-app .xr-kv b { color: var(--xr-ink); }
        #crossroads-app .xr-muted { color: var(--xr-muted); font-size: 11.8px; }
        #crossroads-app canvas { width: 100%; height: 185px; display: block; border-radius: 6px; background: var(--xr-bg); margin-top: 6px; }
+       #crossroads-app .xr-wide { grid-column: 1 / -1; }
+       #crossroads-app #xr-ford { height: 250px; }
      </style>
 
      <div class="xr-bar">
@@ -103,6 +105,18 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
      </div>
 
      <div class="xr-grid">
+       <div class="xr-box xr-wide">
+         <div class="xr-bar" style="justify-content:space-between;margin-bottom:4px;">
+           <h4 style="margin:0;">Ford Circle Rosetta Lens (P.3 · P.1–P.2 · P.13 · P.14)</h4>
+           <div class="xr-bar" style="margin:0;">
+             <button class="xr-fmode xr-active" data-mode="comb">Prime Comb (k/n)</button>
+             <button class="xr-fmode" data-mode="drops">Water Drops (δ_k)</button>
+             <button class="xr-fmode" data-mode="butterfly">Butterfly &amp; 4sin²</button>
+           </div>
+         </div>
+         <div id="xr-ford-info" class="xr-kv xr-muted"></div>
+         <canvas id="xr-ford" width="760" height="250"></canvas>
+       </div>
        <div class="xr-box">
          <h4>I · Hyperbola Triad (P.1 · P.2 · P.5)</h4>
          <div id="xr-f1"></div>
@@ -113,12 +127,12 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          <canvas id="xr-sacks" width="340" height="185"></canvas>
        </div>
        <div class="xr-box">
-         <h4>III · ATG Jagged Surface (P.13)</h4>
+         <h4>III · ATG &amp; HPIM Stone–Water (P.13)</h4>
          <div id="xr-f3"></div>
          <canvas id="xr-jag" width="340" height="185"></canvas>
        </div>
        <div class="xr-box">
-         <h4>IV · Complex &amp; Spectral Dual (P.11 · P.12)</h4>
+         <h4>IV · Complex &amp; Spectral Dual (P.11 · P.12 · P.14)</h4>
          <div id="xr-f4"></div>
        </div>
      </div>
@@ -183,6 +197,149 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        if (d < s) return [-l, -l + d]; d -= s;
        if (d < s) return [-l + d, l]; d -= s;
        return [l, l - d];
+     }
+
+     function gcd(a, b) {
+       a = Math.abs(a); b = Math.abs(b);
+       while (b) { const t = a % b; a = b; b = t; }
+       return a;
+     }
+     function hpimStone(t) {
+       if (t < 4) return 0;
+       const h = Math.floor(Math.sqrt(t));
+       let s = 0;
+       for (let k = 2; k <= h; k++) s += Math.floor(t / k) - 1;
+       return 2 * s - (h - 1) * (h - 1);
+     }
+     function hpimArea(t) {
+       return t * Math.log(t / 4) - t + 4;
+     }
+     function drawFordSkyline(ctx, W, H, maxQ, st) {
+       const padL = 32, padR = 24, padT = 18, padB = 26;
+       const yMax = 0.30;
+       const X = a => padL + a * (W - padL - padR);
+       const Y = y => (H - padB) - (y / yMax) * (H - padT - padB);
+       const scaleX = W - padL - padR;
+       const scaleY = (H - padT - padB) / yMax;
+
+       ctx.strokeStyle = st.getPropertyValue('--xr-border');
+       ctx.lineWidth = 0.85;
+       for (let q = 1; q <= maxQ; q++) {
+         const r = 1 / (2 * q * q);
+         for (let p = 0; p <= q; p++) {
+           if (gcd(p, q) !== 1) continue;
+           ctx.beginPath();
+           ctx.ellipse(X(p / q), Y(r), r * scaleX, r * scaleY, 0, 0, Math.PI * 2);
+           ctx.stroke();
+         }
+       }
+       ctx.strokeStyle = st.getPropertyValue('--xr-ink');
+       ctx.lineWidth = 1.25;
+       ctx.beginPath(); ctx.moveTo(padL - 8, Y(0)); ctx.lineTo(W - padR + 8, Y(0)); ctx.stroke();
+
+       ctx.fillStyle = st.getPropertyValue('--xr-muted');
+       ctx.font = '10.5px system-ui';
+       ctx.textAlign = 'center';
+       [[0, '0/1'], [0.25, '1/4'], [0.5, '1/2'], [0.75, '3/4'], [1, '1/1']].forEach(([v, lbl]) => {
+         ctx.fillText(lbl, X(v), H - 8);
+       });
+       ctx.textAlign = 'left';
+       return { X, Y, scaleX, scaleY, yMax, padL, padR, padT, padB };
+     }
+
+     let fordMode = 'comb';
+     function drawFordLens(n, isP, pairs) {
+       const cv = document.getElementById('xr-ford');
+       const ctx = cv.getContext('2d');
+       const st = getComputedStyle(app);
+       const W = cv.width, H = cv.height;
+       ctx.clearRect(0, 0, W, H);
+       const Q = Math.min(n, 20);
+       const g = drawFordSkyline(ctx, W, H, Q, st);
+       const info = document.getElementById('xr-ford-info');
+       const emerald = st.getPropertyValue('--xr-emerald');
+       const rose = st.getPropertyValue('--xr-rose');
+       const teal = st.getPropertyValue('--xr-teal');
+       const gold = st.getPropertyValue('--xr-gold');
+
+       if (fordMode === 'comb') {
+         let fresh = 0, eclip = 0;
+         const lim = n <= 40 ? n : 40;
+         for (let k = 1; k < n; k++) {
+           const d = gcd(k, n);
+           if (d === 1) fresh++; else eclip++;
+           if (n <= 60 || k <= 40) {
+             const a = k / n, q = n / d, ar = 1 / (2 * q * q);
+             if (d === 1) {
+               ctx.fillStyle = emerald;
+               ctx.beginPath(); ctx.arc(g.X(a), g.Y(0), n <= 25 ? 4.2 : 2.6, 0, Math.PI * 2); ctx.fill();
+               if (n <= 20) {
+                 ctx.strokeStyle = emerald; ctx.lineWidth = 1.4;
+                 ctx.beginPath(); ctx.ellipse(g.X(a), g.Y(ar), ar * g.scaleX, ar * g.scaleY, 0, 0, Math.PI * 2); ctx.stroke();
+               }
+             } else {
+               const topY = Math.min(ar, 0.275);
+               ctx.strokeStyle = rose; ctx.lineWidth = 1.15;
+               ctx.beginPath(); ctx.moveTo(g.X(a), g.Y(0)); ctx.lineTo(g.X(a), g.Y(topY)); ctx.stroke();
+               ctx.fillStyle = rose;
+               ctx.beginPath(); ctx.arc(g.X(a), g.Y(topY), 3.3, 0, Math.PI * 2); ctx.fill();
+             }
+           }
+         }
+         info.innerHTML = '<b>Prime Comb (n=' + n + '):</b> ' + fresh + ' fresh emerald slot' + (fresh === 1 ? '' : 's') +
+           ' · ' + eclip + ' eclipsed by ancestor Ford circles' +
+           (eclip === 0 ? ' — <b style="color:' + emerald + '">unbroken comb (PRIME)!</b>' : '') +
+           (n > 60 ? ' <span class="xr-muted">(drawing first ' + Math.min(lim, n - 1) + ' slots for clarity)</span>' : '');
+       } else if (fordMode === 'drops') {
+         const maxK = Math.min(n - 1, 60);
+         for (let k = 2; k <= maxK; k++) {
+           const rem = n % k;
+           if (rem === 0) continue;
+           const gg = gcd(rem, k), q = k / gg, dx = rem / k, dr = 1 / (2 * q * q);
+           const yTop = Math.min(2 * dr, 0.27);
+           ctx.strokeStyle = teal; ctx.lineWidth = 0.8;
+           ctx.beginPath(); ctx.moveTo(g.X(dx), g.Y(0)); ctx.lineTo(g.X(dx), g.Y(yTop)); ctx.stroke();
+           ctx.fillStyle = teal;
+           ctx.beginPath(); ctx.arc(g.X(dx), g.Y(yTop), 3.5, 0, Math.PI * 2); ctx.fill();
+         }
+         let allZeros = 0;
+         for (let k = 2; k < n; k++) if (n % k === 0) allZeros++;
+         if (allZeros > 0) {
+           ctx.fillStyle = rose;
+           ctx.beginPath(); ctx.arc(g.X(0), g.Y(0.02), 8.5, 0, Math.PI * 2); ctx.fill();
+           ctx.font = 'bold 11px system-ui';
+           ctx.fillText(allZeros + ' return' + (allZeros > 1 ? 's' : '') + ' on C(0/1)', g.X(0) + 14, g.Y(0.02) + 4);
+         } else {
+           ctx.strokeStyle = emerald; ctx.lineWidth = 2;
+           ctx.beginPath(); ctx.arc(g.X(0), g.Y(0), 6, 0, Math.PI * 2); ctx.stroke();
+           ctx.fillStyle = emerald; ctx.font = 'bold 11px system-ui';
+           ctx.fillText('0 drops hit C(0/1) — silent!', g.X(0) + 12, g.Y(0.04));
+         }
+         info.innerHTML = '<b>Water Drops δ_k(' + n + ') = (n mod k)/k:</b> ' +
+           (allZeros === 0 ? '<b style="color:' + emerald + '">0 returns</b> — every remainder hovers inside (0, 1)!' :
+            '<b style="color:' + rose + '">' + allZeros + ' wave(s) collapse onto C(0/1)</b> (composite returns).');
+       } else {
+         ctx.strokeStyle = gold; ctx.lineWidth = 1.65;
+         ctx.beginPath();
+         const steps = 420;
+         for (let i = 0; i <= steps; i++) {
+           const a = i / steps;
+           const v = 4 * Math.sin(Math.PI * Math.min(n, 24) * a) ** 2;
+           const y = (v / 4) * 0.26;
+           if (i === 0) ctx.moveTo(g.X(a), g.Y(y)); else ctx.lineTo(g.X(a), g.Y(y));
+         }
+         ctx.stroke();
+         [[1/5,'1/5'],[1/4,'1/4'],[1/3,'1/3'],[2/5,'2/5'],[1/2,'1/2'],[3/5,'3/5'],[2/3,'2/3'],[3/4,'3/4'],[4/5,'4/5']].forEach(([v,lbl]) => {
+           ctx.strokeStyle = gold; ctx.setLineDash([3, 3]); ctx.lineWidth = 0.8;
+           ctx.beginPath(); ctx.moveTo(g.X(v), g.padT); ctx.lineTo(g.X(v), g.Y(0)); ctx.stroke();
+           ctx.setLineDash([]);
+           ctx.fillStyle = gold; ctx.font = 'bold 10px system-ui'; ctx.textAlign = 'center';
+           ctx.fillText(lbl, g.X(v), g.padT - 5);
+         });
+         ctx.textAlign = 'left';
+         const nDisp = Math.min(n, 24);
+         info.innerHTML = '<b>Harper / One Ring Quadrance:</b> 2 − 2cos(2π·' + nDisp + '·α) = 4sin²(π·' + nDisp + '·α) overlaid on Farey/Ford tangency lines |ps − qr| = 1.';
+       }
      }
 
      let audioOn = false, audioCtx = null, timer = null;
@@ -334,9 +491,12 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        drawSacks(n, h, isP);
 
        const jg = drawJagged(n);
+       const L_n = hpimStone(n), A_n = hpimArea(n), R_n = A_n - L_n, J_n = L_n - hpimStone(n - 1);
        document.getElementById('xr-f3').innerHTML =
          '<div class="xr-kv"><b>Integer ruler (P.13):</b> h = ' + h + ', H = ' + bigH + ', tip R = (' + h + ', ' + bigH + ', ' + (h * bigH) + ')</div>' +
+         '<div class="xr-kv"><b>HPIM Stone/Water:</b> L = ' + L_n + ' · R = ' + R_n.toFixed(2) + ' · J = ' + J_n + (J_n === 0 ? ' (plateau!)' : '') + '</div>' +
          '<div class="xr-kv"><b>Odd jagged (' + (n % 2 ? n : n - 1) + '):</b> D = ' + (jg.D ?? '—') + ' · T = ' + (jg.T ?? '—') + ' · R = ' + (jg.R ?? '—') + ' · odd hits = ' + oddPairs.length + '</div>';
+       drawFordLens(n, isP, pairs);
 
        const gInert = isP && (n % 4 === 3);
        const eInert = isP && (n % 3 === 2);
@@ -367,6 +527,11 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
      };
      inp.oninput = () => render(false);
      app.querySelectorAll('.xr-pre').forEach(b => b.onclick = () => { inp.value = b.dataset.n; render(true); });
+     app.querySelectorAll('.xr-fmode').forEach(b => b.onclick = () => {
+       fordMode = b.dataset.mode;
+       app.querySelectorAll('.xr-fmode').forEach(x => x.classList.toggle('xr-active', x === b));
+       render(false);
+     });
      render(false);
    })();
    </script>
@@ -420,19 +585,74 @@ Meanwhile, Mac’s direct-space waves (periods :math:`k \in \mathbb{N}`, silence
    :alt: Bridge 3 — Franel-Landau Farey discrepancy and One Ring direct-space silence vs. 30-zero Riemann spikes
    :width: 100%
 
-5. Executable Python Bridge (``geometor.primes.bridges``)
----------------------------------------------------------
+5. Bridge 4 · The Ford Circle Rosetta Stone (``P.3 ↔ P.1–P.2 ↔ P.13``)
+-----------------------------------------------------------------------
+
+Lester Ford’s 1938 tangent circle packing turns both primality and fractional remainder flow into instant skyline geometry on :math:`[0, 1]`:
+
+* **Prime Comb (** :math:`k/n` **):** For each slot :math:`1 \le k < n`, reduce :math:`k/n`. Fresh slots (:math:`\gcd(k, n) = 1`) bloom in emerald at height :math:`1/(2n^2)`; shared factors are **eclipsed vertically** by ancestor circles :math:`C(p/d)` strictly above them. Every slot blooms unbroken if and only if :math:`n` is prime (:math:`\varphi(n) = n - 1`).
+* **Water Drops (** :math:`\delta_k(n)` **):** Every HPIM column shortfall :math:`\delta_k(n) = (n \bmod k)/k` equals the exact One Ring phase on :math:`[0, 1)` and perches on its own Ford circle :math:`C(\delta_k)`. Composite integers collapse returning drops onto :math:`C(0/1)`; primes keep every drop hovering strictly clear inside :math:`(0, 1)`.
+
+.. image:: crossroads/bridge_04_ford_rosetta.png
+   :alt: Bridge 4 — Ford Circle Rosetta Stone showing Prime Comb and Water Drops at n = 12 vs n = 13
+   :width: 100%
+
+6. Bridge 5 · Stone & Water: HPIM-ATG-3D Conservation (``P.13 ↔ P.1``)
+----------------------------------------------------------------------
+
+In Mac Baconai’s 9-page *HPIM-ATG-3D* treatise, continuous hyperbolic area :math:`A(t) = t\ln(t/4) - t + 4` (*Water*) and the symmetric divisor-lattice count :math:`L(t)` (*Stone*) satisfy an exact conservation law (**Page 8 identity**):
+
+.. math::
+
+   R(t) = A(t) - L(t)
+   = \left[A(t) - 2\sum_{k=2}^{h}\left(\frac{t}{k} - k\right)\right]
+   + 2\sum_{k=2}^{h} \delta_k(t) - (h - 1),
+   \qquad \delta_k(t) = \frac{t}{k} - \left\lfloor \frac{t}{k} \right\rfloor.
+
+Every dropped fractional shortfall :math:`\delta_k` that the integer Stone :math:`L(t)` discards is preserved verbatim inside the Water residual :math:`R(t)` as One Ring phase. Under the logarithmic flattening :math:`(u, v) = (\ln k, \ln m)`, every divisor hyperbola :math:`km = n` straightens into the parallel line :math:`u + v = \ln n`.
+
+.. image:: crossroads/bridge_05_stone_water_hpim.png
+   :alt: Bridge 5 — HPIM Stone L(t), Water residual R(t), and logarithmic flattening u + v = ln n
+   :width: 100%
+
+Exact Symbolic Stone & Water Shortfalls (:math:`n = 113`)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. picture:: crossroads/hpim_stone_water_113.svg
+   :alt: Exact symbolic HPIM Stone ceiling, Waterline, and shortfall segments at n = 113
+
+7. Bridge 6 · Hofstadter’s Butterfly on the Ford Baseline (``P.14 ↔ P.3 ↔ P.2``)
+--------------------------------------------------------------------------------
+
+At rational flux :math:`\alpha = 1/k`, Harper’s shifted Bloch potential :math:`2 - 2\cos(2\pi n/k) = 4\sin^2(\pi n/k)` is **algebraically identical** to Mac’s One Ring quadrance factor :math:`|1 - z_k(n)|^2`. Locking Hofstadter’s fractal spectrum (:doc:`P.14 <05-complex-lattices-and-spectral/03-hofstadter-butterfly/index>`) vertically over the Ford circle packing :math:`F_{12}` reveals how every forbidden gap and nested sub-butterfly centers on a Farey mediant :math:`(p + r)/(q + s)` born from mutually tangent circles :math:`|ps - qr| = 1`.
+
+.. image:: 05-complex-lattices-and-spectral/03-hofstadter-butterfly/hofstadter_ford_plate.png
+   :alt: Bridge 6 — Hofstadter's Butterfly aligned vertically over Ford Circle packing F12
+   :width: 100%
+
+8. Executable Python Bridge (``geometor.primes``)
+-------------------------------------------------
 
 .. code-block:: python
 
    from geometor.primes import (
+       build_hpim_stone_water_model,
        build_hyperbola_triad_model,
        divisor_hyperbola_pairs,
+       ford_prime_comb,
+       ford_water_drops,
        franel_discrepancy,
+       hofstadter_ford_gap_triples,
+       hpim_page8_residual_identity,
        inspect_integer_across_worlds,
    )
 
    print(divisor_hyperbola_pairs(6251))         # [(7, 893), (19, 329), (47, 133)]
    print(round(franel_discrepancy(20), 4))      # Franel-Landau Farey discrepancy
+   print(hpim_page8_residual_identity(113))     # Stone/Water conservation (< 1e-12 error)
+   print(len(ford_prime_comb(13)))              # 12 fresh unbroken Ford slots
+   print(ford_water_drops(12)[0])               # k=2 -> delta=0 (collapse onto C(0/1))
+   print(hofstadter_ford_gap_triples(5)[:3])    # Farey/Ford tangent triples
    ledger = inspect_integer_across_worlds(121)  # roof_collapses_to_point == True
    triad_12 = build_hyperbola_triad_model(12)   # exact symbolic Model, zero floats
+   sw_113 = build_hpim_stone_water_model(113)   # exact symbolic Stone-Water Model

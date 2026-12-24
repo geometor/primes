@@ -1,7 +1,7 @@
-Comparative Table of All 13 Prime Models
+Comparative Table of All 14 Prime Models
 =========================================
 
-Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.13``.
+Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.14``.
 
 .. list-table::
    :widths: 6 22 21 15 9 13 14
@@ -105,3 +105,10 @@ Side-by-side comparison of geometric families, domains, exact algebraic number f
      - 2026
      - :math:`K_n \subset \mathbb{Z}^3`, :math:`\mathbb{Q}`
      - ``jagged_surface`` · SVG + PNG
+   * - ``P.14``
+     - ``hofstadter_butterfly_ford``
+     - :doc:`Hofstadter’s Butterfly & Ford Circles <05-complex-lattices-and-spectral/03-hofstadter-butterfly/index>`
+     - Hofstadter, Ford, Baconai
+     - 1976–2026
+     - :math:`\alpha \in [0, 1],\; E \in [-4, 4]`
+     - ``hofstadter`` · PNG

@@ -19,7 +19,14 @@ from typing import TYPE_CHECKING, Any
 
 import sympy as sp
 
-from .ford import farey_sequence
+from .ford import farey_sequence, ford_prime_comb, ford_water_drops
+from .hpim import (
+    hpim_continuous_area,
+    hpim_divisor_jump,
+    hpim_lattice_count,
+    hpim_page8_residual_identity,
+    hpim_residual,
+)
 from .jagged_surface import (
     atg_completed_volume_exact,
     atg_diameter_budget,
@@ -136,6 +143,20 @@ def inspect_integer_across_worlds(n: int) -> dict[str, Any]:
             }
         )
 
+    if n <= 2000:
+        comb = ford_prime_comb(n)
+        drops = ford_water_drops(n)
+        fresh_count = sum(1 for row in comb if bool(row["is_fresh"]))
+        eclipsed_count = len(comb) - fresh_count
+        water_zero_returns = [int(row["k"]) for row in drops if bool(row["is_zero_return"])]  # type: ignore[arg-type]
+    else:
+        fresh_count = int(sp.totient(n))
+        eclipsed_count = (n - 1) - fresh_count
+        water_zero_returns = proper_divisors(n)
+
+    hpim_info = hpim_page8_residual_identity(n)
+    hpim_j = hpim_divisor_jump(n)
+
     return {
         "n": n,
         "primality": {
@@ -148,6 +169,12 @@ def inspect_integer_across_worlds(n: int) -> dict[str, Any]:
         "one_ring": {
             "returning_waves": proper_divisors(n),
             "log_silence_product": silence_product_log(n),
+        },
+        "ford_correspondence": {
+            "fresh_count": fresh_count,
+            "eclipsed_count": eclipsed_count,
+            "water_zero_returns": water_zero_returns,
+            "is_unbroken_comb": eclipsed_count == 0,
         },
         "parabola_sieve": {
             "hitting_chords": pairs,
@@ -167,6 +194,18 @@ def inspect_integer_across_worlds(n: int) -> dict[str, Any]:
             "andrica_diff": math.sqrt(next_p) - math.sqrt(n if is_p else prev_p),
         },
         "jagged_surface": jagged_info,
+        "hpim": {
+            "A": hpim_continuous_area(float(n)),
+            "L": hpim_lattice_count(n),
+            "R": hpim_residual(n),
+            "J": hpim_j,
+            "is_volume_plateau": hpim_j == 0,
+            "page8_delta_sum": hpim_info["delta_sum"],
+        },
+        "hofstadter": {
+            "band_count_at_1_over_n": n,
+            "one_ring_potential_identity": True,
+        },
         "complex_lattices": {
             "gaussian_inert": is_gaussian_prime(n, 0),
             "eisenstein_inert": is_eisenstein_prime(n, 0),

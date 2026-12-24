@@ -198,5 +198,21 @@
     "year": "2026",
     "url": "https://geometor.github.io/primes/studies/jagged_surface/",
     "note": "3D convex hull K_n of composite rectangles (k, m, km), proved 1/6 deficit bound T(n) - V(n) < B(n)/6, centroid rise theorem, exact integer ruler H = floor(p / floor(sqrt(p))), jagged surface D(t), and tilted ruler T(t)."
+  },
+  "baconai-2026-hpim": {
+    "author": "Mac Baconai",
+    "work": "HPIM-ATG-3D: The geometric residual and the infinitude of primes",
+    "locus": "9-page geometric treatise (shared via X correspondence, Dec. 2026)",
+    "year": "2026",
+    "url": "https://geometor.github.io/primes/catalog/crossroads.html",
+    "note": "Continuous hyperbolic area A(t) = t ln(t/4) - t + 4, symmetric lattice count L(t), residual R(t) = A(t) - L(t), logarithmic flattening w = u + v, volume plateaus J(p) = 0, and Page 8 identity δ_k(n) = φ_k(n)."
+  },
+  "hofstadter-1976": {
+    "author": "Douglas R. Hofstadter",
+    "work": "Energy levels and wave functions of Bloch electrons in rational and irrational magnetic fields",
+    "locus": "Physical Review B 14(6), pp. 2239–2249",
+    "year": "1976",
+    "url": "https://doi.org/10.1103/PhysRevB.14.2239",
+    "note": "Introduces Hofstadter's butterfly fractal spectrum for Harper's equation at rational flux α = p/q; its potential 2 − 2cos(2πn/k) = 4sin²(πn/k) matches One Ring quadrance and its gaps follow Farey/Ford tangency |ps − qr| = 1."
   }
 }

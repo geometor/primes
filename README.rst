@@ -14,16 +14,18 @@ Mission
 Capabilities & Interactive Docs
 -------------------------------
 
-- `Catalog of Geometric Prime Models (P.1–P.13) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs, and 11 archival 200 DPI parchment plates.
+- `Catalog of Geometric Prime Models (P.1–P.14) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs, and 12 archival 200 DPI parchment plates.
 - `Interactive Studies <https://geometor.github.io/primes/studies/>`_ — Mac Baconai’s *One Ring to Rule Them All* (unbounded ripple instrument, Web Audio, 12-page PDF) and *ATG Andrica & The Jagged Surface* (live 3D convex-hull simulator, 29-page notebook PDF, and *The Three-Surfaced Stone* poem).
 - ``geometor.primes.one_ring`` — Exact rational circular pool & Euler phase-ring ``geometor.model`` constructors.
-- ``geometor.primes.ford`` — Exact symbolic Farey sequences, Ford circles, and zero-float tangency models.
+- ``geometor.primes.ford`` — Exact symbolic Farey sequences, Ford circles, zero-float tangency models, ``ford_prime_comb``, and ``ford_water_drops``.
 - ``geometor.primes.sieves`` — Sieve of Eratosthenes & Matiyasevich–Stechkin parabola sieve (``x = y^2``).
 - ``geometor.primes.spirals`` — Ulam, Klauber & Sacks spirals, Gaussian (``Z[i]``) & Eisenstein (``Z[omega]``) primes, and Gaussian moat BFS solver.
 - ``geometor.primes.gaps`` — Exact symbolic Andrica expressions & verifiers for Andrica, Legendre, Oppermann, and Firoozbakht.
 - ``geometor.primes.jagged_surface`` — ATG solid ``K_n``, completed volume ``T_h``, diameter budget ``B``, integer ruler ``H``, jagged profile ``z_k``, tilted ruler ``T``, roughness ``R``, and zero-float ``k``–``z`` model.
 - ``geometor.primes.spectral`` — Exact Chebyshev ``psi(x)`` and Riemann explicit-formula harmonic reconstruction (30 nontrivial zeta zeros).
-- ``geometor.primes.bridges`` — Unified 13-world integer inspector, Franel–Landau Farey discrepancy, and exact divisor-hyperbola triad models (`Crossroads <https://geometor.github.io/primes/catalog/crossroads.html>`_).
+- ``geometor.primes.hpim`` — HPIM-ATG-3D Stone & Water conservation (``A(t)``, ``L(t)``, ``R(t)``, ``J(n)``), logarithmic flattening, Page 8 exact residual identity, and zero-float Stone–Water models.
+- ``geometor.primes.hofstadter`` — Hofstadter’s Butterfly Chambers band-edge solver, exact Harper–One Ring quadrance identity, and Farey/Ford tangent gap triples (``P.14``).
+- ``geometor.primes.bridges`` — Unified 14-world integer inspector, Franel–Landau Farey discrepancy, and exact divisor-hyperbola triad models (`Crossroads <https://geometor.github.io/primes/catalog/crossroads.html>`_).
 
 Repository Contents
 -------------------

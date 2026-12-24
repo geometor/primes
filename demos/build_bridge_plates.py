@@ -28,11 +28,33 @@ from geometor.primes.bridges import (  # noqa: E402
     divisor_hyperbola_pairs,
     franel_discrepancy,
 )
+from geometor.primes.ford import (  # noqa: E402
+    farey_sequence,
+    ford_circle_params,
+    ford_prime_comb,
+    ford_water_drops,
+)
+from geometor.primes.hofstadter import hofstadter_butterfly_points  # noqa: E402
+from geometor.primes.hpim import (  # noqa: E402
+    build_hpim_stone_water_model,
+    hpim_continuous_area,
+    hpim_divisor_jump,
+    hpim_lattice_count,
+    hpim_residual,
+)
 from geometor.primes.one_ring import ripple_radius_exact  # noqa: E402
 from geometor.primes.spectral import RIEMANN_ZEROS_30  # noqa: E402
 
 CROSSROADS_DIR = REPO_ROOT / "docsrc" / "catalog" / "crossroads"
 CROSSROADS_DIR.mkdir(parents=True, exist_ok=True)
+HOFSTADTER_DIR = (
+    REPO_ROOT
+    / "docsrc"
+    / "catalog"
+    / "05-complex-lattices-and-spectral"
+    / "03-hofstadter-butterfly"
+)
+HOFSTADTER_DIR.mkdir(parents=True, exist_ok=True)
 
 BG = "#f8f5ee"
 PANEL_BG = "#fdfbf6"
@@ -112,6 +134,15 @@ def build_svg() -> None:
     write_model_svg(
         model,
         CROSSROADS_DIR / "hyperbola_triad_12.svg",
+        theme="parchment",
+        include_style=True,
+        embed_model_json=True,
+        smart_labels=True,
+    )
+    hpim_model = build_hpim_stone_water_model(113)
+    write_model_svg(
+        hpim_model,
+        CROSSROADS_DIR / "hpim_stone_water_113.svg",
         theme="parchment",
         include_style=True,
         embed_model_json=True,
@@ -446,13 +477,502 @@ def build_bridge_03_farey_riemann_spectral() -> None:
     plt.close(fig)
 
 
+def _draw_ford_skyline(
+    ax: plt.Axes,
+    max_q: int,
+    *,
+    y_max: float = 0.56,
+    base_alpha: float = 0.55,
+    base_lw: float = 0.85,
+) -> None:
+    """Draw Farey/Ford circles ``F_{max_q}`` on ``[0, 1]`` in archival parchment style."""
+    for frac in farey_sequence(max_q):
+        cx, cy, r = ford_circle_params(frac)
+        cxf, cyf, rf = float(cx), float(cy), float(r)
+        circ = patches.Circle(
+            (cxf, cyf),
+            rf,
+            facecolor=TEAL_SOFT if int(frac.q) <= 3 else "none",
+            edgecolor=BORDER if int(frac.q) > 4 else MUTED,
+            linewidth=base_lw,
+            alpha=base_alpha,
+            zorder=1,
+        )
+        ax.add_patch(circ)
+    ax.axhline(0, color=INK, linewidth=1.1, zorder=2)
+    ax.set_xlim(-0.04, 1.04)
+    ax.set_ylim(-0.07, y_max)
+
+
+def build_bridge_04_ford_rosetta() -> None:
+    """Bridge 4: Ford Circle Rosetta Stone — Prime Comb & Water Drops for n=12 vs n=13."""
+    fig, axes = plt.subplots(2, 2, figsize=(12.6, 7.6))
+    fig.subplots_adjust(left=0.06, right=0.97, top=0.83, bottom=0.11, hspace=0.40, wspace=0.18)
+    _header(
+        fig,
+        "GEOMETOR Primes · Crossroads Bridge 4",
+        "The Ford Circle Rosetta Stone: Prime Comb & Water Drops",
+        "Every slot k/n either blooms fresh or hides under an ancestor circle; "
+        "every HPIM remainder δ_k(n) rides its own Ford circle",
+    )
+
+    # Top row: Prime Comb n = 12 vs n = 13 (magnified y in [0, 0.28] to show eclipsed beams)
+    for col_idx, n_val in enumerate((12, 13)):
+        ax = axes[0, col_idx]
+        _draw_ford_skyline(ax, n_val, y_max=0.30, base_alpha=0.42, base_lw=0.75)
+        comb = ford_prime_comb(n_val)
+        fresh_x: list[float] = []
+        eclip_x: list[float] = []
+        for row in comb:
+            frac = row["fraction"]
+            fx = float(frac)  # type: ignore[arg-type]
+            is_fresh = bool(row["is_fresh"])
+            _, acy, ar = row["ancestor_circle"]  # type: ignore[misc]
+            acyf, arf = float(acy), float(ar)
+            if is_fresh:
+                fresh_x.append(fx)
+                circ = patches.Circle(
+                    (fx, arf),
+                    arf,
+                    facecolor=EMERALD_SOFT,
+                    edgecolor=EMERALD,
+                    linewidth=1.5,
+                    zorder=4,
+                )
+                ax.add_patch(circ)
+            else:
+                eclip_x.append(fx)
+                # Shadow beam from baseline slot up to ancestor circle center
+                top_y = min(acyf, 0.275)
+                ax.plot([fx, fx], [0.0, top_y], color=ROSE, lw=1.25, alpha=0.8, zorder=3)
+                if acyf <= 0.26:
+                    ax.plot(fx, acyf, "o", color=ROSE, markersize=4.5, zorder=5)
+                else:
+                    ax.plot(fx, 0.275, "^", color=ROSE, markersize=4.5, zorder=5)
+        if fresh_x:
+            ax.scatter(
+                fresh_x,
+                [0.0] * len(fresh_x),
+                s=34,
+                c=EMERALD,
+                edgecolors=PANEL_BG,
+                lw=0.6,
+                zorder=6,
+                label=f"Fresh slot q = {n_val} ({len(fresh_x)})",
+            )
+        if eclip_x:
+            ax.scatter(
+                eclip_x,
+                [0.0] * len(eclip_x),
+                s=36,
+                c=ROSE,
+                marker="x",
+                lw=1.5,
+                zorder=6,
+                label=f"Eclipsed by ancestor ({len(eclip_x)})",
+            )
+        # Callout fractions for key anchors
+        if n_val == 12:
+            for lbl, px, py in [
+                ("1/2↑", 0.5, 0.281),
+                ("1/3", 1 / 3, 0.088),
+                ("2/3", 2 / 3, 0.088),
+                ("1/4", 0.25, 0.056),
+                ("3/4", 0.75, 0.056),
+            ]:
+                ax.text(
+                    px,
+                    py,
+                    lbl,
+                    ha="center",
+                    va="bottom",
+                    fontsize=6.8,
+                    color=ROSE,
+                    fontweight="bold",
+                )
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+        ax.set_xticklabels(["0", "1/4", "1/2", "3/4", "1"])
+        ax.set_ylabel("Circle height y = 1/(2q²)")
+        status = "COMPOSITE · φ(12) = 4 of 11" if n_val == 12 else "PRIME · φ(13) = 12 of 12"
+        title_col = ROSE if n_val == 12 else EMERALD
+        ax.set_title(
+            f"Prime Comb at n = {n_val}  ({status})",
+            fontsize=9.8,
+            pad=7,
+            color=title_col,
+            fontweight="bold",
+        )
+        ax.legend(
+            loc="upper right", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.0
+        )
+
+    # Bottom row: Water Drops delta_k(n) = (n mod k) / k on Ford skyline
+    for col_idx, n_val in enumerate((12, 13)):
+        ax = axes[1, col_idx]
+        _draw_ford_skyline(ax, n_val, y_max=0.30, base_alpha=0.45, base_lw=0.75)
+        drops = ford_water_drops(n_val)
+        hit_ks: list[int] = []
+        free_x: list[float] = []
+        free_y: list[float] = []
+        for row in drops:
+            k_val = int(row["k"])  # type: ignore[arg-type]
+            delta = row["delta"]
+            dx = float(delta)  # type: ignore[arg-type]
+            _, dcy, dr = row["circle"]  # type: ignore[misc]
+            dcyf, drf = float(dcy), float(dr)
+            is_zero = bool(row["is_zero_return"])
+            if is_zero:
+                hit_ks.append(k_val)
+            else:
+                cy_plot = min(dcyf + drf, 0.255)
+                free_x.append(dx)
+                free_y.append(cy_plot)
+                circ = patches.Circle(
+                    (dx, dcyf),
+                    drf,
+                    facecolor=TEAL_SOFT,
+                    edgecolor=TEAL,
+                    linewidth=1.1,
+                    alpha=0.72,
+                    zorder=3,
+                )
+                ax.add_patch(circ)
+                ax.plot([dx, dx], [0.0, cy_plot], color=TEAL, lw=0.75, alpha=0.45, zorder=2)
+
+        if free_x:
+            ax.scatter(
+                free_x,
+                free_y,
+                s=38,
+                c=TEAL,
+                edgecolors=PANEL_BG,
+                lw=0.6,
+                zorder=5,
+                label=f"Interior drops ({len(free_x)})",
+            )
+        if hit_ks:
+            ax.scatter(
+                [0.0],
+                [0.02],
+                s=110,
+                c=ROSE,
+                edgecolors=PANEL_BG,
+                lw=1.0,
+                zorder=6,
+                label=f"Zero returns on C(0/1): k ∈ {{{', '.join(map(str, hit_ks))}}}",
+            )
+            ax.annotate(
+                f"4 drops collapse\non C(0/1): {{{', '.join(map(str, hit_ks))}}}",
+                xy=(0.01, 0.03),
+                xytext=(0.13, 0.19),
+                fontsize=7.1,
+                color=ROSE,
+                fontweight="bold",
+                arrowprops={"arrowstyle": "->", "color": ROSE, "lw": 1.1},
+                bbox={"facecolor": PANEL_BG, "edgecolor": ROSE, "lw": 0.7, "pad": 2.5},
+            )
+        else:
+            ax.scatter(
+                [0.0],
+                [0.0],
+                s=42,
+                facecolors="none",
+                edgecolors=EMERALD,
+                lw=1.6,
+                zorder=6,
+                label="0 returns on C(0/1) — silent!",
+            )
+            ax.text(
+                0.19,
+                0.22,
+                "All 11 drops hover\nclear of C(0/1)",
+                ha="center",
+                va="center",
+                fontsize=7.1,
+                color=EMERALD,
+                fontweight="bold",
+                bbox={"facecolor": EMERALD_SOFT, "edgecolor": EMERALD, "lw": 0.7, "pad": 2.6},
+                zorder=6,
+            )
+
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+        ax.set_xticklabels(["0 (return)", "1/4", "1/2", "3/4", "1"])
+        ax.set_xlabel("Phase / Shortfall δ_k(n) = (n mod k) / k")
+        ax.set_ylabel("Circle top y = 1/q²")
+        tag_txt = "COMPOSITE · 4 RETURNS" if n_val == 12 else "PRIME · PURE FLOW"
+        title_col = ROSE if n_val == 12 else EMERALD
+        ax.set_title(
+            f"Water Drops at n = {n_val}  ({tag_txt})",
+            fontsize=9.8,
+            pad=7,
+            color=title_col,
+            fontweight="bold",
+        )
+        ax.legend(
+            loc="upper right", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=6.9
+        )
+
+    _footer(
+        fig,
+        "geometor.primes.ford · n prime ⇔ unbroken Ford comb (φ(n) = n−1) "
+        "⇔ zero HPIM/One Ring water drops collapse onto C(0/1)",
+    )
+    fig.savefig(CROSSROADS_DIR / "bridge_04_ford_rosetta.png")
+    plt.close(fig)
+
+
+def build_bridge_05_stone_water_hpim() -> None:
+    """Bridge 5: HPIM Stone L(t), Water residual R(t), and logarithmic flattening."""
+    fig = plt.figure(figsize=(12.6, 5.4))
+    gs = fig.add_gridspec(
+        2, 2, width_ratios=[1.25, 1.0], height_ratios=[1.15, 0.95], hspace=0.34, wspace=0.24
+    )
+    fig.subplots_adjust(left=0.065, right=0.965, top=0.79, bottom=0.13)
+    _header(
+        fig,
+        "GEOMETOR Primes · Crossroads Bridge 5",
+        "Stone & Water: HPIM-ATG-3D Conservation & Log Flattening",
+        "“What the stone has forgotten, the water has kept as flow” — "
+        "L(t) keeps the floor, R(t) = A(t) − L(t) keeps every δ_k",
+    )
+
+    ts = list(range(4, 46))
+    a_vals = [hpim_continuous_area(float(t)) for t in ts]
+    l_vals = [float(hpim_lattice_count(t)) for t in ts]
+    r_vals = [hpim_residual(t) for t in ts]
+    primes = [t for t in ts if hpim_divisor_jump(t) == 0]
+
+    # Top-left: Continuous Water Area A(t) vs Discrete Stone Staircase L(t)
+    ax_top = fig.add_subplot(gs[0, 0])
+    ax_top.plot(ts, a_vals, color=TEAL, lw=1.7, label="Water envelope A(t) = t ln(t/4) − t + 4")
+    ax_top.step(ts, l_vals, where="post", color=INK, lw=1.45, label="Stone staircase L(t)")
+    for p in primes:
+        ax_top.plot(p, hpim_lattice_count(p), "o", color=EMERALD, markersize=4.2, zorder=5)
+    ax_top.plot(
+        [], [], "o", color=EMERALD, markersize=4.5, label="Prime plateau J(p) = 0"
+    )
+    ax_top.set_ylabel("Count / Area")
+    ax_top.set_title("Stone L(t) vs. Continuous Area A(t)", fontsize=9.6, pad=6)
+    ax_top.set_xlim(3.5, 45.8)
+    ax_top.grid(color=BORDER, linestyle=":", linewidth=0.55)
+    ax_top.legend(
+        loc="upper left", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.1
+    )
+
+    # Bottom-left: Sawtooth Water Residual R(t) = A(t) - L(t)
+    ax_bot = fig.add_subplot(gs[1, 0], sharex=ax_top)
+    ax_bot.plot(ts, r_vals, color=TEAL, lw=1.5, label="Residual Water R(t) = A(t) − L(t)")
+    ax_bot.fill_between(ts, 0, r_vals, color=TEAL_SOFT, alpha=0.65)
+    ax_bot.axhline(0, color=BORDER, lw=0.9)
+    ax_bot.scatter(
+        primes,
+        [hpim_residual(p) for p in primes],
+        s=34,
+        c=EMERALD,
+        edgecolors=PANEL_BG,
+        lw=0.6,
+        zorder=5,
+        label="Prime plateau J(p) = 0",
+    )
+    ax_bot.set_xlabel("Level t")
+    ax_bot.set_ylabel("R(t) = A(t) − L(t)")
+    ax_bot.set_title("Geometric Residual R(t) = Smooth + 2Σδ_k − (h − 1)", fontsize=9.4, pad=5)
+    ax_bot.grid(color=BORDER, linestyle=":", linewidth=0.55)
+    ax_bot.legend(
+        loc="lower left", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.0
+    )
+
+    # Right (full height): Logarithmic flattening (u, v) = (ln k, ln m)
+    ax_r = fig.add_subplot(gs[:, 1])
+    u_pts: list[float] = []
+    v_pts: list[float] = []
+    for k in range(2, 11):
+        for m in range(2, 11):
+            if k * m <= 24:
+                u_pts.append(math.log(k))
+                v_pts.append(math.log(m))
+    ax_r.scatter(u_pts, v_pts, s=26, c=BORDER, edgecolors=MUTED, lw=0.5, zorder=2, label="km ≤ 24")
+
+    # Line u + v = ln(12) (hits) vs u + v = ln(13) (misses)
+    us = np.linspace(math.log(1.85), math.log(7.2), 100)
+    ax_r.plot(
+        us,
+        math.log(12.0) - us,
+        color=ROSE,
+        lw=1.9,
+        zorder=3,
+        label="Composite: u + v = ln 12",
+    )
+    ax_r.plot(
+        us,
+        math.log(13.0) - us,
+        color=EMERALD,
+        lw=1.7,
+        linestyle="--",
+        zorder=3,
+        label="Prime: u + v = ln 13 (empty!)",
+    )
+    for k_h, m_h in [(2, 6), (3, 4), (4, 3), (6, 2)]:
+        uk, vm = math.log(k_h), math.log(m_h)
+        ax_r.plot(uk, vm, "o", color=ROSE, markersize=7.0, zorder=5)
+        ax_r.text(
+            uk - 0.03,
+            vm - 0.055,
+            f"({k_h},{m_h})",
+            ha="right",
+            va="top",
+            fontsize=7.2,
+            color=ROSE,
+            fontweight="bold",
+        )
+    ax_r.set_xlim(math.log(1.8), math.log(7.8))
+    ax_r.set_ylim(math.log(1.8), math.log(7.8))
+    ticks = [2, 3, 4, 5, 6, 7]
+    ax_r.set_xticks([math.log(x) for x in ticks])
+    ax_r.set_xticklabels([str(x) for x in ticks])
+    ax_r.set_yticks([math.log(x) for x in ticks])
+    ax_r.set_yticklabels([str(x) for x in ticks])
+    ax_r.set_aspect("equal")
+    ax_r.set_xlabel("u = ln k")
+    ax_r.set_ylabel("v = ln m")
+    ax_r.set_title("Log Flattening: km = n → u + v = ln n", fontsize=9.8, pad=6)
+    ax_r.grid(color=BORDER, linestyle=":", linewidth=0.55)
+    ax_r.legend(
+        loc="upper right", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.2
+    )
+
+    _footer(
+        fig,
+        "geometor.primes.hpim · Page 8 identity verified to < 10⁻¹²: "
+        "every 3D column shortfall δ_k(n) equals One Ring phase φ_k(n)",
+    )
+    fig.savefig(CROSSROADS_DIR / "bridge_05_stone_water_hpim.png")
+    plt.close(fig)
+
+
+def build_hofstadter_ford_plate() -> None:
+    """Catalog P.14: Hofstadter's Butterfly aligned over Ford Circle packing."""
+    fig, (ax_top, ax_bot) = plt.subplots(
+        2,
+        1,
+        figsize=(12.0, 7.6),
+        sharex=True,
+        gridspec_kw={"height_ratios": [1.85, 1.0]},
+    )
+    fig.subplots_adjust(left=0.07, right=0.965, top=0.835, bottom=0.095, hspace=0.10)
+    _header(
+        fig,
+        "GEOMETOR Primes · Catalog P.14 · Quantum–Rational Bridge",
+        "Hofstadter’s Butterfly & Ford Circle Packing",
+        "Harper’s potential 2 − 2cos(2πn/k) = 4sin²(πn/k) equals One Ring quadrance; "
+        "fractal gaps align with Farey/Ford tangency |ps − qr| = 1",
+    )
+
+    alphas, energies = hofstadter_butterfly_points(48)
+    ax_top.scatter(
+        alphas,
+        energies,
+        s=1.05,
+        c=INK,
+        alpha=0.72,
+        edgecolors="none",
+        rasterized=True,
+        zorder=3,
+    )
+    ax_top.set_ylim(-4.22, 4.22)
+    ax_top.set_ylabel("Harper Energy E")
+    ax_top.set_title("Hofstadter’s Butterfly (F₄₈ Rational Fluxes α = p/q)", fontsize=9.8, pad=6)
+    ax_top.grid(axis="y", color=BORDER, linestyle=":", linewidth=0.55)
+
+    # Bottom panel: Ford circle packing F_12 sharing exact alpha in [0, 1] axis
+    _draw_ford_skyline(ax_bot, 12, y_max=0.58, base_alpha=0.85, base_lw=1.05)
+    # Highlight major anchor circles in gold/teal
+    anchors = [
+        (sp.Rational(1, 5), "1/5"),
+        (sp.Rational(1, 4), "1/4"),
+        (sp.Rational(1, 3), "1/3"),
+        (sp.Rational(2, 5), "2/5"),
+        (sp.Rational(1, 2), "1/2"),
+        (sp.Rational(3, 5), "3/5"),
+        (sp.Rational(2, 3), "2/3"),
+        (sp.Rational(3, 4), "3/4"),
+        (sp.Rational(4, 5), "4/5"),
+    ]
+    label_queue: list[tuple[float, float, str, str]] = []
+    for frac, lbl in anchors:
+        cx, cy, r = ford_circle_params(frac)
+        cxf, cyf, rf = float(cx), float(cy), float(r)
+        ax_top.axvline(cxf, color=GOLD, linestyle="--", linewidth=0.75, alpha=0.45, zorder=1)
+        ax_bot.axvline(cxf, color=GOLD, linestyle="--", linewidth=0.75, alpha=0.45, zorder=1)
+        edge_col = ROSE if frac == sp.Rational(1, 2) else TEAL
+        fill_col = ROSE_SOFT if frac == sp.Rational(1, 2) else TEAL_SOFT
+        circ = patches.Circle(
+            (cxf, cyf),
+            rf,
+            facecolor=fill_col,
+            edgecolor=edge_col,
+            linewidth=1.25,
+            alpha=0.82,
+            zorder=3,
+        )
+        ax_bot.add_patch(circ)
+        y_lbl = cyf + rf + 0.025 if int(frac.q) <= 4 else cyf + rf + 0.06
+        label_queue.append((cxf, min(y_lbl, 0.515), lbl, edge_col))
+    for cxf, yl, lbl, edge_col in label_queue:
+        ax_bot.text(
+            cxf,
+            yl,
+            lbl,
+            ha="center",
+            va="bottom",
+            fontsize=7.3,
+            color=edge_col,
+            fontweight="bold",
+            bbox={"facecolor": PANEL_BG, "edgecolor": "none", "pad": 0.9, "alpha": 0.92},
+            zorder=7,
+        )
+
+    ax_bot.set_xlim(-0.02, 1.02)
+    ax_bot.set_ylim(-0.04, 0.58)
+    ax_bot.set_xticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    ax_bot.set_xticklabels(["0/1", "1/4", "1/2", "3/4", "1/1"])
+    ax_bot.set_xlabel("Rational Magnetic Flux α = p/q  (aligned to Ford baseline [0, 1])")
+    ax_bot.set_ylabel("Radius y = 1/(2q²)")
+    ax_bot.set_title("Ford Circle Packing F₁₂ (Mutually Tangent iff |ps − qr| = 1)", fontsize=9.8)
+
+    # Clean annotation box inside bottom corner of butterfly (away from main wings)
+    ax_top.text(
+        0.5,
+        -3.82,
+        "Exact Identity:  V(n) = 2 − 2cos(2πn/k) = 4sin²(πn/k) = One Ring Q(1, z_k(n))",
+        ha="center",
+        va="center",
+        fontsize=8.0,
+        color=GOLD,
+        fontweight="bold",
+        bbox={"facecolor": PANEL_BG, "edgecolor": GOLD, "lw": 0.8, "pad": 3.0},
+        zorder=5,
+    )
+
+    _footer(
+        fig,
+        "geometor.primes.hofstadter · Hofstadter (1976) × Ford (1938) × Baconai (2026): "
+        "every Farey mediant (p+r)/(q+s) opens a nested sub-butterfly",
+    )
+    fig.savefig(HOFSTADTER_DIR / "hofstadter_ford_plate.png")
+    plt.close(fig)
+
+
 def main() -> None:
-    """Build all Crossroads SVG and archival bridge plates."""
+    """Build all Crossroads SVGs and archival bridge plates."""
     build_svg()
     build_bridge_01_hyperbola_triad()
     build_bridge_02_sqrt_clock()
     build_bridge_03_farey_riemann_spectral()
-    print("Generated Crossroads SVG and 3 archival bridge plates.")
+    build_bridge_04_ford_rosetta()
+    build_bridge_05_stone_water_hpim()
+    build_hofstadter_ford_plate()
+    print("Generated Crossroads SVGs and all archival bridge plates.")
 
 
 if __name__ == "__main__":

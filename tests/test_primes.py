@@ -18,6 +18,7 @@ from geometor.primes import (
     atg_last_return,
     build_atg_kz_model,
     build_ford_circles_model,
+    build_hpim_stone_water_model,
     build_hyperbola_triad_model,
     build_parabola_sieve_model,
     build_phase_model,
@@ -26,10 +27,24 @@ from geometor.primes import (
     chebyshev_psi_spectral,
     divisor_hyperbola_pairs,
     eratosthenes_primes,
+    farey_mediant,
     farey_sequence,
     ford_circle_params,
+    ford_prime_comb,
+    ford_water_drops,
     franel_discrepancy,
     gaussian_moat_component,
+    harper_potential_quadrance_exact,
+    hofstadter_bands,
+    hofstadter_butterfly_points,
+    hofstadter_ford_gap_triples,
+    hpim_continuous_area,
+    hpim_divisor_jump,
+    hpim_lattice_count,
+    hpim_log_coords,
+    hpim_page8_residual_identity,
+    hpim_residual,
+    hpim_tip_shortfall_exact,
     inspect_integer_across_worlds,
     is_eisenstein_prime,
     is_gaussian_prime,
@@ -262,6 +277,12 @@ def test_bridges_crossroads_and_franel() -> None:
     assert w113["jagged_surface"]["H"] == 11
     assert w113["jagged_surface"]["depth_D"] == 14
     assert w113["complex_lattices"]["gaussian_inert"] is False
+    assert w113["ford_correspondence"]["is_unbroken_comb"] is True
+    assert w113["ford_correspondence"]["fresh_count"] == 112
+    assert w113["ford_correspondence"]["eclipsed_count"] == 0
+    assert w113["ford_correspondence"]["water_zero_returns"] == []
+    assert w113["hpim"]["J"] == 0
+    assert w113["hpim"]["is_volume_plateau"] is True
 
     w121 = inspect_integer_across_worlds(121)
     assert w121["gaps"]["at_square_boundary"] is True
@@ -274,6 +295,91 @@ def test_bridges_crossroads_and_franel() -> None:
     w6251 = inspect_integer_across_worlds(6251)
     assert w6251["jagged_surface"]["odd_return_count"] == 3
     assert w6251["hyperbola_pairs"] == [(7, 893), (19, 329), (47, 133)]
+    assert w6251["ford_correspondence"]["is_unbroken_comb"] is False
+    assert w6251["ford_correspondence"]["water_zero_returns"] == [7, 19, 47, 133, 329, 893]
+    assert w6251["hpim"]["is_volume_plateau"] is False
+    assert w6251["hpim"]["J"] == 6
 
     _assert_no_floats(build_hyperbola_triad_model(12))
     _assert_no_floats(build_hyperbola_triad_model(120))
+
+
+def test_hpim_stone_water_and_page8_identity() -> None:
+    """Verify HPIM Stone count, Water residual, Page 8 identity, and zero-float model."""
+    # Ordered pairs (k, m) with k, m >= 2 and k*m <= 12:
+    # (2,2..6)=5, (3,2..4)=3, (4,2..3)=2, (5,2)=1, (6,2)=1 -> total 12
+    assert hpim_lattice_count(12) == 12
+    assert hpim_lattice_count(13) == 12
+    assert hpim_divisor_jump(12) == 4
+    assert hpim_divisor_jump(13) == 0
+
+    for n in (12, 13, 113, 121, 523):
+        info = hpim_page8_residual_identity(n)
+        assert math.isclose(info["R"], hpim_residual(n), rel_tol=1e-12)
+        assert math.isclose(info["A"], hpim_continuous_area(float(n)), rel_tol=1e-12)
+        assert info["abs_error"] < 1e-12
+
+    assert hpim_tip_shortfall_exact(5, 12) == sp.Rational(2, 5)
+    assert hpim_tip_shortfall_exact(4, 12) == sp.Integer(0)
+
+    u, v, w = hpim_log_coords(7, 893)
+    assert math.isclose(u + v, math.log(6251), rel_tol=1e-12)
+    assert math.isclose(w, math.log(6251), rel_tol=1e-12)
+
+    _assert_no_floats(build_hpim_stone_water_model(113))
+
+
+def test_ford_prime_comb_and_water_drops() -> None:
+    """Verify Ford Prime Comb and Water Drops distinguish composite 12 from prime 13."""
+    comb_12 = ford_prime_comb(12)
+    assert len(comb_12) == 11
+    fresh_12 = [row["k"] for row in comb_12 if row["is_fresh"]]
+    eclipsed_12 = [row["k"] for row in comb_12 if not row["is_fresh"]]
+    assert fresh_12 == [1, 5, 7, 11]
+    assert len(fresh_12) == 4
+    assert len(eclipsed_12) == 7
+
+    drops_12 = ford_water_drops(12)
+    zero_12 = [row["k"] for row in drops_12 if row["is_zero_return"]]
+    assert zero_12 == [2, 3, 4, 6]
+
+    comb_13 = ford_prime_comb(13)
+    assert len(comb_13) == 12
+    assert sum(1 for row in comb_13 if row["is_fresh"]) == 12
+    assert sum(1 for row in comb_13 if not row["is_fresh"]) == 0
+
+    drops_13 = ford_water_drops(13)
+    assert [row["k"] for row in drops_13 if row["is_zero_return"]] == []
+
+
+def test_hofstadter_one_ring_and_ford_tangency() -> None:
+    """Verify Harper-One Ring identity, butterfly bands, and Farey/Ford triples."""
+    for k in range(2, 8):
+        for n in (12, 13):
+            harper = harper_potential_quadrance_exact(n, sp.Rational(1, k))
+            ring_q = quadrance_exact(k, n)
+            assert sp.simplify(harper - ring_q) == 0
+
+    for q in range(1, 7):
+        bands = hofstadter_bands(1, q)
+        assert len(bands) == q
+        for lo, hi in bands:
+            assert -4.0 - 1e-9 <= lo <= hi <= 4.0 + 1e-9
+        # Particle-hole symmetry: E <-> -E
+        mirror = [(-hi, -lo) for lo, hi in reversed(bands)]
+        for (lo1, hi1), (lo2, hi2) in zip(bands, mirror, strict=True):
+            assert math.isclose(lo1, lo2, abs_tol=1e-9)
+            assert math.isclose(hi1, hi2, abs_tol=1e-9)
+
+    alphas, energies = hofstadter_butterfly_points(6)
+    assert len(alphas) == len(energies)
+    assert alphas.min() == 0.0 and alphas.max() == 1.0
+
+    assert farey_mediant(sp.Rational(1, 3), sp.Rational(1, 2)) == sp.Rational(2, 5)
+    triples = hofstadter_ford_gap_triples(5)
+    assert len(triples) > 0
+    for left, mediant, right in triples:
+        assert are_ford_tangent(left, right)
+        assert left < mediant < right
+        assert are_ford_tangent(left, mediant)
+        assert are_ford_tangent(mediant, right)

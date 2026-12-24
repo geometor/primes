@@ -30,7 +30,7 @@
       "id": "05-complex-lattices-and-spectral",
       "order": 5,
       "title": "Complex Lattices & Spectral Duality",
-      "entries": ["P.11", "P.12"]
+      "entries": ["P.11", "P.12", "P.14"]
     }
   ],
   "entries": [
@@ -150,6 +150,15 @@
       "module": "geometor.primes.jagged_surface",
       "exact_model": true,
       "assets": ["atg_kz_projection_113.svg", "atg_jagged_surface_plate.png"]
+    },
+    {
+      "canonical_id": "P.14",
+      "canonical_name": "hofstadter_butterfly_ford",
+      "family": "05-complex-lattices-and-spectral",
+      "path": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index",
+      "module": "geometor.primes.hofstadter",
+      "exact_model": false,
+      "assets": ["hofstadter_ford_plate.png"]
     }
   ]
 }
