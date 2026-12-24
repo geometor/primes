@@ -23,10 +23,12 @@ from geometor.primes import (
     build_parabola_sieve_model,
     build_phase_model,
     build_pool_model,
+    build_stern_brocot_model,
     chebyshev_psi_exact,
     chebyshev_psi_spectral,
     divisor_hyperbola_pairs,
     eratosthenes_primes,
+    farey_exponential_sum,
     farey_mediant,
     farey_sequence,
     ford_circle_params,
@@ -52,17 +54,22 @@ from geometor.primes import (
     jagged_profile,
     jagged_roughness,
     klauber_coords,
+    mertens_M,
+    mobius_mu,
     odd_return_count,
     parabola_chord_intercept,
     phase_point_exact,
+    poincare_disk_map,
     prime_factors,
     proper_divisors,
     quadrance_exact,
+    redheffer_matrix,
     ripple_direction,
     ripple_radius_exact,
     run,
     sacks_polar_exact,
     silence_product_log,
+    stern_brocot_tree,
     tilted_ruler_next,
     ulam_coords,
     verify_andrica,
@@ -383,3 +390,28 @@ def test_hofstadter_one_ring_and_ford_tangency() -> None:
         assert left < mediant < right
         assert are_ford_tangent(left, mediant)
         assert are_ford_tangent(mediant, right)
+
+
+def test_mertens_redheffer_and_ford_center_of_mass() -> None:
+    """Verify Möbius/Mertens, Redheffer det, Ford exp sum, and Stern-Brocot model."""
+    assert [mobius_mu(k) for k in range(1, 13)] == [1, -1, -1, 0, -1, 1, -1, 0, 0, 1, -1, 0]
+    assert [mertens_M(k) for k in range(1, 13)] == [1, 0, -1, -1, -2, -1, -2, -2, -2, -1, -2, -2]
+
+    for n in range(1, 15):
+        assert int(redheffer_matrix(n).det()) == mertens_M(n)
+
+    for q in (1, 2, 5, 10, 15, 25):
+        vec = farey_exponential_sum(q)
+        assert abs(vec - complex(mertens_M(q), 0.0)) < 1e-11
+
+    assert abs(poincare_disk_map(0.0) - (-1.0 + 0j)) < 1e-12
+    assert abs(poincare_disk_map(0.5) - (-1j)) < 1e-12
+    assert abs(poincare_disk_map(1.0) - (1.0 + 0j)) < 1e-12
+
+    sb = stern_brocot_tree(4)
+    assert len(sb) == 15  # 1 + 2 + 4 + 8
+    assert sb[0] == (sp.Rational(0, 1), sp.Rational(1, 2), sp.Rational(1, 1), 1)
+    assert sb[1] == (sp.Rational(0, 1), sp.Rational(1, 3), sp.Rational(1, 2), 2)
+    assert sb[2] == (sp.Rational(1, 2), sp.Rational(2, 3), sp.Rational(1, 1), 2)
+
+    _assert_no_floats(build_stern_brocot_model(4))

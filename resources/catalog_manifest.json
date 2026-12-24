@@ -6,7 +6,7 @@
       "id": "01-wave-and-circle-sieves",
       "order": 1,
       "title": "Wave, Phase & Circle Sieves",
-      "entries": ["P.1", "P.2", "P.3"]
+      "entries": ["P.1", "P.2", "P.3", "P.15"]
     },
     {
       "id": "02-parabolic-and-classical-sieves",
@@ -30,7 +30,7 @@
       "id": "05-complex-lattices-and-spectral",
       "order": 5,
       "title": "Complex Lattices & Spectral Duality",
-      "entries": ["P.11", "P.12", "P.14"]
+      "entries": ["P.11", "P.12", "P.14", "P.16"]
     }
   ],
   "entries": [
@@ -159,6 +159,24 @@
       "module": "geometor.primes.hofstadter",
       "exact_model": false,
       "assets": ["hofstadter_ford_plate.png"]
+    },
+    {
+      "canonical_id": "P.15",
+      "canonical_name": "stern_brocot_poincare",
+      "family": "01-wave-and-circle-sieves",
+      "path": "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index",
+      "module": "geometor.primes.mertens",
+      "exact_model": true,
+      "assets": ["stern_brocot_d4.svg", "stern_brocot_poincare_plate.png"]
+    },
+    {
+      "canonical_id": "P.16",
+      "canonical_name": "mertens_ford_ring",
+      "family": "05-complex-lattices-and-spectral",
+      "path": "catalog/05-complex-lattices-and-spectral/04-mertens-ford-ring/index",
+      "module": "geometor.primes.mertens",
+      "exact_model": false,
+      "assets": ["mertens_ford_ring_plate.png"]
     }
   ]
 }

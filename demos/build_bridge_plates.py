@@ -42,6 +42,14 @@ from geometor.primes.hpim import (  # noqa: E402
     hpim_lattice_count,
     hpim_residual,
 )
+from geometor.primes.mertens import (  # noqa: E402
+    build_stern_brocot_model,
+    farey_exponential_sum,
+    mertens_M,
+    mobius_mu,
+    poincare_disk_map,
+    stern_brocot_tree,
+)
 from geometor.primes.one_ring import ripple_radius_exact  # noqa: E402
 from geometor.primes.spectral import RIEMANN_ZEROS_30  # noqa: E402
 
@@ -55,6 +63,14 @@ HOFSTADTER_DIR = (
     / "03-hofstadter-butterfly"
 )
 HOFSTADTER_DIR.mkdir(parents=True, exist_ok=True)
+STERN_BROCOT_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "01-wave-and-circle-sieves" / "04-stern-brocot-poincare"
+)
+STERN_BROCOT_DIR.mkdir(parents=True, exist_ok=True)
+MERTENS_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "05-complex-lattices-and-spectral" / "04-mertens-ford-ring"
+)
+MERTENS_DIR.mkdir(parents=True, exist_ok=True)
 
 BG = "#0e1217"
 PANEL_BG = "#141a22"
@@ -145,6 +161,15 @@ def build_svg() -> None:
     write_model_svg(
         hpim_model,
         CROSSROADS_DIR / "hpim_stone_water_113.svg",
+        theme="dark",
+        include_style=True,
+        embed_model_json=True,
+        smart_labels=True,
+    )
+    sb_model = build_stern_brocot_model(4)
+    write_model_svg(
+        sb_model,
+        STERN_BROCOT_DIR / "stern_brocot_d4.svg",
         theme="dark",
         include_style=True,
         embed_model_json=True,
@@ -965,6 +990,337 @@ def build_hofstadter_ford_plate() -> None:
     plt.close(fig)
 
 
+def _draw_mapped_circle(
+    ax: plt.Axes,
+    cx: float,
+    cy: float,
+    r: float,
+    *,
+    edgecolor: str,
+    facecolor: str = "none",
+    lw: float = 1.0,
+    alpha: float = 0.85,
+    zorder: int = 2,
+    samples: int = 96,
+) -> None:
+    """Map an upper-half-plane circle through ``poincare_disk_map`` and plot it."""
+    ts = np.linspace(0.0, 2.0 * math.pi, samples)
+    ws = [poincare_disk_map(complex(cx + r * math.cos(t), cy + r * math.sin(t))) for t in ts]
+    xs = [w.real for w in ws]
+    ys = [w.imag for w in ws]
+    if facecolor != "none":
+        ax.fill(xs, ys, facecolor=facecolor, edgecolor="none", alpha=alpha, zorder=zorder)
+    ax.plot(xs, ys, color=edgecolor, lw=lw, alpha=alpha, zorder=zorder + 1)
+
+
+def build_stern_brocot_poincare_plate() -> None:
+    """Catalog P.15: Stern-Brocot mediant tree & conformal Poincare disk Farey mandala."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 5.8))
+    fig.subplots_adjust(left=0.06, right=0.96, top=0.80, bottom=0.12, wspace=0.20)
+    _header(
+        fig,
+        "GEOMETOR Primes · Catalog P.15 · Hyperbolic Rational Geometry",
+        "Stern–Brocot Mediant Tree & Poincaré Disk Farey Mandala",
+        "Ford circles are horocycles at cusps p/q of H²; "
+        "every Farey tangent pair |ps − qr| = 1 becomes a hyperbolic geodesic in D",
+    )
+
+    # Left panel: Stern-Brocot tree depth 4 on [0, 1]
+    depth = 4
+    triples = stern_brocot_tree(depth)
+    pos: dict[sp.Rational, tuple[float, float]] = {
+        sp.Rational(0, 1): (0.0, float(depth)),
+        sp.Rational(1, 1): (1.0, float(depth)),
+    }
+    for left, med, right, level in triples:
+        pos[med] = (float(med), float(depth - level))
+        lx, ly = pos[left]
+        rx, ry = pos[right]
+        mx, my = pos[med]
+        ax1.plot([lx, mx], [ly, my], color=SKYLINE, lw=1.25, zorder=2)
+        ax1.plot([rx, mx], [ry, my], color=SKYLINE, lw=1.25, zorder=2)
+
+    for frac, (fx, fy) in pos.items():
+        lvl = depth - int(round(fy))
+        col = GOLD if lvl == 0 else (ROSE if lvl == 1 else (TEAL if lvl == 2 else EMERALD))
+        ax1.plot(fx, fy, "o", color=col, markersize=7.5 if lvl <= 2 else 5.8, zorder=5)
+        lbl = f"{int(frac.p)}/{int(frac.q)}"
+        dy = 0.22 if lvl == 0 else -0.24
+        va = "bottom" if lvl == 0 else "top"
+        ax1.text(
+            fx,
+            fy + dy,
+            lbl,
+            ha="center",
+            va=va,
+            fontsize=7.3 if lvl <= 3 else 6.3,
+            color=INK if lvl <= 2 else MUTED,
+            fontweight="bold" if lvl <= 2 else "normal",
+            bbox={"facecolor": PANEL_BG, "edgecolor": "none", "pad": 0.6, "alpha": 0.85},
+            zorder=6,
+        )
+    ax1.set_xlim(-0.08, 1.08)
+    ax1.set_ylim(-0.65, depth + 0.68)
+    ax1.set_xticks([0.0, 0.25, 0.5, 0.75, 1.0])
+    ax1.set_xticklabels(["0/1", "1/4", "1/2", "3/4", "1/1"])
+    ax1.set_yticks(list(range(depth + 1)))
+    ax1.set_yticklabels([f"L{depth - y}" for y in range(depth + 1)])
+    ax1.set_xlabel("Rational coordinate p/q ∈ [0, 1]")
+    ax1.set_ylabel("Mediant generation level")
+    ax1.set_title("Stern–Brocot Mediant Tree (Exact Q²)", fontsize=10.2, pad=8)
+    ax1.grid(axis="x", color=BORDER, linestyle=":", linewidth=0.55)
+
+    # Right panel: Conformal Poincare Disk Farey Mandala
+    rim = patches.Circle((0, 0), 1.0, facecolor=BG, edgecolor=GOLD, linewidth=1.8, zorder=1)
+    ax2.add_patch(rim)
+
+    # Draw horocycles (Ford circles C(p/q) for F_8 inside H^2 mapped into D)
+    for frac in farey_sequence(8):
+        cx, cy, r = ford_circle_params(frac)
+        q_val = int(frac.q)
+        if q_val == 1:
+            fc, ec, lw = GOLD_SOFT, GOLD, 1.4
+        elif q_val == 2:
+            fc, ec, lw = ROSE_SOFT, ROSE, 1.45
+        elif q_val <= 4:
+            fc, ec, lw = TEAL_SOFT, TEAL, 1.1
+        else:
+            fc, ec, lw = "none", SKYLINE, 0.85
+        _draw_mapped_circle(
+            ax2, float(cx), float(cy), float(r), edgecolor=ec, facecolor=fc, lw=lw, alpha=0.88
+        )
+
+    # Map horizontal ceiling horocycle Im(z) = 1 (Ford circle of infinity)
+    xs_inf = np.linspace(-6.0, 7.0, 200)
+    ws_inf = [poincare_disk_map(complex(x, 1.0)) for x in xs_inf]
+    ax2.fill(
+        [w.real for w in ws_inf] + [0.0],
+        [w.imag for w in ws_inf] + [1.0],
+        facecolor=GOLD_SOFT,
+        edgecolor="none",
+        alpha=0.55,
+        zorder=2,
+    )
+    ax2.plot([w.real for w in ws_inf], [w.imag for w in ws_inf], color=GOLD, lw=1.25, zorder=3)
+
+    # Draw Farey geodesics linking tangent pairs in F_6
+    seq6 = farey_sequence(6)
+    for i, f1 in enumerate(seq6):
+        for f2 in seq6[i + 1 :]:
+            if abs(int(f1.p) * int(f2.q) - int(f2.p) * int(f1.q)) == 1:
+                x1, x2 = float(f1), float(f2)
+                mid, rad = 0.5 * (x1 + x2), 0.5 * abs(x2 - x1)
+                ts = np.linspace(0.0, math.pi, 40)
+                ws = [
+                    poincare_disk_map(complex(mid + rad * math.cos(t), rad * math.sin(t)))
+                    for t in ts
+                ]
+                ax2.plot(
+                    [w.real for w in ws],
+                    [w.imag for w in ws],
+                    color=EMERALD,
+                    lw=0.85,
+                    alpha=0.55,
+                    zorder=4,
+                )
+
+    # Cusp labels around rim of D
+    cusp_labels = [
+        (0.0, "0/1"),
+        (1 / 4, "1/4"),
+        (1 / 3, "1/3"),
+        (1 / 2, "1/2"),
+        (2 / 3, "2/3"),
+        (3 / 4, "3/4"),
+        (1.0, "1/1"),
+    ]
+    for val, lbl in cusp_labels:
+        w = poincare_disk_map(complex(val, 0.0))
+        ax2.plot(w.real, w.imag, "o", color=INK, markersize=4.0, zorder=6)
+        ax2.text(
+            w.real * 1.15,
+            w.imag * 1.15,
+            lbl,
+            ha="center",
+            va="center",
+            fontsize=7.6,
+            color=GOLD if val in (0.0, 0.5, 1.0) else TEAL,
+            fontweight="bold",
+        )
+    ax2.plot(0.0, 1.0, "o", color=GOLD, markersize=4.5, zorder=6)
+    ax2.text(0.0, 1.14, "∞", ha="center", va="center", fontsize=9.0, color=GOLD, fontweight="bold")
+
+    ax2.set_xlim(-1.28, 1.28)
+    ax2.set_ylim(-1.28, 1.28)
+    ax2.set_aspect("equal")
+    ax2.axis("off")
+    ax2.set_title("Poincaré Disk Farey Mandala (F₈ Horocycles)", fontsize=10.2, pad=8)
+
+    _footer(
+        fig,
+        "geometor.primes.mertens · Exact Cayley transform maps Ford skyline "
+        "into the symmetric hyperbolic disk D (every cusp connects to its Farey parents)",
+    )
+    fig.savefig(STERN_BROCOT_DIR / "stern_brocot_poincare_plate.png")
+    plt.close(fig)
+
+
+def build_mertens_ford_ring_plate() -> None:
+    """Catalog P.16 / Incantation I: Ford circles wrapped onto the One Ring = Mertens M(Q)."""
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(12.4, 5.6), gridspec_kw={"width_ratios": [1.0, 1.32]}
+    )
+    fig.subplots_adjust(left=0.055, right=0.96, top=0.80, bottom=0.14, wspace=0.22)
+    _header(
+        fig,
+        "GEOMETOR Primes · Catalog P.16 · Incantation I: The Balance of the Ring",
+        "Mertens–Ford–One Ring Center of Mass (RH Equivalence)",
+        "Wrapping every Ford circle p/q ∈ F_Q onto e^{2πi·p/q} sums exactly to "
+        "M(Q) = Σ μ(k) = det(R_Q)",
+    )
+
+    # Left panel: F_12 wrapped onto the unit One Ring, showing mu(q) colors and sum vector M(12)
+    q_show = 12
+    ring = patches.Circle((0, 0), 1.0, fill=False, edgecolor=INK, linewidth=1.4, zorder=2)
+    ax1.add_patch(ring)
+    ax1.axhline(0, color=BORDER, lw=0.8, zorder=1)
+    ax1.axvline(0, color=BORDER, lw=0.8, zorder=1)
+
+    pts_pos: list[tuple[float, float]] = []
+    pts_neg: list[tuple[float, float]] = []
+    pts_zer: list[tuple[float, float]] = []
+    for frac in farey_sequence(q_show):
+        if frac == 0:
+            continue
+        th = 2.0 * math.pi * float(frac)
+        px, py = math.cos(th), math.sin(th)
+        mu = mobius_mu(int(frac.q))
+        if mu > 0:
+            pts_pos.append((px, py))
+            col = EMERALD
+        elif mu < 0:
+            pts_neg.append((px, py))
+            col = ROSE
+        else:
+            pts_zer.append((px, py))
+            col = SKYLINE
+        ax1.plot([0.0, px], [0.0, py], color=col, lw=0.6, alpha=0.35, zorder=1)
+
+    if pts_pos:
+        ax1.scatter(
+            [p[0] for p in pts_pos],
+            [p[1] for p in pts_pos],
+            s=36,
+            c=EMERALD,
+            edgecolors=BG,
+            lw=0.5,
+            zorder=4,
+            label="μ(q) = +1",
+        )
+    if pts_neg:
+        ax1.scatter(
+            [p[0] for p in pts_neg],
+            [p[1] for p in pts_neg],
+            s=36,
+            c=ROSE,
+            edgecolors=BG,
+            lw=0.5,
+            zorder=4,
+            label="μ(q) = −1",
+        )
+    if pts_zer:
+        ax1.scatter(
+            [p[0] for p in pts_zer],
+            [p[1] for p in pts_zer],
+            s=28,
+            c=SKYLINE,
+            edgecolors=BG,
+            lw=0.4,
+            zorder=3,
+            label="μ(q) = 0",
+        )
+
+    m12 = mertens_M(q_show)
+    vec_x = m12 / 4.0  # scaled vector arrow (labeled exact M(12) = -2)
+    ax1.annotate(
+        "",
+        xy=(vec_x, 0.0),
+        xytext=(0.0, 0.0),
+        arrowprops={"arrowstyle": "-|>", "color": GOLD, "lw": 2.6, "mutation_scale": 16},
+        zorder=6,
+    )
+    ax1.text(
+        vec_x * 0.5,
+        0.16,
+        f"Σ e^(2πir)\nM(12) = {m12}",
+        ha="center",
+        va="bottom",
+        fontsize=7.8,
+        color=GOLD,
+        fontweight="bold",
+        bbox={"facecolor": PANEL_BG, "edgecolor": GOLD, "lw": 0.8, "pad": 2.2},
+        zorder=7,
+    )
+    ax1.plot(0, 0, "o", color=INK, markersize=4.5, zorder=5)
+    ax1.set_xlim(-1.26, 1.26)
+    ax1.set_ylim(-1.28, 1.26)
+    ax1.set_aspect("equal")
+    ax1.axis("off")
+    ax1.set_title("F₁₂ Wrapped on One Ring (Vector Sum = M(12))", fontsize=10.0, pad=8)
+    ax1.legend(
+        loc="lower center",
+        ncol=3,
+        frameon=True,
+        facecolor=PANEL_BG,
+        edgecolor=BORDER,
+        fontsize=7.2,
+    )
+
+    # Right panel: M(Q) staircase vs RH envelope +-sqrt(Q) with exact Farey sum verification dots
+    qs = list(range(1, 141))
+    m_vals = [mertens_M(q) for q in qs]
+    q_arr = np.array(qs, dtype=float)
+    env = 0.55 * np.sqrt(q_arr)
+
+    ax2.fill_between(qs, -env, env, color=GOLD_SOFT, alpha=0.55, label="RH scale ±0.55·√Q")
+    ax2.plot(qs, env, color=GOLD, linestyle="--", lw=1.1, alpha=0.85)
+    ax2.plot(qs, -env, color=GOLD, linestyle="--", lw=1.1, alpha=0.85)
+    ax2.axhline(0, color=BORDER, lw=0.9)
+    ax2.step(qs, m_vals, where="post", color=TEAL, lw=1.65, label="Mertens M(Q) = Σ μ(k)")
+
+    # Overlay Farey exponential sum verification markers every 10th Q
+    sample_qs = [1, 5, 10, 20, 30, 40, 50, 60]
+    sample_re = [farey_exponential_sum(q).real for q in sample_qs]
+    ax2.scatter(
+        sample_qs,
+        sample_re,
+        s=38,
+        c=EMERALD,
+        edgecolors=BG,
+        lw=0.6,
+        zorder=5,
+        label="Re Σ_{F_Q*} e^{2πir} (exact match)",
+    )
+
+    ax2.set_xlim(0, 142)
+    ax2.set_ylim(-8.5, 8.5)
+    ax2.set_xlabel("Farey / Ford order Q")
+    ax2.set_ylabel("M(Q) = Vector Sum on S¹")
+    ax2.set_title("Mertens Function M(Q) Inside the √Q RH Envelope", fontsize=10.0, pad=8)
+    ax2.grid(color=BORDER, linestyle=":", linewidth=0.55)
+    ax2.legend(
+        loc="upper left", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.3
+    )
+
+    _footer(
+        fig,
+        "Littlewood / Franel–Landau: M(Q) = O(Q^{1/2+ε}) ⇔ Riemann Hypothesis · "
+        "exact agreement verified with det(R_n) = M(n)",
+    )
+    fig.savefig(MERTENS_DIR / "mertens_ford_ring_plate.png")
+    plt.close(fig)
+
+
 def main() -> None:
     """Build all Crossroads SVGs and archival bridge plates."""
     build_svg()
@@ -974,6 +1330,8 @@ def main() -> None:
     build_bridge_04_ford_rosetta()
     build_bridge_05_stone_water_hpim()
     build_hofstadter_ford_plate()
+    build_stern_brocot_poincare_plate()
+    build_mertens_ford_ring_plate()
     print("Generated Crossroads SVGs and all archival bridge plates.")
 
 

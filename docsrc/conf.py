@@ -71,7 +71,8 @@ project = site_title
 author = "phi ARCHITECT • GEOMETOR"
 copyright = "2026 · GEOMETOR"
 html_static_path: list[str] = ["_static"]
-html_css_files = [*globals().get("html_css_files", []), "css/custom.css"]
+html_css_files = [*globals().get("html_css_files", []), "css/custom.css", "css/observatory-ui.css"]
+html_js_files = [*globals().get("html_js_files", []), "js/geometor-time.js"]
 autoapi_add_toctree_entry = False
 napoleon_use_ivar = True
 if "intro.rst" not in exclude_patterns:  # noqa: F405

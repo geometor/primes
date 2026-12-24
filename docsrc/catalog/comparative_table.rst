@@ -1,7 +1,7 @@
-Comparative Table of All 14 Prime Models
+Comparative Table of All 16 Prime Models
 =========================================
 
-Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.14``.
+Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.16``.
 
 .. list-table::
    :widths: 6 22 21 15 9 13 14
@@ -112,3 +112,17 @@ Side-by-side comparison of geometric families, domains, exact algebraic number f
      - 1976–2026
      - :math:`\alpha \in [0, 1],\; E \in [-4, 4]`
      - ``hofstadter`` · PNG
+   * - ``P.15``
+     - ``stern_brocot_poincare``
+     - :doc:`Stern–Brocot & Poincaré Disk <01-wave-and-circle-sieves/04-stern-brocot-poincare/index>`
+     - Stern, Brocot, Ford
+     - 1858–1938
+     - :math:`\mathbb{Q}`, :math:`\mathbb{D} \cong \mathbb{H}^2`
+     - ``mertens`` · SVG + PNG
+   * - ``P.16``
+     - ``mertens_ford_ring``
+     - :doc:`Redheffer & Mertens Center of Mass <05-complex-lattices-and-spectral/04-mertens-ford-ring/index>`
+     - Mertens, Redheffer, Ford
+     - 1897–2026
+     - :math:`S^1`, :math:`M_n(\mathbb{Z})`
+     - ``mertens`` · PNG

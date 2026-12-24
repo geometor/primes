@@ -36,6 +36,7 @@ from .jagged_surface import (
     odd_return_count,
     tilted_ruler_next,
 )
+from .mertens import mertens_M, mobius_mu
 from .one_ring import prime_factors, proper_divisors, silence_product_log
 from .spectral import chebyshev_psi_exact, chebyshev_psi_spectral
 from .spirals import is_eisenstein_prime, is_gaussian_prime, klauber_coords, ulam_coords
@@ -205,6 +206,10 @@ def inspect_integer_across_worlds(n: int) -> dict[str, Any]:
         "hofstadter": {
             "band_count_at_1_over_n": n,
             "one_ring_potential_identity": True,
+        },
+        "mertens": {
+            "mu": mobius_mu(n),
+            "M": mertens_M(n),
         },
         "complex_lattices": {
             "gaussian_inert": is_gaussian_prime(n, 0),

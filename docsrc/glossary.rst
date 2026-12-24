@@ -81,3 +81,9 @@ Canonical terms and invariants across ``geometor.primes`` (synchronized with ``r
 
    Ford Prime Comb
       *Fresh vs. Eclipsed Slots on the Ford Skyline.* For :math:`1 \le k < n`, slot :math:`k/n` blooms fresh at height :math:`1/(2n^2)` iff :math:`\gcd(k, n) = 1`, and hides beneath an ancestor circle :math:`C(p/d)` otherwise. All :math:`n - 1` slots survive unbroken iff :math:`n` is prime.
+
+   Stern–Brocot Tree
+      *Mediant Tree (1858–1861).* Infinite binary tree formed by recursively inserting :math:`(p + r)/(q + s)` between adjacent reduced fractions; maps conformally into Farey geodesics and Ford horocycles inside the Poincaré disk :math:`\mathbb{D}`.
+
+   Mertens Center of Mass
+      :math:`M(Q) = \sum_{k=1}^{Q} \mu(k) = \sum_{r \in \mathcal{F}_Q^*} e^{2\pi i r} = \det(R_Q)`. Wrapping every distinct Ford circle base point onto Mac Baconai’s Euler phase ring sums identically to the Mertens function; bounding :math:`M(Q) = O(Q^{1/2+\varepsilon})` is strictly equivalent to the Riemann Hypothesis.

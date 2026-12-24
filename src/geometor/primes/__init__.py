@@ -55,6 +55,15 @@ from .jagged_surface import (
     odd_return_count,
     tilted_ruler_next,
 )
+from .mertens import (
+    build_stern_brocot_model,
+    farey_exponential_sum,
+    mertens_M,
+    mobius_mu,
+    poincare_disk_map,
+    redheffer_matrix,
+    stern_brocot_tree,
+)
 from .one_ring import (
     build_phase_model,
     build_pool_model,
@@ -85,7 +94,7 @@ from .spirals import (
     ulam_coords,
 )
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "RIEMANN_ZEROS_30",
@@ -105,10 +114,12 @@ __all__ = [
     "build_parabola_sieve_model",
     "build_phase_model",
     "build_pool_model",
+    "build_stern_brocot_model",
     "chebyshev_psi_exact",
     "chebyshev_psi_spectral",
     "divisor_hyperbola_pairs",
     "eratosthenes_primes",
+    "farey_exponential_sum",
     "farey_mediant",
     "farey_sequence",
     "ford_circle_params",
@@ -135,17 +146,22 @@ __all__ = [
     "jagged_roughness",
     "klauber_coords",
     "main",
+    "mertens_M",
+    "mobius_mu",
     "odd_return_count",
     "parabola_chord_intercept",
     "phase_point_exact",
+    "poincare_disk_map",
     "prime_factors",
     "proper_divisors",
     "quadrance_exact",
+    "redheffer_matrix",
     "ripple_direction",
     "ripple_radius_exact",
     "run",
     "sacks_polar_exact",
     "silence_product_log",
+    "stern_brocot_tree",
     "tilted_ruler_next",
     "ulam_coords",
     "verify_andrica",

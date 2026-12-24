@@ -1,0 +1,153 @@
+/* ==========================================================================
+   GEOMETOR Dark Observatory · Presentation Stage & Master Time Engine UI
+   Shared visual grammar across interactive prime applets (v0.6.0+)
+   ========================================================================== */
+
+:root {
+  --gt-bg: #0b0f14;
+  --gt-panel: #121821;
+  --gt-card: #0e131b;
+  --gt-ink: #ece7dc;
+  --gt-muted: #a8b4c6;
+  --gt-border: #2c3646;
+  --gt-skyline: #566882;
+  --gt-gold: #f0be59;
+  --gt-teal: #38bdf8;
+  --gt-emerald: #4ade80;
+  --gt-rose: #fb7185;
+}
+
+.gt-timebar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-bottom: 10px;
+  background: var(--gt-card);
+  border: 1px solid var(--gt-border);
+  border-radius: 9px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--gt-ink);
+}
+
+.gt-timebar-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.gt-timebar-sep {
+  width: 1px;
+  height: 20px;
+  background: var(--gt-border);
+  margin: 0 3px;
+}
+
+.gt-clock-tabs {
+  display: inline-flex;
+  align-items: center;
+  background: var(--gt-bg);
+  border: 1px solid var(--gt-border);
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.gt-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--gt-border);
+  background: var(--gt-bg);
+  color: var(--gt-ink);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  line-height: 1.25;
+  font-family: inherit;
+}
+
+.gt-btn:hover {
+  border-color: var(--gt-teal);
+  color: var(--gt-teal);
+}
+
+.gt-btn--active {
+  background: var(--gt-teal) !important;
+  color: #0b0f14 !important;
+  border-color: var(--gt-teal) !important;
+  font-weight: 700 !important;
+}
+
+.gt-btn--gold.gt-btn--active {
+  background: var(--gt-gold) !important;
+  border-color: var(--gt-gold) !important;
+  color: #0b0f14 !important;
+}
+
+.gt-select {
+  background: var(--gt-bg) !important;
+  color: var(--gt-ink) !important;
+  border: 1px solid var(--gt-border) !important;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.gt-time-readout {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  color: var(--gt-gold);
+  font-weight: 600;
+  padding: 0 4px;
+  min-width: 72px;
+}
+
+/* Presentation / Stage Mode (16:9 broadcast-ready canvas focus) */
+.gt-stage-mode {
+  background: #090d12 !important;
+  border-color: var(--gt-gold) !important;
+  box-shadow: 0 0 0 1px rgba(240, 190, 89, 0.25), 0 24px 64px rgba(0, 0, 0, 0.65);
+  max-width: min(82rem, 100%) !important;
+}
+
+.gt-stage-mode .xr-grid {
+  grid-template-columns: 1fr !important;
+}
+
+.gt-stage-mode .xr-wide {
+  padding: 14px 16px !important;
+}
+
+.gt-stage-mode #xr-ford {
+  height: min(62vh, 620px) !important;
+}
+
+.gt-stage-mode .xr-box:not(.xr-wide) {
+  display: none !important;
+}
+
+.gt-hud-hidden .xr-bar,
+.gt-hud-hidden .gt-timebar {
+  opacity: 0.14;
+  transition: opacity 0.2s ease;
+}
+
+.gt-hud-hidden .xr-bar:hover,
+.gt-hud-hidden .gt-timebar:hover {
+  opacity: 1;
+}
+
+.gt-kbd-hint {
+  font-size: 10.5px;
+  color: var(--gt-muted);
+  margin-left: auto;
+  white-space: nowrap;
+}

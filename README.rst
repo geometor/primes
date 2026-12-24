@@ -14,7 +14,7 @@ Mission
 Capabilities & Interactive Docs
 -------------------------------
 
-- `Catalog of Geometric Prime Models (P.1–P.14) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs, and 12 archival 200 DPI parchment plates.
+- `Catalog of Geometric Prime Models (P.1–P.16) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs, and 14 Dark Observatory archival plates.
 - `Interactive Studies <https://geometor.github.io/primes/studies/>`_ — Mac Baconai’s *One Ring to Rule Them All* (unbounded ripple instrument, Web Audio, 12-page PDF) and *ATG Andrica & The Jagged Surface* (live 3D convex-hull simulator, *ATG / Stone & Water* continuous water surface simulator, 29-page notebook PDF, and *The Three-Surfaced Stone* poem).
 - ``geometor.primes.one_ring`` — Exact rational circular pool & Euler phase-ring ``geometor.model`` constructors.
 - ``geometor.primes.ford`` — Exact symbolic Farey sequences, Ford circles, zero-float tangency models, ``ford_prime_comb``, and ``ford_water_drops``.
@@ -25,7 +25,8 @@ Capabilities & Interactive Docs
 - ``geometor.primes.spectral`` — Exact Chebyshev ``psi(x)`` and Riemann explicit-formula harmonic reconstruction (30 nontrivial zeta zeros).
 - ``geometor.primes.hpim`` — HPIM-ATG-3D Stone & Water conservation (``A(t)``, ``L(t)``, ``R(t)``, ``J(n)``), logarithmic flattening, Page 8 exact residual identity, and zero-float Stone–Water models.
 - ``geometor.primes.hofstadter`` — Hofstadter’s Butterfly Chambers band-edge solver, exact Harper–One Ring quadrance identity, and Farey/Ford tangent gap triples (``P.14``).
-- ``geometor.primes.bridges`` — Unified 14-world integer inspector, Franel–Landau Farey discrepancy, and exact divisor-hyperbola triad models (`Crossroads <https://geometor.github.io/primes/catalog/crossroads.html>`_).
+- ``geometor.primes.mertens`` — Exact Möbius/Mertens functions, Redheffer matrix (``det(R_n) = M(n)``), Farey/Ford exponential sum on the One Ring (``P.16``), Stern–Brocot mediant tree, and conformal Poincaré disk mapping (``P.15``).
+- ``geometor.primes.bridges`` — Unified 16-world integer inspector, Franel–Landau Farey discrepancy, and exact divisor-hyperbola triad models (`Crossroads <https://geometor.github.io/primes/catalog/crossroads.html>`_).
 
 Repository Contents
 -------------------

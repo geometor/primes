@@ -53,3 +53,10 @@
 - [x] **Centered Layout & Fullscreen Applets**: Fixed centering and dark input/canvas contrast in `custom.css`, `crossroads.rst`, and `one_ring/index.rst`; enabled native fullscreen on all 4 interactive applets.
 - [x] **Continuous Water Surface Integration**: Bundled Mac Baconai's `ATG_Continuous_Water_Surface.html` offline inside `docsrc/studies/jagged_surface/index.rst` alongside prominent PDF links.
 - [ ] **Presentation Graphic Style, Exploratory UI & Time Controls**: Design a unified visual grammar for live presentations, exploratory parameter instruments, and continuous/discrete time-control scrubbing across all 14 models.
+
+## Phase 9 — Master Time Engine, Mertens–Ford & Poincaré Disk (`v0.6.0`)
+
+- [x] **Master Time Engine & Presentation Stage**: Built `geometor-time.js` (`Beat`, `Flow`, `Prime`, `√t`, reverse, hotkeys, deterministic `window.__geometorSetTime`, `2560×1440` QHD PNG & WebM export hooks) and `observatory-ui.css`.
+- [x] **Catalog `P.15` — Stern–Brocot Tree & Poincaré Disk**: Implemented `stern_brocot_tree`, `poincare_disk_map`, zero-float `build_stern_brocot_model`, and `stern_brocot_poincare_plate.png`.
+- [x] **Catalog `P.16` — Redheffer Matrix & Mertens Center of Mass**: Verified `det(R_n) = M(n)` and `Σ_{F_Q*} e^{2πir} = M(Q)` (`< 1e-11`); published `mertens_ford_ring_plate.png`.
+- [x] **Crossroads 5-Lens Observatory**: Added live continuous-flow `Water Drops`, interactive `Winged Shtuka` flux cursor, live `Balance M(Q)`, and `Poincaré 𝔻` lenses.

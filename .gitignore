@@ -34,6 +34,7 @@ resources/**/scans/*.tif
 
 # Generated media & demo scratch outputs
 demos/output/
+stage_3d/*.blend1
 *.mp4
 *.wav
 

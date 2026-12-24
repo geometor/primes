@@ -11,7 +11,7 @@ Family 01 · Wave, Phase & Circle Sieves
 
 Circle geometry encodes divisibility directly through return times, chord quadrances, and mutual tangencies. This family gathers :person:`Mac Baconai <mac-baconai>`’s circular-pool wave thought experiment (**P.1**), its dual Euler phase ring (**P.2**), and :person:`Lester R. Ford Sr. <lester-r-ford>`’s tangent circle packing of reduced rationals (**P.3**).
 
-Cataloged Models (3)
+Cataloged Models (4)
 --------------------
 
 .. collection::

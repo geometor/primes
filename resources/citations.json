@@ -214,5 +214,29 @@
     "year": "1976",
     "url": "https://doi.org/10.1103/PhysRevB.14.2239",
     "note": "Introduces Hofstadter's butterfly fractal spectrum for Harper's equation at rational flux α = p/q; its potential 2 − 2cos(2πn/k) = 4sin²(πn/k) matches One Ring quadrance and its gaps follow Farey/Ford tangency |ps − qr| = 1."
+  },
+  "stern-1858-brocot-1861": {
+    "author": "Moritz A. Stern & Achille Brocot",
+    "work": "Über eine zahlentheoretische Funktion (1858) & Calcul des rouages par approximation (1861)",
+    "locus": "Journal für die reine und angewandte Mathematik 55; Revue Chronométrique 3",
+    "year": "1858–1861",
+    "url": "",
+    "note": "Binary mediant tree enumerating every positive reduced rational once; corresponds conformally to Ford horocycles and Farey geodesics in the Poincaré disk."
+  },
+  "mertens-1897": {
+    "author": "Franz Mertens",
+    "work": "Über eine zahlentheoretische Funktion",
+    "locus": "Sitzungsberichte der Akademie der Wissenschaften in Wien 106(IIa), pp. 761–830",
+    "year": "1897",
+    "url": "",
+    "note": "Defines M(n) = Σ μ(k), equal both to the Redheffer determinant det(R_n) and to the vector sum of Farey/Ford fractions wrapped onto S¹ via e^{2πi·p/q}."
+  },
+  "redheffer-1977": {
+    "author": "Raymond Redheffer",
+    "work": "Eine explizit lösbare Optimierungsaufgabe",
+    "locus": "Internat. Schriftenreihe Numer. Math. 36, pp. 213–216",
+    "year": "1977",
+    "url": "",
+    "note": "Introduces the n×n divisibility matrix R_n whose determinant equals the Mertens function M(n)."
   }
 }
