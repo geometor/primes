@@ -1,13 +1,13 @@
-:kicker: Unified Observatory · P.1–P.16 · Eight Structural Bridges
-:description: Explore a single integer simultaneously across all 16 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, five live Ford Circle lenses (Prime Comb, Water Drops, Winged Shtuka, Balance M(Q), Poincaré Mandala), river-teeth Web Audio, and eight dark archival plates.
+:kicker: Unified Observatory · P.1–P.18 · Nine Structural Bridges
+:description: Explore a single integer simultaneously across all 18 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses (Prime Comb, Water Drops, Winged Shtuka, Balance M(Q), Poincaré Mandala, Spiral Galaxy), river-teeth Web Audio, and nine dark archival plates.
 :card_image: catalog/crossroads/bridge_04_ford_rosetta.png
 
-Crossroads: How All 16 Prime Models Intersect
+Crossroads: How All 18 Prime Models Intersect
 =============================================
 
-*We learn when we dwell.* Across five geometric families (**P.1–P.16**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an unbroken **Ford Prime Comb** on :math:`[0, 1]`, a horocycle in the **Poincaré disk**, an untouched abscissa on Matiyasevich–Stechkin’s parabola, a **volume plateau** :math:`J(p) = 0` in HPIM-ATG-3D, a resonance of Harper’s potential inside Hofstadter’s butterfly, a balanced step in the **Mertens–Ford center of mass** :math:`M(Q)`, and a constructive spike in Riemann’s zeta-zero harmonics.
+*We learn when we dwell.* Across five geometric families (**P.1–P.18**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an unbroken **Ford Prime Comb** on :math:`[0, 1]`, a horocycle in the **Poincaré disk**, a prime-bearing arm in the **Polar Prime Galaxy** and **Vogel Golden-Angle Sunflower**, an untouched abscissa on Matiyasevich–Stechkin’s parabola, a **volume plateau** :math:`J(p) = 0` in HPIM-ATG-3D, a resonance of Harper’s potential inside Hofstadter’s butterfly, a balanced step in the **Mertens–Ford center of mass** :math:`M(Q)`, and a constructive spike in Riemann’s zeta-zero harmonics.
 
-1. Interactive Observatory: One Integer Across All 16 Worlds
+1. Interactive Observatory: One Integer Across All 18 Worlds
 ------------------------------------------------------------
 
 Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, **529**, or Mac’s river-stone frame **6,251**), type any integer :math:`n \ge 4`, step odd beats or jump between primes, and toggle **River Audio** to hear returning teeth ripple across the stone versus crystalline silence at every prime.
@@ -157,13 +157,14 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
      <div class="xr-grid">
        <div class="xr-box xr-wide">
          <div class="xr-bar" style="justify-content:space-between;margin-bottom:4px;">
-           <h4 style="margin:0;">Ford Circle Rosetta Lens (P.1–P.3 · P.13–P.16)</h4>
+           <h4 style="margin:0;">Rosetta Lens (P.1–P.3 · P.13–P.18)</h4>
            <div class="xr-bar" style="margin:0;">
              <button class="xr-fmode xr-active" data-mode="comb">Prime Comb</button>
              <button class="xr-fmode" data-mode="drops">Water Drops</button>
              <button class="xr-fmode" data-mode="butterfly">Winged Shtuka</button>
              <button class="xr-fmode" data-mode="mertens">Balance M(Q)</button>
              <button class="xr-fmode" data-mode="poincare">Poincaré 𝔻</button>
+             <button class="xr-fmode" data-mode="spiral">Spiral Galaxy</button>
            </div>
          </div>
          <div id="xr-flux-row" class="xr-bar" style="display:none;margin:4px 0;">
@@ -180,7 +181,7 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          <div id="xr-f1"></div>
        </div>
        <div class="xr-box">
-         <h4>II · Square-Root Clock (P.6–P.10)</h4>
+         <h4>II · Square-Root Clock &amp; Spirals (P.6–P.10 · P.17–P.18)</h4>
          <div id="xr-f2"></div>
          <canvas id="xr-sacks" width="340" height="185"></canvas>
        </div>
@@ -458,6 +459,36 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          return;
        }
 
+       if (fordMode === 'spiral') {
+         const effN = Math.max(400, Math.min(n * 4, 22000));
+         const cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.44;
+         const scale = R / effN;
+         ctx.fillStyle = '#080b10';
+         ctx.fillRect(0, 0, W, H);
+         const palette = [teal, emerald, gold, '#60a5fa'];
+         for (let p = 2; p <= effN; p++) {
+           if (!isPrime(p)) continue;
+           const sx = cx + p * Math.cos(p) * scale;
+           const sy = cy - p * Math.sin(p) * scale;
+           ctx.fillStyle = palette[p % 4];
+           ctx.fillRect(sx - 1.0, sy - 1.0, 2.0, 2.0);
+         }
+         if (n <= effN) {
+           const bx = cx + n * Math.cos(n) * scale;
+           const by = cy - n * Math.sin(n) * scale;
+           ctx.strokeStyle = isP ? emerald : rose;
+           ctx.lineWidth = 2.0;
+           ctx.beginPath(); ctx.arc(bx, by, 7.5, 0, Math.PI * 2); ctx.stroke();
+           ctx.fillStyle = isP ? emerald : rose;
+           ctx.beginPath(); ctx.arc(bx, by, 3.0, 0, Math.PI * 2); ctx.fill();
+         }
+         const fam = effN >= 1500 ? '44/7 (20 prime arms)' : '6/1 & 19/3 arms';
+         info.innerHTML = '<b>Polar Prime Galaxy (P.17 · N≤' + effN.toLocaleString() + '):</b> ' + fam +
+           ' · n=' + n + ' sits on arm <b>' + (n % 44) + ' mod 44</b> (' + (gcd(n, 44) === 1 ? 'coprime prime arm' : 'ghost arm') +
+           '). Full 5-spiral explorer: <a href="03-spirals-and-quadratics/observatory.html" style="color:' + gold + ';">Spiral Galaxy Observatory →</a>';
+         return;
+       }
+
        const Q = Math.min(n, 20);
        const g = drawFordSkyline(ctx, W, H, Q, st);
 
@@ -692,9 +723,11 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        const [ux, uy] = ulam(n);
        const kr = Math.floor(Math.sqrt(n - 1)) + 1, kc = n - (kr * kr - kr + 1);
        const andr = Math.sqrt(np) - Math.sqrt(isP ? n : pp);
+       const vogelFrac = (n * (2 - (1 + Math.sqrt(5)) / 2)) % 1;
        document.getElementById('xr-f2').innerHTML =
          '<div class="xr-kv"><b>Square bracket:</b> [' + (h * h) + ', ' + ((h + 1) ** 2) + '] · <b>Ulam:</b> (' + ux + ', ' + uy + ') · <b>Klauber:</b> (' + kc + ', ' + kr + ')</div>' +
-         '<div class="xr-kv"><b>Andrica Δ√p:</b> ' + andr.toFixed(5) + ' &lt; 1 (' + (isP ? n : pp) + ' → ' + np + ')</div>';
+         '<div class="xr-kv"><b>Andrica Δ√p:</b> ' + andr.toFixed(5) + ' &lt; 1 (' + (isP ? n : pp) + ' → ' + np + ')</div>' +
+         '<div class="xr-kv"><b>Polar mod 44 (P.17):</b> ' + (n % 44) + (gcd(n, 44) === 1 ? ' (prime arm)' : ' (ghost arm)') + ' · <b>Vogel φ-turn (P.18):</b> ' + vogelFrac.toFixed(4) + '</div>';
        drawSacks(n, h, isP);
 
        const jg = drawJagged(n);
@@ -962,7 +995,27 @@ Exact Symbolic Mediant Tree (Depth 4)
 .. picture:: 01-wave-and-circle-sieves/04-stern-brocot-poincare/stern_brocot_d4.svg
    :alt: Exact symbolic Explorer SVG of the depth-4 Stern-Brocot mediant tree
 
-10. Executable Python Bridge (``geometor.primes``)
+10. Bridge 9 · Continued Fractions & Polar Spiral Arms (``P.3 ↔ P.15 ↔ P.17 ↔ P.18``)
+--------------------------------------------------------------------------------------
+
+The exact same **continued-fraction convergents** that organize Ford circles (:doc:`P.3 <01-wave-and-circle-sieves/03-ford-circles/index>`) and the Stern–Brocot tree (:doc:`P.15 <01-wave-and-circle-sieves/04-stern-brocot-poincare/index>`) sculpt prime galaxies in polar space:
+
+* **Approximating** :math:`2\pi` **(** :doc:`P.17 <03-spirals-and-quadratics/04-polar-prime-galaxy/index>` **):** Plotting :math:`(p\cos p, p\sin p)` turns ``44/7`` into **20 prime arms** (plus 24 dark ghost corridors) and Zu Chongzhi’s ``710/113`` into **280 crystalline rays** (plus 430 ghost corridors).
+* **Approximating** :math:`\varphi` **(** :doc:`P.18 <03-spirals-and-quadratics/05-vogel-golden-spiral/index>` **):** Vogel’s golden-angle sunflower packs seeds using :math:`[1;1,1,\dots]`, letting Fibonacci primes (:math:`13, 89, 233`) keep nearly every parastichy arm alive while composite Fibonacci counts (:math:`21, 34, 55, 144`) open dramatic shadow corridors.
+
+.. image:: 03-spirals-and-quadratics/04-polar-prime-galaxy/polar_prime_galaxy_plate.png
+   :alt: Bridge 9a — Polar Prime Galaxy across three scales revealing 44/7 and 710/113 arm families
+   :width: 100%
+
+.. image:: 03-spirals-and-quadratics/05-vogel-golden-spiral/vogel_golden_spiral_plate.png
+   :alt: Bridge 9b — Vogel Golden-Angle Sunflower and Fibonacci parastichy survival ratios
+   :width: 100%
+
+.. tip::
+
+   Launch the dedicated :doc:`Interactive Spiral Galaxy Observatory <03-spirals-and-quadratics/observatory>` to sweep continuously between :math:`\varphi`, :math:`1/(2\pi)`, :math:`\sqrt{2}`, :math:`7/44`, and :math:`113/710`.
+
+11. Executable Python Bridge (``geometor.primes``)
 --------------------------------------------------
 
 .. code-block:: python
@@ -971,8 +1024,10 @@ Exact Symbolic Mediant Tree (Depth 4)
        build_hpim_stone_water_model,
        build_hyperbola_triad_model,
        build_stern_brocot_model,
+       build_ulam_spiral_model,
        divisor_hyperbola_pairs,
        farey_exponential_sum,
+       fibonacci_parastichy_survival,
        ford_prime_comb,
        ford_water_drops,
        franel_discrepancy,
@@ -980,9 +1035,13 @@ Exact Symbolic Mediant Tree (Depth 4)
        hpim_page8_residual_identity,
        inspect_integer_across_worlds,
        mertens_M,
+       pi_convergent_arm_families,
        redheffer_matrix,
    )
 
+   print(pi_convergent_arm_families(6)[5]["arms"])        # 710 (turns=113, 280 prime arms)
+   print(fibonacci_parastichy_survival(11)[-1])           # F_13=233, 232 prime arms (99.6%)
+   ulam_7 = build_ulam_spiral_model(49)                   # exact symbolic Z^2, zero floats
    print(mertens_M(12), int(redheffer_matrix(12).det()))  # -2, -2
    print(round(farey_exponential_sum(25).real, 6))        # == M(25)
    print(divisor_hyperbola_pairs(6251))                   # [(7, 893), (19, 329), (47, 133)]

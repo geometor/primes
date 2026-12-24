@@ -281,14 +281,8 @@
       "description": "Canonical: ulam_spiral | Originators: Stanisław M. Ulam, M. L. Stein, M. B. Wells | Date: 1964 | Domain: \\mathbb{Z}^2 | Module: geometor.primes.spirals",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image": "https://geometor.github.io/primes/_images/ulam_spiral.png",
-      "image_thumb": "https://geometor.github.io/primes/_thumbs/ulam_spiral_thumb_8d3a6bf9c2.webp",
-      "image_thumb_width": 480,
-      "image_thumb_height": 502,
-      "image_hero": "https://geometor.github.io/primes/_thumbs/ulam_spiral_hero_a3dcd1f9cc.webp",
-      "image_hero_width": 960,
-      "image_hero_height": 1005,
-      "image_alt": "P.7 — Ulam square prime spiral 51x51 (n <= 2,601)",
+      "image": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/02-ulam-spiral/ulam_spiral_49.svg",
+      "image_alt": "Exact zero-float Explorer SVG of the 7x7 Ulam square spiral (1..49)",
       "facets": {
         "tags": [
           "ulam",
@@ -337,6 +331,75 @@
         "p.8"
       ]
     },
+    "catalog/03-spirals-and-quadratics/04-polar-prime-galaxy/index": {
+      "id": "catalog/03-spirals-and-quadratics/04-polar-prime-galaxy/index",
+      "docname": "catalog/03-spirals-and-quadratics/04-polar-prime-galaxy/index",
+      "type": "construction",
+      "title": "P.17 · Polar Prime Galaxy ((p, p))",
+      "url": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/04-polar-prime-galaxy/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: polar_prime_galaxy | Originators: Peter Gustav Lejeune Dirichlet, Grant Sanderson | Date: 1837–2019 | Domain: (p\\cos p,\\; p\\sin p) | Module: geometor.primes.spirals",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/polar_prime_galaxy_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/polar_prime_galaxy_plate_thumb_e21ece2364.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 189,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/polar_prime_galaxy_plate_hero_73e285c0b7.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 378,
+      "image_alt": "P.17 — Polar Prime Galaxy across three scales revealing 44/7 (20 prime arms) and 710/113 (280 crystalline rays)",
+      "facets": {
+        "tags": [
+          "polar-galaxy",
+          "dirichlet",
+          "continued-fractions",
+          "spirals"
+        ],
+        "categories": [
+          "03-spirals-and-quadratics"
+        ]
+      },
+      "labels": [
+        "polar_prime_galaxy",
+        "p.17"
+      ]
+    },
+    "catalog/03-spirals-and-quadratics/05-vogel-golden-spiral/index": {
+      "id": "catalog/03-spirals-and-quadratics/05-vogel-golden-spiral/index",
+      "docname": "catalog/03-spirals-and-quadratics/05-vogel-golden-spiral/index",
+      "type": "construction",
+      "title": "P.18 · Vogel Golden-Angle Prime Sunflower",
+      "url": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/05-vogel-golden-spiral/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: vogel_golden_spiral | Originator: Helmut Vogel | Date: 1979 | Domain: (\\sqrt{n},\\; 2\\pi n(2 - \\varphi)) | Module: geometor.primes.spirals",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/vogel_golden_spiral_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/vogel_golden_spiral_plate_thumb_bdf95b7f3a.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 220,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/vogel_golden_spiral_plate_hero_3454284e6f.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 441,
+      "image_alt": "P.18 — Vogel Golden-Angle Sunflower paired with Fibonacci parastichy arm survival ratios",
+      "facets": {
+        "tags": [
+          "vogel",
+          "phyllotaxis",
+          "golden-angle",
+          "fibonacci",
+          "spirals"
+        ],
+        "categories": [
+          "03-spirals-and-quadratics"
+        ]
+      },
+      "labels": [
+        "vogel_golden_spiral",
+        "p.18"
+      ]
+    },
     "catalog/03-spirals-and-quadratics/index": {
       "id": "catalog/03-spirals-and-quadratics/index",
       "docname": "catalog/03-spirals-and-quadratics/index",
@@ -355,6 +418,26 @@
       "image_hero_width": 960,
       "image_hero_height": 1005,
       "image_alt": "Spirals & Quadratic Alignments"
+    },
+    "catalog/03-spirals-and-quadratics/observatory": {
+      "id": "catalog/03-spirals-and-quadratics/observatory",
+      "docname": "catalog/03-spirals-and-quadratics/observatory",
+      "type": "article",
+      "title": "Interactive Spiral Galaxy Observatory",
+      "url": "https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/observatory.html",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "Interactive Observatory · Family 03 · Five Spiral Worlds",
+      "description": "Interactive Dark Observatory for Polar Prime Galaxies (p, p), Vogel Golden-Angle Sunflowers with live Turn-Angle Sweep, Sacks Archimedean, Ulam Square, and Klauber Triangle spirals with Master Time Engine, residue colorizers, and QHD…",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/polar_prime_galaxy_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/polar_prime_galaxy_plate_thumb_e21ece2364.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 189,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/polar_prime_galaxy_plate_hero_73e285c0b7.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 378,
+      "image_alt": "Interactive Spiral Galaxy Observatory"
     },
     "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index": {
       "id": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
@@ -630,23 +713,23 @@
       "id": "catalog/comparative_table",
       "docname": "catalog/comparative_table",
       "type": "article",
-      "title": "Comparative Table of All 16 Prime Models",
+      "title": "Comparative Table of All 18 Prime Models",
       "url": "https://geometor.github.io/primes/catalog/comparative_table.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.16.",
+      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.18.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image_alt": "Comparative Table of All 16 Prime Models"
+      "image_alt": "Comparative Table of All 18 Prime Models"
     },
     "catalog/crossroads": {
       "id": "catalog/crossroads",
       "docname": "catalog/crossroads",
       "type": "article",
-      "title": "Crossroads: How All 16 Prime Models Intersect",
+      "title": "Crossroads: How All 18 Prime Models Intersect",
       "url": "https://geometor.github.io/primes/catalog/crossroads.html",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Unified Observatory · P.1–P.16 · Eight Structural Bridges",
-      "description": "Explore a single integer simultaneously across all 16 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, five live Ford Circle lenses (Prime Comb, Water Drops, Winged Shtuka, Balance M(Q)…",
+      "hero_kicker": "Unified Observatory · P.1–P.18 · Nine Structural Bridges",
+      "description": "Explore a single integer simultaneously across all 18 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses (Prime Comb, Water Drops, Winged Shtuka, Balance M(Q), Poincaré…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/bridge_04_ford_rosetta.png",
@@ -666,8 +749,8 @@
       "url": "https://geometor.github.io/primes/catalog/",
       "subtitle": "Five Families in Exact Symbolic Algebra & Visual Number Theory",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Primes Index · P.1–P.16 · 5 Geometric Families",
-      "description": "Sixteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool, Ford circles, and Stern–Brocot/Poincaré Disk to parabola sieves, spirals, Andrica bounds, the ATG jagged surface, Gaussian moats…",
+      "hero_kicker": "Primes Index · P.1–P.18 · 5 Geometric Families",
+      "description": "Eighteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool, Ford circles, and Stern–Brocot/Poincaré Disk to parabola sieves, spirals, Polar Prime Galaxies, Vogel golden-angle sunflowers…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
@@ -906,6 +989,29 @@
         ],
         "categories": [
           "release"
+        ]
+      }
+    },
+    "log/26.358-153000/index": {
+      "id": "log/26.358-153000/index",
+      "docname": "log/26.358-153000/index",
+      "type": "log",
+      "title": "Release geometor.primes v0.7.0: Polar Prime Galaxies & Spiral Observatory",
+      "url": "https://geometor.github.io/primes/log/26.358-153000/",
+      "kicker": "GEOMETOR • primes",
+      "description": "December 24, 2026 — Launches Phase B (Polar Prime Galaxies & Spiral Observatory): adding Catalog P.17 ((p, p) Polar Prime Galaxy governed by 44/7 and Zu Chongzhi’s 710/113), Catalog P.18 (Vogel’s golden-angle phyllotaxis sunflower &…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release geometor.primes v0.7.0: Polar Prime Galaxies & Spiral Observatory",
+      "facets": {
+        "date": "2026-12-24",
+        "tags": [
+          "release",
+          "spirals",
+          "polar-galaxy",
+          "vogel",
+          "ulam",
+          "observatory"
         ]
       }
     },
@@ -1221,6 +1327,10 @@
     "p.7": "catalog/03-spirals-and-quadratics/02-ulam-spiral/index",
     "sacks_spiral": "catalog/03-spirals-and-quadratics/03-sacks-spiral/index",
     "p.8": "catalog/03-spirals-and-quadratics/03-sacks-spiral/index",
+    "polar_prime_galaxy": "catalog/03-spirals-and-quadratics/04-polar-prime-galaxy/index",
+    "p.17": "catalog/03-spirals-and-quadratics/04-polar-prime-galaxy/index",
+    "vogel_golden_spiral": "catalog/03-spirals-and-quadratics/05-vogel-golden-spiral/index",
+    "p.18": "catalog/03-spirals-and-quadratics/05-vogel-golden-spiral/index",
     "andrica_sacks_bound": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
     "p.9": "catalog/04-square-root-gap-bounds/01-andrica-conjecture/index",
     "gap_conjectures_hierarchy": "catalog/04-square-root-gap-bounds/02-gap-conjectures-hierarchy/index",

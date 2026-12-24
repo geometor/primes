@@ -101,6 +101,19 @@
         <p>Covers the <strong>Klauber triangle</strong> (1932), <strong>Ulam square spiral</strong> (1964),
         <strong>Sacks Archimedean spiral</strong> (1994), <strong>Gaussian primes</strong> in <code class="docutils literal notranslate"><span class="pre">Z[i]</span></code> (Gauss 1832;
         Gethner–Wagon–Wick 1998), and <strong>Eisenstein primes</strong> in <code class="docutils literal notranslate"><span class="pre">Z[omega]</span></code> (1844).</p>
+        <section class="level-2" id="attributes">
+        <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.GOLDEN_RATIO" title="src.geometor.primes.spirals.GOLDEN_RATIO"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GOLDEN_RATIO</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.GOLDEN_ANGLE" title="src.geometor.primes.spirals.GOLDEN_ANGLE"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GOLDEN_ANGLE</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
         <section class="level-2" id="functions">
         <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
         <table class="autosummary longtable docutils align-default">
@@ -123,11 +136,42 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.gaussian_moat_component" title="src.geometor.primes.spirals.gaussian_moat_component"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gaussian_moat_component</span></code></a>(max_step[, max_norm]) → set[tuple[int, int]]</p></td>
         <td><p>Return the connected component of <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">1)</span></code> among Gaussian primes.</p></td>
         </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.polar_prime_coords" title="src.geometor.primes.spirals.polar_prime_coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">polar_prime_coords</span></code></a>(n) → tuple[float, float]</p></td>
+        <td><p>Return Cartesian coordinates <code class="docutils literal notranslate"><span class="pre">(n</span> <span class="pre">cos</span> <span class="pre">n,</span> <span class="pre">n</span> <span class="pre">sin</span> <span class="pre">n)</span></code> for the polar prime galaxy.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.pi_convergent_arm_families" title="src.geometor.primes.spirals.pi_convergent_arm_families"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pi_convergent_arm_families</span></code></a>([count]) → list[dict[str, Any]]</p></td>
+        <td><p>Return the first <code class="docutils literal notranslate"><span class="pre">count</span></code> continued-fraction convergents of <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">pi</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.vogel_polar_exact" title="src.geometor.primes.spirals.vogel_polar_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vogel_polar_exact</span></code></a>(n) → tuple[sympy.Expr, sympy.Expr]</p></td>
+        <td><p>Return exact symbolic polar coordinates on Vogel's golden-angle sunflower.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.vogel_coords" title="src.geometor.primes.spirals.vogel_coords"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vogel_coords</span></code></a>(n[, angle]) → tuple[float, float]</p></td>
+        <td><p>Return Cartesian coordinates on Vogel's phyllotaxis spiral.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.fibonacci_parastichy_survival" title="src.geometor.primes.spirals.fibonacci_parastichy_survival"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fibonacci_parastichy_survival</span></code></a>([count]) → list[dict[str, Any]]</p></td>
+        <td><p>Return prime-arm survival statistics for Fibonacci parastichy counts <code class="docutils literal notranslate"><span class="pre">F_3..F_{count+2}</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.spiral_residue_arms" title="src.geometor.primes.spirals.spiral_residue_arms"><code class="xref py py-obj docutils literal notranslate"><span class="pre">spiral_residue_arms</span></code></a>(modulus, limit) → dict[int, list[int]]</p></td>
+        <td><p>Partition all primes <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">limit</span></code> into residue classes modulo <code class="docutils literal notranslate"><span class="pre">modulus</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spirals.build_ulam_spiral_model" title="src.geometor.primes.spirals.build_ulam_spiral_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_ulam_spiral_model</span></code></a>([max_n]) → geometor.model.Model</p></td>
+        <td><p>Build an exact zero-float symbolic Ulam square spiral in <code class="docutils literal notranslate"><span class="pre">Z^2</span></code>.</p></td>
+        </tr>
         </tbody>
         </table>
         </section>
         <section class="level-2" id="module-contents">
         <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py data">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.GOLDEN_RATIO">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">GOLDEN_RATIO</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.geometor.primes.spirals.GOLDEN_RATIO" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.GOLDEN_ANGLE">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">GOLDEN_ANGLE</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">float</span></span><a class="headerlink" href="#src.geometor.primes.spirals.GOLDEN_ANGLE" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
         <dl class="py function">
         <dt class="sig sig-object py" id="src.geometor.primes.spirals.ulam_coords">
         <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">ulam_coords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.ulam_coords" title="Link to this definition">¶</a></dt>
@@ -233,6 +277,127 @@
         </dl>
         </dd></dl>
 
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.polar_prime_coords">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">polar_prime_coords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.polar_prime_coords" title="Link to this definition">¶</a></dt>
+        <dd><p>Return Cartesian coordinates <code class="docutils literal notranslate"><span class="pre">(n</span> <span class="pre">cos</span> <span class="pre">n,</span> <span class="pre">n</span> <span class="pre">sin</span> <span class="pre">n)</span></code> for the polar prime galaxy.</p>
+        <p>Plotting primes at <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">theta)</span> <span class="pre">=</span> <span class="pre">(p,</span> <span class="pre">p)</span></code> (in radians) produces dramatic
+        multi-armed galaxies governed by the continued-fraction convergents of
+        <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">pi</span></code> (especially <code class="docutils literal notranslate"><span class="pre">44/7</span></code> and Zu Chongzhi’s <code class="docutils literal notranslate"><span class="pre">710/113</span></code>).</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>n</strong> – Non-negative integer (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Cartesian coordinate pair <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.pi_convergent_arm_families">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">pi_convergent_arm_families</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.pi_convergent_arm_families" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the first <code class="docutils literal notranslate"><span class="pre">count</span></code> continued-fraction convergents of <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">pi</span></code>.</p>
+        <p>Each convergent <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">/</span> <span class="pre">k</span></code> approximates <code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">*</span> <span class="pre">pi</span></code> and induces <code class="docutils literal notranslate"><span class="pre">m</span></code> spiral
+        arms wrapping <code class="docutils literal notranslate"><span class="pre">k</span></code> turns, of which <code class="docutils literal notranslate"><span class="pre">phi(m)</span></code> host infinitely many primes
+        by Dirichlet’s theorem and <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">-</span> <span class="pre">phi(m)</span></code> are composite ghost corridors.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>count</strong> – Number of convergents to emit (<code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>List of dicts with keys <code class="docutils literal notranslate"><span class="pre">arms</span></code>, <code class="docutils literal notranslate"><span class="pre">turns</span></code>, <code class="docutils literal notranslate"><span class="pre">convergent</span></code>,
+        <code class="docutils literal notranslate"><span class="pre">prime_arms</span></code>, <code class="docutils literal notranslate"><span class="pre">ghost_arms</span></code>, and <code class="docutils literal notranslate"><span class="pre">angular_drift</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.vogel_polar_exact">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">vogel_polar_exact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">sympy.Expr</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">sympy.Expr</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.vogel_polar_exact" title="Link to this definition">¶</a></dt>
+        <dd><p>Return exact symbolic polar coordinates on Vogel’s golden-angle sunflower.</p>
+        <p>Uses <code class="docutils literal notranslate"><span class="pre">r(n)</span> <span class="pre">=</span> <span class="pre">sqrt(n)</span></code> and <code class="docutils literal notranslate"><span class="pre">theta(n)</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">*</span> <span class="pre">pi</span> <span class="pre">*</span> <span class="pre">n</span> <span class="pre">*</span> <span class="pre">(2</span> <span class="pre">-</span> <span class="pre">phi)</span></code> where
+        <code class="docutils literal notranslate"><span class="pre">phi</span> <span class="pre">=</span> <span class="pre">(1</span> <span class="pre">+</span> <span class="pre">sqrt(5))</span> <span class="pre">/</span> <span class="pre">2</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>n</strong> – Non-negative integer (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Exact SymPy pair <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">theta)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.vogel_coords">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">vogel_coords</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">GOLDEN_ANGLE</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.vogel_coords" title="Link to this definition">¶</a></dt>
+        <dd><p>Return Cartesian coordinates on Vogel’s phyllotaxis spiral.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>n</strong> – Non-negative integer (<code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>).</p></li>
+        <li><p><strong>angle</strong> – Divergence angle in radians (defaults to <code class="docutils literal notranslate"><span class="pre">GOLDEN_ANGLE</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Cartesian pair <code class="docutils literal notranslate"><span class="pre">(sqrt(n)</span> <span class="pre">*</span> <span class="pre">cos(n</span> <span class="pre">*</span> <span class="pre">angle),</span> <span class="pre">sqrt(n)</span> <span class="pre">*</span> <span class="pre">sin(n</span> <span class="pre">*</span> <span class="pre">angle))</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.fibonacci_parastichy_survival">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">fibonacci_parastichy_survival</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">12</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.fibonacci_parastichy_survival" title="Link to this definition">¶</a></dt>
+        <dd><p>Return prime-arm survival statistics for Fibonacci parastichy counts <code class="docutils literal notranslate"><span class="pre">F_3..F_{count+2}</span></code>.</p>
+        <p>Fibonacci numbers are denominators of the golden ratio’s continued-fraction
+        convergents. When <code class="docutils literal notranslate"><span class="pre">F_k</span></code> is prime, <code class="docutils literal notranslate"><span class="pre">F_k</span> <span class="pre">-</span> <span class="pre">1</span></code> of its parastichy arms host
+        infinitely many primes; composite <code class="docutils literal notranslate"><span class="pre">F_k</span></code> expose wide dark shadow corridors.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>count</strong> – Number of Fibonacci counts starting at <code class="docutils literal notranslate"><span class="pre">F_3</span> <span class="pre">=</span> <span class="pre">2</span></code> (<code class="docutils literal notranslate"><span class="pre">count</span> <span class="pre">&gt;=</span> <span class="pre">1</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>List of dicts with <code class="docutils literal notranslate"><span class="pre">index</span></code>, <code class="docutils literal notranslate"><span class="pre">fibonacci</span></code>, <code class="docutils literal notranslate"><span class="pre">is_prime</span></code>, <code class="docutils literal notranslate"><span class="pre">prime_arms</span></code>,
+        <code class="docutils literal notranslate"><span class="pre">ghost_arms</span></code>, and <code class="docutils literal notranslate"><span class="pre">survival_ratio</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.spiral_residue_arms">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">spiral_residue_arms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">modulus</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.spiral_residue_arms" title="Link to this definition">¶</a></dt>
+        <dd><p>Partition all primes <code class="docutils literal notranslate"><span class="pre">&lt;=</span> <span class="pre">limit</span></code> into residue classes modulo <code class="docutils literal notranslate"><span class="pre">modulus</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>modulus</strong> – Positive integer modulus (<code class="docutils literal notranslate"><span class="pre">modulus</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code>).</p></li>
+        <li><p><strong>limit</strong> – Inclusive upper bound on primes (<code class="docutils literal notranslate"><span class="pre">limit</span> <span class="pre">&gt;=</span> <span class="pre">2</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Mapping <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">-&gt;</span> <span class="pre">[primes</span> <span class="pre">p</span> <span class="pre">&lt;=</span> <span class="pre">limit</span> <span class="pre">with</span> <span class="pre">p</span> <span class="pre">%</span> <span class="pre">modulus</span> <span class="pre">==</span> <span class="pre">r]</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spirals.build_ulam_spiral_model">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spirals.</span></span><span class="sig-name descname"><span class="pre">build_ulam_spiral_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">max_n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">49</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#src.geometor.primes.spirals.build_ulam_spiral_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Build an exact zero-float symbolic Ulam square spiral in <code class="docutils literal notranslate"><span class="pre">Z^2</span></code>.</p>
+        <p>Places integers <code class="docutils literal notranslate"><span class="pre">1..max_n</span></code> at exact integer lattice coordinates from
+        <a class="reference internal" href="#src.geometor.primes.spirals.ulam_coords" title="src.geometor.primes.spirals.ulam_coords"><code class="xref py py-func docutils literal notranslate"><span class="pre">ulam_coords()</span></code></a>, connects consecutive integers along the spiral path,
+        and highlights prime-rich diagonals (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">-</span> <span class="pre">y</span> <span class="pre">=</span> <span class="pre">c</span></code> or <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">+</span> <span class="pre">y</span> <span class="pre">=</span> <span class="pre">c</span></code>) with
+        at least 4 primes.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>max_n</strong> – Inclusive upper bound on integers (<code class="docutils literal notranslate"><span class="pre">max_n</span> <span class="pre">&gt;=</span> <span class="pre">9</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Exact symbolic <code class="docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> containing zero floats.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
         </section>
         </section>
 
@@ -291,18 +456,22 @@
         <li><a href="../../../../../../tags/brocard.html">brocard</a></li>
         <li><a href="../../../../../../tags/catalog.html">catalog</a></li>
         <li><a href="../../../../../../tags/classical-sieve.html">classical-sieve</a></li>
+        <li><a href="../../../../../../tags/continued-fractions.html">continued-fractions</a></li>
         <li><a href="../../../../../../tags/cramer.html">cramer</a></li>
         <li><a href="../../../../../../tags/crossroads.html">crossroads</a></li>
         <li><a href="../../../../../../tags/dark-mode.html">dark-mode</a></li>
+        <li><a href="../../../../../../tags/dirichlet.html">dirichlet</a></li>
         <li><a href="../../../../../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
         <li><a href="../../../../../../tags/eratosthenes.html">eratosthenes</a></li>
         <li><a href="../../../../../../tags/euler.html">euler</a></li>
         <li><a href="../../../../../../tags/exact-model.html">exact-model</a></li>
         <li><a href="../../../../../../tags/farey.html">farey</a></li>
+        <li><a href="../../../../../../tags/fibonacci.html">fibonacci</a></li>
         <li><a href="../../../../../../tags/firoozbakht.html">firoozbakht</a></li>
         <li><a href="../../../../../../tags/ford-circles.html">ford-circles</a></li>
         <li><a href="../../../../../../tags/fullscreen.html">fullscreen</a></li>
         <li><a href="../../../../../../tags/gaussian-primes.html">gaussian-primes</a></li>
+        <li><a href="../../../../../../tags/golden-angle.html">golden-angle</a></li>
         <li><a href="../../../../../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
         <li><a href="../../../../../../tags/hofstadter.html">hofstadter</a></li>
         <li><a href="../../../../../../tags/hpim.html">hpim</a></li>
@@ -314,11 +483,14 @@
         <li><a href="../../../../../../tags/mertens.html">mertens</a></li>
         <li><a href="../../../../../../tags/moat-problem.html">moat-problem</a></li>
         <li><a href="../../../../../../tags/nicomachus.html">nicomachus</a></li>
+        <li><a href="../../../../../../tags/observatory.html">observatory</a></li>
         <li><a href="../../../../../../tags/one-ring.html">one-ring</a></li>
         <li><a href="../../../../../../tags/oppermann.html">oppermann</a></li>
         <li><a href="../../../../../../tags/parabola-sieve.html">parabola-sieve</a></li>
         <li><a href="../../../../../../tags/phase-ring.html">phase-ring</a></li>
+        <li><a href="../../../../../../tags/phyllotaxis.html">phyllotaxis</a></li>
         <li><a href="../../../../../../tags/poincare-disk.html">poincare-disk</a></li>
+        <li><a href="../../../../../../tags/polar-galaxy.html">polar-galaxy</a></li>
         <li><a href="../../../../../../tags/prime-gaps.html">prime-gaps</a></li>
         <li><a href="../../../../../../tags/quadrance.html">quadrance</a></li>
         <li><a href="../../../../../../tags/quadratics.html">quadratics</a></li>
@@ -332,6 +504,7 @@
         <li><a href="../../../../../../tags/sonification.html">sonification</a></li>
         <li><a href="../../../../../../tags/spectral.html">spectral</a></li>
         <li><a href="../../../../../../tags/spectral-dual.html">spectral-dual</a></li>
+        <li><a href="../../../../../../tags/spirals.html">spirals</a></li>
         <li><a href="../../../../../../tags/stage-mode.html">stage-mode</a></li>
         <li><a href="../../../../../../tags/stechkin.html">stechkin</a></li>
         <li><a href="../../../../../../tags/stern-brocot.html">stern-brocot</a></li>
@@ -339,6 +512,7 @@
         <li><a href="../../../../../../tags/time-engine.html">time-engine</a></li>
         <li><a href="../../../../../../tags/ui.html">ui</a></li>
         <li><a href="../../../../../../tags/ulam.html">ulam</a></li>
+        <li><a href="../../../../../../tags/vogel.html">vogel</a></li>
         <li><a href="../../../../../../tags/wave-sieve.html">wave-sieve</a></li>
         <li><a href="../../../../../../tags/wildberger.html">wildberger</a></li>
         <li><a href="../../../../../../tags/zeta-zeros.html">zeta-zeros</a></li>
@@ -387,7 +561,7 @@
 
   <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../../_static/documentation_options.js?v=8fa8b3e9"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=fe7df9b0"></script>
   <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>

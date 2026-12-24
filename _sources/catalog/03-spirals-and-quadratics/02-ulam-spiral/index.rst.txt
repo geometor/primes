@@ -22,6 +22,14 @@ P.7 · Ulam Square Prime Spiral
    :alt: P.7 — Ulam square prime spiral 51x51 (n <= 2,601)
    :width: 90%
 
+Exact Symbolic Integer Lattice (:math:`1 \dots 49`)
+---------------------------------------------------
+
+Constructed in :mod:`geometor.model` with zero floating-point values via ``build_ulam_spiral_model(49)``—highlighting the prime diagonals :math:`43\!-\!7\!-\!3\!-\!13\!-\!31` and :math:`19\!-\!7\!-\!23\!-\!47` with exact lengths :math:`\sqrt{2}` and :math:`2\sqrt{2}`.
+
+.. picture:: ulam_spiral_49.svg
+   :alt: Exact zero-float Explorer SVG of the 7x7 Ulam square spiral (1..49)
+
 Coordinate Certificate
 ----------------------
 
