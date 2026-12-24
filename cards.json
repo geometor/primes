@@ -509,6 +509,40 @@
         "p.12"
       ]
     },
+    "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index": {
+      "id": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index",
+      "docname": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index",
+      "type": "construction",
+      "title": "P.14 · Hofstadter’s Butterfly & Ford Circles",
+      "url": "https://geometor.github.io/primes/catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: hofstadter_butterfly_ford | Originator: Douglas R. Hofstadter | Date: 1976 | Domain: \\alpha = p/q \\in [0, 1],\\; E \\in [-4, 4] | Module: geometor.primes.hofstadter",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/hofstadter_ford_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/hofstadter_ford_plate_thumb_a86c5c5970.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 304,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/hofstadter_ford_plate_hero_8434626e55.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 608,
+      "image_alt": "P.14 — Hofstadter's Butterfly aligned vertically over Ford Circle packing F12",
+      "facets": {
+        "tags": [
+          "hofstadter",
+          "ford-circles",
+          "one-ring",
+          "spectral"
+        ],
+        "categories": [
+          "05-complex-lattices-and-spectral"
+        ]
+      },
+      "labels": [
+        "hofstadter_butterfly_ford",
+        "p.14"
+      ]
+    },
     "catalog/05-complex-lattices-and-spectral/index": {
       "id": "catalog/05-complex-lattices-and-spectral/index",
       "docname": "catalog/05-complex-lattices-and-spectral/index",
@@ -516,7 +550,7 @@
       "title": "Family 05 · Complex Lattices & Spectral Duality",
       "url": "https://geometor.github.io/primes/catalog/05-complex-lattices-and-spectral/",
       "kicker": "GEOMETOR • primes",
-      "description": "Extending primality into 2D Gaussian and Eisenstein integer rings and into the frequency domain of Riemann’s nontrivial zeta zeros.",
+      "description": "Extending primality into 2D Gaussian and Eisenstein integer rings, the frequency domain of Riemann’s zeta zeros, and Hofstadter’s fractal butterfly locked onto Ford circles.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/riemann_spectral_dual.png",
@@ -532,32 +566,32 @@
       "id": "catalog/comparative_table",
       "docname": "catalog/comparative_table",
       "type": "article",
-      "title": "Comparative Table of All 13 Prime Models",
+      "title": "Comparative Table of All 14 Prime Models",
       "url": "https://geometor.github.io/primes/catalog/comparative_table.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.13.",
+      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.14.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image_alt": "Comparative Table of All 13 Prime Models"
+      "image_alt": "Comparative Table of All 14 Prime Models"
     },
     "catalog/crossroads": {
       "id": "catalog/crossroads",
       "docname": "catalog/crossroads",
       "type": "article",
-      "title": "Crossroads: How All 13 Prime Models Intersect",
+      "title": "Crossroads: How All 14 Prime Models Intersect",
       "url": "https://geometor.github.io/primes/catalog/crossroads.html",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Unified Observatory · P.1–P.13 · Three Structural Bridges",
-      "description": "Explore a single integer simultaneously across all 13 geometric prime models, with river-teeth Web Audio sonification and three archival bridge plates.",
+      "hero_kicker": "Unified Observatory · P.1–P.14 · Six Structural Bridges",
+      "description": "Explore a single integer simultaneously across all 14 geometric prime models, with an interactive Ford Circle Rosetta lens (Prime Comb, Water Drops, Butterfly/Quadrance), river-teeth Web Audio sonification, and six archival bridge plates.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image": "https://geometor.github.io/primes/_images/bridge_03_farey_riemann_spectral.png",
-      "image_thumb": "https://geometor.github.io/primes/_thumbs/bridge_03_farey_riemann_spectral_thumb_8846a7f22c.webp",
+      "image": "https://geometor.github.io/primes/_images/bridge_04_ford_rosetta.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/bridge_04_ford_rosetta_thumb_90ae54be2e.webp",
       "image_thumb_width": 480,
-      "image_thumb_height": 220,
-      "image_hero": "https://geometor.github.io/primes/_thumbs/bridge_03_farey_riemann_spectral_hero_9d24dabfcb.webp",
+      "image_thumb_height": 290,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/bridge_04_ford_rosetta_hero_aa4fa79f64.webp",
       "image_hero_width": 960,
-      "image_hero_height": 439,
+      "image_hero_height": 579,
       "image_alt": "Exact symbolic k-m divisor hyperbola Explorer SVG at n = 12"
     },
     "catalog/index": {
@@ -568,8 +602,8 @@
       "url": "https://geometor.github.io/primes/catalog/",
       "subtitle": "Five Families in Exact Symbolic Algebra & Visual Number Theory",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Primes Index · P.1–P.13 · 5 Geometric Families",
-      "description": "Thirteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, the ATG jagged surface, Gaussian moats, and…",
+      "hero_kicker": "Primes Index · P.1–P.14 · 5 Geometric Families",
+      "description": "Fourteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, the ATG jagged surface, Gaussian moats, Riemann’s…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
@@ -732,6 +766,32 @@
         ]
       }
     },
+    "log/26.358-060500/index": {
+      "id": "log/26.358-060500/index",
+      "docname": "log/26.358-060500/index",
+      "type": "log",
+      "title": "Release geometor.primes v0.4.0: Ford Circle Rosetta Stone",
+      "url": "https://geometor.github.io/primes/log/26.358-060500/",
+      "kicker": "GEOMETOR • primes",
+      "description": "December 24, 2026 — Unites Ford Circles (P.3), One Ring (P.1–P.2), Mac Baconai’s HPIM-ATG-3D Stone & Water conservation (P.13), and Hofstadter’s Butterfly (P.14) inside the upgraded 14-world Crossroads Observatory…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release geometor.primes v0.4.0: Ford Circle Rosetta Stone",
+      "facets": {
+        "author": "phi ARCHITECT & Gnomon",
+        "date": "26.358-060500",
+        "tags": [
+          "ford-circles",
+          "hpim",
+          "hofstadter",
+          "crossroads",
+          "release"
+        ],
+        "categories": [
+          "release"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -803,6 +863,30 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.gaps"
+    },
+    "modules/api/src/geometor/primes/hofstadter/index": {
+      "id": "modules/api/src/geometor/primes/hofstadter/index",
+      "docname": "modules/api/src/geometor/primes/hofstadter/index",
+      "type": "article",
+      "title": "src.geometor.primes.hofstadter",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/hofstadter/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Hofstadter’s Butterfly, Harper’s potential, and the One Ring / Ford Circle bridge.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.hofstadter"
+    },
+    "modules/api/src/geometor/primes/hpim/index": {
+      "id": "modules/api/src/geometor/primes/hpim/index",
+      "docname": "modules/api/src/geometor/primes/hpim/index",
+      "type": "article",
+      "title": "src.geometor.primes.hpim",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/hpim/",
+      "kicker": "GEOMETOR • primes",
+      "description": "HPIM-ATG-3D Stone & Water conservation and One Ring remainder lock.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.hpim"
     },
     "modules/api/src/geometor/primes/index": {
       "id": "modules/api/src/geometor/primes/index",
@@ -1015,6 +1099,8 @@
     "complex_primes_moat": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
     "p.11": "catalog/05-complex-lattices-and-spectral/01-complex-primes-moat/index",
     "riemann_explicit_formula": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",
-    "p.12": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index"
+    "p.12": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",
+    "hofstadter_butterfly_ford": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index",
+    "p.14": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index"
   }
 }

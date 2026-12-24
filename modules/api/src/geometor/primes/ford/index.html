@@ -117,6 +117,12 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.ford.build_ford_circles_model" title="src.geometor.primes.ford.build_ford_circles_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_ford_circles_model</span></code></a>(max_q) → geometor.model.Model</p></td>
         <td><p>Construct an exact symbolic Ford-circles <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> on <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">1]</span></code>.</p></td>
         </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.ford.ford_prime_comb" title="src.geometor.primes.ford.ford_prime_comb"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ford_prime_comb</span></code></a>(n) → list[dict[str, object]]</p></td>
+        <td><p>Return the Ford Prime Comb decomposition for slots <code class="docutils literal notranslate"><span class="pre">k/n</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;</span> <span class="pre">n</span></code>).</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.ford.ford_water_drops" title="src.geometor.primes.ford.ford_water_drops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ford_water_drops</span></code></a>(n) → list[dict[str, object]]</p></td>
+        <td><p>Map every HPIM shortfall / One Ring phase <code class="docutils literal notranslate"><span class="pre">delta_k(n)</span></code> onto its Ford circle.</p></td>
+        </tr>
         </tbody>
         </table>
         </section>
@@ -185,6 +191,28 @@
         </dl>
         </dd></dl>
 
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.ford.ford_prime_comb">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.ford.</span></span><span class="sig-name descname"><span class="pre">ford_prime_comb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.ford.ford_prime_comb" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the Ford Prime Comb decomposition for slots <code class="docutils literal notranslate"><span class="pre">k/n</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">k</span> <span class="pre">&lt;</span> <span class="pre">n</span></code>).</p>
+        <p>Each slot <code class="docutils literal notranslate"><span class="pre">k/n</span></code> reduces to <code class="docutils literal notranslate"><span class="pre">p/q</span></code> with <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">&lt;=</span> <span class="pre">n</span></code>. A slot is <em>fresh</em>
+        when <code class="docutils literal notranslate"><span class="pre">q</span> <span class="pre">==</span> <span class="pre">n</span></code> (surviving at height <code class="docutils literal notranslate"><span class="pre">1/(2n^2)</span></code>); otherwise it is
+        <em>eclipsed</em> by an ancestor Ford circle <code class="docutils literal notranslate"><span class="pre">C(p/q)</span></code> strictly above it.
+        All <code class="docutils literal notranslate"><span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code> slots are fresh if and only if <code class="docutils literal notranslate"><span class="pre">n</span></code> is prime
+        (<code class="docutils literal notranslate"><span class="pre">phi(n)</span> <span class="pre">==</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>).</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.ford.ford_water_drops">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.ford.</span></span><span class="sig-name descname"><span class="pre">ford_water_drops</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">object</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.ford.ford_water_drops" title="Link to this definition">¶</a></dt>
+        <dd><p>Map every HPIM shortfall / One Ring phase <code class="docutils literal notranslate"><span class="pre">delta_k(n)</span></code> onto its Ford circle.</p>
+        <p>For each divisor-test modulus <code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">=</span> <span class="pre">2</span> <span class="pre">..</span> <span class="pre">n</span> <span class="pre">-</span> <span class="pre">1</span></code>, computes
+        <code class="docutils literal notranslate"><span class="pre">delta</span> <span class="pre">=</span> <span class="pre">(n</span> <span class="pre">mod</span> <span class="pre">k)</span> <span class="pre">/</span> <span class="pre">k</span></code>, places it at <code class="docutils literal notranslate"><span class="pre">C(delta)</span></code>, flags whether it
+        collapses onto <code class="docutils literal notranslate"><span class="pre">C(0/1)</span></code> (a composite return), and records the One Ring
+        quadrance <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">sin^2(pi</span> <span class="pre">*</span> <span class="pre">n</span> <span class="pre">/</span> <span class="pre">k)</span></code>. Zero entries hit <code class="docutils literal notranslate"><span class="pre">C(0/1)</span></code> if and
+        only if <code class="docutils literal notranslate"><span class="pre">n</span></code> is prime.</p>
+        </dd></dl>
+
         </section>
         </section>
 
@@ -225,6 +253,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../../../../../log/26.358-060500/index.html">Release geometor.primes v0.4.0: Ford Circle Rosetta Stone</a></li>
         <li><a href="../../../../../../log/26.357-045000/index.html">Release geometor.primes v0.3.0: Crossroads & Unified Bridges</a></li>
         <li><a href="../../../../../../log/26.356-180500/index.html">Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface</a></li>
         <li><a href="../../../../../../log/26.356-000000/index.html">Inaugural Release: geometor.primes v0.1.0</a></li>
@@ -252,6 +281,8 @@
         <li><a href="../../../../../../tags/ford-circles.html">ford-circles</a></li>
         <li><a href="../../../../../../tags/gaussian-primes.html">gaussian-primes</a></li>
         <li><a href="../../../../../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
+        <li><a href="../../../../../../tags/hofstadter.html">hofstadter</a></li>
+        <li><a href="../../../../../../tags/hpim.html">hpim</a></li>
         <li><a href="../../../../../../tags/init.html">init</a></li>
         <li><a href="../../../../../../tags/jagged-surface.html">jagged-surface</a></li>
         <li><a href="../../../../../../tags/klauber.html">klauber</a></li>
@@ -272,6 +303,7 @@
         <li><a href="../../../../../../tags/riemann.html">riemann</a></li>
         <li><a href="../../../../../../tags/sacks.html">sacks</a></li>
         <li><a href="../../../../../../tags/sonification.html">sonification</a></li>
+        <li><a href="../../../../../../tags/spectral.html">spectral</a></li>
         <li><a href="../../../../../../tags/spectral-dual.html">spectral-dual</a></li>
         <li><a href="../../../../../../tags/stechkin.html">stechkin</a></li>
         <li><a href="../../../../../../tags/ulam.html">ulam</a></li>
@@ -323,7 +355,7 @@
 
   <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../../_static/documentation_options.js?v=e259d695"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=6c02275b"></script>
   <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>

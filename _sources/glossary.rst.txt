@@ -72,3 +72,12 @@ Canonical terms and invariants across ``geometor.primes`` (synchronized with ``r
 
    Tilted Ruler
       :math:`T(t) = \min_k (z_k(t) + 2k)` (*Baconai, 2026*). Raising the line :math:`z = T - 2k` from below until first contact with the odd jagged profile determines the next occupied odd time (:math:`T(t) > t + 2 \iff t + 2` is prime).
+
+   Hofstadter Butterfly
+      *Harper–Bloch Fractal Spectrum (Hofstadter, 1976).* Self-similar energy spectrum of a 2D square-lattice electron in rational magnetic flux :math:`\alpha = p/q`. Its potential :math:`2 - 2\cos(2\pi n/k)` equals the One Ring quadrance factor :math:`4\sin^2(\pi n/k)`, and its major gaps align with Farey/Ford tangency :math:`|ps - qr| = 1`.
+
+   HPIM Residual
+      :math:`R(t) = A(t) - L(t)` (*Baconai, 2026*). Geometric difference between continuous hyperbolic area :math:`A(t) = t\ln(t/4) - t + 4` (*Water*) and discrete divisor-lattice count :math:`L(t)` (*Stone*). Every dropped shortfall :math:`\delta_k(n) = n/k - \lfloor n/k\rfloor` is preserved as exact One Ring phase.
+
+   Ford Prime Comb
+      *Fresh vs. Eclipsed Slots on the Ford Skyline.* For :math:`1 \le k < n`, slot :math:`k/n` blooms fresh at height :math:`1/(2n^2)` iff :math:`\gcd(k, n) = 1`, and hides beneath an ancestor circle :math:`C(p/d)` otherwise. All :math:`n - 1` slots survive unbroken iff :math:`n` is prime.

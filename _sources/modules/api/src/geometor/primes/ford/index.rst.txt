@@ -23,6 +23,8 @@ Functions
    src.geometor.primes.ford.ford_circle_params
    src.geometor.primes.ford.are_ford_tangent
    src.geometor.primes.ford.build_ford_circles_model
+   src.geometor.primes.ford.ford_prime_comb
+   src.geometor.primes.ford.ford_water_drops
 
 
 Module Contents
@@ -68,5 +70,27 @@ Module Contents
    :param max_q: Maximum denominator order ``max_q >= 1``.
 
    :returns: Exact symbolic :class:`geometor.model.Model` with ``auto_intersect=False``.
+
+
+.. py:function:: ford_prime_comb(n: int) -> list[dict[str, object]]
+
+   Return the Ford Prime Comb decomposition for slots ``k/n`` (``1 <= k < n``).
+
+   Each slot ``k/n`` reduces to ``p/q`` with ``q <= n``. A slot is *fresh*
+   when ``q == n`` (surviving at height ``1/(2n^2)``); otherwise it is
+   *eclipsed* by an ancestor Ford circle ``C(p/q)`` strictly above it.
+   All ``n - 1`` slots are fresh if and only if ``n`` is prime
+   (``phi(n) == n - 1``).
+
+
+.. py:function:: ford_water_drops(n: int) -> list[dict[str, object]]
+
+   Map every HPIM shortfall / One Ring phase ``delta_k(n)`` onto its Ford circle.
+
+   For each divisor-test modulus ``k = 2 .. n - 1``, computes
+   ``delta = (n mod k) / k``, places it at ``C(delta)``, flags whether it
+   collapses onto ``C(0/1)`` (a composite return), and records the One Ring
+   quadrance ``4 * sin^2(pi * n / k)``. Zero entries hit ``C(0/1)`` if and
+   only if ``n`` is prime.
 
 

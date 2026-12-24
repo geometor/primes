@@ -20,6 +20,8 @@ Submodules
    /modules/api/src/geometor/primes/bridges/index
    /modules/api/src/geometor/primes/ford/index
    /modules/api/src/geometor/primes/gaps/index
+   /modules/api/src/geometor/primes/hofstadter/index
+   /modules/api/src/geometor/primes/hpim/index
    /modules/api/src/geometor/primes/jagged_surface/index
    /modules/api/src/geometor/primes/one_ring/index
    /modules/api/src/geometor/primes/sieves/index
@@ -51,12 +53,27 @@ Functions
    src.geometor.primes.build_ford_circles_model
    src.geometor.primes.farey_sequence
    src.geometor.primes.ford_circle_params
+   src.geometor.primes.ford_prime_comb
+   src.geometor.primes.ford_water_drops
    src.geometor.primes.andrica_diff_exact
    src.geometor.primes.andrica_gap_bound
    src.geometor.primes.verify_andrica
    src.geometor.primes.verify_firoozbakht
    src.geometor.primes.verify_legendre
    src.geometor.primes.verify_oppermann
+   src.geometor.primes.farey_mediant
+   src.geometor.primes.harper_potential_quadrance_exact
+   src.geometor.primes.hofstadter_bands
+   src.geometor.primes.hofstadter_butterfly_points
+   src.geometor.primes.hofstadter_ford_gap_triples
+   src.geometor.primes.build_hpim_stone_water_model
+   src.geometor.primes.hpim_continuous_area
+   src.geometor.primes.hpim_divisor_jump
+   src.geometor.primes.hpim_lattice_count
+   src.geometor.primes.hpim_log_coords
+   src.geometor.primes.hpim_page8_residual_identity
+   src.geometor.primes.hpim_residual
+   src.geometor.primes.hpim_tip_shortfall_exact
    src.geometor.primes.atg_birth
    src.geometor.primes.atg_completed_volume_exact
    src.geometor.primes.atg_diameter_budget
@@ -179,6 +196,28 @@ Package Contents
    :returns: Tuple ``(cx, cy, r)`` equal to ``(p/q, 1/(2*q^2), 1/(2*q^2))``.
 
 
+.. py:function:: ford_prime_comb(n: int) -> list[dict[str, object]]
+
+   Return the Ford Prime Comb decomposition for slots ``k/n`` (``1 <= k < n``).
+
+   Each slot ``k/n`` reduces to ``p/q`` with ``q <= n``. A slot is *fresh*
+   when ``q == n`` (surviving at height ``1/(2n^2)``); otherwise it is
+   *eclipsed* by an ancestor Ford circle ``C(p/q)`` strictly above it.
+   All ``n - 1`` slots are fresh if and only if ``n`` is prime
+   (``phi(n) == n - 1``).
+
+
+.. py:function:: ford_water_drops(n: int) -> list[dict[str, object]]
+
+   Map every HPIM shortfall / One Ring phase ``delta_k(n)`` onto its Ford circle.
+
+   For each divisor-test modulus ``k = 2 .. n - 1``, computes
+   ``delta = (n mod k) / k``, places it at ``C(delta)``, flags whether it
+   collapses onto ``C(0/1)`` (a composite return), and records the One Ring
+   quadrance ``4 * sin^2(pi * n / k)``. Zero entries hit ``C(0/1)`` if and
+   only if ``n`` is prime.
+
+
 .. py:function:: andrica_diff_exact(n: int) -> sympy.Expr
 
    Return exact symbolic Andrica difference ``sqrt(p_{n+1}) - sqrt(p_n)``.
@@ -235,6 +274,126 @@ Package Contents
    :param n_max: Maximum integer ``n`` to test (``n_max >= 2``).
 
    :returns: ``True`` if every half-interval contains at least one prime.
+
+
+.. py:function:: farey_mediant(f1: sympy.Rational, f2: sympy.Rational) -> sympy.Rational
+
+   Return the Farey mediant ``(p1 + p2) / (q1 + q2)`` of two rationals.
+
+
+.. py:function:: harper_potential_quadrance_exact(n: int, alpha: sympy.Rational) -> sympy.Expr
+
+   Return the exact shifted Harper potential ``2 - 2*cos(2*pi*n*alpha)``.
+
+   Algebraically identical to ``4 * sin^2(pi * n * alpha)``. When
+   ``alpha = sp.Rational(1, k)``, this equals :func:`geometor.primes.quadrance_exact`
+   for pulse ``k`` at beat ``n``.
+
+
+.. py:function:: hofstadter_bands(p: int, q: int) -> list[tuple[float, float]]
+
+   Return the ``q`` exact energy bands ``[(E_min, E_max), ...]`` at flux ``p/q``.
+
+   For rational flux ``alpha = p / q`` with ``gcd(p, q) == 1``, the Harper
+   spectrum consists of ``q`` bands whose band edges occur at the extremal
+   Bloch phase combinations ``(kx, ky) in {(0, 0), (pi/q, pi/q)}`` (by
+   Chambers's relation ``det(H(kx, ky) - E) = P(E) - 2*(cos(q*kx) + cos(q*ky))``).
+
+   :param p: Integer flux numerator (``0 <= p <= q``).
+   :param q: Positive flux denominator (``q >= 1``).
+
+   :returns: List of ``q`` sorted ``(low, high)`` band intervals inside ``[-4, 4]``.
+
+
+.. py:function:: hofstadter_butterfly_points(max_q: int) -> tuple[numpy.ndarray, numpy.ndarray]
+
+   Return ``(alphas, energies)`` scatter arrays for Hofstadter's butterfly up to ``max_q``.
+
+   Samples the band centers and edges across every reduced fraction ``p/q`` in
+   ``F_{max_q}`` so the fractal butterfly aligns identically with the Ford
+   circle baseline ``alpha in [0, 1]``.
+
+
+.. py:function:: hofstadter_ford_gap_triples(max_q: int) -> list[tuple[sympy.Rational, sympy.Rational, sympy.Rational]]
+
+   Return all Farey-adjacent triples ``(left, mediant, right)`` up to ``max_q``.
+
+   Each pair ``(left, right)`` satisfies ``are_ford_tangent(left, right)``
+   (``|p*s - q*r| == 1``), and their mediant ``(p+r)/(q+s)`` marks the child
+   Ford circle and the center of the next nested Hofstadter sub-butterfly.
+
+
+.. py:function:: build_hpim_stone_water_model(n: int) -> geometor.model.Model
+
+   Build an exact symbolic Stone-and-Water decomposition :class:`geometor.model.Model`.
+
+   For each column ``k in 2..floor(sqrt(n))``, plots the integer Stone ceiling
+   ``(k, floor(n/k))``, the continuous Waterline point ``(k, n/k)``, and the
+   exact fractional shortfall segment of length ``delta_k(n) = (n mod k) / k``
+   connecting Stone to Water. Contains zero ``sp.Float`` values.
+
+
+.. py:function:: hpim_continuous_area(t: float) -> float
+
+   Return the continuous hyperbolic area ``A(t) = t * ln(t / 4) - t + 4``.
+
+   :param t: Real level ``t >= 4``.
+
+   :returns: Continuous area under ``x * y = t`` for ``x, y >= 2``.
+
+
+.. py:function:: hpim_divisor_jump(n: int) -> int
+
+   Return the level-``n`` contact jump ``J(n) = L(n) - L(n - 1)``.
+
+   Equals the number of proper divisors of ``n`` (``2 <= k <= n - 1`` with
+   ``k | n``). Consequently ``J(n) == 0`` if and only if ``n`` is prime
+   (for ``n >= 2``).
+
+
+.. py:function:: hpim_lattice_count(t: int) -> int
+
+   Return the symmetric Dirichlet divisor-lattice count ``L(t)`` (the Stone).
+
+   Counts ordered integer pairs ``(k, m)`` with ``k >= 2``, ``m >= 2``, and
+   ``k * m <= t`` via Dirichlet's hyperbola identity:
+   ``L(t) = 2 * sum_{k=2}^{h} (floor(t / k) - 1) - (h - 1)^2``,
+   where ``h = floor(sqrt(t))``.
+
+   :param t: Integer level ``t >= 1``.
+
+   :returns: Exact integer count ``L(t)`` (zero for ``t < 4``).
+
+
+.. py:function:: hpim_log_coords(k: int, m: int) -> tuple[float, float, float]
+
+   Return HPIM logarithmic flattening coordinates ``(u, v, w) = (ln k, ln m, ln(k*m))``.
+
+
+.. py:function:: hpim_page8_residual_identity(n: int) -> dict[str, float]
+
+   Verify Page 8's exact decomposition of ``R(n)`` into smooth term and ``delta_k``.
+
+   For ``h = floor(sqrt(n))`` (``n >= 4``), Dirichlet's identity rewrites the
+   geometric residual as::
+
+       R(n) = [A(n) - 2 * sum_{k=2}^{h} (n/k - k)] + 2 * sum_{k=2}^{h} delta_k(n) - (h - 1)
+
+   :returns: Dictionary with ``A``, ``L``, ``R``, ``smooth_part``, ``delta_sum``,
+             ``reconstructed_R``, and ``abs_error``.
+
+
+.. py:function:: hpim_residual(t: int) -> float
+
+   Return the geometric residual ``R(t) = A(t) - L(t)`` (the Water).
+
+
+.. py:function:: hpim_tip_shortfall_exact(k: int, n: int) -> sympy.Rational
+
+   Return the exact Page 8 column shortfall ``delta_k(n) = n/k - floor(n/k)``.
+
+   Identical to the One Ring fractional phase ``(n mod k) / k`` and the
+   exact rational Ford-circle abscissa ``p / q`` in ``[0, 1)``.
 
 
 .. py:function:: atg_birth(k: int) -> tuple[sympy.Integer, sympy.Integer, sympy.Integer]
@@ -534,6 +693,6 @@ Package Contents
 
 
 .. py:data:: __version__
-   :value: '0.3.0'
+   :value: '0.4.0'
 
 

@@ -2,16 +2,16 @@
 :order: 5
 :featured_image: catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/riemann_spectral_dual.png
 :featured_image_alt: Complex Lattices & Spectral Duality
-:excerpt: Extending primality into 2D Gaussian and Eisenstein integer rings and into the frequency domain of Riemann's nontrivial zeta zeros.
+:excerpt: Extending primality into 2D Gaussian and Eisenstein integer rings, the frequency domain of Riemann's zeta zeros, and Hofstadter's fractal butterfly locked onto Ford circles.
 
 Family 05 · Complex Lattices & Spectral Duality
 ===============================================
 
-*Gaussian Z[i] moats, Eisenstein Z[ω] hexagonal primes, and Riemann's explicit formula*
+*Gaussian Z[i] moats, Eisenstein Z[ω] hexagonal primes, Riemann's explicit formula, and Hofstadter's butterfly*
 
-Leaving the real line opens two complementary horizons: **2D algebraic rings** where primes form symmetric crystal lattices and percolating moat islands (**P.11**), and **Fourier-like spectral synthesis** where :person:`Bernhard Riemann <bernhard-riemann>`’s nontrivial zeta zeros compose the staircase of prime powers (**P.12**).
+Leaving the real line opens two complementary horizons: **2D algebraic rings** where primes form symmetric crystal lattices and percolating moat islands (**P.11**), and **spectral duality** where :person:`Bernhard Riemann <bernhard-riemann>`’s nontrivial zeta zeros compose the staircase of prime powers (**P.12**) and :person:`Douglas R. Hofstadter <douglas-hofstadter>`’s quantum butterfly aligns its fractal gaps over Ford circles (**P.14**).
 
-Cataloged Models (2)
+Cataloged Models (3)
 --------------------
 
 .. collection::

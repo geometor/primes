@@ -1,0 +1,115 @@
+src.geometor.primes.hpim
+========================
+
+.. py:module:: src.geometor.primes.hpim
+
+.. autoapi-nested-parse::
+
+   HPIM-ATG-3D Stone & Water conservation and One Ring remainder lock.
+
+   Models Mac Baconai's *Heliotic Prime Intersection Matrix (HPIM-ATG-3D):
+   The geometric residual and the infinitude of primes*, connecting:
+
+   - Continuous hyperbolic area ``A(t) = t * ln(t / 4) - t + 4`` (total flow),
+   - Discrete symmetric lattice count ``L(t)`` (the Stone — floors ``floor(t/k)``),
+   - Geometric residual ``R(t) = A(t) - L(t)`` (the Water — kept as flow),
+   - Empty-level volume plateaus ``J(n) = L(n) - L(n - 1) == 0`` iff ``n`` is prime,
+   - Logarithmic flattening ``(u, v) = (ln k, ln m)`` turning ``k * m = n`` into
+     the straight line ``u + v = ln n``, and
+   - Page 8 exact conservation linking each 3D column shortfall
+     ``delta_k(n) = n/k - floor(n/k)`` to the exact One Ring phase ``phi_k(n)``
+     and Ford circle ``C(delta_k(n))``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.hpim.hpim_continuous_area
+   src.geometor.primes.hpim.hpim_lattice_count
+   src.geometor.primes.hpim.hpim_divisor_jump
+   src.geometor.primes.hpim.hpim_residual
+   src.geometor.primes.hpim.hpim_tip_shortfall_exact
+   src.geometor.primes.hpim.hpim_page8_residual_identity
+   src.geometor.primes.hpim.hpim_log_coords
+   src.geometor.primes.hpim.build_hpim_stone_water_model
+
+
+Module Contents
+---------------
+
+.. py:function:: hpim_continuous_area(t: float) -> float
+
+   Return the continuous hyperbolic area ``A(t) = t * ln(t / 4) - t + 4``.
+
+   :param t: Real level ``t >= 4``.
+
+   :returns: Continuous area under ``x * y = t`` for ``x, y >= 2``.
+
+
+.. py:function:: hpim_lattice_count(t: int) -> int
+
+   Return the symmetric Dirichlet divisor-lattice count ``L(t)`` (the Stone).
+
+   Counts ordered integer pairs ``(k, m)`` with ``k >= 2``, ``m >= 2``, and
+   ``k * m <= t`` via Dirichlet's hyperbola identity:
+   ``L(t) = 2 * sum_{k=2}^{h} (floor(t / k) - 1) - (h - 1)^2``,
+   where ``h = floor(sqrt(t))``.
+
+   :param t: Integer level ``t >= 1``.
+
+   :returns: Exact integer count ``L(t)`` (zero for ``t < 4``).
+
+
+.. py:function:: hpim_divisor_jump(n: int) -> int
+
+   Return the level-``n`` contact jump ``J(n) = L(n) - L(n - 1)``.
+
+   Equals the number of proper divisors of ``n`` (``2 <= k <= n - 1`` with
+   ``k | n``). Consequently ``J(n) == 0`` if and only if ``n`` is prime
+   (for ``n >= 2``).
+
+
+.. py:function:: hpim_residual(t: int) -> float
+
+   Return the geometric residual ``R(t) = A(t) - L(t)`` (the Water).
+
+
+.. py:function:: hpim_tip_shortfall_exact(k: int, n: int) -> sympy.Rational
+
+   Return the exact Page 8 column shortfall ``delta_k(n) = n/k - floor(n/k)``.
+
+   Identical to the One Ring fractional phase ``(n mod k) / k`` and the
+   exact rational Ford-circle abscissa ``p / q`` in ``[0, 1)``.
+
+
+.. py:function:: hpim_page8_residual_identity(n: int) -> dict[str, float]
+
+   Verify Page 8's exact decomposition of ``R(n)`` into smooth term and ``delta_k``.
+
+   For ``h = floor(sqrt(n))`` (``n >= 4``), Dirichlet's identity rewrites the
+   geometric residual as::
+
+       R(n) = [A(n) - 2 * sum_{k=2}^{h} (n/k - k)] + 2 * sum_{k=2}^{h} delta_k(n) - (h - 1)
+
+   :returns: Dictionary with ``A``, ``L``, ``R``, ``smooth_part``, ``delta_sum``,
+             ``reconstructed_R``, and ``abs_error``.
+
+
+.. py:function:: hpim_log_coords(k: int, m: int) -> tuple[float, float, float]
+
+   Return HPIM logarithmic flattening coordinates ``(u, v, w) = (ln k, ln m, ln(k*m))``.
+
+
+.. py:function:: build_hpim_stone_water_model(n: int) -> geometor.model.Model
+
+   Build an exact symbolic Stone-and-Water decomposition :class:`geometor.model.Model`.
+
+   For each column ``k in 2..floor(sqrt(n))``, plots the integer Stone ceiling
+   ``(k, floor(n/k))``, the continuous Waterline point ``(k, n/k)``, and the
+   exact fractional shortfall segment of length ``delta_k(n) = (n mod k) / k``
+   connecting Stone to Water. Contains zero ``sp.Float`` values.
+
+

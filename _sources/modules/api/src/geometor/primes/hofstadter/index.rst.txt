@@ -1,0 +1,85 @@
+src.geometor.primes.hofstadter
+==============================
+
+.. py:module:: src.geometor.primes.hofstadter
+
+.. autoapi-nested-parse::
+
+   Hofstadter's Butterfly, Harper's potential, and the One Ring / Ford Circle bridge.
+
+   Models Douglas Hofstadter's 1976 fractal spectrum of Bloch electrons in a
+   magnetic field at rational flux ``alpha = p / q``, establishing two exact
+   geometric correspondences with ``geometor.primes``:
+
+   1. **One Ring Identity**: Harper's shifted on-site potential
+      ``2 - 2*cos(2*pi*n*alpha) = 4*sin^2(pi*n*alpha)`` at flux ``alpha = 1/k``
+      equals Mac Baconai's exact One Ring quadrance factor ``|1 - z_k(n)|^2``.
+   2. **Farey / Ford Gap Tangency**: Major fractal spectral gaps organize around
+      Farey-adjacent rational fluxes ``p/q`` and ``r/s`` with ``|p*s - q*r| == 1``
+      — the exact mutual tangency condition of Lester Ford's circles ``C(p/q)``
+      and ``C(r/s)``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.hofstadter.harper_potential_quadrance_exact
+   src.geometor.primes.hofstadter.hofstadter_bands
+   src.geometor.primes.hofstadter.hofstadter_butterfly_points
+   src.geometor.primes.hofstadter.farey_mediant
+   src.geometor.primes.hofstadter.hofstadter_ford_gap_triples
+
+
+Module Contents
+---------------
+
+.. py:function:: harper_potential_quadrance_exact(n: int, alpha: sympy.Rational) -> sympy.Expr
+
+   Return the exact shifted Harper potential ``2 - 2*cos(2*pi*n*alpha)``.
+
+   Algebraically identical to ``4 * sin^2(pi * n * alpha)``. When
+   ``alpha = sp.Rational(1, k)``, this equals :func:`geometor.primes.quadrance_exact`
+   for pulse ``k`` at beat ``n``.
+
+
+.. py:function:: hofstadter_bands(p: int, q: int) -> list[tuple[float, float]]
+
+   Return the ``q`` exact energy bands ``[(E_min, E_max), ...]`` at flux ``p/q``.
+
+   For rational flux ``alpha = p / q`` with ``gcd(p, q) == 1``, the Harper
+   spectrum consists of ``q`` bands whose band edges occur at the extremal
+   Bloch phase combinations ``(kx, ky) in {(0, 0), (pi/q, pi/q)}`` (by
+   Chambers's relation ``det(H(kx, ky) - E) = P(E) - 2*(cos(q*kx) + cos(q*ky))``).
+
+   :param p: Integer flux numerator (``0 <= p <= q``).
+   :param q: Positive flux denominator (``q >= 1``).
+
+   :returns: List of ``q`` sorted ``(low, high)`` band intervals inside ``[-4, 4]``.
+
+
+.. py:function:: hofstadter_butterfly_points(max_q: int) -> tuple[numpy.ndarray, numpy.ndarray]
+
+   Return ``(alphas, energies)`` scatter arrays for Hofstadter's butterfly up to ``max_q``.
+
+   Samples the band centers and edges across every reduced fraction ``p/q`` in
+   ``F_{max_q}`` so the fractal butterfly aligns identically with the Ford
+   circle baseline ``alpha in [0, 1]``.
+
+
+.. py:function:: farey_mediant(f1: sympy.Rational, f2: sympy.Rational) -> sympy.Rational
+
+   Return the Farey mediant ``(p1 + p2) / (q1 + q2)`` of two rationals.
+
+
+.. py:function:: hofstadter_ford_gap_triples(max_q: int) -> list[tuple[sympy.Rational, sympy.Rational, sympy.Rational]]
+
+   Return all Farey-adjacent triples ``(left, mediant, right)`` up to ``max_q``.
+
+   Each pair ``(left, right)`` satisfies ``are_ford_tangent(left, right)``
+   (``|p*s - q*r| == 1``), and their mediant ``(p+r)/(q+s)`` marks the child
+   Ford circle and the center of the next nested Hofstadter sub-butterfly.
+
+
