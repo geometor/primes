@@ -35,6 +35,18 @@
     return v;
   }
 
+  function firstPrimeAtLeast(x) {
+    let v = Math.max(2, Math.ceil(x));
+    while (!isPrime(v)) v++;
+    return v;
+  }
+
+  function lastPrimeAtMost(x) {
+    let v = Math.floor(x);
+    while (v >= 2 && !isPrime(v)) v--;
+    return v;
+  }
+
   class GeometorTimeEngine {
     /**
      * @param {object} opts
@@ -87,7 +99,14 @@
     step(sign = 1) {
       const dir = sign >= 0 ? 1 : -1;
       if (this.clock === "prime") {
-        this.t = this.clamp(dir > 0 ? nextPrime(this.t) : prevPrime(this.t));
+        if (dir > 0) {
+          const np = nextPrime(this.t);
+          this.t = np <= this.max ? np : lastPrimeAtMost(this.max);
+        } else {
+          const pp = prevPrime(this.t);
+          const minP = firstPrimeAtLeast(this.min);
+          this.t = pp >= minP ? pp : minP;
+        }
       } else if (this.clock === "flow") {
         this.t = this.clamp(this.t + dir * 0.05);
       } else if (this.clock === "root") {
@@ -100,7 +119,14 @@
     }
 
     jumpPrime(dir = 1) {
-      this.t = this.clamp(dir >= 0 ? nextPrime(this.t) : prevPrime(this.t));
+      if (dir >= 0) {
+        const np = nextPrime(this.t);
+        this.t = np <= this.max ? np : lastPrimeAtMost(this.max);
+      } else {
+        const pp = prevPrime(this.t);
+        const minP = firstPrimeAtLeast(this.min);
+        this.t = pp >= minP ? pp : minP;
+      }
       this._emit("prime");
     }
 
@@ -145,7 +171,14 @@
           this._primeAccum += dt * this.speed;
           if (this._primeAccum >= 0.75) {
             this._primeAccum = 0;
-            this.t = this.clamp(this.direction > 0 ? nextPrime(this.t) : prevPrime(this.t));
+            if (this.direction > 0) {
+              const np = nextPrime(this.t);
+              this.t = np <= this.max ? np : lastPrimeAtMost(this.max);
+            } else {
+              const pp = prevPrime(this.t);
+              const minP = firstPrimeAtLeast(this.min);
+              this.t = pp >= minP ? pp : minP;
+            }
             this._emit("tick");
           }
         } else {

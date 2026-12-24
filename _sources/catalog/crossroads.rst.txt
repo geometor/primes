@@ -70,12 +70,14 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        #crossroads-app .xr-bar {
          display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
        }
-       #crossroads-app button, #crossroads-app input[type="number"] {
+       #crossroads-app button:not(.gt-btn--active):not(.xr-active), #crossroads-app input[type="number"] {
          background: var(--xr-bg) !important; color: var(--xr-ink) !important; border: 1px solid var(--xr-border) !important;
          border-radius: 6px; padding: 5px 9px; font-size: 12.5px; cursor: pointer;
        }
        #crossroads-app button:hover { border-color: var(--xr-teal) !important; }
-       #crossroads-app button.xr-active { background: var(--xr-teal) !important; color: #0c1218 !important; border-color: var(--xr-teal) !important; font-weight: 600; }
+       #crossroads-app button.xr-active,
+       #crossroads-app button.gt-btn--active { background: var(--xr-teal) !important; color: #0c1218 !important; border-color: var(--xr-teal) !important; font-weight: 700 !important; }
+       #crossroads-app button.gt-btn--gold.gt-btn--active { background: var(--xr-gold) !important; color: #0c1218 !important; border-color: var(--xr-gold) !important; }
        #crossroads-app input[type="number"] { width: 92px; cursor: text; font-weight: 600; }
        #crossroads-app .xr-badge {
          display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 12px;
@@ -195,8 +197,9 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
    </div>
 
    <script>
-   (() => {
+   function initCrossroads() {
      const app = document.getElementById('crossroads-app');
+     if (!app) return;
      const inp = document.getElementById('xr-n');
      const ZEROS = [
        14.13472514, 21.02203964, 25.01085758, 30.42487613, 32.93506159,
@@ -651,11 +654,13 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        return { D, T, R };
      }
 
-     function render(playSound, tOverride) {
+     function render(playSound, tOverride, source) {
        const tCont = tOverride !== undefined ? tOverride : (parseFloat(inp.value) || 113);
        currentT = Math.max(4, Math.min(200000, tCont));
        const n = Math.round(currentT);
-       if (tOverride !== undefined) inp.value = (engine && (engine.clock === 'flow' || engine.clock === 'root')) ? currentT.toFixed(2) : String(n);
+       if (tOverride !== undefined && source !== 'input') {
+         inp.value = (engine && (engine.clock === 'flow' || engine.clock === 'root')) ? currentT.toFixed(2) : String(n);
+       }
        document.getElementById('xr-t-readout').textContent = (engine && (engine.clock === 'flow' || engine.clock === 'root')) ? ('t = ' + currentT.toFixed(2)) : ('t = ' + n);
        const isP = isPrime(n), h = Math.floor(Math.sqrt(n)), isSq = h * h === n;
        const pairs = hyperbolaPairs(n);
@@ -727,14 +732,29 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          const revBtn = document.getElementById('xr-rev');
          if (revBtn) revBtn.textContent = meta.direction === 1 ? '⇄ Fwd' : '⇄ Rev';
          const doAudio = meta.source === 'step' || meta.source === 'prime' || (meta.source === 'tick' && (meta.clock === 'beat' || meta.clock === 'prime'));
-         render(doAudio, tVal);
+         render(doAudio, tVal, meta.source);
        }
      }) : null;
 
-     document.getElementById('xr-m2').onclick = () => engine ? engine.step(-1) : render(true);
-     document.getElementById('xr-p2').onclick = () => engine ? engine.step(1) : render(true);
-     document.getElementById('xr-pp').onclick = () => engine ? engine.jumpPrime(-1) : render(true);
-     document.getElementById('xr-np').onclick = () => engine ? engine.jumpPrime(1) : render(true);
+     function fallbackStep(dir) {
+       render(true, Math.max(4, Math.min(200000, Math.round(currentT) + dir * 2)), 'step');
+     }
+     function fallbackPrime(dir) {
+       let v = Math.round(currentT) + dir;
+       if (dir > 0) {
+         while (v <= 200000 && !isPrime(v)) v++;
+         if (v > 200000) { v = 200000; while (v >= 5 && !isPrime(v)) v--; }
+       } else {
+         while (v >= 5 && !isPrime(v)) v--;
+         if (v < 5) v = 5;
+       }
+       render(true, v, 'prime');
+     }
+
+     document.getElementById('xr-m2').onclick = () => engine ? engine.step(-1) : fallbackStep(-1);
+     document.getElementById('xr-p2').onclick = () => engine ? engine.step(1) : fallbackStep(1);
+     document.getElementById('xr-pp').onclick = () => engine ? engine.jumpPrime(-1) : fallbackPrime(-1);
+     document.getElementById('xr-np').onclick = () => engine ? engine.jumpPrime(1) : fallbackPrime(1);
      document.getElementById('xr-play').onclick = () => engine && engine.togglePlay();
      document.getElementById('xr-rev').onclick = () => engine && engine.toggleDirection();
      document.getElementById('xr-speed').onchange = (e) => engine && engine.setSpeed(e.target.value);
@@ -762,8 +782,24 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
      };
      const alphaSlider = document.getElementById('xr-alpha');
      alphaSlider.oninput = () => { fluxAlpha = parseFloat(alphaSlider.value); render(false, currentT); };
-     inp.oninput = () => { const v = parseFloat(inp.value); if (Number.isFinite(v) && engine) engine.setTime(v, { source: 'input' }); };
-     app.querySelectorAll('.xr-pre').forEach(b => b.onclick = () => engine ? engine.setTime(parseFloat(b.dataset.n), { source: 'prime' }) : render(true));
+     inp.oninput = () => {
+       const v = parseFloat(inp.value);
+       if (Number.isFinite(v) && v >= 4) {
+         if (engine) engine.setTime(v, { source: 'input' });
+         else render(false, v, 'input');
+       }
+     };
+     inp.onchange = () => {
+       const raw = parseFloat(inp.value);
+       const v = Number.isFinite(raw) ? Math.max(4, Math.min(200000, raw)) : currentT;
+       if (engine) engine.setTime(v, { source: 'set' });
+       else render(false, v, 'set');
+     };
+     app.querySelectorAll('.xr-pre').forEach(b => b.onclick = () => {
+       const v = parseFloat(b.dataset.n);
+       if (engine) engine.setTime(v, { source: 'prime' });
+       else render(true, v, 'prime');
+     });
      app.querySelectorAll('.xr-fmode').forEach(b => b.onclick = () => {
        fordMode = b.dataset.mode;
        app.querySelectorAll('.xr-fmode').forEach(x => x.classList.toggle('xr-active', x === b));
@@ -795,8 +831,13 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
        else if (ev.key === 'f' || ev.key === 'F') fsBtn.click();
        else if (ev.key === 'a' || ev.key === 'A') document.getElementById('xr-audio').click();
      });
-     render(false, 113);
-   })();
+     render(false, 113, 'init');
+   }
+   if (document.readyState === 'loading') {
+     document.addEventListener('DOMContentLoaded', initCrossroads);
+   } else {
+     initCrossroads();
+   }
    </script>
 
 2. Bridge 1 · The Divisor Hyperbola Triad (``P.1 ↔ P.5 ↔ P.13``)
