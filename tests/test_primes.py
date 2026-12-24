@@ -7,6 +7,7 @@ import math
 import sympy as sp
 
 from geometor.primes import (
+    GOLDEN_ANGLE,
     RIEMANN_ZEROS_30,
     andrica_diff_exact,
     andrica_gap_bound,
@@ -24,6 +25,7 @@ from geometor.primes import (
     build_phase_model,
     build_pool_model,
     build_stern_brocot_model,
+    build_ulam_spiral_model,
     chebyshev_psi_exact,
     chebyshev_psi_spectral,
     divisor_hyperbola_pairs,
@@ -31,6 +33,7 @@ from geometor.primes import (
     farey_exponential_sum,
     farey_mediant,
     farey_sequence,
+    fibonacci_parastichy_survival,
     ford_circle_params,
     ford_prime_comb,
     ford_water_drops,
@@ -59,7 +62,9 @@ from geometor.primes import (
     odd_return_count,
     parabola_chord_intercept,
     phase_point_exact,
+    pi_convergent_arm_families,
     poincare_disk_map,
+    polar_prime_coords,
     prime_factors,
     proper_divisors,
     quadrance_exact,
@@ -69,6 +74,7 @@ from geometor.primes import (
     run,
     sacks_polar_exact,
     silence_product_log,
+    spiral_residue_arms,
     stern_brocot_tree,
     tilted_ruler_next,
     ulam_coords,
@@ -76,6 +82,8 @@ from geometor.primes import (
     verify_firoozbakht,
     verify_legendre,
     verify_oppermann,
+    vogel_coords,
+    vogel_polar_exact,
 )
 
 
@@ -415,3 +423,41 @@ def test_mertens_redheffer_and_ford_center_of_mass() -> None:
     assert sb[2] == (sp.Rational(1, 2), sp.Rational(2, 3), sp.Rational(1, 1), 2)
 
     _assert_no_floats(build_stern_brocot_model(4))
+
+
+def test_polar_galaxies_vogel_and_ulam_model() -> None:
+    """Verify Polar Prime Galaxies, Vogel golden spiral, Fibonacci survival, and Ulam model."""
+    fams = pi_convergent_arm_families(6)
+    assert [row["arms"] for row in fams] == [6, 19, 25, 44, 333, 710]
+    assert fams[3]["turns"] == 7 and fams[3]["prime_arms"] == 20 and fams[3]["ghost_arms"] == 24
+    assert fams[5]["turns"] == 113 and fams[5]["prime_arms"] == 280
+
+    px, py = polar_prime_coords(113)
+    assert math.isclose(px, 113 * math.cos(113), rel_tol=1e-12)
+    assert math.isclose(py, 113 * math.sin(113), rel_tol=1e-12)
+
+    res_44 = spiral_residue_arms(44, 1000)
+    coprime_count = 0
+    for r, ps in res_44.items():
+        if math.gcd(r, 44) > 1:
+            assert len(ps) <= 1
+        else:
+            assert len(ps) >= 1
+            coprime_count += 1
+    assert coprime_count == 20
+
+    vr, vt = vogel_polar_exact(9)
+    assert vr == sp.Integer(3)
+    assert sp.simplify(vt - 18 * sp.pi * (2 - sp.GoldenRatio)) == 0
+    vx, vy = vogel_coords(9)
+    assert math.isclose(vx, 3.0 * math.cos(9.0 * GOLDEN_ANGLE), rel_tol=1e-12)
+    assert math.isclose(vy, 3.0 * math.sin(9.0 * GOLDEN_ANGLE), rel_tol=1e-12)
+
+    fibs = {row["fibonacci"]: row for row in fibonacci_parastichy_survival(10)}
+    assert fibs[13]["is_prime"] is True and fibs[13]["prime_arms"] == 12
+    assert fibs[21]["is_prime"] is False and fibs[21]["ghost_arms"] == 9
+    assert fibs[89]["is_prime"] is True and fibs[89]["prime_arms"] == 88
+    assert fibs[144]["is_prime"] is False and fibs[144]["ghost_arms"] == 96
+
+    _assert_no_floats(build_ulam_spiral_model(49))
+    assert inspect_integer_across_worlds(113)["spirals"]["polar_mod_44_coprime"] is True

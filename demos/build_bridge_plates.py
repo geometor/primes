@@ -52,6 +52,12 @@ from geometor.primes.mertens import (  # noqa: E402
 )
 from geometor.primes.one_ring import ripple_radius_exact  # noqa: E402
 from geometor.primes.spectral import RIEMANN_ZEROS_30  # noqa: E402
+from geometor.primes.spirals import (  # noqa: E402
+    GOLDEN_ANGLE,
+    build_ulam_spiral_model,
+    fibonacci_parastichy_survival,
+    polar_prime_coords,
+)
 
 CROSSROADS_DIR = REPO_ROOT / "docsrc" / "catalog" / "crossroads"
 CROSSROADS_DIR.mkdir(parents=True, exist_ok=True)
@@ -71,6 +77,16 @@ MERTENS_DIR = (
     REPO_ROOT / "docsrc" / "catalog" / "05-complex-lattices-and-spectral" / "04-mertens-ford-ring"
 )
 MERTENS_DIR.mkdir(parents=True, exist_ok=True)
+ULAM_DIR = REPO_ROOT / "docsrc" / "catalog" / "03-spirals-and-quadratics" / "02-ulam-spiral"
+ULAM_DIR.mkdir(parents=True, exist_ok=True)
+POLAR_GALAXY_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "03-spirals-and-quadratics" / "04-polar-prime-galaxy"
+)
+POLAR_GALAXY_DIR.mkdir(parents=True, exist_ok=True)
+VOGEL_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "03-spirals-and-quadratics" / "05-vogel-golden-spiral"
+)
+VOGEL_DIR.mkdir(parents=True, exist_ok=True)
 
 BG = "#0e1217"
 PANEL_BG = "#141a22"
@@ -1321,6 +1337,206 @@ def build_mertens_ford_ring_plate() -> None:
     plt.close(fig)
 
 
+def build_polar_prime_galaxy_plate() -> None:
+    """Catalog P.17: 3-scale Polar Prime Galaxy revealing 44/7 and 710/113 arm families."""
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 5.2))
+    fig.subplots_adjust(left=0.04, right=0.97, top=0.77, bottom=0.12, wspace=0.12)
+    _header(
+        fig,
+        "GEOMETOR Primes · Catalog P.17 · Polar Prime Galaxies (p, p)",
+        "Polar Prime Galaxy: Continued-Fraction Arms of 2π",
+        "Plotting (p cos p, p sin p) exposes 20 prime arms from 44/7 "
+        "and 280 crystalline rays from Zu Chongzhi’s 710/113",
+    )
+
+    configs = [
+        (800, 11.5, 0.92, "p ≤ 800  (Emergent 6- & 20-arm swirls)"),
+        (12000, 2.5, 0.78, "p ≤ 12,000  (44/7: 20 prime vs. 24 ghost)"),
+        (95000, 0.42, 0.62, "p ≤ 95,000  (710/113: 280 prime vs. 430 ghost)"),
+    ]
+    all_primes = np.array(list(sp.primerange(2, 95001)), dtype=np.int64)
+    all_p = all_primes.astype(float)
+    all_x = all_p * np.cos(all_p)
+    all_y = all_p * np.sin(all_p)
+    palette = [TEAL, EMERALD, GOLD, BLUE]
+    cols_44 = np.array([palette[int(p) % 4] for p in all_primes])
+
+    for idx, (ax, (lim, sz, alph, title)) in enumerate(zip(axes, configs, strict=True)):
+        mask = all_primes <= lim
+        xs, ys = all_x[mask], all_y[mask]
+        ax.set_facecolor("#090d12")
+        if idx == 0:
+            ax.scatter(xs, ys, s=sz, c=TEAL, alpha=alph, edgecolors="none", zorder=2)
+            # Highlight p = 113 in gold
+            hx, hy = polar_prime_coords(113)
+            ax.scatter([hx], [hy], s=68, c=GOLD, edgecolors=BG, lw=0.9, zorder=5)
+            ax.annotate(
+                "p = 113",
+                xy=(hx, hy),
+                xytext=(hx + 95, hy + 130),
+                fontsize=7.6,
+                color=GOLD,
+                fontweight="bold",
+                arrowprops={"arrowstyle": "->", "color": GOLD, "lw": 0.9},
+                bbox={"facecolor": PANEL_BG, "edgecolor": GOLD, "lw": 0.7, "pad": 1.6},
+                zorder=6,
+            )
+        elif idx == 1:
+            ax.scatter(
+                xs, ys, s=sz, c=cols_44[mask], alpha=alph, edgecolors="none", rasterized=True
+            )
+        else:
+            ax.scatter(xs, ys, s=sz, c=GOLD, alpha=alph, edgecolors="none", rasterized=True)
+
+        rad = lim * 1.07
+        ax.set_xlim(-rad, rad)
+        ax.set_ylim(-rad, rad)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for spine in ax.spines.values():
+            spine.set_edgecolor(BORDER)
+            spine.set_linewidth(0.9)
+        ax.set_title(title, fontsize=9.2, color=INK, pad=8)
+
+    _footer(
+        fig,
+        "Dirichlet (1837) × Sanderson (2019) · 2π ≈ 44/7 (20 coprime arms) "
+        "≈ 710/113 (280 coprime arms) · geometor.primes.spirals",
+    )
+    fig.savefig(POLAR_GALAXY_DIR / "polar_prime_galaxy_plate.png")
+    plt.close(fig)
+
+
+def build_vogel_golden_spiral_plate() -> None:
+    """Catalog P.18: Vogel golden-angle sunflower & Fibonacci parastichy survival chart."""
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(12.2, 5.6), gridspec_kw={"width_ratios": [1.08, 1.0]}
+    )
+    fig.subplots_adjust(left=0.05, right=0.96, top=0.79, bottom=0.14, wspace=0.22)
+    _header(
+        fig,
+        "GEOMETOR Primes · Catalog P.18 · Phyllotaxis & Golden Ratio Convergents",
+        "Vogel Golden-Angle Sunflower & Fibonacci Parastichy Survival",
+        "Golden angle θ₀ = 2π(2 − φ) ≈ 137.508° packs integers evenly; "
+        "primes survive on φ(F_k) of the F_k Fibonacci spiral arms",
+    )
+
+    # Left panel: Vogel sunflower n <= 4000
+    max_n = 4000
+    ns = np.arange(1, max_n + 1, dtype=np.int64)
+    rs = np.sqrt(ns.astype(float))
+    thetas = ns.astype(float) * GOLDEN_ANGLE
+    xs = rs * np.cos(thetas)
+    ys = rs * np.sin(thetas)
+    is_p = np.array([bool(sp.isprime(int(v))) for v in ns], dtype=bool)
+
+    ax1.set_facecolor("#090d12")
+    ax1.scatter(
+        xs[~is_p],
+        ys[~is_p],
+        s=2.4,
+        c=SKYLINE,
+        alpha=0.28,
+        edgecolors="none",
+        rasterized=True,
+        label="Composites (seed dust)",
+    )
+    ax1.scatter(
+        xs[is_p],
+        ys[is_p],
+        s=9.5,
+        c=GOLD,
+        alpha=0.92,
+        edgecolors="none",
+        rasterized=True,
+        label=f"Primes (π({max_n:,}) = {int(is_p.sum())})",
+    )
+    # Highlight 113 and 89 Fibonacci beacon with non-overlapping leader arrows
+    for val, col, offset in ((89, EMERALD, (16.0, 16.0)), (113, TEAL, (-22.0, -18.0))):
+        vx, vy = xs[val - 1], ys[val - 1]
+        ax1.scatter([vx], [vy], s=55, c=col, edgecolors=BG, lw=0.8, zorder=5)
+        ax1.annotate(
+            f"p = {val}",
+            xy=(vx, vy),
+            xytext=(vx + offset[0], vy + offset[1]),
+            fontsize=7.3,
+            color=col,
+            fontweight="bold",
+            arrowprops={"arrowstyle": "->", "color": col, "lw": 0.9},
+            bbox={"facecolor": PANEL_BG, "edgecolor": col, "lw": 0.7, "pad": 1.4},
+            zorder=6,
+        )
+
+    lim = math.sqrt(max_n) * 1.07
+    ax1.set_xlim(-lim, lim)
+    ax1.set_ylim(-lim, lim)
+    ax1.set_aspect("equal")
+    ax1.set_xticks([])
+    ax1.set_yticks([])
+    for spine in ax1.spines.values():
+        spine.set_edgecolor(BORDER)
+    ax1.set_title(f"Vogel Sunflower (n ≤ {max_n:,}, θ₀ ≈ 137.508°)", fontsize=9.8, pad=8)
+    ax1.legend(
+        loc="lower center",
+        ncol=2,
+        frameon=True,
+        facecolor=PANEL_BG,
+        edgecolor=BORDER,
+        fontsize=7.3,
+    )
+
+    # Right panel: Fibonacci parastichy arm survival phi(F_k)/F_k
+    rows = fibonacci_parastichy_survival(11)  # F_3=2 .. F_13=233
+    labels = [f"F{r['index']}={r['fibonacci']}" for r in rows]
+    ratios = [100.0 * float(r["survival_ratio"]) for r in rows]
+    colors = [EMERALD if bool(r["is_prime"]) else ROSE for r in rows]
+    x_pos = np.arange(len(rows))
+    bars = ax2.bar(x_pos, ratios, color=colors, width=0.68, alpha=0.88, edgecolor=BG, lw=0.6)
+    for bar, r in zip(bars, rows, strict=True):
+        h = bar.get_height()
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2.0,
+            h + 1.8,
+            f"{r['prime_arms']}/{r['fibonacci']}",
+            ha="center",
+            va="bottom",
+            fontsize=6.4,
+            color=INK,
+            rotation=45,
+        )
+    ax2.set_xticks(x_pos)
+    ax2.set_xticklabels(labels, rotation=40, ha="right", fontsize=7.6)
+    ax2.set_ylim(0, 132)
+    ax2.set_ylabel("Prime-Bearing Arms φ(F_k) / F_k (%)")
+    ax2.set_title("Fibonacci Parastichy Arm Survival (F₃ – F₁₃)", fontsize=9.8, pad=8)
+    ax2.grid(axis="y", color=BORDER, linestyle=":", lw=0.55)
+    p_patch = patches.Patch(color=EMERALD, label="Prime F_k (almost all arms alive)")
+    c_patch = patches.Patch(color=ROSE, label="Composite F_k (dark ghost corridors)")
+    ax2.legend(
+        handles=[p_patch, c_patch],
+        loc="upper left",
+        frameon=True,
+        facecolor=PANEL_BG,
+        edgecolor=BORDER,
+        fontsize=7.3,
+    )
+
+    _footer(
+        fig,
+        "Vogel (1979) × Dirichlet (1837) · Fib(11)=89 retains 88/89 (98.9%) prime arms; "
+        "Fib(12)=144 drops to 48/144 (33.3%)",
+    )
+    fig.savefig(VOGEL_DIR / "vogel_golden_spiral_plate.png")
+    plt.close(fig)
+
+
+def build_ulam_spiral_svg() -> None:
+    """Export exact zero-float Explorer SVG of the 7x7 Ulam square spiral (1..49)."""
+    model = build_ulam_spiral_model(49)
+    write_model_svg(model, ULAM_DIR / "ulam_spiral_49.svg", theme="dark")
+
+
 def main() -> None:
     """Build all Crossroads SVGs and archival bridge plates."""
     build_svg()
@@ -1332,6 +1548,9 @@ def main() -> None:
     build_hofstadter_ford_plate()
     build_stern_brocot_poincare_plate()
     build_mertens_ford_ring_plate()
+    build_polar_prime_galaxy_plate()
+    build_vogel_golden_spiral_plate()
+    build_ulam_spiral_svg()
     print("Generated Crossroads SVGs and all archival bridge plates.")
 
 

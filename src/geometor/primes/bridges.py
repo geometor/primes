@@ -39,7 +39,13 @@ from .jagged_surface import (
 from .mertens import mertens_M, mobius_mu
 from .one_ring import prime_factors, proper_divisors, silence_product_log
 from .spectral import chebyshev_psi_exact, chebyshev_psi_spectral
-from .spirals import is_eisenstein_prime, is_gaussian_prime, klauber_coords, ulam_coords
+from .spirals import (
+    GOLDEN_RATIO,
+    is_eisenstein_prime,
+    is_gaussian_prime,
+    klauber_coords,
+    ulam_coords,
+)
 
 if TYPE_CHECKING:
     from geometor.model import Model
@@ -186,6 +192,11 @@ def inspect_integer_across_worlds(n: int) -> dict[str, Any]:
             "ulam": ulam_coords(n),
             "sacks_root": root_n,
             "sacks_turn_frac": root_n - math.floor(root_n),
+            "polar_mod_44": n % 44,
+            "polar_mod_44_coprime": math.gcd(n, 44) == 1,
+            "polar_mod_710": n % 710,
+            "polar_mod_710_coprime": math.gcd(n, 710) == 1,
+            "vogel_turn_frac": (n * (2.0 - GOLDEN_RATIO)) % 1.0,
         },
         "gaps": {
             "square_bracket": (h * h, (h + 1) ** 2),

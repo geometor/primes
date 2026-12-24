@@ -86,17 +86,28 @@ from .spectral import (
     chebyshev_psi_spectral,
 )
 from .spirals import (
+    GOLDEN_ANGLE,
+    GOLDEN_RATIO,
+    build_ulam_spiral_model,
+    fibonacci_parastichy_survival,
     gaussian_moat_component,
     is_eisenstein_prime,
     is_gaussian_prime,
     klauber_coords,
+    pi_convergent_arm_families,
+    polar_prime_coords,
     sacks_polar_exact,
+    spiral_residue_arms,
     ulam_coords,
+    vogel_coords,
+    vogel_polar_exact,
 )
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 __all__ = [
+    "GOLDEN_ANGLE",
+    "GOLDEN_RATIO",
     "RIEMANN_ZEROS_30",
     "__version__",
     "andrica_diff_exact",
@@ -115,6 +126,7 @@ __all__ = [
     "build_phase_model",
     "build_pool_model",
     "build_stern_brocot_model",
+    "build_ulam_spiral_model",
     "chebyshev_psi_exact",
     "chebyshev_psi_spectral",
     "divisor_hyperbola_pairs",
@@ -122,6 +134,7 @@ __all__ = [
     "farey_exponential_sum",
     "farey_mediant",
     "farey_sequence",
+    "fibonacci_parastichy_survival",
     "ford_circle_params",
     "ford_prime_comb",
     "ford_water_drops",
@@ -151,7 +164,9 @@ __all__ = [
     "odd_return_count",
     "parabola_chord_intercept",
     "phase_point_exact",
+    "pi_convergent_arm_families",
     "poincare_disk_map",
+    "polar_prime_coords",
     "prime_factors",
     "proper_divisors",
     "quadrance_exact",
@@ -161,6 +176,7 @@ __all__ = [
     "run",
     "sacks_polar_exact",
     "silence_product_log",
+    "spiral_residue_arms",
     "stern_brocot_tree",
     "tilted_ruler_next",
     "ulam_coords",
@@ -168,4 +184,6 @@ __all__ = [
     "verify_firoozbakht",
     "verify_legendre",
     "verify_oppermann",
+    "vogel_coords",
+    "vogel_polar_exact",
 ]

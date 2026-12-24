@@ -9,16 +9,32 @@ from __future__ import annotations
 
 import math
 from collections import deque
+from typing import TYPE_CHECKING, Any
 
 import sympy as sp
 
+if TYPE_CHECKING:
+    from geometor.model import Model
+
+GOLDEN_RATIO: float = (1.0 + math.sqrt(5.0)) / 2.0
+GOLDEN_ANGLE: float = 2.0 * math.pi * (2.0 - GOLDEN_RATIO)
+
 __all__ = [
+    "GOLDEN_ANGLE",
+    "GOLDEN_RATIO",
+    "build_ulam_spiral_model",
+    "fibonacci_parastichy_survival",
     "gaussian_moat_component",
     "is_eisenstein_prime",
     "is_gaussian_prime",
     "klauber_coords",
+    "pi_convergent_arm_families",
+    "polar_prime_coords",
     "sacks_polar_exact",
+    "spiral_residue_arms",
     "ulam_coords",
+    "vogel_coords",
+    "vogel_polar_exact",
 ]
 
 
@@ -191,3 +207,209 @@ def gaussian_moat_component(max_step: float, max_norm: int = 2500) -> set[tuple[
                 visited.add(nxt)
                 queue.append(nxt)
     return visited
+
+
+def polar_prime_coords(n: int) -> tuple[float, float]:
+    """Return Cartesian coordinates ``(n cos n, n sin n)`` for the polar prime galaxy.
+
+    Plotting primes at ``(r, theta) = (p, p)`` (in radians) produces dramatic
+    multi-armed galaxies governed by the continued-fraction convergents of
+    ``2 * pi`` (especially ``44/7`` and Zu Chongzhi's ``710/113``).
+
+    Args:
+        n: Non-negative integer (``n >= 0``).
+
+    Returns:
+        Cartesian coordinate pair ``(x, y)``.
+    """
+    if n < 0:
+        raise ValueError("n must be >= 0")
+    return (n * math.cos(n), n * math.sin(n))
+
+
+def pi_convergent_arm_families(count: int = 6) -> list[dict[str, Any]]:
+    """Return the first ``count`` continued-fraction convergents of ``2 * pi``.
+
+    Each convergent ``m / k`` approximates ``2 * pi`` and induces ``m`` spiral
+    arms wrapping ``k`` turns, of which ``phi(m)`` host infinitely many primes
+    by Dirichlet's theorem and ``m - phi(m)`` are composite ghost corridors.
+
+    Args:
+        count: Number of convergents to emit (``count >= 1``).
+
+    Returns:
+        List of dicts with keys ``arms``, ``turns``, ``convergent``,
+        ``prime_arms``, ``ghost_arms``, and ``angular_drift``.
+    """
+    if count < 1:
+        raise ValueError("count must be >= 1")
+    out: list[dict[str, Any]] = []
+    gen = sp.continued_fraction_convergents(sp.continued_fraction_iterator(2 * sp.pi))
+    for _ in range(count):
+        conv = sp.Rational(next(gen))
+        arms = int(conv.p)
+        turns = int(conv.q)
+        prime_arms = int(sp.totient(arms))
+        out.append(
+            {
+                "arms": arms,
+                "turns": turns,
+                "convergent": conv,
+                "prime_arms": prime_arms,
+                "ghost_arms": arms - prime_arms,
+                "angular_drift": float(arms - 2.0 * math.pi * turns),
+            }
+        )
+    return out
+
+
+def vogel_polar_exact(n: int) -> tuple[sp.Expr, sp.Expr]:
+    """Return exact symbolic polar coordinates on Vogel's golden-angle sunflower.
+
+    Uses ``r(n) = sqrt(n)`` and ``theta(n) = 2 * pi * n * (2 - phi)`` where
+    ``phi = (1 + sqrt(5)) / 2``.
+
+    Args:
+        n: Non-negative integer (``n >= 0``).
+
+    Returns:
+        Exact SymPy pair ``(r, theta)``.
+    """
+    if n < 0:
+        raise ValueError("n must be >= 0")
+    ni = sp.Integer(n)
+    return (sp.sqrt(ni), 2 * sp.pi * ni * (sp.Integer(2) - sp.GoldenRatio))
+
+
+def vogel_coords(n: int, angle: float = GOLDEN_ANGLE) -> tuple[float, float]:
+    """Return Cartesian coordinates on Vogel's phyllotaxis spiral.
+
+    Args:
+        n: Non-negative integer (``n >= 0``).
+        angle: Divergence angle in radians (defaults to ``GOLDEN_ANGLE``).
+
+    Returns:
+        Cartesian pair ``(sqrt(n) * cos(n * angle), sqrt(n) * sin(n * angle))``.
+    """
+    if n < 0:
+        raise ValueError("n must be >= 0")
+    r = math.sqrt(n)
+    theta = n * angle
+    return (r * math.cos(theta), r * math.sin(theta))
+
+
+def fibonacci_parastichy_survival(count: int = 12) -> list[dict[str, Any]]:
+    """Return prime-arm survival statistics for Fibonacci parastichy counts ``F_3..F_{count+2}``.
+
+    Fibonacci numbers are denominators of the golden ratio's continued-fraction
+    convergents. When ``F_k`` is prime, ``F_k - 1`` of its parastichy arms host
+    infinitely many primes; composite ``F_k`` expose wide dark shadow corridors.
+
+    Args:
+        count: Number of Fibonacci counts starting at ``F_3 = 2`` (``count >= 1``).
+
+    Returns:
+        List of dicts with ``index``, ``fibonacci``, ``is_prime``, ``prime_arms``,
+        ``ghost_arms``, and ``survival_ratio``.
+    """
+    if count < 1:
+        raise ValueError("count must be >= 1")
+    out: list[dict[str, Any]] = []
+    for k in range(3, count + 3):
+        fk = int(sp.fibonacci(k))
+        tot = int(sp.totient(fk))
+        out.append(
+            {
+                "index": k,
+                "fibonacci": fk,
+                "is_prime": bool(sp.isprime(fk)),
+                "prime_arms": tot,
+                "ghost_arms": fk - tot,
+                "survival_ratio": float(tot) / fk,
+            }
+        )
+    return out
+
+
+def spiral_residue_arms(modulus: int, limit: int) -> dict[int, list[int]]:
+    """Partition all primes ``<= limit`` into residue classes modulo ``modulus``.
+
+    Args:
+        modulus: Positive integer modulus (``modulus >= 2``).
+        limit: Inclusive upper bound on primes (``limit >= 2``).
+
+    Returns:
+        Mapping ``r -> [primes p <= limit with p % modulus == r]``.
+    """
+    if modulus < 2:
+        raise ValueError("modulus must be >= 2")
+    if limit < 2:
+        raise ValueError("limit must be >= 2")
+    arms: dict[int, list[int]] = {r: [] for r in range(modulus)}
+    for p in sp.primerange(2, limit + 1):
+        pi = int(p)
+        arms[pi % modulus].append(pi)
+    return arms
+
+
+def build_ulam_spiral_model(max_n: int = 49) -> Model:
+    """Build an exact zero-float symbolic Ulam square spiral in ``Z^2``.
+
+    Places integers ``1..max_n`` at exact integer lattice coordinates from
+    :func:`ulam_coords`, connects consecutive integers along the spiral path,
+    and highlights prime-rich diagonals (``x - y = c`` or ``x + y = c``) with
+    at least 4 primes.
+
+    Args:
+        max_n: Inclusive upper bound on integers (``max_n >= 9``).
+
+    Returns:
+        Exact symbolic ``geometor.model.Model`` containing zero floats.
+    """
+    if max_n < 9:
+        raise ValueError("max_n must be >= 9")
+    from geometor.model import Model
+
+    model = Model(name=f"ulam_spiral_{max_n}", auto_intersect=False)
+    pts: dict[int, Any] = {}
+    diff_groups: dict[int, list[tuple[int, int]]] = {}
+    sum_groups: dict[int, list[tuple[int, int]]] = {}
+
+    for n in range(1, max_n + 1):
+        x, y = ulam_coords(n)
+        prime = bool(sp.isprime(n))
+        if prime:
+            pt = model.set_point(sp.Integer(x), sp.Integer(y), ID=f"p_{n}", classes=["prime"])
+            diff_groups.setdefault(x - y, []).append((x, n))
+            sum_groups.setdefault(x + y, []).append((x, n))
+        else:
+            pt = model.set_point(sp.Integer(x), sp.Integer(y), ID=f"n_{n}", guide=True)
+        pts[n] = pt
+        if n > 1:
+            model.set_segment(pts[n - 1], pt, ID=f"sp_{n - 1}_{n}", classes=["spiral"])
+
+    for c, items in sorted(diff_groups.items()):
+        if len(items) >= 4:
+            items.sort()
+            for idx in range(len(items) - 1):
+                a_n, b_n = items[idx][1], items[idx + 1][1]
+                model.set_segment(
+                    pts[a_n],
+                    pts[b_n],
+                    ID=f"diag_d_{c}_{a_n}_{b_n}",
+                    classes=["highlight"],
+                )
+
+    for c, items in sorted(sum_groups.items()):
+        if len(items) >= 4:
+            items.sort()
+            for idx in range(len(items) - 1):
+                a_n, b_n = items[idx][1], items[idx + 1][1]
+                model.set_segment(
+                    pts[a_n],
+                    pts[b_n],
+                    ID=f"diag_s_{c}_{a_n}_{b_n}",
+                    classes=["highlight"],
+                )
+
+    return model

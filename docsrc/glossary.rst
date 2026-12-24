@@ -87,3 +87,9 @@ Canonical terms and invariants across ``geometor.primes`` (synchronized with ``r
 
    Mertens Center of Mass
       :math:`M(Q) = \sum_{k=1}^{Q} \mu(k) = \sum_{r \in \mathcal{F}_Q^*} e^{2\pi i r} = \det(R_Q)`. Wrapping every distinct Ford circle base point onto Mac Baconai’s Euler phase ring sums identically to the Mertens function; bounding :math:`M(Q) = O(Q^{1/2+\varepsilon})` is strictly equivalent to the Riemann Hypothesis.
+
+   Polar Prime Galaxy
+      :math:`(r, \theta) = (p, p)` radians. Plotting primes in polar coordinates exposes multi-armed galaxies controlled by continued-fraction convergents :math:`m/k \approx 2\pi` (``44/7`` yields 20 prime arms; ``710/113`` yields 280 crystalline rays). By Dirichlet’s theorem, exactly :math:`\varphi(m)` arms remain active indefinitely.
+
+   Vogel Golden Spiral
+      :math:`r = \sqrt{n},\; \theta = 2\pi n(2 - \varphi)` (*Vogel, 1979*). Phyllotaxis sunflower embedding using the golden angle (:math:`\approx 137.508^\circ`); primes survive on :math:`\varphi(F_k)` of the :math:`F_k` Fibonacci parastichy arms.

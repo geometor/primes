@@ -1,7 +1,7 @@
-Comparative Table of All 16 Prime Models
+Comparative Table of All 18 Prime Models
 =========================================
 
-Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.16``.
+Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.18``.
 
 .. list-table::
    :widths: 6 22 21 15 9 13 14
@@ -62,7 +62,7 @@ Side-by-side comparison of geometric families, domains, exact algebraic number f
      - Stein, Ulam, Wells
      - 1964
      - :math:`\mathbb{Z}^2` square
-     - ``spirals`` · PNG
+     - ``spirals`` · SVG + PNG
    * - ``P.8``
      - ``sacks_spiral``
      - :doc:`Sacks Archimedean Spiral <03-spirals-and-quadratics/03-sacks-spiral/index>`
@@ -126,3 +126,17 @@ Side-by-side comparison of geometric families, domains, exact algebraic number f
      - 1897–2026
      - :math:`S^1`, :math:`M_n(\mathbb{Z})`
      - ``mertens`` · PNG
+   * - ``P.17``
+     - ``polar_prime_galaxy``
+     - :doc:`Polar Prime Galaxy (p, p) <03-spirals-and-quadratics/04-polar-prime-galaxy/index>`
+     - Dirichlet, Sanderson
+     - 1837–2019
+     - :math:`(p\cos p,\; p\sin p)`
+     - ``spirals`` · PNG
+   * - ``P.18``
+     - ``vogel_golden_spiral``
+     - :doc:`Vogel Golden-Angle Sunflower <03-spirals-and-quadratics/05-vogel-golden-spiral/index>`
+     - Vogel
+     - 1979
+     - :math:`(\sqrt{n},\; 2\pi n(2-\varphi))`
+     - ``spirals`` · PNG

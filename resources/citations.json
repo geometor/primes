@@ -238,5 +238,29 @@
     "year": "1977",
     "url": "",
     "note": "Introduces the n×n divisibility matrix R_n whose determinant equals the Mertens function M(n)."
+  },
+  "dirichlet-1837": {
+    "author": "Peter Gustav Lejeune Dirichlet",
+    "work": "Beweis des Satzes, dass jede unbegrenzte arithmetische Progression … unendlich viele Primzahlen enthält",
+    "locus": "Abhandlungen der Königlichen Preussischen Akademie der Wissenschaften, pp. 45–81",
+    "year": "1837",
+    "url": "",
+    "note": "Proves infinitely many primes lie in every residue class a mod m with gcd(a, m) = 1, explaining why φ(m) of the m arms in polar prime galaxies remain active forever."
+  },
+  "vogel-1979": {
+    "author": "Helmut Vogel",
+    "work": "A better way to construct the sunflower head",
+    "locus": "Mathematical Biosciences 44(3–4), pp. 179–189",
+    "year": "1979",
+    "url": "https://doi.org/10.1016/0025-5564(79)90080-4",
+    "note": "Introduces the polar phyllotaxis model r = √n, θ = 2πn(2 − φ) ≈ 137.508° generating Fibonacci parastichy spirals."
+  },
+  "sanderson-2019": {
+    "author": "Grant Sanderson (3Blue1Brown)",
+    "work": "Why do prime numbers make these spirals?",
+    "locus": "3Blue1Brown, December 2019",
+    "year": "2019",
+    "url": "https://www.3blue1brown.com/lessons/prime-spirals",
+    "note": "Popularizes polar (p, p) prime galaxies and explains how 44/7 and 710/113 convergents of 2π combine with Dirichlet's theorem to carve prime vs. ghost arms."
   }
 }

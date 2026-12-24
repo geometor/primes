@@ -18,7 +18,7 @@
       "id": "03-spirals-and-quadratics",
       "order": 3,
       "title": "Spirals & Quadratic Alignments",
-      "entries": ["P.6", "P.7", "P.8"]
+      "entries": ["P.6", "P.7", "P.8", "P.17", "P.18"]
     },
     {
       "id": "04-square-root-gap-bounds",
@@ -94,8 +94,8 @@
       "family": "03-spirals-and-quadratics",
       "path": "catalog/03-spirals-and-quadratics/02-ulam-spiral/index",
       "module": "geometor.primes.spirals",
-      "exact_model": false,
-      "assets": ["ulam_spiral.png"]
+      "exact_model": true,
+      "assets": ["ulam_spiral_49.svg", "ulam_spiral.png"]
     },
     {
       "canonical_id": "P.8",
@@ -177,6 +177,24 @@
       "module": "geometor.primes.mertens",
       "exact_model": false,
       "assets": ["mertens_ford_ring_plate.png"]
+    },
+    {
+      "canonical_id": "P.17",
+      "canonical_name": "polar_prime_galaxy",
+      "family": "03-spirals-and-quadratics",
+      "path": "catalog/03-spirals-and-quadratics/04-polar-prime-galaxy/index",
+      "module": "geometor.primes.spirals",
+      "exact_model": false,
+      "assets": ["polar_prime_galaxy_plate.png"]
+    },
+    {
+      "canonical_id": "P.18",
+      "canonical_name": "vogel_golden_spiral",
+      "family": "03-spirals-and-quadratics",
+      "path": "catalog/03-spirals-and-quadratics/05-vogel-golden-spiral/index",
+      "module": "geometor.primes.spirals",
+      "exact_model": false,
+      "assets": ["vogel_golden_spiral_plate.png"]
     }
   ]
 }

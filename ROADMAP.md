@@ -60,3 +60,12 @@
 - [x] **Catalog `P.15` — Stern–Brocot Tree & Poincaré Disk**: Implemented `stern_brocot_tree`, `poincare_disk_map`, zero-float `build_stern_brocot_model`, and `stern_brocot_poincare_plate.png`.
 - [x] **Catalog `P.16` — Redheffer Matrix & Mertens Center of Mass**: Verified `det(R_n) = M(n)` and `Σ_{F_Q*} e^{2πir} = M(Q)` (`< 1e-11`); published `mertens_ford_ring_plate.png`.
 - [x] **Crossroads 5-Lens Observatory**: Added live continuous-flow `Water Drops`, interactive `Winged Shtuka` flux cursor, live `Balance M(Q)`, and `Poincaré 𝔻` lenses.
+
+## Phase 10 — Polar Prime Galaxies, Vogel Sunflower & Spiral Observatory (`v0.7.0`)
+
+- [x] **Spiral Library Extension (`geometor.primes.spirals`)**: Added `polar_prime_coords`, `pi_convergent_arm_families`, `vogel_polar_exact`, `vogel_coords`, `fibonacci_parastichy_survival`, `spiral_residue_arms`, and zero-float `build_ulam_spiral_model`.
+- [x] **Catalog `P.17` — Polar Prime Galaxy (`(p, p)`)**: Published 3-scale `polar_prime_galaxy_plate.png` revealing `44/7` (20 prime arms) and `710/113` (280 crystalline rays).
+- [x] **Catalog `P.18` — Vogel Golden-Angle Sunflower**: Published `vogel_golden_spiral_plate.png` with Fibonacci parastichy survival chart (`F_3–F_13`).
+- [x] **Exact Ulam Explorer SVG (`P.7`)**: Added zero-float `ulam_spiral_49.svg` highlighting diagonals `43-7-3-13-31` and `19-7-23-47`.
+- [x] **Interactive Spiral Galaxy Observatory**: Built 5-world dark observatory (`observatory.rst`) with live turn-angle sweep (`φ`, `1/(2π)`, `√2`, `7/44`, `113/710`, `1/6`), residue colorizers, Euler overlay, Master Time Engine, Stage Mode, and `2560×1440` QHD PNG export.
+- [x] **Crossroads 18-World Upgrade**: Added `Spiral Galaxy` 6th Rosetta lens, `Polar mod 44` / `Vogel φ-turn` readouts, and Bridge 9 (`P.3 ↔ P.15 ↔ P.17 ↔ P.18`).

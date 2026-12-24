@@ -8,9 +8,9 @@
 :book_subtitle: Five Families in Exact Symbolic Algebra & Visual Number Theory
 :author: Euclid, Gauss, Riemann & Contemporary Geometers
 :year: 2026
-:excerpt: A machine-verified catalog of 16 geometric models of prime numbers, sieves, spirals, gap bounds, 3D convex hulls, hyperbolic Farey trees, complex/spectral lattices, Hofstadter's butterfly, and the Mertens–Ford–One Ring center of mass across five families.
-:kicker: Primes Index · P.1–P.16 · 5 Geometric Families
-:description: Sixteen geometric models of prime numbers organized across five families—from Mac Baconai's One Ring pool, Ford circles, and Stern–Brocot/Poincaré Disk to parabola sieves, spirals, Andrica bounds, the ATG jagged surface, Gaussian moats, Riemann's spectral dual, Hofstadter's butterfly, and Mertens–Ford center of mass.
+:excerpt: A machine-verified catalog of 18 geometric models of prime numbers, sieves, spirals, polar prime galaxies, Vogel sunflowers, gap bounds, 3D convex hulls, hyperbolic Farey trees, complex/spectral lattices, Hofstadter's butterfly, and the Mertens–Ford–One Ring center of mass across five families.
+:kicker: Primes Index · P.1–P.18 · 5 Geometric Families
+:description: Eighteen geometric models of prime numbers organized across five families—from Mac Baconai's One Ring pool, Ford circles, and Stern–Brocot/Poincaré Disk to parabola sieves, spirals, Polar Prime Galaxies, Vogel golden-angle sunflowers, Andrica bounds, the ATG jagged surface, Gaussian moats, Riemann's spectral dual, Hofstadter's butterfly, and Mertens–Ford center of mass.
 :card_image: catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/parabola_sieve_plate.png
 
 Catalog of Geometric Prime Models
@@ -24,9 +24,9 @@ Catalog of Geometric Prime Models
    | *Curated & Modeled in GEOMETOR*
    |
    | *Source*: Classical Treatises, Visual Number Theory Literature & Mac Baconai (2026)
-   | *GEOMETOR Digital Edition*: 16 Cataloged Models (P.1–P.16) in Five Geometric Families
+   | *GEOMETOR Digital Edition*: 18 Cataloged Models (P.1–P.18) in Five Geometric Families
 
-A machine-verified symbolic and visual catalog of **16 geometric models of prime numbers** organized across **5 geometric families**, spanning concentric rational wave pools, Ford circle packings, the Stern–Brocot tree & Poincaré disk mandala, classical and parabolic sieves, quadratic spirals, square-root gap bounds, 3D composite-rectangle convex hulls, complex integer lattices, Riemann’s explicit spectral formula, Hofstadter’s butterfly, and the Mertens–Ford–One Ring center of mass.
+A machine-verified symbolic and visual catalog of **18 geometric models of prime numbers** organized across **5 geometric families**, spanning concentric rational wave pools, Ford circle packings, the Stern–Brocot tree & Poincaré disk mandala, classical and parabolic sieves, quadratic spirals, Polar Prime Galaxies, Vogel golden-angle sunflowers, square-root gap bounds, 3D composite-rectangle convex hulls, complex integer lattices, Riemann’s explicit spectral formula, Hofstadter’s butterfly, and the Mertens–Ford–One Ring center of mass.
 
 Cataloging Ethos & Methodology
 ------------------------------
@@ -48,8 +48,9 @@ Table of Contents
 Scholarly Apparatus
 -------------------
 
-- :doc:`crossroads` — Interactive **"One Integer Across All 16 Worlds"** observatory with the **Master Time Engine** (Beat / Flow / Prime / √t + Reverse + Stage Mode + QHD export), 5 live Ford lenses, river-teeth Web Audio, and 8 structural bridges.
-- :doc:`comparative_table` — Complete side-by-side matrix across all 16 models (domain, algebraic field, complexity, exact symbolic status, and governing module).
+- :doc:`crossroads` — Interactive **"One Integer Across All 18 Worlds"** observatory with the **Master Time Engine** (Beat / Flow / Prime / √t + Reverse + Stage Mode + QHD export), 6 live Rosetta lenses, river-teeth Web Audio, and 9 structural bridges.
+- :doc:`03-spirals-and-quadratics/observatory` — Dedicated **Interactive Spiral Galaxy Observatory** across 5 spiral worlds with live turn-angle sweep and residue colorizers.
+- :doc:`comparative_table` — Complete side-by-side matrix across all 18 models (domain, algebraic field, complexity, exact symbolic status, and governing module).
 - :doc:`../references/index` — Six-lineage bibliography and open-access study library.
 - :doc:`../glossary` — Definitions of quadrance, silence product, parabola sieve, spirals, gap bounds, complex primes, and spectral formulas.
 
