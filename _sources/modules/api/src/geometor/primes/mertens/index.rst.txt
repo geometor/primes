@@ -1,0 +1,100 @@
+src.geometor.primes.mertens
+===========================
+
+.. py:module:: src.geometor.primes.mertens
+
+.. autoapi-nested-parse::
+
+   Mertens–Ford–One Ring center of mass, Redheffer matrix, and Stern–Brocot / Poincaré Disk.
+
+   Unites three fundamental rational-analytic constructions with ``geometor.primes``:
+
+   1. **Mertens–Ford–One Ring Identity (P.16)**: Wrapping every distinct Farey/Ford
+      base point ``r = p/q`` in ``F_Q`` (``0 < p/q <= 1``) onto the Euler phase ring
+      ``e^{2*pi*i*r}`` yields the exact vector sum ``(M(Q), 0)``, where
+      ``M(Q) = sum_{k=1}^{Q} mu(k) = det(R_Q)`` is the Mertens function and ``R_Q``
+      is the Redheffer divisibility matrix. By Littlewood's theorem, the Riemann
+      Hypothesis is strictly equivalent to ``M(Q) = O(Q^{1/2 + eps})``.
+   2. **Stern–Brocot Mediant Tree & Poincaré Disk (P.15)**: Every Ford circle
+      ``C(p/q)`` is a horocycle at cusp ``p/q`` of the upper half-plane ``H^2``,
+      and its Cayley transform maps the Ford skyline and Farey geodesics into the
+      conformal Poincaré disk mandala ``D``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.mertens.mobius_mu
+   src.geometor.primes.mertens.mertens_M
+   src.geometor.primes.mertens.redheffer_matrix
+   src.geometor.primes.mertens.farey_exponential_sum
+   src.geometor.primes.mertens.stern_brocot_tree
+   src.geometor.primes.mertens.poincare_disk_map
+   src.geometor.primes.mertens.build_stern_brocot_model
+
+
+Module Contents
+---------------
+
+.. py:function:: mobius_mu(n: int) -> int
+
+   Return the exact Möbius function ``mu(n)`` in ``{-1, 0, 1}`` for ``n >= 1``.
+
+   Returns ``1`` for ``n == 1`` or square-free integers with an even number of
+   prime factors, ``-1`` for square-free integers with an odd number of prime
+   factors, and ``0`` if ``n`` is divisible by a squared prime.
+
+
+.. py:function:: mertens_M(n: int) -> int
+
+   Return the exact Mertens function ``M(n) = sum_{k=1}^{n} mu(k)``.
+
+
+.. py:function:: redheffer_matrix(n: int) -> sympy.Matrix
+
+   Return the exact ``n x n`` Redheffer divisibility matrix ``R_n``.
+
+   Entry ``R_n[i, j]`` (1-indexed) is ``1`` iff ``j == 1`` or ``i`` divides
+   ``j``, and ``0`` otherwise. Satisfies ``det(R_n) == M(n)``.
+
+
+.. py:function:: farey_exponential_sum(max_q: int) -> complex
+
+   Return ``sum_{r in F_{max_q}, 0 < r <= 1} exp(2*pi*i*r)`` (equals ``M(max_q)``).
+
+   By Ramanujan's sum identity,
+   ``sum_{gcd(p, q)=1, 1<=p<=q} exp(2*pi*i*p/q) = mu(q)``. Summing over
+   ``q = 1..max_q`` collects every distinct fraction in ``F_{max_q}`` on
+   ``(0, 1]`` once, so the exact vector sum equals ``(M(max_q), 0)`` — the
+   center of mass of Ford circles wrapped onto Mac Baconai's One Ring.
+
+
+.. py:function:: stern_brocot_tree(depth: int) -> list[tuple[sympy.Rational, sympy.Rational, sympy.Rational, int]]
+
+   Return Stern–Brocot mediant triples ``(left, mediant, right, level)`` in ``[0, 1]``.
+
+   Starts at level ``0`` interval ``[0/1, 1/1]`` and recursively inserts the
+   mediant ``(p1 + p2) / (q1 + q2)`` at levels ``1 .. depth``.
+
+
+.. py:function:: poincare_disk_map(z: complex) -> complex
+
+   Map upper half-plane ``z`` (``Im(z) >= 0``) to the Poincaré disk ``|w| <= 1``.
+
+   Uses the symmetric Cayley transform centered at ``z = 1/2 + i/2``:
+   ``u = 2*z - 1``, ``w = i * (u - i) / (u + i)``, sending
+   ``0 -> -1``, ``1/2 -> -i``, ``1 -> +1``, and ``infty -> +i``.
+
+
+.. py:function:: build_stern_brocot_model(depth: int) -> geometor.model.Model
+
+   Build an exact symbolic Stern–Brocot mediant tree :class:`geometor.model.Model`.
+
+   Places root endpoints ``0/1`` and ``1/1`` at top height ``y = depth`` and
+   connects every parent interval endpoint down to its mediant child
+   ``(p/q, depth - level)`` in exact ``Q^2``. Contains zero ``sp.Float`` values.
+
+

@@ -110,6 +110,35 @@
         "p.3"
       ]
     },
+    "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index": {
+      "id": "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index",
+      "docname": "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index",
+      "type": "construction",
+      "title": "P.15 · Stern–Brocot Tree & Poincaré Disk Farey Mandala",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: stern_brocot_poincare | Originators: Moritz Stern, Achille Brocot & Lester R. Ford Sr. | Date: 1858–1938 | Field: \\mathbb{Q} / \\mathbb{H}^2 | Module: geometor.primes.mertens",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/stern_brocot_d4.svg",
+      "image_alt": "P.15 — Exact symbolic Explorer SVG of the depth-4 Stern-Brocot tree in Q^2",
+      "facets": {
+        "tags": [
+          "stern-brocot",
+          "poincare-disk",
+          "ford-circles",
+          "farey",
+          "exact-model"
+        ],
+        "categories": [
+          "01-wave-and-circle-sieves"
+        ]
+      },
+      "labels": [
+        "stern_brocot_poincare",
+        "p.15"
+      ]
+    },
     "catalog/01-wave-and-circle-sieves/index": {
       "id": "catalog/01-wave-and-circle-sieves/index",
       "docname": "catalog/01-wave-and-circle-sieves/index",
@@ -543,6 +572,41 @@
         "p.14"
       ]
     },
+    "catalog/05-complex-lattices-and-spectral/04-mertens-ford-ring/index": {
+      "id": "catalog/05-complex-lattices-and-spectral/04-mertens-ford-ring/index",
+      "docname": "catalog/05-complex-lattices-and-spectral/04-mertens-ford-ring/index",
+      "type": "construction",
+      "title": "P.16 · Redheffer Matrix & Mertens Center of Mass",
+      "url": "https://geometor.github.io/primes/catalog/05-complex-lattices-and-spectral/04-mertens-ford-ring/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: mertens_ford_ring | Originators: Franz Mertens, Raymond Redheffer, Lester R. Ford Sr. & Mac Baconai | Date: 1897–2026 | Domain: S^1 / M_n(\\mathbb{Z}) | Module: geometor.primes.mertens",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/mertens_ford_ring_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/mertens_ford_ring_plate_thumb_8f4baca419.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 217,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/mertens_ford_ring_plate_hero_84ace300c6.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 434,
+      "image_alt": "P.16 — Ford circles wrapped on the One Ring summing to Mertens M(12) = -2 alongside M(Q) inside the sqrt(Q) RH envelope",
+      "facets": {
+        "tags": [
+          "mertens",
+          "redheffer",
+          "ford-circles",
+          "one-ring",
+          "riemann-hypothesis"
+        ],
+        "categories": [
+          "05-complex-lattices-and-spectral"
+        ]
+      },
+      "labels": [
+        "mertens_ford_ring",
+        "p.16"
+      ]
+    },
     "catalog/05-complex-lattices-and-spectral/index": {
       "id": "catalog/05-complex-lattices-and-spectral/index",
       "docname": "catalog/05-complex-lattices-and-spectral/index",
@@ -566,23 +630,23 @@
       "id": "catalog/comparative_table",
       "docname": "catalog/comparative_table",
       "type": "article",
-      "title": "Comparative Table of All 14 Prime Models",
+      "title": "Comparative Table of All 16 Prime Models",
       "url": "https://geometor.github.io/primes/catalog/comparative_table.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.14.",
+      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.16.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image_alt": "Comparative Table of All 14 Prime Models"
+      "image_alt": "Comparative Table of All 16 Prime Models"
     },
     "catalog/crossroads": {
       "id": "catalog/crossroads",
       "docname": "catalog/crossroads",
       "type": "article",
-      "title": "Crossroads: How All 14 Prime Models Intersect",
+      "title": "Crossroads: How All 16 Prime Models Intersect",
       "url": "https://geometor.github.io/primes/catalog/crossroads.html",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Unified Observatory · P.1–P.14 · Six Structural Bridges",
-      "description": "Explore a single integer simultaneously across all 14 geometric prime models, with an interactive Ford Circle Rosetta lens (Prime Comb, Water Drops, Butterfly/Quadrance), river-teeth Web Audio sonification, and six archival bridge plates.",
+      "hero_kicker": "Unified Observatory · P.1–P.16 · Eight Structural Bridges",
+      "description": "Explore a single integer simultaneously across all 16 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, five live Ford Circle lenses (Prime Comb, Water Drops, Winged Shtuka, Balance M(Q)…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/bridge_04_ford_rosetta.png",
@@ -602,8 +666,8 @@
       "url": "https://geometor.github.io/primes/catalog/",
       "subtitle": "Five Families in Exact Symbolic Algebra & Visual Number Theory",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Primes Index · P.1–P.14 · 5 Geometric Families",
-      "description": "Fourteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool and Ford circles to parabola sieves, Ulam/Klauber/Sacks spirals, Andrica bounds, the ATG jagged surface, Gaussian moats, Riemann’s…",
+      "hero_kicker": "Primes Index · P.1–P.16 · 5 Geometric Families",
+      "description": "Sixteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool, Ford circles, and Stern–Brocot/Poincaré Disk to parabola sieves, spirals, Andrica bounds, the ATG jagged surface, Gaussian moats…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
@@ -818,6 +882,33 @@
         ]
       }
     },
+    "log/26.358-134500/index": {
+      "id": "log/26.358-134500/index",
+      "docname": "log/26.358-134500/index",
+      "type": "log",
+      "title": "Release geometor.primes v0.6.0: Time Engine, Mertens & Poincaré Disk",
+      "url": "https://geometor.github.io/primes/log/26.358-134500/",
+      "kicker": "GEOMETOR • primes",
+      "description": "December 24, 2026 — Launches Phase A of the Alchemical Synthesis Plan: the reusable Master Time Engine (geometor-time.js), Presentation Stage Mode (observatory-ui.css) with 2560×1440 QHD PNG export, Stern–Brocot & Poincaré Disk Farey…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release geometor.primes v0.6.0: Time Engine, Mertens & Poincaré Disk",
+      "facets": {
+        "author": "phi ARCHITECT & Gnomon",
+        "date": "26.358-134500",
+        "tags": [
+          "time-engine",
+          "stage-mode",
+          "mertens",
+          "stern-brocot",
+          "poincare-disk",
+          "release"
+        ],
+        "categories": [
+          "release"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -937,6 +1028,18 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.jagged_surface"
+    },
+    "modules/api/src/geometor/primes/mertens/index": {
+      "id": "modules/api/src/geometor/primes/mertens/index",
+      "docname": "modules/api/src/geometor/primes/mertens/index",
+      "type": "article",
+      "title": "src.geometor.primes.mertens",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/mertens/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Mertens–Ford–One Ring center of mass, Redheffer matrix, and Stern–Brocot / Poincaré Disk.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.mertens"
     },
     "modules/api/src/geometor/primes/one_ring/index": {
       "id": "modules/api/src/geometor/primes/one_ring/index",
@@ -1106,6 +1209,8 @@
     "p.2": "catalog/01-wave-and-circle-sieves/02-one-ring-phase/index",
     "ford_circles_farey": "catalog/01-wave-and-circle-sieves/03-ford-circles/index",
     "p.3": "catalog/01-wave-and-circle-sieves/03-ford-circles/index",
+    "stern_brocot_poincare": "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index",
+    "p.15": "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index",
     "sieve_of_eratosthenes": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
     "p.4": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
     "parabola_sieve": "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index",
@@ -1127,6 +1232,8 @@
     "riemann_explicit_formula": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",
     "p.12": "catalog/05-complex-lattices-and-spectral/02-riemann-explicit-formula/index",
     "hofstadter_butterfly_ford": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index",
-    "p.14": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index"
+    "p.14": "catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index",
+    "mertens_ford_ring": "catalog/05-complex-lattices-and-spectral/04-mertens-ford-ring/index",
+    "p.16": "catalog/05-complex-lattices-and-spectral/04-mertens-ford-ring/index"
   }
 }

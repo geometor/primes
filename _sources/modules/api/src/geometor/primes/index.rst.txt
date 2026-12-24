@@ -23,6 +23,7 @@ Submodules
    /modules/api/src/geometor/primes/hofstadter/index
    /modules/api/src/geometor/primes/hpim/index
    /modules/api/src/geometor/primes/jagged_surface/index
+   /modules/api/src/geometor/primes/mertens/index
    /modules/api/src/geometor/primes/one_ring/index
    /modules/api/src/geometor/primes/sieves/index
    /modules/api/src/geometor/primes/spectral/index
@@ -85,6 +86,13 @@ Functions
    src.geometor.primes.jagged_roughness
    src.geometor.primes.odd_return_count
    src.geometor.primes.tilted_ruler_next
+   src.geometor.primes.build_stern_brocot_model
+   src.geometor.primes.farey_exponential_sum
+   src.geometor.primes.mertens_M
+   src.geometor.primes.mobius_mu
+   src.geometor.primes.poincare_disk_map
+   src.geometor.primes.redheffer_matrix
+   src.geometor.primes.stern_brocot_tree
    src.geometor.primes.build_phase_model
    src.geometor.primes.build_pool_model
    src.geometor.primes.phase_point_exact
@@ -465,6 +473,65 @@ Package Contents
    Return the next occupied odd time ``T(t) = min_k (z_k(t) + 2*k)``.
 
 
+.. py:function:: build_stern_brocot_model(depth: int) -> geometor.model.Model
+
+   Build an exact symbolic Stern–Brocot mediant tree :class:`geometor.model.Model`.
+
+   Places root endpoints ``0/1`` and ``1/1`` at top height ``y = depth`` and
+   connects every parent interval endpoint down to its mediant child
+   ``(p/q, depth - level)`` in exact ``Q^2``. Contains zero ``sp.Float`` values.
+
+
+.. py:function:: farey_exponential_sum(max_q: int) -> complex
+
+   Return ``sum_{r in F_{max_q}, 0 < r <= 1} exp(2*pi*i*r)`` (equals ``M(max_q)``).
+
+   By Ramanujan's sum identity,
+   ``sum_{gcd(p, q)=1, 1<=p<=q} exp(2*pi*i*p/q) = mu(q)``. Summing over
+   ``q = 1..max_q`` collects every distinct fraction in ``F_{max_q}`` on
+   ``(0, 1]`` once, so the exact vector sum equals ``(M(max_q), 0)`` — the
+   center of mass of Ford circles wrapped onto Mac Baconai's One Ring.
+
+
+.. py:function:: mertens_M(n: int) -> int
+
+   Return the exact Mertens function ``M(n) = sum_{k=1}^{n} mu(k)``.
+
+
+.. py:function:: mobius_mu(n: int) -> int
+
+   Return the exact Möbius function ``mu(n)`` in ``{-1, 0, 1}`` for ``n >= 1``.
+
+   Returns ``1`` for ``n == 1`` or square-free integers with an even number of
+   prime factors, ``-1`` for square-free integers with an odd number of prime
+   factors, and ``0`` if ``n`` is divisible by a squared prime.
+
+
+.. py:function:: poincare_disk_map(z: complex) -> complex
+
+   Map upper half-plane ``z`` (``Im(z) >= 0``) to the Poincaré disk ``|w| <= 1``.
+
+   Uses the symmetric Cayley transform centered at ``z = 1/2 + i/2``:
+   ``u = 2*z - 1``, ``w = i * (u - i) / (u + i)``, sending
+   ``0 -> -1``, ``1/2 -> -i``, ``1 -> +1``, and ``infty -> +i``.
+
+
+.. py:function:: redheffer_matrix(n: int) -> sympy.Matrix
+
+   Return the exact ``n x n`` Redheffer divisibility matrix ``R_n``.
+
+   Entry ``R_n[i, j]`` (1-indexed) is ``1`` iff ``j == 1`` or ``i`` divides
+   ``j``, and ``0`` otherwise. Satisfies ``det(R_n) == M(n)``.
+
+
+.. py:function:: stern_brocot_tree(depth: int) -> list[tuple[sympy.Rational, sympy.Rational, sympy.Rational, int]]
+
+   Return Stern–Brocot mediant triples ``(left, mediant, right, level)`` in ``[0, 1]``.
+
+   Starts at level ``0`` interval ``[0/1, 1/1]`` and recursively inserts the
+   mediant ``(p1 + p2) / (q1 + q2)`` at levels ``1 .. depth``.
+
+
 .. py:function:: build_phase_model(t: int) -> geometor.model.Model
 
    Construct the exact symbolic Euler phase-ring :class:`geometor.model.Model` at beat ``t``.
@@ -693,6 +760,6 @@ Package Contents
 
 
 .. py:data:: __version__
-   :value: '0.5.0'
+   :value: '0.6.0'
 
 

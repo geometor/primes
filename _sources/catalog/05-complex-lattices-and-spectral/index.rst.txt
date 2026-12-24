@@ -11,7 +11,7 @@ Family 05 · Complex Lattices & Spectral Duality
 
 Leaving the real line opens two complementary horizons: **2D algebraic rings** where primes form symmetric crystal lattices and percolating moat islands (**P.11**), and **spectral duality** where :person:`Bernhard Riemann <bernhard-riemann>`’s nontrivial zeta zeros compose the staircase of prime powers (**P.12**) and :person:`Douglas R. Hofstadter <douglas-hofstadter>`’s quantum butterfly aligns its fractal gaps over Ford circles (**P.14**).
 
-Cataloged Models (3)
+Cataloged Models (4)
 --------------------
 
 .. collection::
