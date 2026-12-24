@@ -34,7 +34,7 @@
   <link rel="stylesheet" type="text/css" href="../../_static/css/styles.css?v=13d04dd5" />
   <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
   <link rel="stylesheet" type="text/css" href="../../_static/css/geometor-svg.css?v=59938cd4" />
-  <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=0159f5f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=13fe18ec" />
   <link rel="stylesheet" href="../../_static/css/print.css" type="text/css" media="print" />
   <link rel="icon" href="../../_static/favicon.ico" />
 </head>
@@ -151,18 +151,65 @@
         <section class="level-2" id="interactive-3d-solid-jagged-surface-simulator">
         <h2>2. Interactive 3D Solid &amp; Jagged-Surface Simulator<a class="headerlink" href="#interactive-3d-solid-jagged-surface-simulator" title="Link to this heading">¶</a></h2>
         <p>Explore Mac’s full standalone interactive simulation below—featuring the 3D rotatable convex hull (<strong>Roof</strong>, <strong>B-Fan</strong>, and <strong>Opposite Shell</strong>), the <strong>Odd levels</strong> waterline mode, million-scale top view, volume ledger, and the independent <strong>Jagged surface · Negative gap and tilted ruler</strong> panel (<cite>113 → 127</cite>).</p>
-        <div style="margin: 0.75rem 0 1rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;">
-          <a href="../../_static/simulations/atg_andrica_simulation.html" target="_blank" rel="noopener"
-             style="display: inline-block; padding: 0.55rem 1.05rem; border-radius: 6px; background: #0e7490; color: #f8f5ee; font-weight: 600; text-decoration: none;">
-            Open Full-Screen ATG Andrica Simulation &#8599;
-          </a>
-          <span style="color: #6b6358; font-size: 0.9rem;">Self-contained 1.4 MB HTML5/WebGL app bundled offline inside this archive.</span>
+        <div id="sim-atg-solid" class="sim-applet-wrap">
+          <div class="sim-applet-bar">
+            <span class="sim-applet-title">ATG Andrica 3D Solid &amp; Jagged-Surface Simulator</span>
+            <div class="sim-applet-actions">
+              <button type="button" class="sim-btn" data-fs-target="sim-atg-solid">⛶ Fullscreen</button>
+              <a href="../../_static/simulations/atg_andrica_simulation.html" target="_blank" rel="noopener" class="sim-btn sim-btn--accent">Open in New Tab &#8599;</a>
+            </div>
+          </div>
+          <iframe src="../../_static/simulations/atg_andrica_simulation.html"
+                  title="ATG Andrica Interactive 3D Simulation"
+                  class="sim-applet-frame"
+                  allow="fullscreen"
+                  allowfullscreen
+                  loading="lazy">
+          </iframe>
+        </div><section class="level-3" id="interactive-continuous-water-surface-atg-stone-water">
+        <h3>Interactive Continuous Water Surface (<em>ATG / Stone &amp; Water</em>)<a class="headerlink" href="#interactive-continuous-water-surface-atg-stone-water" title="Link to this heading">¶</a></h3>
+        <p>Mac’s companion simulation (<strong>December 24, 2026</strong>) places the submerged 3D stone beneath an adaptive horizontal water sheet rising with the highest vertex, complete with streamlines, flow tracers, opacity slider, and top-view orbit—bundled offline inside this archive.</p>
+        <div id="sim-atg-water" class="sim-applet-wrap">
+          <div class="sim-applet-bar">
+            <span class="sim-applet-title">ATG / Stone &amp; Water — Continuous Water Surface</span>
+            <div class="sim-applet-actions">
+              <button type="button" class="sim-btn" data-fs-target="sim-atg-water">⛶ Fullscreen</button>
+              <a href="../../_static/simulations/atg_continuous_water_surface.html" target="_blank" rel="noopener" class="sim-btn sim-btn--accent">Open in New Tab &#8599;</a>
+            </div>
+          </div>
+          <iframe src="../../_static/simulations/atg_continuous_water_surface.html"
+                  title="ATG Continuous Water Surface Simulation"
+                  class="sim-applet-frame sim-applet-frame--compact"
+                  allow="fullscreen"
+                  allowfullscreen
+                  loading="lazy">
+          </iframe>
         </div>
-        <iframe src="../../_static/simulations/atg_andrica_simulation.html"
-                title="ATG Andrica Interactive 3D Simulation"
-                loading="lazy"
-                style="width: 100%; height: 880px; border: 1px solid #2b3542; border-radius: 10px; background: #0b1117;">
-        </iframe><section class="level-3" id="three-step-experiment-guide-notebook-p-27">
+        <script>
+          (() => {
+            document.querySelectorAll('[data-fs-target]').forEach((btn) => {
+              if (btn.dataset.fsBound) return;
+              btn.dataset.fsBound = '1';
+              btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.fsTarget);
+                if (!target) return;
+                if (!document.fullscreenElement) {
+                  target.requestFullscreen && target.requestFullscreen();
+                } else {
+                  document.exitFullscreen && document.exitFullscreen();
+                }
+              });
+            });
+            document.addEventListener('fullscreenchange', () => {
+              document.querySelectorAll('[data-fs-target]').forEach((btn) => {
+                const active = document.fullscreenElement && document.fullscreenElement.id === btn.dataset.fsTarget;
+                btn.textContent = active ? '⤫ Exit Fullscreen' : '⛶ Fullscreen';
+              });
+            });
+          })();
+        </script><p><a class="reference download internal" download="" href="../../_downloads/03a8465bc9521f00d877700c8b4aac16/ATG_Andrica___The_jagged_surface.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Download</span> <span class="pre">the</span> <span class="pre">29-Page</span> <span class="pre">Research</span> <span class="pre">Notebook</span> <span class="pre">PDF</span> <span class="pre">(1.4</span> <span class="pre">MB)</span></code></a></p>
+        </section>
+        <section class="level-3" id="three-step-experiment-guide-notebook-p-27">
         <h3>Three-Step Experiment Guide (Notebook p. 27)<a class="headerlink" href="#three-step-experiment-guide-notebook-p-27" title="Link to this heading">¶</a></h3>
         <ol class="arabic simple">
         <li><p><strong>Read the solid</strong>: In <em>Two primes</em>, select <code class="docutils literal notranslate"><span class="pre">113</span></code>. Drag the solid to compare the <strong>Roof</strong> (red), <strong>B-Fan</strong> (orange), and <strong>Opposite Shell</strong> (green) in plan and back views. Step the slider through <code class="docutils literal notranslate"><span class="pre">120</span></code>, <code class="docutils literal notranslate"><span class="pre">121</span></code>, <code class="docutils literal notranslate"><span class="pre">126</span></code>, and <code class="docutils literal notranslate"><span class="pre">127</span></code>—confirm that <code class="docutils literal notranslate"><span class="pre">126</span></code> and <code class="docutils literal notranslate"><span class="pre">127</span></code> share identical centroids and volumes (<span class="math notranslate nohighlight">\(6V = 44{,}917\)</span>).</p></li>
@@ -285,6 +332,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../log/26.358-080600/index.html">Release geometor.primes v0.5.0: Dark Observatory & Fullscreen Applets</a></li>
         <li><a href="../../log/26.358-060500/index.html">Release geometor.primes v0.4.0: Ford Circle Rosetta Stone</a></li>
         <li><a href="../../log/26.357-045000/index.html">Release geometor.primes v0.3.0: Crossroads & Unified Bridges</a></li>
         <li><a href="../../log/26.356-180500/index.html">Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface</a></li>
@@ -304,6 +352,7 @@
         <li><a href="../../tags/classical-sieve.html">classical-sieve</a></li>
         <li><a href="../../tags/cramer.html">cramer</a></li>
         <li><a href="../../tags/crossroads.html">crossroads</a></li>
+        <li><a href="../../tags/dark-mode.html">dark-mode</a></li>
         <li><a href="../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
         <li><a href="../../tags/eratosthenes.html">eratosthenes</a></li>
         <li><a href="../../tags/euler.html">euler</a></li>
@@ -311,6 +360,7 @@
         <li><a href="../../tags/farey.html">farey</a></li>
         <li><a href="../../tags/firoozbakht.html">firoozbakht</a></li>
         <li><a href="../../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../../tags/fullscreen.html">fullscreen</a></li>
         <li><a href="../../tags/gaussian-primes.html">gaussian-primes</a></li>
         <li><a href="../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
         <li><a href="../../tags/hofstadter.html">hofstadter</a></li>
@@ -338,6 +388,8 @@
         <li><a href="../../tags/spectral.html">spectral</a></li>
         <li><a href="../../tags/spectral-dual.html">spectral-dual</a></li>
         <li><a href="../../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../../tags/stone-water.html">stone-water</a></li>
+        <li><a href="../../tags/ui.html">ui</a></li>
         <li><a href="../../tags/ulam.html">ulam</a></li>
         <li><a href="../../tags/wave-sieve.html">wave-sieve</a></li>
         <li><a href="../../tags/wildberger.html">wildberger</a></li>
@@ -387,7 +439,7 @@
 
   <script src="../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../_static/documentation_options.js?v=6c02275b"></script>
+  <script src="../../_static/documentation_options.js?v=1dd76d02"></script>
   <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../_static/js/collection_controls.js?v=aec22690"></script>

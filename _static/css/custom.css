@@ -1,1 +1,129 @@
 /* @import url('https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:ital,wght@0,400;0,700;1,400;1,700&display=swap'); */
+
+/* Center interactive applets, figures, plates, and Explorer SVGs cleanly across book/reading layouts */
+article.book-layout .book-content .xr-app,
+article.book-layout .book-content .or-app,
+article.book-layout .book-content .sim-applet-wrap,
+article.book-reading-pane .book-content .xr-app,
+article.book-reading-pane .book-content .or-app,
+article.book-reading-pane .book-content .sim-applet-wrap,
+.xr-app,
+.or-app,
+.sim-applet-wrap {
+  width: 100%;
+  max-width: min(68rem, 100%) !important;
+  margin: 1.4rem auto 2rem auto !important;
+  box-sizing: border-box;
+}
+
+figure,
+.figure,
+.picture,
+picture,
+.euclid-graphic,
+article.book-layout .book-content img,
+article.book-reading-pane .book-content img {
+  display: block;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Shared Dark Observatory wrapper & fullscreen toolbar for embedded HTML5/WebGL simulations */
+.sim-applet-wrap {
+  background: #0e1217;
+  border: 1px solid #2c3646;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-applet-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.85rem;
+  background: #141a22;
+  border-bottom: 1px solid #2c3646;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 0.85rem;
+  color: #ece7dc;
+}
+
+.sim-applet-title {
+  font-weight: 600;
+  color: #f0be59;
+  letter-spacing: 0.02em;
+}
+
+.sim-applet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.sim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.72rem;
+  border-radius: 6px;
+  border: 1px solid #2c3646;
+  background: #0e1217;
+  color: #ece7dc !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  cursor: pointer;
+  line-height: 1.25;
+}
+
+.sim-btn:hover {
+  border-color: #38bdf8;
+  color: #38bdf8 !important;
+}
+
+.sim-btn--accent {
+  background: #112a38;
+  border-color: #38bdf8;
+  color: #38bdf8 !important;
+}
+
+.sim-applet-frame {
+  width: 100%;
+  height: 820px;
+  border: 0;
+  display: block;
+  background: #071115;
+}
+
+.sim-applet-frame--compact {
+  height: 680px;
+}
+
+.sim-applet-wrap:fullscreen,
+.sim-applet-wrap:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+}
+
+.sim-applet-wrap:fullscreen .sim-applet-frame,
+.sim-applet-wrap:-webkit-full-screen .sim-applet-frame {
+  flex: 1 1 auto;
+  height: 100% !important;
+}
+
+/* Keep Explorer SVGs cleanly dark-framed */
+svg.euclid-graphic,
+.picture svg {
+  background: #141a22;
+  border: 1px solid #2c3646;
+  border-radius: 8px;
+}

@@ -34,7 +34,7 @@
   <link rel="stylesheet" type="text/css" href="../../_static/css/styles.css?v=13d04dd5" />
   <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
   <link rel="stylesheet" type="text/css" href="../../_static/css/geometor-svg.css?v=59938cd4" />
-  <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=0159f5f3" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=13fe18ec" />
   <link rel="stylesheet" href="../../_static/css/print.css" type="text/css" media="print" />
   <link rel="icon" href="../../_static/favicon.ico" />
 </head>
@@ -112,28 +112,46 @@
         <div id="one-ring-app" class="or-app">
           <style>
             #one-ring-app {
-              --or-bg: #15171c;
-              --or-panel: #1c1f26;
-              --or-ink: #e6e1d6;
-              --or-muted: #9aa0ab;
-              --or-border: #323846;
+              --or-bg: #0e1217;
+              --or-panel: #141a22;
+              --or-ink: #ece7dc;
+              --or-muted: #a8b4c6;
+              --or-border: #2c3646;
               --or-teal: #38bdf8;
               --or-blue: #60a5fa;
-              --or-gold: #e8b85a;
-              --or-gold-soft: rgba(232,184,90,0.20);
-              --or-emerald: #5ec27e;
-              --or-emerald-soft: rgba(94,194,126,0.18);
+              --or-gold: #f0be59;
+              --or-gold-soft: rgba(240,190,89,0.20);
+              --or-emerald: #4ade80;
+              --or-emerald-soft: rgba(74,222,128,0.18);
               --or-rose: #fb7185;
               --or-rose-soft: rgba(251,113,133,0.18);
               background: var(--or-panel);
               border: 1px solid var(--or-border);
               border-radius: 10px;
               padding: 12px;
-              margin: 1.25rem 0 1.6rem 0;
+              width: 100%;
+              max-width: min(68rem, 100%);
+              margin: 1.4rem auto 2rem auto;
+              box-sizing: border-box;
               color: var(--or-ink);
               font-family: system-ui, -apple-system, sans-serif;
               font-size: 13px;
               line-height: 1.35;
+            }
+            #one-ring-app:fullscreen,
+            #one-ring-app:-webkit-full-screen {
+              width: 100vw;
+              height: 100vh;
+              max-width: none !important;
+              margin: 0 !important;
+              border-radius: 0;
+              overflow: auto;
+              padding: 16px 24px;
+            }
+            #one-ring-app:fullscreen canvas,
+            #one-ring-app:-webkit-full-screen canvas {
+              height: calc(100vh - 180px);
+              min-height: 420px;
             }
             #one-ring-app.or-light {
               --or-bg: #f8f5ee;
@@ -168,9 +186,9 @@
             #one-ring-app button,
             #one-ring-app select,
             #one-ring-app input[type="number"] {
-              background: var(--or-bg);
-              color: var(--or-ink);
-              border: 1px solid var(--or-border);
+              background: var(--or-bg) !important;
+              color: var(--or-ink) !important;
+              border: 1px solid var(--or-border) !important;
               border-radius: 6px;
               padding: 4px 8px;
               font-size: 12px;
@@ -266,6 +284,7 @@
               <input id="or-jump-input" type="number" min="2" step="1" placeholder="e.g. 250" />
             </label>
             <button id="or-jump-go" type="button">Go</button>
+            <button id="or-fs" type="button" style="margin-left:auto;" title="Toggle fullscreen instrument">⛶ Fullscreen</button>
           </div>
 
           <div class="or-row or-row-slim">
@@ -474,20 +493,10 @@
                 return x;
               }
 
-              // Theme sync with geometor.com (html.dark, data-theme, body.light-mode)
+              // Default strictly to Dark Observatory mode unless theme explicitly sets data-theme="light"
               function detectLightTheme() {
                 const doc = document.documentElement;
-                const body = document.body;
-                if (body && body.classList.contains("light-mode")) return true;
-                if (doc.getAttribute("data-theme") === "light") return true;
-                if (doc.getAttribute("data-theme") === "dark" || doc.classList.contains("dark")) return false;
-                const bg = body ? getComputedStyle(body).backgroundColor : "";
-                const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-                if (m) {
-                  const lum = 0.299 * (+m[1]) + 0.587 * (+m[2]) + 0.114 * (+m[3]);
-                  return lum > 140;
-                }
-                return false;
+                return doc.getAttribute("data-theme") === "light";
               }
 
               function syncTheme() {
@@ -1131,6 +1140,21 @@
                 });
               });
 
+              const orFsBtn = document.getElementById("or-fs");
+              if (orFsBtn) {
+                orFsBtn.addEventListener("click", () => {
+                  if (!document.fullscreenElement) {
+                    rootEl.requestFullscreen && rootEl.requestFullscreen();
+                  } else {
+                    document.exitFullscreen && document.exitFullscreen();
+                  }
+                });
+                document.addEventListener("fullscreenchange", () => {
+                  const active = document.fullscreenElement === rootEl;
+                  orFsBtn.textContent = active ? "⤫ Exit Fullscreen" : "⛶ Fullscreen";
+                  setTimeout(draw, 40);
+                });
+              }
               window.addEventListener("resize", draw);
               const mo = new MutationObserver(() => draw());
               mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
@@ -1249,6 +1273,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../../log/26.358-080600/index.html">Release geometor.primes v0.5.0: Dark Observatory & Fullscreen Applets</a></li>
         <li><a href="../../log/26.358-060500/index.html">Release geometor.primes v0.4.0: Ford Circle Rosetta Stone</a></li>
         <li><a href="../../log/26.357-045000/index.html">Release geometor.primes v0.3.0: Crossroads & Unified Bridges</a></li>
         <li><a href="../../log/26.356-180500/index.html">Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface</a></li>
@@ -1268,6 +1293,7 @@
         <li><a href="../../tags/classical-sieve.html">classical-sieve</a></li>
         <li><a href="../../tags/cramer.html">cramer</a></li>
         <li><a href="../../tags/crossroads.html">crossroads</a></li>
+        <li><a href="../../tags/dark-mode.html">dark-mode</a></li>
         <li><a href="../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
         <li><a href="../../tags/eratosthenes.html">eratosthenes</a></li>
         <li><a href="../../tags/euler.html">euler</a></li>
@@ -1275,6 +1301,7 @@
         <li><a href="../../tags/farey.html">farey</a></li>
         <li><a href="../../tags/firoozbakht.html">firoozbakht</a></li>
         <li><a href="../../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../../tags/fullscreen.html">fullscreen</a></li>
         <li><a href="../../tags/gaussian-primes.html">gaussian-primes</a></li>
         <li><a href="../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
         <li><a href="../../tags/hofstadter.html">hofstadter</a></li>
@@ -1302,6 +1329,8 @@
         <li><a href="../../tags/spectral.html">spectral</a></li>
         <li><a href="../../tags/spectral-dual.html">spectral-dual</a></li>
         <li><a href="../../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../../tags/stone-water.html">stone-water</a></li>
+        <li><a href="../../tags/ui.html">ui</a></li>
         <li><a href="../../tags/ulam.html">ulam</a></li>
         <li><a href="../../tags/wave-sieve.html">wave-sieve</a></li>
         <li><a href="../../tags/wildberger.html">wildberger</a></li>
@@ -1351,7 +1380,7 @@
 
   <script src="../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../_static/documentation_options.js?v=6c02275b"></script>
+  <script src="../../_static/documentation_options.js?v=1dd76d02"></script>
   <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../_static/js/collection_controls.js?v=aec22690"></script>

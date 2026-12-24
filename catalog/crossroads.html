@@ -34,7 +34,7 @@
   <link rel="stylesheet" type="text/css" href="../_static/css/styles.css?v=13d04dd5" />
   <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   <link rel="stylesheet" type="text/css" href="../_static/css/geometor-svg.css?v=59938cd4" />
-  <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=0159f5f3" />
+  <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=13fe18ec" />
   <link rel="stylesheet" href="../_static/css/print.css" type="text/css" media="print" />
   <link rel="icon" href="../_static/favicon.ico" />
 </head>
@@ -114,32 +114,51 @@
         <div id="crossroads-app" class="xr-app">
           <style>
             #crossroads-app {
-              --xr-bg: #14181f;
-              --xr-panel: #1b212b;
-              --xr-card: #151a22;
-              --xr-ink: #e8e3d8;
-              --xr-muted: #98a2b3;
-              --xr-border: #2e3746;
+              --xr-bg: #0e1217;
+              --xr-panel: #141a22;
+              --xr-card: #10151c;
+              --xr-ink: #ece7dc;
+              --xr-muted: #a8b4c6;
+              --xr-border: #2c3646;
+              --xr-skyline: #566882;
               --xr-teal: #38bdf8;
-              --xr-gold: #e8b85a;
+              --xr-gold: #f0be59;
               --xr-emerald: #4ade80;
               --xr-rose: #fb7185;
               background: var(--xr-panel);
               border: 1px solid var(--xr-border);
               border-radius: 12px;
               padding: 14px;
-              margin: 1.2rem 0 1.8rem 0;
+              width: 100%;
+              max-width: min(68rem, 100%);
+              margin: 1.4rem auto 2rem auto;
+              box-sizing: border-box;
               color: var(--xr-ink);
               font-family: system-ui, -apple-system, sans-serif;
               font-size: 13px;
+            }
+            #crossroads-app:fullscreen,
+            #crossroads-app:-webkit-full-screen {
+              width: 100vw;
+              height: 100vh;
+              max-width: none !important;
+              margin: 0 !important;
+              border-radius: 0;
+              overflow: auto;
+              padding: 18px 24px;
+            }
+            #crossroads-app:fullscreen #xr-ford,
+            #crossroads-app:-webkit-full-screen #xr-ford {
+              height: 40vh;
             }
             #crossroads-app.xr-light {
               --xr-bg: #f8f5ee;
               --xr-panel: #fdfbf6;
               --xr-card: #f6f1e6;
               --xr-ink: #231f1a;
-              --xr-muted: #6b6358;
+              --xr-muted: #5a5248;
               --xr-border: #d6cbb8;
+              --xr-skyline: #7a7266;
               --xr-teal: #0e7490;
               --xr-gold: #b07f10;
               --xr-emerald: #15803d;
@@ -149,11 +168,11 @@
               display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
             }
             #crossroads-app button, #crossroads-app input[type="number"] {
-              background: var(--xr-card); color: var(--xr-ink); border: 1px solid var(--xr-border);
+              background: var(--xr-bg) !important; color: var(--xr-ink) !important; border: 1px solid var(--xr-border) !important;
               border-radius: 6px; padding: 5px 9px; font-size: 12.5px; cursor: pointer;
             }
-            #crossroads-app button:hover { border-color: var(--xr-teal); }
-            #crossroads-app button.xr-active { background: var(--xr-teal); color: #0c1218; border-color: var(--xr-teal); font-weight: 600; }
+            #crossroads-app button:hover { border-color: var(--xr-teal) !important; }
+            #crossroads-app button.xr-active { background: var(--xr-teal) !important; color: #0c1218 !important; border-color: var(--xr-teal) !important; font-weight: 600; }
             #crossroads-app input[type="number"] { width: 92px; cursor: text; font-weight: 600; }
             #crossroads-app .xr-badge {
               display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 700; font-size: 12px;
@@ -186,6 +205,7 @@
             <button id="xr-np">Next Prime</button>
             <button id="xr-play">▶ Play</button>
             <button id="xr-audio">🔇 River Audio</button>
+            <button id="xr-fs" style="margin-left:auto;" title="Toggle fullscreen observatory">⛶ Fullscreen</button>
             <span id="xr-status"></span>
           </div>
 
@@ -250,8 +270,8 @@
 
           function syncTheme() {
             const dt = document.documentElement.getAttribute('data-theme');
-            const isLight = dt === 'light' || (!dt && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
-            app.classList.toggle('xr-light', !!isLight);
+            const isLight = dt === 'light';
+            app.classList.toggle('xr-light', isLight);
           }
           syncTheme();
           new MutationObserver(syncTheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -319,8 +339,8 @@
             const scaleX = W - padL - padR;
             const scaleY = (H - padT - padB) / yMax;
 
-            ctx.strokeStyle = st.getPropertyValue('--xr-border');
-            ctx.lineWidth = 0.85;
+            ctx.strokeStyle = st.getPropertyValue('--xr-skyline') || '#566882';
+            ctx.lineWidth = 1.05;
             for (let q = 1; q <= maxQ; q++) {
               const r = 1 / (2 * q * q);
               for (let p = 0; p <= q; p++) {
@@ -477,8 +497,8 @@
             ctx.clearRect(0, 0, W, H);
             const rMin = Math.max(1, h - 1), rMax = h + 1;
             const scale = R / (rMax - rMin + 1.2);
-            ctx.strokeStyle = st.getPropertyValue('--xr-border');
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = st.getPropertyValue('--xr-skyline') || '#566882';
+            ctx.lineWidth = 1.15;
             for (const rr of [h, h + 1]) {
               ctx.beginPath(); ctx.arc(cx, cy, (rr - rMin + 0.6) * scale, 0, Math.PI * 2); ctx.stroke();
             }
@@ -522,7 +542,8 @@
             const Y = z => H - 24 - ((z - minZ) / (maxZ - minZ)) * (H - 42);
             const dx = (W - 28) / show.length;
 
-            ctx.strokeStyle = st.getPropertyValue('--xr-muted');
+            ctx.strokeStyle = st.getPropertyValue('--xr-ink');
+            ctx.lineWidth = 1.3;
             ctx.beginPath(); ctx.moveTo(10, Y(t)); ctx.lineTo(W - 10, Y(t)); ctx.stroke();
 
             ctx.strokeStyle = st.getPropertyValue('--xr-rose');
@@ -629,6 +650,21 @@
             app.querySelectorAll('.xr-fmode').forEach(x => x.classList.toggle('xr-active', x === b));
             render(false);
           });
+          const fsBtn = document.getElementById('xr-fs');
+          if (fsBtn) {
+            fsBtn.onclick = () => {
+              if (!document.fullscreenElement) {
+                app.requestFullscreen && app.requestFullscreen();
+              } else {
+                document.exitFullscreen && document.exitFullscreen();
+              }
+            };
+            document.addEventListener('fullscreenchange', () => {
+              const active = document.fullscreenElement === app;
+              fsBtn.textContent = active ? '⤫ Exit Fullscreen' : '⛶ Fullscreen';
+              render(false);
+            });
+          }
           render(false);
         })();
         </script></section>
@@ -645,7 +681,7 @@
         <section class="level-3" id="exact-symbolic-hyperbola-triad-plate-n-12">
         <h3>Exact Symbolic Hyperbola Triad Plate (<span class="math notranslate nohighlight">\(n = 12\)</span>)<a class="headerlink" href="#exact-symbolic-hyperbola-triad-plate-n-12" title="Link to this heading">¶</a></h3>
         <figure class="photon-picture photon-svg">
-            <svg class="euclid-graphic geometor-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-3.62 -6.84 10.24 7.68" data-initial-viewbox="-3.62 -6.84 10.24 7.68" data-coord-space="math" data-graphic-id="hyperbola_triad_12" data-geom-theme="parchment" width="600" height="450">
+            <svg class="euclid-graphic geometor-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-3.62 -6.84 10.24 7.68" data-initial-viewbox="-3.62 -6.84 10.24 7.68" data-coord-space="math" data-graphic-id="hyperbola_triad_12" data-geom-theme="dark" width="600" height="450">
           <defs>
             <marker id="marker" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.2432" markerHeight="0.2432" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-polygon-stroke, #36c9)"/></marker>
             <marker id="marker-section-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.2432" markerHeight="0.2432" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="rgba(51, 102, 204, 0.25)"/></marker>
@@ -752,7 +788,7 @@
         <section class="level-3" id="exact-symbolic-stone-water-shortfalls-n-113">
         <h3>Exact Symbolic Stone &amp; Water Shortfalls (<span class="math notranslate nohighlight">\(n = 113\)</span>)<a class="headerlink" href="#exact-symbolic-stone-water-shortfalls-n-113" title="Link to this heading">¶</a></h3>
         <figure class="photon-picture photon-svg">
-            <svg class="euclid-graphic geometor-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-32.82667 -62.87 77.65333 58.24" data-initial-viewbox="-32.82667 -62.87 77.65333 58.24" data-coord-space="math" data-graphic-id="hpim_stone_water_113" data-geom-theme="parchment" width="600" height="450">
+            <svg class="euclid-graphic geometor-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-32.82667 -62.87 77.65333 58.24" data-initial-viewbox="-32.82667 -62.87 77.65333 58.24" data-coord-space="math" data-graphic-id="hpim_stone_water_113" data-geom-theme="dark" width="600" height="450">
           <defs>
             <marker id="marker" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="1.84427" markerHeight="1.84427" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-polygon-stroke, #36c9)"/></marker>
             <marker id="marker-section-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="1.84427" markerHeight="1.84427" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="rgba(51, 102, 204, 0.25)"/></marker>
@@ -842,6 +878,10 @@
           <script type="application/json" class="geometor-model-data">{"name": "hpim_stone_water_113", "elements": [{"ID": "S_2", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 2.0, "y": 56.0, "latex_x": "2", "latex_y": "56"}, {"ID": "W_2", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 2.0, "y": 56.5, "latex_x": "2", "latex_y": "\\frac{113}{2}"}, {"ID": "delta_2", "classes": ["shortfall"], "parents": ["S_2", "W_2"], "ancestors": {"S_2": {}, "W_2": {}}, "guide": false, "type": "segment", "pt1": "S_2", "pt2": "W_2", "points": ["S_2", "W_2"], "length": 0.5, "decimal_length": "0.5000", "latex_length": "\\frac{1}{2}"}, {"ID": "S_3", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 3.0, "y": 37.0, "latex_x": "3", "latex_y": "37"}, {"ID": "W_3", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 3.0, "y": 37.666666666666664, "latex_x": "3", "latex_y": "\\frac{113}{3}"}, {"ID": "delta_3", "classes": ["shortfall"], "parents": ["S_3", "W_3"], "ancestors": {"S_3": {}, "W_3": {}}, "guide": false, "type": "segment", "pt1": "S_3", "pt2": "W_3", "points": ["S_3", "W_3"], "length": 0.6666666666666666, "decimal_length": "0.6667", "latex_length": "\\frac{2}{3}"}, {"ID": "S_4", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 4.0, "y": 28.0, "latex_x": "4", "latex_y": "28"}, {"ID": "W_4", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 4.0, "y": 28.25, "latex_x": "4", "latex_y": "\\frac{113}{4}"}, {"ID": "delta_4", "classes": ["shortfall"], "parents": ["S_4", "W_4"], "ancestors": {"S_4": {}, "W_4": {}}, "guide": false, "type": "segment", "pt1": "S_4", "pt2": "W_4", "points": ["S_4", "W_4"], "length": 0.25, "decimal_length": "0.2500", "latex_length": "\\frac{1}{4}"}, {"ID": "S_5", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 5.0, "y": 22.0, "latex_x": "5", "latex_y": "22"}, {"ID": "W_5", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 5.0, "y": 22.6, "latex_x": "5", "latex_y": "\\frac{113}{5}"}, {"ID": "delta_5", "classes": ["shortfall"], "parents": ["S_5", "W_5"], "ancestors": {"S_5": {}, "W_5": {}}, "guide": false, "type": "segment", "pt1": "S_5", "pt2": "W_5", "points": ["S_5", "W_5"], "length": 0.6, "decimal_length": "0.6000", "latex_length": "\\frac{3}{5}"}, {"ID": "S_6", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 6.0, "y": 18.0, "latex_x": "6", "latex_y": "18"}, {"ID": "W_6", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 6.0, "y": 18.833333333333332, "latex_x": "6", "latex_y": "\\frac{113}{6}"}, {"ID": "delta_6", "classes": ["shortfall"], "parents": ["S_6", "W_6"], "ancestors": {"S_6": {}, "W_6": {}}, "guide": false, "type": "segment", "pt1": "S_6", "pt2": "W_6", "points": ["S_6", "W_6"], "length": 0.8333333333333334, "decimal_length": "0.8333", "latex_length": "\\frac{5}{6}"}, {"ID": "S_7", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 7.0, "y": 16.0, "latex_x": "7", "latex_y": "16"}, {"ID": "W_7", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 7.0, "y": 16.142857142857142, "latex_x": "7", "latex_y": "\\frac{113}{7}"}, {"ID": "delta_7", "classes": ["shortfall"], "parents": ["S_7", "W_7"], "ancestors": {"S_7": {}, "W_7": {}}, "guide": false, "type": "segment", "pt1": "S_7", "pt2": "W_7", "points": ["S_7", "W_7"], "length": 0.14285714285714285, "decimal_length": "0.1429", "latex_length": "\\frac{1}{7}"}, {"ID": "S_8", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 8.0, "y": 14.0, "latex_x": "8", "latex_y": "14"}, {"ID": "W_8", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 8.0, "y": 14.125, "latex_x": "8", "latex_y": "\\frac{113}{8}"}, {"ID": "delta_8", "classes": ["shortfall"], "parents": ["S_8", "W_8"], "ancestors": {"S_8": {}, "W_8": {}}, "guide": false, "type": "segment", "pt1": "S_8", "pt2": "W_8", "points": ["S_8", "W_8"], "length": 0.125, "decimal_length": "0.1250", "latex_length": "\\frac{1}{8}"}, {"ID": "S_9", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 9.0, "y": 12.0, "latex_x": "9", "latex_y": "12"}, {"ID": "W_9", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 9.0, "y": 12.555555555555555, "latex_x": "9", "latex_y": "\\frac{113}{9}"}, {"ID": "delta_9", "classes": ["shortfall"], "parents": ["S_9", "W_9"], "ancestors": {"S_9": {}, "W_9": {}}, "guide": false, "type": "segment", "pt1": "S_9", "pt2": "W_9", "points": ["S_9", "W_9"], "length": 0.5555555555555556, "decimal_length": "0.5556", "latex_length": "\\frac{5}{9}"}, {"ID": "S_10", "classes": ["stone"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 10.0, "y": 11.0, "latex_x": "10", "latex_y": "11"}, {"ID": "W_10", "classes": ["water"], "parents": [], "ancestors": {}, "guide": false, "type": "point", "x": 10.0, "y": 11.3, "latex_x": "10", "latex_y": "\\frac{113}{10}"}, {"ID": "delta_10", "classes": ["shortfall"], "parents": ["S_10", "W_10"], "ancestors": {"S_10": {}, "W_10": {}}, "guide": false, "type": "segment", "pt1": "S_10", "pt2": "W_10", "points": ["S_10", "W_10"], "length": 0.3, "decimal_length": "0.3000", "latex_length": "\\frac{3}{10}"}]}</script>
         </svg>
         </figure>
+        <div class="admonition note">
+        <p class="admonition-title">Note</p>
+        <p><strong>Interactive Companion &amp; Primary Notebook:</strong> Explore Mac Baconai’s live 3D <strong>Continuous Water Surface</strong> simulator (<em>ATG / Stone &amp; Water</em>) and <strong>ATG Andrica 3D Simulation</strong> inside <a class="reference internal" href="../studies/jagged_surface/index.html"><span class="doc">ATG Andrica &amp; The Jagged Surface: The Stone in the River</span></a>, or <a class="reference download internal" download="" href="../_downloads/03a8465bc9521f00d877700c8b4aac16/ATG_Andrica___The_jagged_surface.pdf"><code class="xref download docutils literal notranslate"><span class="pre">download</span> <span class="pre">the</span> <span class="pre">29-page</span> <span class="pre">Research</span> <span class="pre">Notebook</span> <span class="pre">PDF</span> <span class="pre">(1.4</span> <span class="pre">MB)</span></code></a>.</p>
+        </div>
         </section>
         </section>
         <section class="level-2" id="bridge-6-hofstadters-butterfly-on-the-ford-baseline-p-14-p-3-p-2">
@@ -942,6 +982,7 @@
     <aside class="aside-recent-logs">
       <h3>Recent Logs</h3>
       <ul>
+        <li><a href="../log/26.358-080600/index.html">Release geometor.primes v0.5.0: Dark Observatory & Fullscreen Applets</a></li>
         <li><a href="../log/26.358-060500/index.html">Release geometor.primes v0.4.0: Ford Circle Rosetta Stone</a></li>
         <li><a href="../log/26.357-045000/index.html">Release geometor.primes v0.3.0: Crossroads & Unified Bridges</a></li>
         <li><a href="../log/26.356-180500/index.html">Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface</a></li>
@@ -961,6 +1002,7 @@
         <li><a href="../tags/classical-sieve.html">classical-sieve</a></li>
         <li><a href="../tags/cramer.html">cramer</a></li>
         <li><a href="../tags/crossroads.html">crossroads</a></li>
+        <li><a href="../tags/dark-mode.html">dark-mode</a></li>
         <li><a href="../tags/eisenstein-primes.html">eisenstein-primes</a></li>
         <li><a href="../tags/eratosthenes.html">eratosthenes</a></li>
         <li><a href="../tags/euler.html">euler</a></li>
@@ -968,6 +1010,7 @@
         <li><a href="../tags/farey.html">farey</a></li>
         <li><a href="../tags/firoozbakht.html">firoozbakht</a></li>
         <li><a href="../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../tags/fullscreen.html">fullscreen</a></li>
         <li><a href="../tags/gaussian-primes.html">gaussian-primes</a></li>
         <li><a href="../tags/hardy-littlewood.html">hardy-littlewood</a></li>
         <li><a href="../tags/hofstadter.html">hofstadter</a></li>
@@ -995,6 +1038,8 @@
         <li><a href="../tags/spectral.html">spectral</a></li>
         <li><a href="../tags/spectral-dual.html">spectral-dual</a></li>
         <li><a href="../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../tags/stone-water.html">stone-water</a></li>
+        <li><a href="../tags/ui.html">ui</a></li>
         <li><a href="../tags/ulam.html">ulam</a></li>
         <li><a href="../tags/wave-sieve.html">wave-sieve</a></li>
         <li><a href="../tags/wildberger.html">wildberger</a></li>
@@ -1044,7 +1089,7 @@
 
   <script src="../_static/jquery.js?v=5d32c60e"></script>
   <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../_static/documentation_options.js?v=6c02275b"></script>
+  <script src="../_static/documentation_options.js?v=1dd76d02"></script>
   <script src="../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../_static/js/collection_controls.js?v=aec22690"></script>

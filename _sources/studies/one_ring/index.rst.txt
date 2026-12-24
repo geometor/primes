@@ -19,28 +19,46 @@ This instrument has **no hard ceiling on** :math:`t`. Drag the scrubber across t
    <div id="one-ring-app" class="or-app">
      <style>
        #one-ring-app {
-         --or-bg: #15171c;
-         --or-panel: #1c1f26;
-         --or-ink: #e6e1d6;
-         --or-muted: #9aa0ab;
-         --or-border: #323846;
+         --or-bg: #0e1217;
+         --or-panel: #141a22;
+         --or-ink: #ece7dc;
+         --or-muted: #a8b4c6;
+         --or-border: #2c3646;
          --or-teal: #38bdf8;
          --or-blue: #60a5fa;
-         --or-gold: #e8b85a;
-         --or-gold-soft: rgba(232,184,90,0.20);
-         --or-emerald: #5ec27e;
-         --or-emerald-soft: rgba(94,194,126,0.18);
+         --or-gold: #f0be59;
+         --or-gold-soft: rgba(240,190,89,0.20);
+         --or-emerald: #4ade80;
+         --or-emerald-soft: rgba(74,222,128,0.18);
          --or-rose: #fb7185;
          --or-rose-soft: rgba(251,113,133,0.18);
          background: var(--or-panel);
          border: 1px solid var(--or-border);
          border-radius: 10px;
          padding: 12px;
-         margin: 1.25rem 0 1.6rem 0;
+         width: 100%;
+         max-width: min(68rem, 100%);
+         margin: 1.4rem auto 2rem auto;
+         box-sizing: border-box;
          color: var(--or-ink);
          font-family: system-ui, -apple-system, sans-serif;
          font-size: 13px;
          line-height: 1.35;
+       }
+       #one-ring-app:fullscreen,
+       #one-ring-app:-webkit-full-screen {
+         width: 100vw;
+         height: 100vh;
+         max-width: none !important;
+         margin: 0 !important;
+         border-radius: 0;
+         overflow: auto;
+         padding: 16px 24px;
+       }
+       #one-ring-app:fullscreen canvas,
+       #one-ring-app:-webkit-full-screen canvas {
+         height: calc(100vh - 180px);
+         min-height: 420px;
        }
        #one-ring-app.or-light {
          --or-bg: #f8f5ee;
@@ -75,9 +93,9 @@ This instrument has **no hard ceiling on** :math:`t`. Drag the scrubber across t
        #one-ring-app button,
        #one-ring-app select,
        #one-ring-app input[type="number"] {
-         background: var(--or-bg);
-         color: var(--or-ink);
-         border: 1px solid var(--or-border);
+         background: var(--or-bg) !important;
+         color: var(--or-ink) !important;
+         border: 1px solid var(--or-border) !important;
          border-radius: 6px;
          padding: 4px 8px;
          font-size: 12px;
@@ -173,6 +191,7 @@ This instrument has **no hard ceiling on** :math:`t`. Drag the scrubber across t
          <input id="or-jump-input" type="number" min="2" step="1" placeholder="e.g. 250" />
        </label>
        <button id="or-jump-go" type="button">Go</button>
+       <button id="or-fs" type="button" style="margin-left:auto;" title="Toggle fullscreen instrument">⛶ Fullscreen</button>
      </div>
 
      <div class="or-row or-row-slim">
@@ -381,20 +400,10 @@ This instrument has **no hard ceiling on** :math:`t`. Drag the scrubber across t
            return x;
          }
 
-         // Theme sync with geometor.com (html.dark, data-theme, body.light-mode)
+         // Default strictly to Dark Observatory mode unless theme explicitly sets data-theme="light"
          function detectLightTheme() {
            const doc = document.documentElement;
-           const body = document.body;
-           if (body && body.classList.contains("light-mode")) return true;
-           if (doc.getAttribute("data-theme") === "light") return true;
-           if (doc.getAttribute("data-theme") === "dark" || doc.classList.contains("dark")) return false;
-           const bg = body ? getComputedStyle(body).backgroundColor : "";
-           const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-           if (m) {
-             const lum = 0.299 * (+m[1]) + 0.587 * (+m[2]) + 0.114 * (+m[3]);
-             return lum > 140;
-           }
-           return false;
+           return doc.getAttribute("data-theme") === "light";
          }
 
          function syncTheme() {
@@ -1038,6 +1047,21 @@ This instrument has **no hard ceiling on** :math:`t`. Drag the scrubber across t
            });
          });
 
+         const orFsBtn = document.getElementById("or-fs");
+         if (orFsBtn) {
+           orFsBtn.addEventListener("click", () => {
+             if (!document.fullscreenElement) {
+               rootEl.requestFullscreen && rootEl.requestFullscreen();
+             } else {
+               document.exitFullscreen && document.exitFullscreen();
+             }
+           });
+           document.addEventListener("fullscreenchange", () => {
+             const active = document.fullscreenElement === rootEl;
+             orFsBtn.textContent = active ? "⤫ Exit Fullscreen" : "⛶ Fullscreen";
+             setTimeout(draw, 40);
+           });
+         }
          window.addEventListener("resize", draw);
          const mo = new MutationObserver(() => draw());
          mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class", "data-theme"] });
