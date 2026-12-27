@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GEOMETOR · Primer 00 — The One Ring</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #070a0f; overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  canvas#gl { display: block; width: 100vw; height: 100vh; }
+  #hud-controls {
+    position: fixed; left: 16px; right: 16px; bottom: 14px;
+    display: flex; gap: 10px; align-items: center;
+    background: rgba(11, 15, 22, 0.88); border: 1px solid #2c3646;
+    border-radius: 8px; padding: 7px 12px; color: #ece7dc; font-size: 13px;
+    backdrop-filter: blur(6px);
+  }
+  #hud-controls button {
+    background: #101620; color: #ece7dc; border: 1px solid #2c3646;
+    border-radius: 5px; padding: 4px 10px; cursor: pointer; font-family: inherit;
+  }
+  #hud-controls input[type="range"] { flex: 1; accent-color: #f0be59; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud-controls" style="display:none;">
+  <button id="btn-play">▶ Play</button>
+  <button id="btn-audio">🔇 Audio</button>
+  <input id="scrub" type="range" min="0" max="100" step="0.05" value="0" />
+  <span id="lbl-t">t = 0.0s</span>
+</div>
+
+<script src="timeline.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const params = new URLSearchParams(window.location.search);
+  const TL = window.GEOMETOR_TIMELINE || null;
+  const DURATION = TL ? TL.duration : 96.0;
+  const BEATS = TL ? TL.beats : [];
+  const ACT5 = TL ? TL.act5 : {
+    phase_start: 68, unroll_start: 73, unroll_end: 78,
+    ford_bloom_start: 79, ford_12_t: 84, ford_13_t: 88, finale_start: 93,
+  };
+  const W = parseInt(params.get("w") || params.get("__studio_w") || "2560", 10);
+  const H = parseInt(params.get("h") || params.get("__studio_h") || "1440", 10);
+  const HEADLESS = params.has("t") || params.has("__studio_w");
+  const INITIAL_T = parseFloat(params.get("t") || "10.0");
+  const S = W / 2560;
+
+  const C = {
+    bg: "#070a0f",
+    bgInner: "#0b111a",
+    panel: "rgba(13, 19, 28, 0.72)",
+    grid: "rgba(44, 54, 70, 0.20)",
+    gridMajor: "rgba(72, 88, 112, 0.28)",
+    border: "#283344",
+    borderLit: "#3d4e66",
+    ink: "#ece7dc",
+    muted: "#9aa8bc",
+    dim: "#475569",
+    teal: "#38bdf8",
+    blue: "#60a5fa",
+    gold: "#f0be59",
+    goldSoft: "rgba(240, 190, 89, 0.14)",
+    emerald: "#4ade80",
+    emeraldSoft: "rgba(74, 222, 128, 0.16)",
+    rose: "#fb7185",
+    roseSoft: "rgba(251, 113, 133, 0.16)",
+  };
+  const MONO = '"DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+  const SANS = '"DejaVu Sans", system-ui, -apple-system, sans-serif';
+
+  const off = document.createElement("canvas");
+  off.width = W; off.height = H;
+  const ctx = off.getContext("2d");
+
+  const glCanvas = document.getElementById("gl");
+  glCanvas.width = W; glCanvas.height = H;
+  const gl = glCanvas.getContext("webgl", {
+    preserveDrawingBuffer: true, antialias: true, powerPreference: "high-performance",
+  });
+  let tex = null;
+  if (gl) {
+    const vs = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}";
+    const fs = "precision mediump float;varying vec2 vUv;uniform sampler2D uTex;void main(){gl_FragColor=texture2D(uTex,vUv);}";
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.viewport(0, 0, W, H);
+  }
+  function blitToGL() {
+    if (!gl || !tex) return;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a; }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function smoothstep(a, b, x) {
+    const u = clamp01((x - a) / Math.max(1e-6, b - a));
+    return u * u * (3 - 2 * u);
+  }
+  function easeInOut(u) { u = clamp01(u); return u * u * (3 - 2 * u); }
+  function cuePulse(tSec, cueT, decay = 5.5) {
+    const dt = tSec - cueT;
+    return dt >= 0 && dt < 0.9 ? Math.exp(-dt * decay) : 0;
+  }
+
+  const PRIMES = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59];
+  function isPrime(n) {
+    if (n < 2) return false;
+    if (n % 2 === 0) return n === 2;
+    for (let d = 3; d * d <= n; d += 2) if (n % d === 0) return false;
+    return true;
+  }
+
+  // Piecewise linear mapping from master tSec -> exact continuous beat tCont
+  function beatStateAt(tSec) {
+    if (!BEATS.length || tSec < BEATS[0].t) {
+      return { tCont: 1.0, active: { n: 1, t: 0, prime: false, divs: [] }, pulse: 0, countIn: true };
+    }
+    let idx = 0;
+    for (let i = 0; i < BEATS.length; i++) {
+      if (tSec >= BEATS[i].t) idx = i;
+      else break;
+    }
+    const a = BEATS[idx];
+    let tCont = a.n;
+    if (idx < BEATS.length - 1) {
+      const b = BEATS[idx + 1];
+      const u = clamp01((tSec - a.t) / Math.max(1e-5, b.t - a.t));
+      tCont = a.n + u * (b.n - a.n);
+    }
+    return {
+      tCont,
+      active: a,
+      pulse: cuePulse(tSec, a.t, a.n <= 13 ? 4.2 : 7.5),
+      countIn: false,
+    };
+  }
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  function glowCircle(x, y, r, col, lw = 2.6, blur = 16) {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw * S;
+    if (blur > 0) { ctx.shadowColor = col; ctx.shadowBlur = blur * S; }
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  }
+  function glowDot(x, y, r, col, blur = 14) {
+    ctx.save(); ctx.fillStyle = col;
+    if (blur > 0) { ctx.shadowColor = col; ctx.shadowBlur = blur * S; }
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function drawBackdrop() {
+    const rg = ctx.createRadialGradient(W * 0.5, H * 0.48, 100 * S, W * 0.5, H * 0.5, W * 0.65);
+    rg.addColorStop(0, C.bgInner); rg.addColorStop(1, C.bg);
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    const step = 40 * S;
+    ctx.lineWidth = 1 * S; ctx.strokeStyle = C.grid; ctx.beginPath();
+    for (let x = 80 * S; x <= W - 80 * S; x += step) { ctx.moveTo(x, 114 * S); ctx.lineTo(x, H - 72 * S); }
+    for (let y = 114 * S; y <= H - 72 * S; y += step) { ctx.moveTo(80 * S, y); ctx.lineTo(W - 80 * S, y); }
+    ctx.stroke();
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1.6 * S;
+    ctx.strokeRect(48 * S, 32 * S, W - 96 * S, H - 64 * S);
+    const bl = 30 * S; ctx.strokeStyle = C.gold; ctx.lineWidth = 3.0 * S;
+    [[48 * S, 32 * S, 1, 1], [W - 48 * S, 32 * S, -1, 1], [48 * S, H - 32 * S, 1, -1], [W - 48 * S, H - 32 * S, -1, -1]]
+      .forEach(([cx, cy, dx, dy]) => { ctx.beginPath(); ctx.moveTo(cx, cy + dy * bl); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * bl, cy); ctx.stroke(); });
+  }
+  function drawChrome(tSec, header, badgeTxt, mode) {
+    ctx.textAlign = "left"; ctx.font = `700 ${34 * S}px ${SANS}`;
+    ctx.fillStyle = C.gold; ctx.fillText("⊙", 80 * S, 86 * S);
+    ctx.fillStyle = C.ink; ctx.fillText(header, 128 * S, 86 * S);
+    const bc = mode === "prime" ? C.emerald : (mode === "gold" ? C.gold : C.rose);
+    const bf = mode === "prime" ? C.emeraldSoft : (mode === "gold" ? C.goldSoft : C.roseSoft);
+    ctx.font = `700 ${26 * S}px ${MONO}`;
+    const bw = ctx.measureText(badgeTxt).width + 52 * S, bh = 50 * S, bx = W - 80 * S - bw, by = 50 * S;
+    roundRect(bx, by, bw, bh, 25 * S); ctx.fillStyle = bf; ctx.fill();
+    ctx.lineWidth = 2.4 * S; ctx.strokeStyle = bc; ctx.stroke();
+    ctx.fillStyle = bc; ctx.textAlign = "center"; ctx.fillText(badgeTxt, bx + bw / 2, by + 34 * S);
+    const tx0 = 80 * S, tx1 = W - 80 * S, ty = H - 46 * S;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 2.2 * S;
+    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx1, ty); ctx.stroke();
+    const frac = clamp01(tSec / DURATION);
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 3.6 * S;
+    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx0 + frac * (tx1 - tx0), ty); ctx.stroke();
+    const marks = TL ? [0, ...TL.acts.map((a) => a.start), ACT5.unroll_start, ACT5.ford_bloom_start, DURATION] : [0, DURATION];
+    for (const sec of marks) {
+      const mx = tx0 + (sec / DURATION) * (tx1 - tx0);
+      ctx.strokeStyle = sec <= tSec ? C.gold : C.borderLit; ctx.lineWidth = 2.2 * S;
+      ctx.beginPath(); ctx.moveTo(mx, ty - 8 * S); ctx.lineTo(mx, ty + 8 * S); ctx.stroke();
+    }
+    ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(tx0 + frac * (tx1 - tx0), ty, 7.0 * S, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function drawBeatRibbon(curN, beatPulse, isP) {
+    const rx0 = 160 * S, rx1 = W - 160 * S, ry = 1252 * S;
+    const maxShow = curN <= 13 ? 13 : Math.max(15, Math.min(60, curN + 2));
+    const minShow = curN <= 13 ? 1 : Math.max(1, maxShow - 24);
+    const count = maxShow - minShow + 1;
+    const dx = (rx1 - rx0) / Math.max(1, count - 1);
+
+    ctx.strokeStyle = C.border; ctx.lineWidth = 2.0 * S;
+    ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(rx1, ry); ctx.stroke();
+
+    for (let n = minShow; n <= maxShow; n++) {
+      const x = rx0 + (n - minShow) * dx;
+      const seen = n <= curN;
+      const now = n === curN;
+      const pFlag = isPrime(n);
+      if (seen && pFlag) {
+        const rad = (now ? 22 + beatPulse * 5 : 16) * S;
+        if (now) glowCircle(x, ry, rad + 8 * S, C.gold, 2.2, 16);
+        ctx.fillStyle = now ? C.emerald : "rgba(74, 222, 128, 0.25)";
+        ctx.strokeStyle = C.emerald; ctx.lineWidth = 2.4 * S;
+        ctx.beginPath(); ctx.arc(x, ry, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = `700 ${(count <= 15 ? 24 : 19) * S}px ${MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = now ? "#070a0f" : C.emerald;
+        ctx.fillText(String(n), x, ry + 1 * S);
+      } else if (seen) {
+        const hTick = (now ? 22 + beatPulse * 8 : 13) * S;
+        ctx.strokeStyle = now ? C.rose : "rgba(251, 113, 133, 0.48)";
+        ctx.lineWidth = (now ? 4.4 : 2.6) * S;
+        ctx.beginPath(); ctx.moveTo(x, ry - hTick); ctx.lineTo(x, ry + hTick); ctx.stroke();
+        if (count <= 18 || now) {
+          ctx.font = `700 ${(now ? 24 : 19) * S}px ${MONO}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "top";
+          ctx.fillStyle = now ? C.rose : C.dim;
+          ctx.fillText(String(n), x, ry + hTick + 8 * S);
+        }
+      } else {
+        ctx.fillStyle = C.dim;
+        ctx.beginPath(); ctx.arc(x, ry, 4.5 * S, 0, Math.PI * 2); ctx.fill();
+        if (count <= 15) {
+          ctx.font = `700 ${19 * S}px ${MONO}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "top";
+          ctx.fillStyle = C.dim;
+          ctx.fillText(String(n), x, ry + 18 * S);
+        }
+      }
+    }
+    ctx.textBaseline = "alphabetic";
+  }
+
+  // =========================================================================
+  // ACTS I–IV · Pure Centered One Ring Pool + Metronome Heartbeat
+  // =========================================================================
+  function drawOneRingActs(tSec) {
+    const st = beatStateAt(tSec);
+    const tCont = st.tCont;
+    const n = st.active.n;
+    const divs = st.active.divs || [];
+    const isP = st.active.prime;
+    const isComp = n >= 2 && !isP;
+    const pulse = st.pulse;
+
+    let countInPulse = 0;
+    if (st.countIn && TL && TL.count_in_ticks) {
+      for (const ct of TL.count_in_ticks) countInPulse = Math.max(countInPulse, cuePulse(tSec, ct, 6.0));
+    }
+
+    const cx = 1280 * S, cy = 664 * S, R = 446 * S;
+
+    // Subtle pool backing tint
+    ctx.fillStyle = isP && pulse > 0.08
+      ? `rgba(74, 222, 128, ${0.06 + pulse * 0.09})`
+      : isComp && pulse > 0.08
+        ? `rgba(251, 113, 133, ${0.05 + pulse * 0.09})`
+        : "rgba(11, 16, 24, 0.86)";
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+
+    // Faint cardinal axes
+    ctx.strokeStyle = C.gridMajor; ctx.lineWidth = 1.6 * S;
+    ctx.setLineDash([6 * S, 8 * S]);
+    ctx.beginPath();
+    ctx.moveTo(cx - R - 34 * S, cy); ctx.lineTo(cx + R + 34 * S, cy);
+    ctx.moveTo(cx, cy - R - 34 * S); ctx.lineTo(cx, cy + R + 34 * S);
+    ctx.stroke(); ctx.setLineDash([]);
+
+    // Active prime waves (mode = "primes" -> tap only on silence)
+    const activePrimes = PRIMES.filter((p) => p <= Math.floor(tCont + 0.001));
+    let anyRimHit = false;
+    const labelAngles = { 2: -0.68, 3: 0.42, 5: 2.38, 7: -2.28, 11: 1.56 };
+
+    const alphaScale = Math.max(0.28, Math.min(0.95, 2.5 / Math.sqrt(Math.max(1, activePrimes.length))));
+    const baseLw = activePrimes.length > 9 ? 2.4 : 3.8;
+
+    for (let i = 0; i < activePrimes.length; i++) {
+      const k = activePrimes[i];
+      const tau = (tCont - k) / k;
+      const frac = ((tau % 1) + 1) % 1;
+      const rNorm = Math.min(frac, 1 - frac); // [0, 0.5]
+      const outward = frac < 0.5;
+      const radPx = (rNorm / 0.5) * R;
+      const atRim = Math.abs(frac - 0.5) < 0.032;
+      if (atRim && (k <= 11 || n <= 24)) anyRimHit = true;
+
+      if (radPx >= 8 * S) {
+        const isReturning = rNorm < 0.045 && isComp && pulse > 0.1;
+        ctx.save();
+        if (isReturning) {
+          ctx.strokeStyle = C.rose;
+          ctx.lineWidth = 4.8 * S;
+          ctx.shadowColor = C.rose;
+          ctx.shadowBlur = 22 * S;
+        } else if (outward) {
+          ctx.strokeStyle = atRim ? C.gold : C.teal;
+          ctx.globalAlpha = atRim ? 1.0 : Math.min(1.0, alphaScale * (k <= 5 ? 1.15 : 0.92));
+          ctx.lineWidth = (atRim ? 5.2 : baseLw) * S;
+          if (k <= 11 || atRim) { ctx.shadowColor = atRim ? C.gold : C.teal; ctx.shadowBlur = 16 * S; }
+        } else {
+          ctx.strokeStyle = atRim ? C.gold : C.blue;
+          ctx.globalAlpha = atRim ? 1.0 : Math.min(1.0, alphaScale * (k <= 5 ? 1.15 : 0.92));
+          ctx.lineWidth = (atRim ? 5.2 : baseLw) * S;
+          if (!atRim) ctx.setLineDash([16 * S, 11 * S]);
+          if (k <= 11 || atRim) { ctx.shadowColor = atRim ? C.gold : C.blue; ctx.shadowBlur = 14 * S; }
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, radPx, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Clean wave index label during slow tutorial (t <= 13.5)
+        if (tCont <= 13.5 && labelAngles[k] !== undefined && radPx > 56 * S) {
+          const ang = labelAngles[k];
+          const lx = cx + (radPx + 26 * S) * Math.cos(ang);
+          const ly = cy + (radPx + 26 * S) * Math.sin(ang);
+          ctx.font = `700 ${26 * S}px ${MONO}`;
+          ctx.textAlign = "center"; ctx.textBaseline = "middle";
+          ctx.fillStyle = atRim ? C.gold : (outward ? C.teal : C.blue);
+          ctx.fillText(String(k), lx, ly);
+          ctx.textBaseline = "alphabetic";
+        }
+      }
+    }
+
+    // Check explicit rim ping pulse (k = 2, 3, 5)
+    let pingGlow = 0;
+    if (TL && TL.rim_pings) {
+      for (const rp of TL.rim_pings) pingGlow = Math.max(pingGlow, cuePulse(tSec, rp.t, 4.0));
+    }
+    const rimLit = anyRimHit || pingGlow > 0.12;
+    glowCircle(cx, cy, R, rimLit ? C.gold : C.ink, rimLit ? 5.2 : 3.2, rimLit ? 28 : 10);
+
+    // Subtle metronome heartbeat ring during count-in & normal beats
+    const tickGlow = st.countIn ? countInPulse : pulse * 0.45;
+    if (tickGlow > 0.04 && (st.countIn || n <= 13)) {
+      ctx.save(); ctx.globalAlpha = tickGlow * 0.55;
+      glowCircle(cx, cy, (42 + (1 - tickGlow) * 95) * S, C.gold, 2.2, 12);
+      ctx.restore();
+    }
+
+    // Center O: emerald bloom on prime silence, rose shock rings on composite return
+    if (isP && pulse > 0.02) {
+      ctx.save(); ctx.globalAlpha = pulse * 0.85;
+      const bR = (42 + (1 - pulse) * 120) * S;
+      ctx.fillStyle = C.emeraldSoft;
+      ctx.beginPath(); ctx.arc(cx, cy, bR, 0, Math.PI * 2); ctx.fill();
+      glowCircle(cx, cy, bR, C.gold, 3.0, 20);
+      ctx.restore();
+    } else if (isComp && pulse > 0.02) {
+      const rings = Math.min(Math.max(1, divs.length), 4);
+      for (let j = 0; j < rings; j++) {
+        ctx.save(); ctx.globalAlpha = pulse * 0.85;
+        glowCircle(cx, cy, (38 + j * 26 + (1 - pulse) * 86) * S, C.rose, 3.4, 22);
+        ctx.restore();
+      }
+    }
+
+    // Center badge showing current beat number cleanly
+    const cCol = st.countIn ? C.gold : (isP ? C.emerald : (isComp ? C.rose : C.gold));
+    ctx.fillStyle = "#080c13";
+    ctx.beginPath(); ctx.arc(cx, cy, 42 * S, 0, Math.PI * 2); ctx.fill();
+    glowCircle(cx, cy, 42 * S, cCol, 3.2, 18);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `700 ${36 * S}px ${MONO}`;
+    ctx.fillStyle = cCol;
+    ctx.fillText(st.countIn ? "⊙" : String(n), cx, cy + 2 * S);
+    ctx.textBaseline = "alphabetic";
+
+    // Calm minimal action callout under pool during slow walkthrough
+    if (n <= 6 && !st.countIn) {
+      ctx.font = `700 ${30 * S}px ${SANS}`;
+      ctx.textAlign = "center";
+      ctx.fillStyle = isP ? C.emerald : C.rose;
+      const cue = isP ? "SILENCE  ·  TAP" : `RETURN (${divs.join(" · ")})  ·  HOLD`;
+      ctx.fillText(cue, cx, 1172 * S);
+    } else if (n === 13) {
+      ctx.font = `700 ${30 * S}px ${SANS}`;
+      ctx.textAlign = "center"; ctx.fillStyle = C.emerald;
+      ctx.fillText("TOTAL SILENCE  ·  PRIME", cx, 1172 * S);
+    }
+
+    drawBeatRibbon(st.countIn ? 0 : n, pulse, isP);
+
+    const badge = st.countIn
+      ? "READY"
+      : isP
+        ? `t = ${n}  ·  PRIME`
+        : isComp
+          ? `t = ${n}  ·  ${divs.join(" × ")}`
+          : `t = ${n}`;
+    const mode = st.countIn ? "gold" : (isP ? "prime" : (isComp ? "rose" : "gold"));
+    drawChrome(tSec, "PRIMER 00  ·  THE ONE RING", badge, mode);
+  }
+
+  // =========================================================================
+  // ACT V · Wire-Free Split-and-Unroll Morph -> True 1:1 Ford Circles -> ⊙
+  // =========================================================================
+  function drawFordSkyline(x0, yBase, w, maxQ, bloom, alpha = 0.80) {
+    // True 1:1 Euclidean circles (scaleX === scaleY === w), clipped cleanly to panel
+    ctx.save();
+    ctx.beginPath(); ctx.rect(80 * S, 130 * S, W - 160 * S, 1140 * S); ctx.clip();
+    const X = (a) => x0 + a * w;
+    const Y = (v) => yBase - v * w;
+    ctx.lineWidth = 1.9 * S;
+    for (let q = 1; q <= maxQ; q++) {
+      const r = 1 / (2 * q * q);
+      for (let p = 0; p <= q; p++) {
+        if (gcd(p, q) !== 1) continue;
+        const rb = r * bloom;
+        if (rb < 0.001) continue;
+        ctx.strokeStyle = q <= 2
+          ? `rgba(240,190,89,${alpha * bloom})`
+          : (q <= 4 ? `rgba(56,189,248,${alpha * 0.86 * bloom})` : `rgba(86,104,130,${alpha * bloom})`);
+        ctx.beginPath();
+        ctx.arc(X(p / q), Y(rb), rb * w, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    return { X, Y };
+  }
+
+  function drawActV(tSec) {
+    const cx = 1280 * S;
+    const L = 1800 * S;
+    const x0 = cx - L / 2;
+    const yBase = 1140 * S;
+    const R0 = L / (2 * Math.PI); // ≈ 286.5 * S (constant arc length!)
+
+    const tShow = tSec >= ACT5.ford_12_t && tSec < ACT5.ford_13_t ? 12 : 13;
+    const isP = tShow === 13;
+    const p12 = cuePulse(tSec, ACT5.ford_12_t, 4.5);
+    const p13 = cuePulse(tSec, ACT5.ford_13_t, 3.8);
+    const finale = smoothstep(ACT5.finale_start, DURATION - 0.6, tSec);
+
+    ctx.save(); ctx.globalAlpha = 1.0 - finale;
+
+    // Stage V-A: shrink & settle centered pool -> Phase Ring of radius R0
+    const morphA = smoothstep(ACT5.phase_start, ACT5.unroll_start - 0.25, tSec);
+    const Rcur = 446 * S + (R0 - 446 * S) * morphA;
+    const cyCur = 664 * S + ((yBase - R0) - 664 * S) * morphA;
+
+    // Stage V-B: slice at top (0/1) & unroll at constant arc length L (Θ: 2π -> 0)
+    const uUnroll = easeInOut(smoothstep(ACT5.unroll_start, ACT5.unroll_end, tSec));
+    const Theta = 2 * Math.PI * (1 - uUnroll);
+
+    // Stage V-C: bloom exact 1:1 Euclidean Ford circles straight out of [0, 1]
+    const bloom = easeInOut(smoothstep(ACT5.ford_bloom_start, ACT5.ford_bloom_start + 1.8, tSec));
+    if (bloom > 0.01) {
+      drawFordSkyline(x0, yBase, L, 13, bloom, 0.86);
+    }
+
+    // Draw the transforming curve (circle -> unrolling arc -> flat [0, 1] baseline)
+    function arcPoint(sNorm) {
+      // sNorm in [-0.5, +0.5], where sNorm = -0.5 is 0/1 left and +0.5 is 1/1 right
+      if (tSec < ACT5.unroll_start) {
+        const ang = Math.PI / 2 - (sNorm + 0.5) * 2 * Math.PI;
+        return [cx + Rcur * Math.cos(ang), cyCur - Rcur * Math.sin(ang)];
+      }
+      if (Theta > 1e-4) {
+        const Rc = L / Theta;
+        return [cx + Rc * Math.sin(sNorm * Theta), yBase - Rc * (1 - Math.cos(sNorm * Theta))];
+      }
+      return [cx + sNorm * L, yBase];
+    }
+
+    ctx.save();
+    ctx.strokeStyle = isP && bloom > 0.4 ? C.ink : C.gold;
+    ctx.lineWidth = 4.2 * S;
+    ctx.shadowColor = isP && bloom > 0.4 ? "rgba(236,231,220,0.28)" : C.gold;
+    ctx.shadowBlur = 14 * S;
+    ctx.beginPath();
+    for (let i = 0; i <= 140; i++) {
+      const [px, py] = arcPoint(-0.5 + i / 140);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Seam marker splitting from single top dot -> left 0/1 & right 1/1
+    const [slx, sly] = arcPoint(-0.5);
+    const [srx, sry] = arcPoint(0.5);
+    const seamCol = tSec >= ACT5.ford_12_t && !isP ? C.rose : C.gold;
+    glowDot(slx, sly, 10 * S, seamCol, 18);
+    glowDot(srx, sry, 10 * S, seamCol, 18);
+    if (uUnroll > 0.20) {
+      ctx.font = `700 ${26 * S}px ${MONO}`; ctx.textAlign = "center";
+      ctx.fillStyle = seamCol;
+      const flatU = smoothstep(0.65, 1.0, uUnroll);
+      const lOffX = -32 * S * (1 - flatU);
+      const lOffY = -30 * S * (1 - flatU) + 44 * S * flatU;
+      ctx.fillText("0/1", slx + lOffX, sly + lOffY);
+      ctx.fillText("1/1", srx - lOffX, sry + lOffY);
+      if (uUnroll > 0.85) {
+        ctx.fillStyle = C.muted;
+        ctx.fillText("1/2", cx, yBase + 44 * S);
+      }
+    }
+
+    // Track the 5 prime waves (2, 3, 5, 7, 11) riding directly on the curve & rising onto 1/q² crowns
+    const waves = [2, 3, 5, 7, 11];
+    const liftU = easeInOut(smoothstep(ACT5.ford_bloom_start + 0.5, ACT5.ford_bloom_start + 2.0, tSec));
+    let zeroHits = 0;
+    for (const k of waves) {
+      const rNum = tShow % k;
+      const isZero = rNum === 0;
+      if (isZero) zeroHits++;
+      const a = rNum / k; // [0, 1)
+      const [bx, by] = arcPoint(a - 0.5);
+      const crownH = isZero ? 0 : (1 / (k * k)) * L * liftU;
+      const ty = by - crownH;
+      const col = isZero ? C.rose : (isP && bloom > 0.4 ? C.emerald : C.teal);
+
+      if (liftU > 0.02 && !isZero) {
+        ctx.strokeStyle = col; ctx.lineWidth = (k <= 3 ? 4.2 : 3.2) * S;
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, ty); ctx.stroke();
+      }
+      glowDot(bx, ty, (isZero ? 14 : (k <= 3 ? 12 : 9.5)) * S, col, isZero ? 22 : 16);
+
+      if (bloom > 0.6 && !isZero) {
+        ctx.font = `700 ${22 * S}px ${MONO}`; ctx.textAlign = "center";
+        ctx.fillStyle = col;
+        ctx.fillText(`${rNum}/${k}`, bx, ty - 22 * S);
+      }
+    }
+
+    // Impact / silence rings at 0/1 & 1/1
+    if (bloom > 0.4) {
+      const ringR = (zeroHits > 0 ? 30 : 20) * S + Math.max(p12, p13) * 18 * S;
+      const ringCol = zeroHits > 0 ? C.rose : C.emerald;
+      glowCircle(slx, sly, ringR, ringCol, 3.6, 22);
+      glowCircle(srx, sry, ringR, ringCol, 3.6, 22);
+    }
+
+    ctx.restore();
+
+    if (finale > 0.01) {
+      ctx.save(); ctx.globalAlpha = finale;
+      glowCircle(W / 2, H / 2, 165 * S, C.gold, 4.4, 28);
+      glowDot(W / 2, H / 2, 22 * S, C.emerald, 32);
+      ctx.restore();
+    }
+
+    const hdr = tSec < ACT5.unroll_start
+      ? "V  ·  PHASE RING S¹"
+      : (tSec < ACT5.ford_bloom_start ? "V  ·  UNROLLING THE RING" : "V  ·  FORD CIRCLES");
+    const badge = finale > 0.65
+      ? "⊙"
+      : (tSec < ACT5.ford_bloom_start
+        ? `Θ = ${Math.round((Theta * 180) / Math.PI)}°`
+        : (isP ? "t = 13  ·  PRIME" : "t = 12  ·  COLLAPSE"));
+    drawChrome(tSec, hdr, badge, finale > 0.65 || (isP && bloom > 0.4) ? "prime" : (zeroHits > 0 ? "rose" : "gold"));
+  }
+
+  function renderAt(tSec) {
+    drawBackdrop();
+    if (tSec < ACT5.phase_start) drawOneRingActs(tSec);
+    else drawActV(tSec);
+    blitToGL();
+  }
+
+  window.__studioStep = async (idx, tSec) => { renderAt(tSec); };
+  renderAt(INITIAL_T);
+
+  // Interactive browser playback + live Web Audio metronome / 1760/k chords
+  if (!HEADLESS) {
+    const hud = document.getElementById("hud-controls");
+    const scrub = document.getElementById("scrub");
+    const lbl = document.getElementById("lbl-t");
+    const btn = document.getElementById("btn-play");
+    const aBtn = document.getElementById("btn-audio");
+    scrub.max = String(DURATION);
+    hud.style.display = "flex";
+    let tNow = INITIAL_T, playing = false, lastTs = null, audioOn = false, ac = null, lastBeat = 0;
+
+    function playLiveTick(freq, amp) {
+      if (!ac) return;
+      const now = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(amp, now); g.gain.exponentialRampToValueAtTime(0.0001, now + 0.04);
+      o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.05);
+    }
+    function playLiveChord(divs) {
+      if (!ac || !divs.length) return;
+      const now = ac.currentTime, sc = 0.16 / Math.sqrt(divs.length);
+      divs.slice(0, 6).forEach((k) => {
+        let f = 1760 / k; while (f < 110) f *= 2; while (f > 880) f /= 2;
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, now); g.gain.linearRampToValueAtTime(sc, now + 0.007);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.58);
+        o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.62);
+      });
+    }
+    const upd = () => {
+      scrub.value = tNow.toFixed(2);
+      lbl.textContent = `t = ${tNow.toFixed(1)}s`;
+      renderAt(tNow);
+    };
+    scrub.oninput = () => { tNow = parseFloat(scrub.value); lastBeat = 0; upd(); };
+    aBtn.onclick = () => {
+      audioOn = !audioOn;
+      aBtn.textContent = audioOn ? "🔊 Audio" : "🔇 Audio";
+      if (audioOn && !ac) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) ac = new AC();
+      }
+      if (ac && ac.state === "suspended") ac.resume().catch(() => {});
+    };
+    btn.onclick = () => {
+      playing = !playing; btn.textContent = playing ? "⏸ Pause" : "▶ Play"; lastTs = null;
+      if (playing) requestAnimationFrame(tick);
+    };
+    const tick = (ts) => {
+      if (!playing) return;
+      if (lastTs === null) lastTs = ts;
+      tNow = (tNow + Math.min(0.08, (ts - lastTs) / 1000)) % DURATION;
+      lastTs = ts;
+      if (audioOn && ac && tNow < ACT5.phase_start) {
+        const st = beatStateAt(tNow);
+        if (!st.countIn && st.active.n !== lastBeat) {
+          lastBeat = st.active.n;
+          playLiveTick(st.active.prime ? 1440 : 1220, 0.08);
+          if (!st.active.prime) playLiveChord(st.active.divs);
+        }
+      }
+      upd();
+      requestAnimationFrame(tick);
+    };
+  }
+})();
+</script>
+</body>
+</html>

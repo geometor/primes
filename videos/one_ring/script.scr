@@ -1,0 +1,32 @@
+# GEOMETOR · PRIMER 00 — THE ONE RING (Slow Metronome Walkthrough + Split-to-Ford Morph)
+# Pure voice track for Argon III-C. All metronome ticks, soft taps, rim pings,
+# and 1760/k composite return chords are stamped in build_soundscape.py from narration.json.
+
+=== 01_empty_ring ===
+[style:resonant]
+say: Begin with a single circle, and a steady beat. One center. Radius one half.
+
+=== 02_slow_walkthrough ===
+[style:resonant]
+say: Beat two. Nothing returns to the center. Silence. Tap — sending a teal ripple outward at speed one half.
+say: At beat three, wave two meets the rim, flashes gold, and folds back inward. The center is still silent. Tap again, launching a slower wave for three.
+say: At four, wave two returns home. Hear the strike. Hold your hand — do not tap. Four is composite.
+say: At five, both waves are away from the center. Silence returns. Tap for five.
+say: At six, waves two and three arrive together — a chord of returning divisors. Hold your hand.
+
+=== 03_rhythm_to_13 ===
+[style:resonant]
+say: Listen now as the beat keeps time. Every composite rings the chord of its returning waves. Every prime is silence.
+say: At twelve, two and three collide at the center once again.
+say: At thirteen, every wave is still in flight. Total silence marks a prime.
+
+=== 04_accelerate_mandala ===
+[style:resonant]
+say: Now let the rhythm accelerate, and simply listen.
+
+=== 05_slice_to_ford ===
+[style:resonant]
+say: Now hold the ring still, and trace each wave's progress as a single point on the rim.
+say: Slice the circle at zero, and unroll it flat. The seam splits into zero on the left and one on the right.
+say: Exact Euclidean Ford circles rise directly from that unrolled line. At twelve, returning waves collapse onto zero.
+say: At thirteen, every point floats cleanly on its own Ford crown, never touching zero — the geometry of prime silence. <long pause>
