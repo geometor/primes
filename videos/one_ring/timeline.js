@@ -1,7 +1,7 @@
 window.GEOMETOR_TIMELINE = {
   "film": "PRIMER 00 \u00b7 THE ONE RING",
-  "duration": 124.763,
-  "thumb_sec": 99.503,
+  "duration": 151.587,
+  "thumb_sec": 126.327,
   "slow_beat_sec": 7.6,
   "med_beat_sec": 2.0,
   "sub_ticks": [
@@ -538,12 +538,20 @@ window.GEOMETOR_TIMELINE = {
   ],
   "act5": {
     "phase_start": 91.4,
-    "unroll_start": 96.753,
-    "unroll_end": 101.753,
-    "ford_bloom_start": 103.886,
-    "ford_12_t": 109.816,
-    "ford_13_t": 114.519,
-    "finale_start": 121.763
+    "bridge_one_start": 91.4,
+    "trip_start": 91.95,
+    "trip_rim_t": 97.618,
+    "trip_end": 103.285,
+    "bridge_many_start": 104.085,
+    "bridge_12_t": 107.505,
+    "bridge_13_t": 113.786,
+    "fade_ripples_start": 118.523,
+    "unroll_start": 123.577,
+    "unroll_end": 128.577,
+    "ford_bloom_start": 130.71,
+    "ford_12_t": 136.641,
+    "ford_13_t": 141.344,
+    "finale_start": 148.587
   },
   "voice_cues": [
     {
@@ -619,27 +627,37 @@ window.GEOMETOR_TIMELINE = {
     {
       "label": "act5_0",
       "start": 91.4,
-      "end": 96.303
+      "end": 103.635
     },
     {
       "label": "act5_1",
-      "start": 96.753,
-      "end": 103.436
+      "start": 104.085,
+      "end": 113.086
     },
     {
       "label": "act5_2",
-      "start": 103.886,
-      "end": 109.116
+      "start": 113.536,
+      "end": 123.128
     },
     {
       "label": "act5_3",
-      "start": 109.566,
-      "end": 113.819
+      "start": 123.577,
+      "end": 130.26
     },
     {
       "label": "act5_4",
-      "start": 114.269,
-      "end": 122.762
+      "start": 130.71,
+      "end": 135.94
+    },
+    {
+      "label": "act5_5",
+      "start": 136.391,
+      "end": 140.644
+    },
+    {
+      "label": "act5_6",
+      "start": 141.094,
+      "end": 149.587
     }
   ]
 };

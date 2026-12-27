@@ -515,35 +515,169 @@
     const yBase = 1060 * S;
     const R0 = L / (2 * Math.PI); // ≈ 280.1 * S (constant arc length!)
 
-    const tShow = tSec >= ACT5.ford_12_t && tSec < ACT5.ford_13_t ? 12 : 13;
-    const isP = tShow === 13;
-    const p12 = cuePulse(tSec, ACT5.ford_12_t, 4.5);
-    const p13 = cuePulse(tSec, ACT5.ford_13_t, 3.8);
-    const finale = smoothstep(ACT5.finale_start, DURATION - 0.6, tSec);
+    const bOneStart = ACT5.bridge_one_start !== undefined ? ACT5.bridge_one_start : ACT5.phase_start;
+    const tripStart = ACT5.trip_start !== undefined ? ACT5.trip_start : bOneStart + 0.5;
+    const tripEnd = ACT5.trip_end !== undefined ? ACT5.trip_end : ACT5.unroll_start - 8.0;
+    const tripRimT = ACT5.trip_rim_t !== undefined ? ACT5.trip_rim_t : 0.5 * (tripStart + tripEnd);
+    const bManyStart = ACT5.bridge_many_start !== undefined ? ACT5.bridge_many_start : tripEnd + 0.5;
+    const b12T = ACT5.bridge_12_t !== undefined ? ACT5.bridge_12_t : bManyStart + 2.5;
+    const b13T = ACT5.bridge_13_t !== undefined ? ACT5.bridge_13_t : b12T + 3.2;
+    const fadeStart = ACT5.fade_ripples_start !== undefined ? ACT5.fade_ripples_start : b13T + 1.5;
 
+    const finale = smoothstep(ACT5.finale_start, DURATION - 0.6, tSec);
     ctx.save(); ctx.globalAlpha = 1.0 - finale;
 
-    // Stage V-A: shrink & settle centered pool -> Phase Ring of radius R0
-    const morphA = smoothstep(ACT5.phase_start, ACT5.unroll_start - 0.25, tSec);
+    // ------------------------------------------------------------------
+    // Stage V-0: Single Wave k=2 Round Trip (radial ripple <-> rim bead)
+    // ------------------------------------------------------------------
+    if (tSec < bManyStart) {
+      const cy = 758 * S, R = 402 * S;
+      const frac = clamp01((tSec - tripStart) / Math.max(0.1, tripEnd - tripStart));
+      const rNorm = Math.min(frac, 1 - frac); // 0 -> 0.5 -> 0
+      const radPx = (rNorm / 0.5) * R;
+      const outward = frac < 0.5;
+      const atRim = Math.abs(frac - 0.5) < 0.045;
+      const rimPulse = cuePulse(tSec, tripRimT, 4.2);
+      const endPulse = cuePulse(tSec, tripEnd, 4.2);
+      const startPulse = cuePulse(tSec, tripStart, 5.0);
+
+      // Subtle dark pool fill + crosshairs
+      ctx.fillStyle = "rgba(11, 16, 24, 0.86)";
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = C.gridMajor; ctx.lineWidth = 1.5 * S;
+      ctx.setLineDash([6 * S, 8 * S]);
+      ctx.beginPath();
+      ctx.moveTo(cx - R - 28 * S, cy); ctx.lineTo(cx + R + 28 * S, cy);
+      ctx.moveTo(cx, cy - R - 28 * S); ctx.lineTo(cx, cy + R + 28 * S);
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Left semicircle = OUTWARD (teal), right semicircle = INWARD (dashed blue)
+      ctx.save();
+      ctx.lineWidth = 5.0 * S;
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
+      ctx.beginPath(); ctx.arc(cx, cy, R, Math.PI / 2, Math.PI * 1.5, false); ctx.stroke();
+      ctx.strokeStyle = "rgba(96, 165, 250, 0.72)";
+      ctx.setLineDash([16 * S, 11 * S]);
+      ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, Math.PI / 2, false); ctx.stroke();
+      ctx.restore();
+
+      // Clear cardinal anchor labels
+      ctx.font = `700 ${24 * S}px ${MONO}`;
+      ctx.textAlign = "center";
+      ctx.fillStyle = endPulse > 0.1 ? C.rose : C.gold;
+      ctx.fillText("0/1  ·  CENTER", cx, cy - R - 34 * S);
+      ctx.fillStyle = rimPulse > 0.1 || atRim ? C.gold : C.muted;
+      ctx.fillText("1/2  ·  RIM", cx, cy + R + 46 * S);
+
+      ctx.font = `700 ${23 * S}px ${SANS}`;
+      ctx.textAlign = "right"; ctx.fillStyle = C.teal;
+      ctx.fillText("OUTWARD", cx - R - 42 * S, cy + 8 * S);
+      ctx.textAlign = "left"; ctx.fillStyle = C.blue;
+      ctx.fillText("INWARD", cx + R + 42 * S, cy + 8 * S);
+
+      // Angle matching unroll continuity: 0=top, 0.25=left, 0.5=bottom, 0.75=right
+      const th = (frac - 0.5) * 2 * Math.PI;
+      const beadX = cx + R * Math.sin(th), beadY = cy + R * Math.cos(th);
+      const ripX = cx + radPx * Math.sin(th), ripY = cy + radPx * Math.cos(th);
+      const waveCol = endPulse > 0.12 ? C.rose : (atRim || rimPulse > 0.12 ? C.gold : (outward ? C.teal : C.blue));
+
+      // Wave 2 interior ripple
+      if (radPx >= 6 * S) {
+        ctx.save();
+        ctx.strokeStyle = waveCol;
+        ctx.lineWidth = (atRim ? 5.6 : 4.2) * S;
+        ctx.shadowColor = waveCol; ctx.shadowBlur = 18 * S;
+        if (!outward && !atRim) ctx.setLineDash([16 * S, 11 * S]);
+        ctx.beginPath(); ctx.arc(cx, cy, radPx, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+
+      // Delicate radial tether connecting ripple straight to orbiting rim bead
+      ctx.save();
+      ctx.strokeStyle = waveCol; ctx.lineWidth = 3.0 * S;
+      ctx.setLineDash([8 * S, 7 * S]);
+      ctx.beginPath(); ctx.moveTo(ripX, ripY); ctx.lineTo(beadX, beadY); ctx.stroke();
+      ctx.restore();
+
+      glowDot(ripX, ripY, 9.5 * S, waveCol, 14);
+      glowDot(beadX, beadY, (13 + rimPulse * 6 + endPulse * 6) * S, waveCol, 22);
+
+      // Top seam & bottom reflection node markers
+      glowDot(cx, cy - R, 8 * S, endPulse > 0.1 ? C.rose : C.gold, 16);
+      glowDot(cx, cy + R, 8 * S, rimPulse > 0.1 ? C.gold : C.dim, rimPulse > 0.1 ? 20 : 0);
+
+      // Center node
+      const cenCol = endPulse > 0.08 ? C.rose : (startPulse > 0.08 ? C.emerald : C.gold);
+      if (endPulse > 0.04) {
+        ctx.save(); ctx.globalAlpha = endPulse * 0.85;
+        glowCircle(cx, cy, (42 + (1 - endPulse) * 95) * S, C.rose, 3.2, 22);
+        ctx.restore();
+        ctx.save(); ctx.globalAlpha = endPulse * 0.85;
+        glowCircle(cx, cy - R, (18 + (1 - endPulse) * 58) * S, C.rose, 3.0, 20);
+        ctx.restore();
+      }
+      ctx.fillStyle = "#080c13";
+      ctx.beginPath(); ctx.arc(cx, cy, 40 * S, 0, Math.PI * 2); ctx.fill();
+      glowCircle(cx, cy, 40 * S, cenCol, 3.2, 18);
+      ctx.font = `700 ${32 * S}px ${MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = cenCol; ctx.fillText("2", cx, cy + 2 * S);
+      ctx.textBaseline = "alphabetic";
+
+      // Clean calm cue line above circle
+      ctx.font = `700 ${28 * S}px ${SANS}`; ctx.textAlign = "center";
+      ctx.fillStyle = waveCol;
+      const cueTxt = endPulse > 0.12 || frac >= 0.98
+        ? "HOME  ·  0/1 STRIKE"
+        : (atRim || rimPulse > 0.12 ? "RIM REFLECTION  ·  1/2" : (outward ? "OUTWARD  ·  0 → 1/2" : "RETURNING  ·  1/2 → 1"));
+      ctx.fillText(cueTxt, cx, 240 * S);
+
+      ctx.restore();
+      drawChrome(tSec, "V  ·  ONE ROUND TRIP", `k = 2  ·  ${Math.round(frac * 100)}%`, endPulse > 0.12 ? "rose" : (atRim || rimPulse > 0.12 ? "gold" : "prime"));
+      return;
+    }
+
+    // ------------------------------------------------------------------
+    // Stage V-1 -> V-2 -> V-3 -> V-4: 5 Waves Bridge -> Unroll -> Ford -> ⊙
+    // ------------------------------------------------------------------
+    let tShow = 13.0;
+    if (tSec < ACT5.unroll_start) {
+      const hold12End = b12T + Math.min(1.4, Math.max(0.6, 0.45 * (b13T - b12T)));
+      if (tSec < b12T) tShow = 11.4 + smoothstep(bManyStart, b12T, tSec) * 0.6;
+      else if (tSec < hold12End) tShow = 12.0;
+      else if (tSec < b13T) tShow = 12.0 + smoothstep(hold12End, b13T, tSec) * 1.0;
+      else tShow = 13.0;
+    } else {
+      tShow = tSec >= ACT5.ford_12_t && tSec < ACT5.ford_13_t ? 12 : 13;
+    }
+
+    const near12 = Math.abs(tShow - 12.0) < 0.06;
+    const isP = Math.abs(tShow - 13.0) < 0.06;
+    const pB12 = cuePulse(tSec, b12T, 4.4);
+    const pB13 = cuePulse(tSec, b13T, 3.8);
+    const p12 = cuePulse(tSec, ACT5.ford_12_t, 4.5);
+    const p13 = cuePulse(tSec, ACT5.ford_13_t, 3.8);
+
+    // Ripple fade & settle to exact circumference-matched Phase Ring R0
+    const rippleAlpha = tSec < ACT5.unroll_start
+      ? 1.0 - smoothstep(fadeStart, ACT5.unroll_start - 0.30, tSec)
+      : 0.0;
+    const morphA = smoothstep(fadeStart, ACT5.unroll_start - 0.15, tSec);
     const Rcur = 402 * S + (R0 - 402 * S) * morphA;
     const cyCur = 758 * S + ((yBase - R0) - 758 * S) * morphA;
 
-    // Stage V-B: slice at top (0/1) & unroll at constant arc length L (Θ: 2π -> 0)
+    // Constant-arc-length unroll (Theta: 2π -> 0), C∞ continuous at Theta = 2π!
     const uUnroll = easeInOut(smoothstep(ACT5.unroll_start, ACT5.unroll_end, tSec));
     const Theta = 2 * Math.PI * (1 - uUnroll);
 
-    // Stage V-C: bloom exact 1:1 Euclidean Ford circles straight out of [0, 1]
     const bloom = easeInOut(smoothstep(ACT5.ford_bloom_start, ACT5.ford_bloom_start + 1.8, tSec));
     if (bloom > 0.01) {
       drawFordSkyline(x0, yBase, L, 13, bloom, 0.86);
     }
 
-    // Draw the transforming curve (circle -> unrolling arc -> flat [0, 1] baseline)
     function arcPoint(sNorm) {
-      // sNorm in [-0.5, +0.5], where sNorm = -0.5 is 0/1 left and +0.5 is 1/1 right
       if (tSec < ACT5.unroll_start) {
-        const ang = Math.PI / 2 - (sNorm + 0.5) * 2 * Math.PI;
-        return [cx + Rcur * Math.cos(ang), cyCur - Rcur * Math.sin(ang)];
+        const th = sNorm * 2 * Math.PI;
+        return [cx + Rcur * Math.sin(th), cyCur + Rcur * Math.cos(th)];
       }
       if (Theta > 1e-4) {
         const Rc = L / Theta;
@@ -552,6 +686,53 @@
       return [cx + sNorm * L, yBase];
     }
 
+    // Subtle interior ripples & radial tethers during Bridge B (fade smoothly before unroll)
+    const waves = [2, 3, 5, 7, 11];
+    if (rippleAlpha > 0.02) {
+      ctx.save(); ctx.globalAlpha = rippleAlpha * 0.85;
+      ctx.fillStyle = "rgba(11, 16, 24, 0.72)";
+      ctx.beginPath(); ctx.arc(cx, cyCur, Rcur, 0, Math.PI * 2); ctx.fill();
+      for (const k of waves) {
+        const frac = (((tShow % k) / k) + 1) % 1;
+        const rNorm = Math.min(frac, 1 - frac);
+        const radPx = (rNorm / 0.5) * Rcur;
+        const isZero = rNorm < 0.025;
+        const th = (frac - 0.5) * 2 * Math.PI;
+        const col = isZero ? C.rose : (frac < 0.5 ? C.teal : C.blue);
+        if (radPx >= 6 * S) {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = rippleAlpha * (isZero ? 0.95 : (k <= 3 ? 0.72 : 0.42));
+          ctx.lineWidth = (isZero ? 4.4 : 2.6) * S;
+          if (!isZero && frac >= 0.5) ctx.setLineDash([12 * S, 9 * S]);
+          ctx.beginPath(); ctx.arc(cx, cyCur, radPx, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+        const [bx, by] = arcPoint(frac - 0.5);
+        const rx = cx + radPx * Math.sin(th), ry = cyCur + radPx * Math.cos(th);
+        ctx.save();
+        ctx.strokeStyle = col; ctx.globalAlpha = rippleAlpha * (isZero ? 0.88 : 0.42);
+        ctx.lineWidth = 2.0 * S; ctx.setLineDash([6 * S, 6 * S]);
+        ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(bx, by); ctx.stroke();
+        ctx.restore();
+      }
+      // Small center beat indicator inside Bridge B
+      const cCol = near12 ? C.rose : (isP ? C.emerald : C.gold);
+      if (pB12 > 0.04) {
+        ctx.save(); ctx.globalAlpha = rippleAlpha * pB12 * 0.85;
+        glowCircle(cx, cyCur, (40 + (1 - pB12) * 85) * S, C.rose, 3.0, 20);
+        ctx.restore();
+      }
+      ctx.fillStyle = "#080c13";
+      ctx.beginPath(); ctx.arc(cx, cyCur, 34 * S, 0, Math.PI * 2); ctx.fill();
+      glowCircle(cx, cyCur, 34 * S, cCol, 2.8, 14);
+      ctx.font = `700 ${28 * S}px ${MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = cCol; ctx.fillText(near12 ? "12" : (isP ? "13" : tShow.toFixed(1)), cx, cyCur + 2 * S);
+      ctx.textBaseline = "alphabetic";
+      ctx.restore();
+    }
+
+    // Transforming ring / unrolling arc / flat [0, 1] baseline
     ctx.save();
     ctx.strokeStyle = isP && bloom > 0.4 ? C.ink : C.gold;
     ctx.lineWidth = 4.2 * S;
@@ -565,13 +746,22 @@
     ctx.stroke();
     ctx.restore();
 
-    // Seam marker splitting from single top dot -> left 0/1 & right 1/1
+    // Seam marker splitting from single top dot (0/1) -> left 0/1 & right 1/1
     const [slx, sly] = arcPoint(-0.5);
     const [srx, sry] = arcPoint(0.5);
-    const seamCol = tSec >= ACT5.ford_12_t && !isP ? C.rose : C.gold;
+    const seamCol = near12 && (tSec < ACT5.unroll_start || tSec >= ACT5.ford_12_t) ? C.rose : (isP && tSec >= b13T ? C.emerald : C.gold);
     glowDot(slx, sly, 10 * S, seamCol, 18);
     glowDot(srx, sry, 10 * S, seamCol, 18);
-    if (uUnroll > 0.20) {
+    if (tSec < ACT5.unroll_start && morphA < 0.7) {
+      ctx.font = `700 ${23 * S}px ${MONO}`; ctx.textAlign = "center"; ctx.fillStyle = seamCol;
+      ctx.fillText("0/1  ·  CENTER", cx, cyCur - Rcur - 34 * S);
+      if (pB12 > 0.04 || pB13 > 0.04) {
+        const rp = Math.max(pB12, pB13);
+        ctx.save(); ctx.globalAlpha = rp * 0.85;
+        glowCircle(slx, sly, (18 + (1 - rp) * 56) * S, pB12 > pB13 ? C.rose : C.emerald, 3.0, 20);
+        ctx.restore();
+      }
+    } else if (uUnroll > 0.20) {
       ctx.font = `700 ${26 * S}px ${MONO}`; ctx.textAlign = "center";
       ctx.fillStyle = seamCol;
       const flatU = smoothstep(0.65, 1.0, uUnroll);
@@ -585,19 +775,17 @@
       }
     }
 
-    // Track the 5 prime waves (2, 3, 5, 7, 11) riding directly on the curve & rising onto 1/q² crowns
-    const waves = [2, 3, 5, 7, 11];
+    // Track the 5 prime waves riding continuously on the rim -> arc -> Ford crowns 1/q²
     const liftU = easeInOut(smoothstep(ACT5.ford_bloom_start + 0.5, ACT5.ford_bloom_start + 2.0, tSec));
     let zeroHits = 0;
     for (const k of waves) {
-      const rNum = tShow % k;
-      const isZero = rNum === 0;
+      const a = (((tShow % k) / k) + 1) % 1;
+      const isZero = Math.min(a, 1 - a) < 0.025;
       if (isZero) zeroHits++;
-      const a = rNum / k; // [0, 1)
       const [bx, by] = arcPoint(a - 0.5);
       const crownH = isZero ? 0 : (1 / (k * k)) * L * liftU;
       const ty = by - crownH;
-      const col = isZero ? C.rose : (isP && bloom > 0.4 ? C.emerald : C.teal);
+      const col = isZero ? C.rose : (isP && bloom > 0.4 ? C.emerald : (a < 0.5 ? C.teal : C.blue));
 
       if (liftU > 0.02 && !isZero) {
         ctx.strokeStyle = col; ctx.lineWidth = (k <= 3 ? 4.2 : 3.2) * S;
@@ -606,13 +794,14 @@
       glowDot(bx, ty, (isZero ? 14 : (k <= 3 ? 12 : 9.5)) * S, col, isZero ? 22 : 16);
 
       if (bloom > 0.6 && !isZero) {
+        const rNum = Math.round(a * k);
         ctx.font = `700 ${22 * S}px ${MONO}`; ctx.textAlign = "center";
         ctx.fillStyle = col;
         ctx.fillText(`${rNum}/${k}`, bx, ty - 22 * S);
       }
     }
 
-    // Impact / silence rings at 0/1 & 1/1
+    // Impact / silence rings at 0/1 & 1/1 once unrolled onto Ford baseline
     if (bloom > 0.4) {
       const ringR = (zeroHits > 0 ? 30 : 20) * S + Math.max(p12, p13) * 18 * S;
       const ringCol = zeroHits > 0 ? C.rose : C.emerald;
@@ -630,14 +819,16 @@
     }
 
     const hdr = tSec < ACT5.unroll_start
-      ? "V  ·  PHASE RING S¹"
+      ? "V  ·  WAVE → RIM"
       : (tSec < ACT5.ford_bloom_start ? "V  ·  UNROLLING THE RING" : "V  ·  FORD CIRCLES");
     const badge = finale > 0.65
       ? "⊙"
-      : (tSec < ACT5.ford_bloom_start
-        ? `Θ = ${Math.round((Theta * 180) / Math.PI)}°`
-        : (isP ? "t = 13  ·  PRIME" : "t = 12  ·  COLLAPSE"));
-    drawChrome(tSec, hdr, badge, finale > 0.65 || (isP && bloom > 0.4) ? "prime" : (zeroHits > 0 ? "rose" : "gold"));
+      : (tSec < ACT5.unroll_start
+        ? (near12 ? "t = 12  ·  COLLAPSE" : (isP ? "t = 13  ·  SILENCE" : `t = ${tShow.toFixed(1)}`))
+        : (tSec < ACT5.ford_bloom_start
+          ? `Θ = ${Math.round((Theta * 180) / Math.PI)}°`
+          : (isP ? "t = 13  ·  PRIME" : "t = 12  ·  COLLAPSE")));
+    drawChrome(tSec, hdr, badge, finale > 0.65 || (isP && (tSec >= b13T)) ? "prime" : (zeroHits > 0 ? "rose" : "gold"));
   }
 
   function renderAt(tSec) {

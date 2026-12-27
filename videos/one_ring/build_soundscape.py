@@ -285,7 +285,7 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
     if len(segs) != 5:
         raise ValueError(f"Expected 5 narration segments for one_ring, got {len(segs)}")
 
-    expected_subs = [2, 2, 5, 2, 5]
+    expected_subs = [2, 2, 5, 2, 7]
     for i, exp in enumerate(expected_subs):
         got = len(segs[i].get("subsegments", []))
         if got != exp:
@@ -303,7 +303,7 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
     travel_clips = [clip_of(2, i) for i in range(5)]
     twelve_clip = clip_of(3, 0)
     thirteen_clip = clip_of(3, 1)
-    act5_clips = [clip_of(4, i) for i in range(5)]
+    act5_clips = [clip_of(4, i) for i in range(7)]
 
     # Measure longest travel phrase so EVERY slow beat 0 -> 1 -> ... -> 7 is identical!
     max_travel_dur = max(c.size / SR for c in (*intro_clips, *travel_clips))
@@ -393,14 +393,29 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
     if overlaps:
         print(f"[warn] voice overlaps detected: {overlaps}", flush=True)
 
+    trip_start = round(a5_starts[0] + 0.55, 3)
+    trip_end = round(a5_ends[0] - 0.35, 3)
+    trip_rim_t = round(0.5 * (trip_start + trip_end), 3)
+    bridge_12_t = round(a5_starts[1] + 0.38 * max(1.0, a5_ends[1] - a5_starts[1]), 3)
+    bridge_13_t = round(a5_starts[2] + 0.25, 3)
+    fade_ripples_start = round(a5_starts[2] + 0.52 * max(1.0, a5_ends[2] - a5_starts[2]), 3)
+
     act5 = {
         "phase_start": a5_starts[0],
-        "unroll_start": a5_starts[1],
-        "unroll_end": round(min(a5_ends[1], a5_starts[1] + 5.0), 3),
-        "ford_bloom_start": a5_starts[2],
-        "ford_12_t": round(a5_starts[3] + 0.25, 3),
-        "ford_13_t": round(a5_starts[4] + 0.25, 3),
-        "finale_start": round(max(a5_starts[4] + 3.0, a5_ends[4] - 1.0), 3),
+        "bridge_one_start": a5_starts[0],
+        "trip_start": trip_start,
+        "trip_rim_t": trip_rim_t,
+        "trip_end": trip_end,
+        "bridge_many_start": a5_starts[1],
+        "bridge_12_t": bridge_12_t,
+        "bridge_13_t": bridge_13_t,
+        "fade_ripples_start": fade_ripples_start,
+        "unroll_start": a5_starts[3],
+        "unroll_end": round(min(a5_ends[3], a5_starts[3] + 5.0), 3),
+        "ford_bloom_start": a5_starts[4],
+        "ford_12_t": round(a5_starts[5] + 0.25, 3),
+        "ford_13_t": round(a5_starts[6] + 0.25, 3),
+        "finale_start": round(max(a5_starts[6] + 3.0, a5_ends[6] - 1.0), 3),
     }
 
     rim_pings = [
@@ -475,7 +490,17 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
     for rp in rim_pings:
         _add_rim_ping(cue_l, cue_r, float(rp["t"]), amp=0.06)
 
-    # Act V audio cues
+    # Act V bridge cues: single wave k=2 round trip + 5-wave 12/13 lock + unroll/Ford
+    _add_tap(cue_l, cue_r, act5["trip_start"], 0.15)
+    _add_rim_ping(cue_l, cue_r, act5["trip_rim_t"], amp=0.09)
+    _add_return_chord(cue_l, cue_r, act5["trip_end"], [2], amp=0.25)
+    _add_tick(cue_l, cue_r, act5["trip_end"], 1220.0, 0.11)
+
+    _add_return_chord(cue_l, cue_r, act5["bridge_12_t"], [2, 3], amp=0.26)
+    _add_tick(cue_l, cue_r, act5["bridge_12_t"], 1220.0, 0.12)
+    _add_tick(cue_l, cue_r, act5["bridge_13_t"], 1440.0, 0.12)
+    _add_tap(cue_l, cue_r, act5["bridge_13_t"], 0.12)
+
     _add_drone(
         drone_l,
         drone_r,
