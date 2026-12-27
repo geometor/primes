@@ -270,5 +270,37 @@
     "year": "1874",
     "url": "",
     "note": "Establishes Mertens's third theorem: prod_{p<=x} (1 - 1/p) ~ e^{-gamma}/ln(x), quantifying exact coprime spoke decay across primorial wheel sieves P_k#."
+  },
+  "descartes-1643": {
+    "author": "René Descartes",
+    "work": "Letter to Princess Elisabeth of Bohemia",
+    "locus": "November 1643",
+    "year": "1643",
+    "url": "",
+    "note": "States the quadratic bend relation (b₁+b₂+b₃+b₄)² = 2(b₁²+b₂²+b₃²+b₄²) generating integer Apollonian gaskets and the Ford strip packing."
+  },
+  "goldbach-1742": {
+    "author": "Christian Goldbach & Leonhard Euler",
+    "work": "Correspondence on even integers as sums of two primes",
+    "locus": "7 June 1742",
+    "year": "1742",
+    "url": "",
+    "note": "Proposes every even integer >= 4 is the sum of two primes; pairs correspond to double-silence chords in twin counter-propagating One Ring pools."
+  },
+  "montgomery-1973": {
+    "author": "Hugh L. Montgomery",
+    "work": "The pair correlation of zeros of the zeta function",
+    "locus": "Proc. Symp. Pure Math. 24, AMS, pp. 181–193",
+    "year": "1973",
+    "url": "",
+    "note": "Conjectures R₂(u) = 1 − (sin πu / πu)² matching Dyson's GUE random-matrix pair correlation."
+  },
+  "odlyzko-1987": {
+    "author": "Andrew M. Odlyzko",
+    "work": "On the distribution of spacings between zeros of the zeta function",
+    "locus": "Mathematics of Computation 48(177), pp. 273–308",
+    "year": "1987",
+    "url": "",
+    "note": "High-precision numerical confirmation that unfolded Riemann zeta-zero spacings obey the GUE Wigner surmise with P(0) = 0."
   }
 }

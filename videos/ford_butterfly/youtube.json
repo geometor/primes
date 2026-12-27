@@ -1,0 +1,16 @@
+{
+  "channel": "@geometor",
+  "privacy": "unlisted",
+  "category_id": "28",
+  "title": "PRIMER 01 · Ford Circles & Hofstadter's Butterfly — The Prime Mechanism",
+  "description": "Pure-graphical QHD primer connecting Farey mediants, Ford circles, the One Ring prime comb, Harper's 4sin² potential, Hofstadter's fractal butterfly (F_36), Apollonian strip gaskets, Poincaré disk horocycles, and Riemann GUE level repulsion.\n\nInteractive archive: https://geometor.github.io/primes/catalog/crossroads.html",
+  "tags": [
+    "ford circles",
+    "hofstadter butterfly",
+    "farey sequence",
+    "prime numbers",
+    "apollonian gasket",
+    "riemann zeros",
+    "geometor"
+  ]
+}

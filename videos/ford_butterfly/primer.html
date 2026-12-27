@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GEOMETOR · Primer 01 — Ford &amp; Butterfly</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #070a0f; overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  canvas#gl { display: block; width: 100vw; height: 100vh; }
+  #hud-controls {
+    position: fixed; left: 16px; right: 16px; bottom: 14px;
+    display: flex; gap: 10px; align-items: center;
+    background: rgba(11, 15, 22, 0.85); border: 1px solid #2c3646;
+    border-radius: 8px; padding: 7px 12px; color: #ece7dc; font-size: 13px;
+  }
+  #hud-controls button {
+    background: #101620; color: #ece7dc; border: 1px solid #2c3646;
+    border-radius: 5px; padding: 4px 10px; cursor: pointer; font-family: inherit;
+  }
+  #hud-controls input[type="range"] { flex: 1; accent-color: #f0be59; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud-controls" style="display:none;">
+  <button id="btn-play">▶ Play</button>
+  <input id="scrub" type="range" min="0" max="72" step="0.05" value="44.0" />
+  <span id="lbl-t">t = 44.0s</span>
+</div>
+
+<script src="butterfly_data.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const params = new URLSearchParams(window.location.search);
+  const DURATION = 72.0;
+  const W = parseInt(params.get("w") || params.get("__studio_w") || "2560", 10);
+  const H = parseInt(params.get("h") || params.get("__studio_h") || "1440", 10);
+  const HEADLESS = params.has("t") || params.has("__studio_w");
+  const INITIAL_T = parseFloat(params.get("t") || "44.0");
+  const S = W / 2560;
+
+  const C = {
+    bg: "#070a0f",
+    bgInner: "#0b111a",
+    panel: "rgba(13, 19, 28, 0.72)",
+    grid: "rgba(44, 54, 70, 0.22)",
+    gridMajor: "rgba(72, 88, 112, 0.30)",
+    border: "#283344",
+    borderLit: "#3d4e66",
+    ink: "#ece7dc",
+    muted: "#9aa8bc",
+    dim: "#475569",
+    emerald: "#4ade80",
+    emeraldSoft: "rgba(74, 222, 128, 0.16)",
+    rose: "#fb7185",
+    roseSoft: "rgba(251, 113, 133, 0.15)",
+    teal: "#38bdf8",
+    gold: "#f0be59",
+    goldSoft: "rgba(240, 190, 89, 0.14)",
+  };
+  const MONO = '"DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+  const SANS = '"DejaVu Sans", system-ui, -apple-system, sans-serif';
+
+  const off = document.createElement("canvas");
+  off.width = W; off.height = H;
+  const ctx = off.getContext("2d");
+
+  const glCanvas = document.getElementById("gl");
+  glCanvas.width = W; glCanvas.height = H;
+  const gl = glCanvas.getContext("webgl", {
+    preserveDrawingBuffer: true, antialias: true, powerPreference: "high-performance",
+  });
+  let tex = null;
+  if (gl) {
+    const vs = "attribute vec2 aPos;varying vec2 vUv;void main(){vUv=aPos*0.5+0.5;gl_Position=vec4(aPos,0.0,1.0);}";
+    const fs = "precision mediump float;varying vec2 vUv;uniform sampler2D uTex;void main(){gl_FragColor=texture2D(uTex,vUv);}";
+    const sh = (ty, src) => { const s = gl.createShader(ty); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(pr); gl.useProgram(pr);
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.viewport(0, 0, W, H);
+  }
+  function blitToGL() {
+    if (!gl || !tex) return;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a; }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function smoothstep(a, b, x) { const u = clamp01((x - a) / (b - a)); return u * u * (3 - 2 * u); }
+  function poincareMap(re, im) {
+    const ux = 2 * re - 1, uy = 2 * im;
+    const nr = ux, ni = uy - 1, dr = ux, di = uy + 1;
+    const den = dr * dr + di * di || 1e-12;
+    return [-((ni * dr - nr * di) / den), (nr * dr + ni * di) / den];
+  }
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+  }
+  function clipPanel(x, y, w, h, padTop = 64) {
+    ctx.save(); ctx.beginPath();
+    ctx.rect(x + 2 * S, y + padTop * S, w - 4 * S, h - padTop * S - 2 * S); ctx.clip();
+  }
+  function drawPanel(x, y, w, h, title, accent = C.borderLit) {
+    ctx.save(); roundRect(x, y, w, h, 14 * S); ctx.fillStyle = C.panel; ctx.fill();
+    ctx.lineWidth = 1.6 * S; ctx.strokeStyle = C.border; ctx.stroke();
+    ctx.strokeStyle = accent; ctx.lineWidth = 3.0 * S;
+    ctx.beginPath(); ctx.moveTo(x + 26 * S, y); ctx.lineTo(x + 170 * S, y); ctx.stroke();
+    if (title) {
+      ctx.font = `700 ${26 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "left";
+      ctx.fillText(title, x + 28 * S, y + 46 * S);
+    }
+    ctx.restore();
+  }
+  function glowCircle(x, y, r, col, lw = 2.4, blur = 16) {
+    ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw * S;
+    ctx.shadowColor = col; ctx.shadowBlur = blur * S;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+  }
+  function glowDot(x, y, r, col, blur = 14) {
+    ctx.save(); ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = blur * S;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+  function drawBackdrop() {
+    const rg = ctx.createRadialGradient(W * 0.5, H * 0.5, 120 * S, W * 0.5, H * 0.5, W * 0.65);
+    rg.addColorStop(0, C.bgInner); rg.addColorStop(1, C.bg);
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    const step = 40 * S;
+    ctx.lineWidth = 1 * S; ctx.strokeStyle = C.grid; ctx.beginPath();
+    for (let x = 80 * S; x <= W - 80 * S; x += step) { ctx.moveTo(x, 114 * S); ctx.lineTo(x, H - 72 * S); }
+    for (let y = 114 * S; y <= H - 72 * S; y += step) { ctx.moveTo(80 * S, y); ctx.lineTo(W - 80 * S, y); }
+    ctx.stroke();
+    ctx.strokeStyle = C.border; ctx.lineWidth = 1.6 * S;
+    ctx.strokeRect(48 * S, 32 * S, W - 96 * S, H - 64 * S);
+    const bl = 30 * S; ctx.strokeStyle = C.gold; ctx.lineWidth = 3.0 * S;
+    [[48 * S, 32 * S, 1, 1], [W - 48 * S, 32 * S, -1, 1], [48 * S, H - 32 * S, 1, -1], [W - 48 * S, H - 32 * S, -1, -1]]
+      .forEach(([cx, cy, dx, dy]) => { ctx.beginPath(); ctx.moveTo(cx, cy + dy * bl); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * bl, cy); ctx.stroke(); });
+  }
+  function drawChrome(tSec, header, badge, mode) {
+    ctx.textAlign = "left"; ctx.font = `700 ${34 * S}px ${SANS}`;
+    ctx.fillStyle = C.gold; ctx.fillText("⊙", 80 * S, 86 * S);
+    ctx.fillStyle = C.ink; ctx.fillText(header, 128 * S, 86 * S);
+    const bc = mode === "prime" ? C.emerald : (mode === "gold" ? C.gold : C.rose);
+    const bf = mode === "prime" ? C.emeraldSoft : (mode === "gold" ? C.goldSoft : C.roseSoft);
+    ctx.font = `700 ${26 * S}px ${MONO}`;
+    const bw = ctx.measureText(badge).width + 52 * S, bh = 50 * S, bx = W - 80 * S - bw, by = 50 * S;
+    roundRect(bx, by, bw, bh, 25 * S); ctx.fillStyle = bf; ctx.fill();
+    ctx.lineWidth = 2.4 * S; ctx.strokeStyle = bc; ctx.stroke();
+    ctx.fillStyle = bc; ctx.textAlign = "center"; ctx.fillText(badge, bx + bw / 2, by + 34 * S);
+    const tx0 = 80 * S, tx1 = W - 80 * S, ty = H - 46 * S;
+    ctx.strokeStyle = C.border; ctx.lineWidth = 2.2 * S;
+    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx1, ty); ctx.stroke();
+    const frac = clamp01(tSec / DURATION);
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 3.6 * S;
+    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx0 + frac * (tx1 - tx0), ty); ctx.stroke();
+    for (const sec of [0, 12, 24, 36, 50, 62, 72]) {
+      const mx = tx0 + (sec / DURATION) * (tx1 - tx0);
+      ctx.strokeStyle = sec <= tSec ? C.gold : C.borderLit; ctx.lineWidth = 2.2 * S;
+      ctx.beginPath(); ctx.moveTo(mx, ty - 8 * S); ctx.lineTo(mx, ty + 8 * S); ctx.stroke();
+    }
+    ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(tx0 + frac * (tx1 - tx0), ty, 7.0 * S, 0, Math.PI * 2); ctx.fill();
+  }
+  function drawFordSkyline(x0, yBase, w, h, maxQ, alpha = 0.78) {
+    const yMax = 0.56;
+    const X = (a) => x0 + a * w, Y = (v) => yBase - (v / yMax) * h;
+    ctx.save(); ctx.lineWidth = 1.9 * S;
+    for (let q = 1; q <= maxQ; q++) {
+      const r = 1 / (2 * q * q);
+      for (let p = 0; p <= q; p++) {
+        if (gcd(p, q) !== 1) continue;
+        ctx.strokeStyle = q <= 2 ? `rgba(240,190,89,${alpha})` : (q <= 4 ? `rgba(56,189,248,${alpha * 0.85})` : `rgba(86,104,130,${alpha})`);
+        ctx.beginPath(); ctx.ellipse(X(p / q), Y(r), r * w, r * (h / yMax), 0, 0, Math.PI * 2); ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 2.6 * S;
+    ctx.beginPath(); ctx.moveTo(x0 - 16 * S, yBase); ctx.lineTo(x0 + w + 16 * S, yBase); ctx.stroke();
+    ctx.restore();
+    return { X, Y, scaleX: w, scaleY: h / yMax };
+  }
+
+  // Movement I (0–12s): Farey Mediants F_1 -> F_8
+  function drawM1(tSec) {
+    const u = clamp01(tSec / 12.0);
+    const maxQ = Math.max(1, Math.min(8, Math.floor(1 + u * 7.6)));
+    drawPanel(80 * S, 144 * S, 2400 * S, 1184 * S, "FAREY  MEDIANTS  ·  |ps − qr| = 1", C.gold);
+    const x0 = 220 * S, yBase = 1140 * S, w = 2120 * S, h = 860 * S;
+    clipPanel(80 * S, 144 * S, 2400 * S, 1184 * S, 64);
+    const g = drawFordSkyline(x0, yBase, w, h, maxQ, 0.88);
+    // Highlight newest level circles in glowing emerald
+    const rNew = 1 / (2 * maxQ * maxQ);
+    for (let p = 0; p <= maxQ; p++) {
+      if (gcd(p, maxQ) !== 1) continue;
+      ctx.save(); ctx.strokeStyle = C.emerald; ctx.lineWidth = 3.8 * S;
+      ctx.shadowColor = C.emerald; ctx.shadowBlur = 18 * S;
+      ctx.beginPath(); ctx.ellipse(g.X(p / maxQ), g.Y(rNew), rNew * g.scaleX, rNew * g.scaleY, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.font = `700 ${26 * S}px ${MONO}`; ctx.textAlign = "center";
+    [[0, "0/1"], [1 / 4, "1/4"], [1 / 3, "1/3"], [0.5, "1/2"], [2 / 3, "2/3"], [3 / 4, "3/4"], [1, "1/1"]].forEach(([v, lbl]) => {
+      ctx.fillStyle = v === 0 || v === 0.5 || v === 1 ? C.gold : C.muted;
+      ctx.fillText(lbl, g.X(v), yBase + 46 * S);
+    });
+    drawChrome(tSec, "I  ·  FAREY MEDIANTS", `F_${maxQ}`, maxQ >= 7 ? "prime" : "gold");
+  }
+
+  // Movement II (12–24s): Prime Comb (11 -> 12 eclipse -> 13 unbroken)
+  function drawM2(tSec) {
+    const u = clamp01((tSec - 12.0) / 12.0);
+    const n = u < 0.33 ? 11 : (u < 0.67 ? 12 : 13);
+    const isP = n !== 12;
+    drawPanel(80 * S, 144 * S, 2400 * S, 1184 * S, "PRIME  COMB  VS  ECLIPSE", isP ? C.emerald : C.rose);
+    const x0 = 200 * S, yBase = 1090 * S, w = 2160 * S, h = 760 * S;
+    clipPanel(80 * S, 144 * S, 2400 * S, 1184 * S, 64);
+    const g = drawFordSkyline(x0, yBase, w, h, 8, 0.56);
+    ctx.restore();
+    let fresh = 0, eclip = 0;
+    for (let k = 1; k < n; k++) {
+      const d = gcd(k, n), a = k / n;
+      const sx = g.X(a);
+      if (d === 1) {
+        fresh++;
+        const top = yBase - 420 * S;
+        ctx.strokeStyle = C.emerald; ctx.lineWidth = 4.2 * S;
+        ctx.beginPath(); ctx.moveTo(sx, yBase); ctx.lineTo(sx, top); ctx.stroke();
+        glowDot(sx, top, 12 * S, C.emerald, 18);
+      } else {
+        eclip++;
+        const top = yBase - 180 * S;
+        ctx.strokeStyle = C.rose; ctx.lineWidth = 4.2 * S;
+        ctx.beginPath(); ctx.moveTo(sx, yBase); ctx.lineTo(sx, top); ctx.stroke();
+        glowDot(sx, top, 14 * S, C.rose, 20);
+      }
+      ctx.font = `700 ${22 * S}px ${MONO}`; ctx.textAlign = "center";
+      ctx.fillStyle = d === 1 ? C.emerald : C.rose;
+      ctx.fillText(`${k}/${n}`, sx, yBase + 40 * S);
+    }
+    drawChrome(tSec, "II  ·  PRIME COMB", isP ? `n = ${n}  ·  ${fresh} FRESH` : `n = 12  ·  ${eclip} ECLIPSED`, isP ? "prime" : "rose");
+  }
+
+  // Movement III (24–36s): Water Drops & Harper 4sin²(πnα)
+  function drawM3(tSec) {
+    const u = clamp01((tSec - 24.0) / 12.0);
+    const tCont = 11.2 + u * 2.1;
+    const isHit = Math.abs(tCont - 12.0) < 0.08;
+    const isP = Math.abs(tCont - 13.0) < 0.08;
+    drawPanel(80 * S, 144 * S, 2400 * S, 1184 * S, "WATER  DROPS  &  HARPER  4sin²(πnα)", isP ? C.emerald : (isHit ? C.rose : C.teal));
+    const x0 = 200 * S, yBase = 1120 * S, w = 2160 * S, h = 760 * S;
+    clipPanel(80 * S, 144 * S, 2400 * S, 1184 * S, 64);
+    const g = drawFordSkyline(x0, yBase, w, h, 14, 0.72);
+    ctx.restore();
+
+    // Harper wave 4sin^2(pi * n * alpha)
+    const nWave = 5 + Math.floor(u * 4);
+    ctx.save(); ctx.strokeStyle = C.gold; ctx.lineWidth = 3.6 * S;
+    ctx.shadowColor = C.gold; ctx.shadowBlur = 14 * S; ctx.beginPath();
+    for (let i = 0; i <= 360; i++) {
+      const a = i / 360, v = 4 * Math.sin(Math.PI * nWave * a) ** 2;
+      const y = yBase - 310 * S - v * 92 * S;
+      if (i === 0) ctx.moveTo(g.X(a), y); else ctx.lineTo(g.X(a), y);
+    }
+    ctx.stroke(); ctx.restore();
+
+    // Flowing water drops delta_k(t) = frac(t/k)
+    let zeros = 0;
+    for (let k = 2; k <= 24; k++) {
+      const rem = ((tCont / k) % 1 + 1) % 1;
+      if (rem < 0.01 || rem > 0.99) { zeros++; continue; }
+      const yTop = yBase - Math.min(280, 900 / (k + 2)) * S;
+      ctx.strokeStyle = C.teal; ctx.lineWidth = 2.6 * S;
+      ctx.beginPath(); ctx.moveTo(g.X(rem), yBase); ctx.lineTo(g.X(rem), yTop); ctx.stroke();
+      glowDot(g.X(rem), yTop, 9 * S, C.teal, 14);
+    }
+    glowCircle(g.X(0), yBase - 26 * S, (zeros > 0 ? 32 : 20) * S, zeros > 0 ? C.rose : C.emerald, 3.6, 22);
+    ctx.font = `700 ${24 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "center";
+    [[0, "0/1"], [0.5, "1/2"], [1, "1/1"]].forEach(([v, lbl]) => ctx.fillText(lbl, g.X(v), yBase + 42 * S));
+    drawChrome(tSec, "III  ·  WATER & HARPER", `t = ${tCont.toFixed(2)}  ·  n = ${nWave}`, isP ? "prime" : (isHit ? "rose" : "gold"));
+  }
+
+  // Movement IV (36–50s): Hofstadter's Butterfly (F_36) locked over Ford Skyline
+  function drawM4(tSec) {
+    const u = clamp01((tSec - 36.0) / 14.0);
+    const data = (window.GEOMETOR_BUTTERFLY_DATA && window.GEOMETOR_BUTTERFLY_DATA.butterfly) || [];
+    const msList = [
+      { p: 1, q: 4, a: 0.25 }, { p: 1, q: 3, a: 1 / 3 }, { p: 2, q: 5, a: 0.4 },
+      { p: 1, q: 2, a: 0.5 }, { p: 3, q: 5, a: 0.6 }, { p: 2, q: 3, a: 2 / 3 }, { p: 3, q: 4, a: 0.75 },
+    ];
+    const ms = msList[Math.min(msList.length - 1, Math.round(u * (msList.length - 1)))];
+    const alpha = 0.25 + u * 0.50;
+
+    drawPanel(80 * S, 144 * S, 2400 * S, 706 * S, "HOFSTADTER  BUTTERFLY  F₃₆", C.teal);
+    drawPanel(80 * S, 882 * S, 2400 * S, 446 * S, "FORD  SKYLINE  α = p / q", C.gold);
+
+    const bx0 = 180 * S, bw = 2200 * S, byTop = 220 * S, byBot = 812 * S, bh = byBot - byTop;
+    const BX = (a) => bx0 + a * bw, BY = (e) => byBot - ((e + 4) / 8) * bh;
+    const qLim = Math.max(5, Math.min(36, Math.round(6 + smoothstep(0, 0.55, u) * 30)));
+    ctx.save();
+    for (let i = 0; i < data.length; i++) {
+      const [p, q, bands] = data[i];
+      if (q > qLim) continue;
+      const a = p / q, x = BX(a);
+      const focus = Math.abs(a - ms.a) < 0.002 && q === ms.q;
+      ctx.strokeStyle = focus ? C.emerald : (q <= 6 ? "rgba(240,190,89,0.74)" : (q <= 16 ? "rgba(56,189,248,0.58)" : "rgba(56,189,248,0.30)"));
+      ctx.lineWidth = (focus ? 7.0 : (q <= 8 ? 3.2 : 1.9)) * S;
+      ctx.shadowColor = focus ? C.emerald : "transparent"; ctx.shadowBlur = focus ? 18 * S : 0;
+      for (let j = 0; j < bands.length; j++) {
+        const y0 = BY(bands[j][1]), y1 = BY(bands[j][0]);
+        ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, Math.max(y0 + 2.5 * S, y1)); ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    const fyBase = 1252 * S, fh = 320 * S;
+    clipPanel(80 * S, 882 * S, 2400 * S, 446 * S, 64);
+    const g = drawFordSkyline(bx0, fyBase, bw, fh, 18, 0.80);
+    ctx.restore();
+    const fr = 1 / (2 * ms.q * ms.q);
+    ctx.save(); ctx.strokeStyle = C.emerald; ctx.lineWidth = 4.2 * S;
+    ctx.shadowColor = C.emerald; ctx.shadowBlur = 22 * S;
+    ctx.beginPath(); ctx.ellipse(g.X(ms.a), g.Y(fr), fr * g.scaleX, fr * g.scaleY, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.strokeStyle = C.gold; ctx.lineWidth = 3.0 * S; ctx.setLineDash([10 * S, 8 * S]);
+    ctx.beginPath(); ctx.moveTo(BX(ms.a), byTop - 8 * S); ctx.lineTo(BX(ms.a), fyBase); ctx.stroke(); ctx.restore();
+    ctx.font = `700 ${24 * S}px ${MONO}`; ctx.textAlign = "center";
+    [[0, "0/1"], [0.25, "1/4"], [1 / 3, "1/3"], [0.5, "1/2"], [2 / 3, "2/3"], [0.75, "3/4"], [1, "1/1"]].forEach(([v, lbl]) => {
+      ctx.fillStyle = Math.abs(v - ms.a) < 0.01 ? C.emerald : C.muted;
+      ctx.fillText(lbl, g.X(v), fyBase + 38 * S);
+    });
+    drawChrome(tSec, "IV  ·  HOFSTADTER BUTTERFLY", `α = ${ms.p}/${ms.q}  ·  ${ms.q} BANDS`, "prime");
+  }
+
+  // Movement V (50–62s): Apollonian Strip Gasket + Poincaré Disk Mandala
+  function drawM5(tSec) {
+    const u = clamp01((tSec - 50.0) / 12.0);
+    const ap = (window.GEOMETOR_BUTTERFLY_DATA && window.GEOMETOR_BUTTERFLY_DATA.apollonian) || [];
+    const maxB = Math.round(8 + u * 112);
+
+    drawPanel(80 * S, 144 * S, 1170 * S, 1184 * S, "APOLLONIAN  STRIP  P.21", C.emerald);
+    drawPanel(1290 * S, 144 * S, 1190 * S, 1184 * S, "POINCARÉ  DISK  𝔻", C.gold);
+
+    const gx0 = 175 * S, gy0 = 1235 * S, gw = 980 * S, gh = 980 * S;
+    clipPanel(80 * S, 144 * S, 1170 * S, 1184 * S, 64);
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 2.6 * S;
+    ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + gw, gy0);
+    ctx.moveTo(gx0, gy0 - gh); ctx.lineTo(gx0 + gw, gy0 - gh); ctx.stroke();
+    for (let i = 0; i < ap.length; i++) {
+      const [b, cx, cy, r, isF] = ap[i];
+      if (b > maxB) continue;
+      ctx.strokeStyle = b === 2 ? C.gold : (isF ? C.emerald : C.teal);
+      ctx.lineWidth = (b <= 8 ? 3.2 : 1.7) * S;
+      ctx.beginPath(); ctx.arc(gx0 + cx * gw, gy0 - cy * gh, r * gw, 0, Math.PI * 2); ctx.stroke();
+      if (b <= 32) {
+        const lx = Math.max(gx0 + 36 * S, Math.min(gx0 + gw - 36 * S, gx0 + cx * gw));
+        ctx.font = `700 ${20 * S}px ${MONO}`; ctx.textAlign = "center"; ctx.fillStyle = ctx.strokeStyle;
+        ctx.fillText(String(b), lx, gy0 - cy * gh + 7 * S);
+      }
+    }
+    ctx.restore();
+
+    // Right: Poincaré Disk Mandala (smooth 120-segment horocycles)
+    const pcx = 1885 * S, pcy = 758 * S, pR = 450 * S;
+    glowCircle(pcx, pcy, pR, C.gold, 3.0, 18);
+    const maxQ = Math.max(2, Math.min(10, Math.round(2 + u * 8)));
+    for (let q = 1; q <= maxQ; q++) {
+      const r = 1 / (2 * q * q);
+      for (let p = 0; p <= q; p++) {
+        if (gcd(p, q) !== 1) continue;
+        ctx.strokeStyle = q === 1 ? C.gold : (q === 2 ? C.rose : (q <= 4 ? C.teal : "rgba(74,222,128,0.52)"));
+        ctx.lineWidth = (q <= 2 ? 2.6 : 1.5) * S;
+        ctx.beginPath();
+        for (let s = 0; s <= 120; s++) {
+          const a = (s / 120) * Math.PI * 2;
+          const [wx, wy] = poincareMap(p / q + r * Math.cos(a), r + r * Math.sin(a));
+          if (s === 0) ctx.moveTo(pcx + wx * pR, pcy - wy * pR); else ctx.lineTo(pcx + wx * pR, pcy - wy * pR);
+        }
+        ctx.stroke();
+      }
+    }
+    drawChrome(tSec, "V  ·  APOLLONIAN & POINCARÉ", `b ≤ ${maxB}  ·  F_${maxQ}`, "gold");
+  }
+
+  // Movement VI (62–72s): GUE Repulsion -> Circumpunct
+  function drawM6(tSec) {
+    const u = clamp01((tSec - 62.0) / 10.0);
+    const finale = smoothstep(0.68, 0.94, u);
+    const sps = (window.GEOMETOR_BUTTERFLY_DATA && window.GEOMETOR_BUTTERFLY_DATA.zeta_spacings) || [];
+
+    ctx.save(); ctx.globalAlpha = 1.0 - finale;
+    drawPanel(80 * S, 144 * S, 2400 * S, 1184 * S, "RIEMANN  GUE  REPULSION  ·  P(0) = 0", C.gold);
+    const sx0 = 260 * S, sy0 = 1150 * S, sw = 2040 * S, sh = 820 * S;
+    const SX = (s) => sx0 + (s / 2.6) * sw, SY = (p) => sy0 - (p / 1.18) * sh;
+    const bins = new Array(13).fill(0), bw = 2.6 / 13;
+    const take = Math.max(10, Math.round(sps.length * Math.min(1, u * 1.4)));
+    for (let i = 0; i < take; i++) bins[Math.min(12, Math.floor(sps[i] / bw))]++;
+    bins.forEach((cnt, i) => {
+      const dens = cnt / (take * bw);
+      ctx.fillStyle = "rgba(56,189,248,0.34)"; ctx.strokeStyle = C.teal; ctx.lineWidth = 2.2 * S;
+      ctx.fillRect(SX(i * bw), SY(dens), SX((i + 1) * bw) - SX(i * bw) - 6 * S, sy0 - SY(dens));
+      ctx.strokeRect(SX(i * bw), SY(dens), SX((i + 1) * bw) - SX(i * bw) - 6 * S, sy0 - SY(dens));
+    });
+    ctx.save(); ctx.strokeStyle = C.gold; ctx.lineWidth = 4.6 * S;
+    ctx.shadowColor = C.gold; ctx.shadowBlur = 18 * S; ctx.beginPath();
+    for (let i = 0; i <= 140; i++) {
+      const s = (i / 140) * 2.6, p = (32 / (Math.PI * Math.PI)) * s * s * Math.exp(-4 * s * s / Math.PI);
+      if (i === 0) ctx.moveTo(SX(s), SY(p)); else ctx.lineTo(SX(s), SY(p));
+    }
+    ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = C.rose; ctx.lineWidth = 3.0 * S; ctx.setLineDash([12 * S, 9 * S]); ctx.beginPath();
+    for (let i = 0; i <= 100; i++) {
+      const s = (i / 100) * 2.6, p = Math.exp(-s);
+      if (i === 0) ctx.moveTo(SX(s), SY(p)); else ctx.lineTo(SX(s), SY(p));
+    }
+    ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = `700 ${24 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "center";
+    [0.0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach((sv) => ctx.fillText(sv.toFixed(1), SX(sv), sy0 + 42 * S));
+    ctx.restore();
+
+    if (finale > 0.01) {
+      ctx.save(); ctx.globalAlpha = finale;
+      glowCircle(W / 2, H / 2, 165 * S, C.gold, 4.2, 28);
+      glowDot(W / 2, H / 2, 22 * S, C.emerald, 32); ctx.restore();
+    }
+    drawChrome(tSec, "VI  ·  QUANTUM REPULSION", finale > 0.65 ? "⊙" : "GUE  P(0) = 0", "prime");
+  }
+
+  function renderAt(tSec) {
+    drawBackdrop();
+    if (tSec < 12) drawM1(tSec);
+    else if (tSec < 24) drawM2(tSec);
+    else if (tSec < 36) drawM3(tSec);
+    else if (tSec < 50) drawM4(tSec);
+    else if (tSec < 62) drawM5(tSec);
+    else drawM6(tSec);
+    blitToGL();
+  }
+
+  window.__studioStep = async (idx, tSec) => { renderAt(tSec); };
+  renderAt(INITIAL_T);
+  if (!HEADLESS) {
+    const hud = document.getElementById("hud-controls");
+    const scrub = document.getElementById("scrub");
+    const lbl = document.getElementById("lbl-t");
+    const btn = document.getElementById("btn-play");
+    hud.style.display = "flex";
+    let tNow = INITIAL_T, playing = false, lastTs = null;
+    const upd = () => { scrub.value = tNow.toFixed(2); lbl.textContent = `t = ${tNow.toFixed(1)}s`; renderAt(tNow); };
+    scrub.oninput = () => { tNow = parseFloat(scrub.value); upd(); };
+    btn.onclick = () => { playing = !playing; btn.textContent = playing ? "⏸ Pause" : "▶ Play"; lastTs = null; if (playing) requestAnimationFrame(tick); };
+    const tick = (ts) => { if (!playing) return; if (lastTs === null) lastTs = ts; tNow = (tNow + Math.min(0.08, (ts - lastTs) / 1000)) % DURATION; lastTs = ts; upd(); requestAnimationFrame(tick); };
+  }
+})();
+</script>
+</body>
+</html>

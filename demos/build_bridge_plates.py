@@ -23,6 +23,11 @@ import numpy as np  # noqa: E402
 import sympy as sp  # noqa: E402
 from geometor.explorer.render import write_model_svg  # noqa: E402
 
+from geometor.primes.apollonian import (  # noqa: E402
+    apollonian_gasket_strip,
+    build_apollonian_ford_model,
+    gaussian_ford_spheres,
+)
 from geometor.primes.bridges import (  # noqa: E402
     build_hyperbola_triad_model,
     divisor_hyperbola_pairs,
@@ -33,6 +38,12 @@ from geometor.primes.ford import (  # noqa: E402
     ford_circle_params,
     ford_prime_comb,
     ford_water_drops,
+)
+from geometor.primes.goldbach import (  # noqa: E402
+    TWIN_PRIME_CONSTANT,
+    goldbach_comet_series,
+    goldbach_pairs,
+    twin_ring_mirror_silence,
 )
 from geometor.primes.hofstadter import hofstadter_butterfly_points  # noqa: E402
 from geometor.primes.hpim import (  # noqa: E402
@@ -56,7 +67,14 @@ from geometor.primes.modular import (  # noqa: E402
     primorial_wheel_spokes,
 )
 from geometor.primes.one_ring import ripple_radius_exact  # noqa: E402
-from geometor.primes.spectral import RIEMANN_ZEROS_30  # noqa: E402
+from geometor.primes.spectral import (  # noqa: E402
+    RIEMANN_ZEROS_30,
+    gue_wigner_surmise,
+    hofstadter_level_spacings,
+    montgomery_pair_correlation,
+    poisson_spacing_density,
+    unfolded_zeta_spacings,
+)
 from geometor.primes.spirals import (  # noqa: E402
     GOLDEN_ANGLE,
     build_ulam_spiral_model,
@@ -100,6 +118,22 @@ WHEEL_DIR = (
     REPO_ROOT / "docsrc" / "catalog" / "02-parabolic-and-classical-sieves" / "03-primorial-wheel"
 )
 WHEEL_DIR.mkdir(parents=True, exist_ok=True)
+APOLLONIAN_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "01-wave-and-circle-sieves" / "06-apollonian-ford-spheres"
+)
+APOLLONIAN_DIR.mkdir(parents=True, exist_ok=True)
+GOLDBACH_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "01-wave-and-circle-sieves" / "07-goldbach-mirror"
+)
+GOLDBACH_DIR.mkdir(parents=True, exist_ok=True)
+GUE_DIR = (
+    REPO_ROOT
+    / "docsrc"
+    / "catalog"
+    / "05-complex-lattices-and-spectral"
+    / "05-gue-spectral-repulsion"
+)
+GUE_DIR.mkdir(parents=True, exist_ok=True)
 
 BG = "#0e1217"
 PANEL_BG = "#141a22"
@@ -1691,6 +1725,300 @@ def build_primorial_wheel_svg() -> None:
     write_model_svg(model, WHEEL_DIR / "primorial_wheel_6.svg", theme="dark")
 
 
+def build_apollonian_ford_plate() -> None:
+    """Generate dark observatory plate for P.21: Apollonian Gasket & 3D Ford Spheres."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 6.4), dpi=200)
+    fig.patch.set_facecolor(BG)
+    fig.subplots_adjust(left=0.055, right=0.975, top=0.80, bottom=0.14, wspace=0.18)
+    _header(
+        fig,
+        "Catalog P.21 · Family 01 · Apollonian & 3D Ford",
+        "Apollonian Strip Gasket & 3D Gaussian Ford Spheres",
+        "Exact integer Descartes reflections filling [0, 1] × [0, 1] & Z[i] Ford spheres",
+    )
+
+    # Left: Apollonian–Ford Strip Gasket
+    ax1.set_facecolor("#090d12")
+    ax1.axhline(0.0, color=GOLD, lw=1.4)
+    ax1.axhline(1.0, color=GOLD, lw=1.1, ls="--", alpha=0.8)
+    strip = apollonian_gasket_strip(max_depth=6, max_bend=220)
+    for c in strip:
+        cx, cy, r = float(c["cx"]), float(c["cy"]), float(c["radius"])
+        b = int(c["bend"])
+        is_f = bool(c["is_ford"])
+        col = GOLD if b == 2 else (EMERALD if is_f else TEAL)
+        lw = 1.6 if b <= 8 else (1.1 if b <= 32 else 0.7)
+        alpha = 0.92 if is_f else 0.76
+        ax1.add_patch(patches.Circle((cx, cy), r, fill=False, edgecolor=col, lw=lw, alpha=alpha))
+        if b <= 38:
+            ax1.text(
+                cx,
+                cy,
+                str(b),
+                ha="center",
+                va="center",
+                color=col,
+                fontsize=7.2 if b <= 18 else 5.8,
+                fontweight="bold",
+            )
+    ax1.set_xlim(-0.04, 1.04)
+    ax1.set_ylim(-0.04, 1.04)
+    ax1.set_aspect("equal")
+    ax1.set_xlabel("Rational baseline  x = p / q")
+    ax1.set_ylabel("Strip height  y")
+    ax1.set_title("Apollonian–Ford Strip Gasket (Descartes bends b ≤ 220)", fontsize=9.4, pad=8)
+    ax1.grid(color=BORDER, lw=0.45, ls=":", alpha=0.5)
+
+    # Right: Top-down 3D Gaussian Ford Spheres over [0,1] + [0,1]i
+    ax2.set_facecolor("#090d12")
+    spheres = gaussian_ford_spheres(max_norm=10)
+    for s in spheres:
+        cx, cy, r = float(s["cx"]), float(s["cy"]), float(s["radius"])
+        nm = int(s["norm"])
+        if nm == 1:
+            col, lw, alph = GOLD, 1.8, 0.95
+        elif nm == 2:
+            col, lw, alph = EMERALD, 1.4, 0.90
+        elif nm <= 5:
+            col, lw, alph = TEAL, 1.05, 0.80
+        else:
+            col, lw, alph = ROSE, 0.75, 0.62
+        ax2.add_patch(patches.Circle((cx, cy), r, fill=False, edgecolor=col, lw=lw, alpha=alph))
+        ax2.add_patch(patches.Circle((cx, cy), r, facecolor=col, edgecolor="none", alpha=0.06))
+        if nm <= 2:
+            ax2.text(
+                cx,
+                cy,
+                f"N={nm}",
+                ha="center",
+                va="center",
+                color=col,
+                fontsize=6.5,
+                fontweight="bold",
+            )
+    ax2.set_xlim(-0.08, 1.08)
+    ax2.set_ylim(-0.08, 1.08)
+    ax2.set_aspect("equal")
+    ax2.set_xlabel("Re(α / β)  in  Z[i]")
+    ax2.set_ylabel("Im(α / β)  in  Z[i]")
+    ax2.set_title(
+        f"3D Gaussian Ford Spheres — Plan View (|β|² ≤ 10, {len(spheres)} spheres)",
+        fontsize=9.4,
+        pad=8,
+    )
+    ax2.grid(color=BORDER, lw=0.45, ls=":", alpha=0.5)
+
+    _footer(
+        fig,
+        "Descartes (1643) · Ford (1938) · Gold: b=2 / N=1 · Emerald: Ford C(p/q) · "
+        "Teal: interior Apollonian · geometor.primes.apollonian",
+    )
+    fig.savefig(APOLLONIAN_DIR / "apollonian_ford_plate.png")
+    plt.close(fig)
+
+
+def build_apollonian_ford_svg() -> None:
+    """Export exact zero-float Explorer SVG of the Apollonian–Ford strip gasket."""
+    model = build_apollonian_ford_model(36)
+    write_model_svg(model, APOLLONIAN_DIR / "apollonian_ford_gasket.svg", theme="dark")
+
+
+def build_goldbach_comet_plate() -> None:
+    """Generate dark observatory plate for P.22: Goldbach Comet & Twin One-Ring Mirror."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 6.2), dpi=200)
+    fig.patch.set_facecolor(BG)
+    fig.subplots_adjust(left=0.06, right=0.975, top=0.80, bottom=0.14, wspace=0.20)
+    _header(
+        fig,
+        "Catalog P.22 · Family 01 · Goldbach Mirror",
+        "Goldbach Comet & Twin One-Ring Mirror",
+        "Counter-propagating pools (t, 2n − t) turn Goldbach pairs into double-silence chords",
+    )
+
+    # Left: Goldbach Comet for 4 <= 2n <= 4000
+    comet = goldbach_comet_series(4000)
+    ns_0 = [n for n, _ in comet if n % 6 == 0]
+    gs_0 = [g for n, g in comet if n % 6 == 0]
+    ns_2 = [n for n, _ in comet if n % 6 == 2]
+    gs_2 = [g for n, g in comet if n % 6 == 2]
+    ns_4 = [n for n, _ in comet if n % 6 == 4]
+    gs_4 = [g for n, g in comet if n % 6 == 4]
+    ax1.set_facecolor("#090d12")
+    ax1.scatter(ns_0, gs_0, s=5.0, color=GOLD, alpha=0.78, label="2n ≡ 0 (mod 6)")
+    ax1.scatter(ns_2, gs_2, s=4.0, color=TEAL, alpha=0.55, label="2n ≡ 2 (mod 6)")
+    ax1.scatter(ns_4, gs_4, s=4.0, color=EMERALD, alpha=0.55, label="2n ≡ 4 (mod 6)")
+    env_x = np.arange(100, 4001, 40)
+    env_y = [2.0 * TWIN_PRIME_CONSTANT * float(x) / (math.log(float(x)) ** 2) * 0.5 for x in env_x]
+    ax1.plot(env_x, env_y, color=ROSE, lw=1.8, ls="--", label="Hardy–Littlewood base")
+    ax1.set_xlabel("Even integer  2n")
+    ax1.set_ylabel("Goldbach pairs  g(2n)")
+    ax1.set_title("Goldbach Comet (2n ≤ 4,000, unordered p ≤ q)", fontsize=9.4, pad=8)
+    ax1.grid(color=BORDER, lw=0.45, ls=":", alpha=0.5)
+    ax1.legend(
+        loc="upper left", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.5
+    )
+
+    # Right: Twin One-Ring Mirror for 2n = 100
+    target = 100
+    mirror = twin_ring_mirror_silence(target)
+    pairs = goldbach_pairs(target)
+    ax2.set_facecolor("#090d12")
+    ts = [int(row["t"]) for row in mirror]
+    for row in mirror:
+        t_val = int(row["t"])
+        if row["is_goldbach_pair"]:
+            ax2.plot([t_val, t_val], [-0.95, 0.95], color=GOLD, lw=2.0, alpha=0.92, zorder=4)
+            ax2.scatter([t_val, t_val], [0.95, -0.95], color=EMERALD, s=34, zorder=5)
+            ax2.text(
+                t_val,
+                1.08,
+                f"{t_val}+{100 - t_val}",
+                ha="center",
+                va="bottom",
+                color=GOLD,
+                fontsize=6.8,
+                fontweight="bold",
+                rotation=38,
+            )
+        else:
+            if row["fwd_silent"]:
+                ax2.scatter([t_val], [0.55], color=TEAL, s=16, alpha=0.75)
+            if row["rev_silent"]:
+                ax2.scatter([t_val], [-0.55], color=ROSE, s=16, alpha=0.75)
+    ax2.axhline(0.0, color=BORDER, lw=1.0)
+    ax2.axhline(0.55, color=TEAL, lw=0.6, ls=":", alpha=0.5)
+    ax2.axhline(-0.55, color=ROSE, lw=0.6, ls=":", alpha=0.5)
+    ax2.set_xlim(0, max(ts) + 3)
+    ax2.set_ylim(-1.3, 1.55)
+    ax2.set_yticks([-0.55, 0.0, 0.55])
+    ax2.set_yticklabels(["2n−t\n(rev)", "chord", "t\n(fwd)"], fontsize=7.6)
+    ax2.set_xlabel("Forward beat  t  (paired with  100 − t)")
+    ax2.set_title(f"Twin One-Ring Mirror at 2n = 100  ({len(pairs)} double silences)", fontsize=9.4)
+    ax2.grid(axis="x", color=BORDER, lw=0.4, ls=":", alpha=0.4)
+
+    _footer(
+        fig,
+        "Goldbach (1742) · Hardy–Littlewood (1923) · "
+        "100 = 3+97, 11+89, 17+83, 29+71, 41+59, 47+53 · geometor.primes.goldbach",
+    )
+    fig.savefig(GOLDBACH_DIR / "goldbach_comet_plate.png")
+    plt.close(fig)
+
+
+def build_gue_butterfly_plate() -> None:
+    """Generate dark observatory plate for P.23: GUE Zeta Repulsion & Hofstadter Spacings."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 6.2), dpi=200)
+    fig.patch.set_facecolor(BG)
+    fig.subplots_adjust(left=0.06, right=0.975, top=0.80, bottom=0.14, wspace=0.20)
+    _header(
+        fig,
+        "Catalog P.23 · Family 05 · Quantum Repulsion",
+        "Montgomery–Odlyzko GUE & Hofstadter Butterfly Spacings",
+        "Level repulsion links Riemann zeta zeros (γ₁..γ₁₀₀) to Hofstadter’s quantum spectrum",
+    )
+
+    # Left: Riemann zeta-zero spacing histogram vs GUE Wigner surmise vs Poisson
+    spacings = unfolded_zeta_spacings(100)
+    ax1.set_facecolor("#090d12")
+    ax1.hist(
+        spacings,
+        bins=np.linspace(0.0, 2.8, 15),
+        density=True,
+        color=TEAL,
+        alpha=0.45,
+        edgecolor=TEAL,
+        lw=1.1,
+        label="ζ zeros (γ₁..γ₁₀₀)",
+    )
+    s_grid = np.linspace(0.0, 2.8, 220)
+    ax1.plot(
+        s_grid,
+        [gue_wigner_surmise(float(s)) for s in s_grid],
+        color=GOLD,
+        lw=2.2,
+        label="GUE Wigner surmise",
+    )
+    ax1.plot(
+        s_grid,
+        [poisson_spacing_density(float(s)) for s in s_grid],
+        color=ROSE,
+        lw=1.6,
+        ls="--",
+        label="Poisson e^{−s}",
+    )
+    ax1.set_xlabel("Unfolded spacing  s")
+    ax1.set_ylabel("Probability density  P(s)")
+    ax1.set_title("Zeta-Zero Level Repulsion: P(0) = 0", fontsize=9.4, pad=8)
+    ax1.grid(color=BORDER, lw=0.45, ls=":", alpha=0.5)
+    ax1.legend(loc="upper right", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.5)
+
+    # Small inset for Montgomery pair correlation R_2(u)
+    inset = ax1.inset_axes([0.55, 0.42, 0.41, 0.30])
+    inset.set_facecolor("#070a0f")
+    u_grid = np.linspace(0.0, 3.0, 180)
+    inset.plot(
+        u_grid, [montgomery_pair_correlation(float(u)) for u in u_grid], color=EMERALD, lw=1.6
+    )
+    inset.axhline(1.0, color=BORDER, lw=0.8, ls=":")
+    inset.set_title("Montgomery R₂(u)", fontsize=7.2, color=EMERALD, pad=3)
+    inset.tick_params(labelsize=6.2)
+    for spn in inset.spines.values():
+        spn.set_edgecolor(BORDER)
+
+    # Right: Hofstadter band-center spacings at q = 37 (prime flux) overlaid with GUE
+    h_spacings = hofstadter_level_spacings(1, 37) + hofstadter_level_spacings(5, 37)
+    ax2.set_facecolor("#090d12")
+    ax2.hist(
+        h_spacings,
+        bins=np.linspace(0.0, 2.8, 13),
+        density=True,
+        color=EMERALD,
+        alpha=0.42,
+        edgecolor=EMERALD,
+        lw=1.1,
+        label="Hofstadter q=37 (α=1/37, 5/37)",
+    )
+    ax2.plot(
+        s_grid,
+        [gue_wigner_surmise(float(s)) for s in s_grid],
+        color=GOLD,
+        lw=2.1,
+        label="GUE reference",
+    )
+    ax2.plot(
+        s_grid,
+        [poisson_spacing_density(float(s)) for s in s_grid],
+        color=ROSE,
+        lw=1.4,
+        ls="--",
+        label="Poisson e^{−s}",
+    )
+    ax2.set_xlabel("Normalized band-center spacing  s")
+    ax2.set_ylabel("Probability density  P(s)")
+    ax2.set_title("Hofstadter Band-Center Spacings (q = 37, α = 1/37 & 5/37)", fontsize=9.4)
+    ax2.text(
+        0.52,
+        0.64,
+        "Edge-band clustering at low s\nvs. bulk GUE repulsion",
+        transform=ax2.transAxes,
+        fontsize=7.2,
+        color=MUTED,
+        ha="left",
+        va="top",
+        bbox={"boxstyle": "round,pad=0.35", "facecolor": PANEL_BG, "edgecolor": BORDER, "lw": 0.8},
+    )
+    ax2.grid(color=BORDER, lw=0.45, ls=":", alpha=0.5)
+    ax2.legend(loc="upper right", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.5)
+
+    _footer(
+        fig,
+        "Montgomery (1973) · Odlyzko (1987) · Hofstadter (1976) · "
+        "R₂(u) = 1 − (sin πu / πu)² · geometor.primes.spectral",
+    )
+    fig.savefig(GUE_DIR / "gue_butterfly_plate.png")
+    plt.close(fig)
+
+
 def main() -> None:
     """Build all Crossroads SVGs and archival bridge plates."""
     build_svg()
@@ -1708,6 +2036,10 @@ def main() -> None:
     build_modular_cardioids_plate()
     build_primorial_wheel_plate()
     build_primorial_wheel_svg()
+    build_apollonian_ford_plate()
+    build_apollonian_ford_svg()
+    build_goldbach_comet_plate()
+    build_gue_butterfly_plate()
     print("Generated Crossroads SVGs and all archival bridge plates.")
 
 

@@ -9,14 +9,19 @@ import sympy as sp
 from geometor.primes import (
     GOLDEN_ANGLE,
     RIEMANN_ZEROS_30,
+    RIEMANN_ZEROS_100,
+    TWIN_PRIME_CONSTANT,
     andrica_diff_exact,
     andrica_gap_bound,
+    apollonian_gasket_strip,
+    are_ford_spheres_tangent,
     are_ford_tangent,
     atg_birth,
     atg_completed_volume_exact,
     atg_diameter_budget,
     atg_integer_ruler,
     atg_last_return,
+    build_apollonian_ford_model,
     build_atg_kz_model,
     build_ford_circles_model,
     build_hpim_stone_water_model,
@@ -29,6 +34,7 @@ from geometor.primes import (
     build_ulam_spiral_model,
     chebyshev_psi_exact,
     chebyshev_psi_spectral,
+    descartes_fourth_bend,
     divisor_hyperbola_pairs,
     eratosthenes_primes,
     farey_exponential_sum,
@@ -39,11 +45,18 @@ from geometor.primes import (
     ford_prime_comb,
     ford_water_drops,
     franel_discrepancy,
+    gaussian_ford_spheres,
     gaussian_moat_component,
+    goldbach_comet_series,
+    goldbach_count,
+    goldbach_hardy_littlewood_estimate,
+    goldbach_pairs,
+    gue_wigner_surmise,
     harper_potential_quadrance_exact,
     hofstadter_bands,
     hofstadter_butterfly_points,
     hofstadter_ford_gap_triples,
+    hofstadter_level_spacings,
     hpim_continuous_area,
     hpim_divisor_jump,
     hpim_lattice_count,
@@ -62,12 +75,14 @@ from geometor.primes import (
     mertens_M,
     mobius_mu,
     modular_multiplication_chords,
+    montgomery_pair_correlation,
     multiplicative_order,
     odd_return_count,
     parabola_chord_intercept,
     phase_point_exact,
     pi_convergent_arm_families,
     poincare_disk_map,
+    poisson_spacing_density,
     polar_prime_coords,
     prime_factors,
     primitive_roots,
@@ -84,7 +99,9 @@ from geometor.primes import (
     spiral_residue_arms,
     stern_brocot_tree,
     tilted_ruler_next,
+    twin_ring_mirror_silence,
     ulam_coords,
+    unfolded_zeta_spacings,
     verify_andrica,
     verify_firoozbakht,
     verify_legendre,
@@ -489,3 +506,72 @@ def test_primorial_wheels_cardioids_and_primitive_roots() -> None:
 
     _assert_no_floats(build_primorial_wheel_model(2))
     assert inspect_integer_across_worlds(113)["modular"]["mod_210_coprime"] is True
+
+
+def test_apollonian_strip_and_gaussian_ford_spheres() -> None:
+    """Verify Descartes bends, Apollonian–Ford strip circles, and 3D Ford sphere tangency."""
+    assert descartes_fourth_bend(0, 2, 2) == (0, 8)
+    assert descartes_fourth_bend(0, 2, 8) == (2, 18)
+
+    strip = apollonian_gasket_strip(max_depth=5, max_bend=120)
+    bends_pos = {(c["bend"], c["cx"], c["cy"], c["is_ford"]) for c in strip}
+    # Ford circle C(1/2): b=8, (1/2, 1/8)
+    assert (8, sp.Rational(1, 2), sp.Rational(1, 8), True) in bends_pos
+    # Upper interior Apollonian circle: b=24, (1/2, 7/24), r=1/24 (not a Ford circle)
+    assert (24, sp.Rational(1, 2), sp.Rational(7, 24), False) in bends_pos
+
+    spheres = gaussian_ford_spheres(max_norm=5)
+    assert len(spheres) >= 4
+    s0 = next(s for s in spheres if s["cx"] == 0 and s["cy"] == 0 and s["norm"] == 1)
+    s1 = next(s for s in spheres if s["cx"] == 1 and s["cy"] == 0 and s["norm"] == 1)
+    si = next(s for s in spheres if s["cx"] == 0 and s["cy"] == 1 and s["norm"] == 1)
+    assert are_ford_spheres_tangent(s0, s1) is True
+    assert are_ford_spheres_tangent(s0, si) is True
+    assert are_ford_spheres_tangent(s1, si) is False
+
+    _assert_no_floats(build_apollonian_ford_model(36))
+    assert inspect_integer_across_worlds(113)["apollonian"]["gaussian_splits"] is True
+
+
+def test_goldbach_comet_and_twin_ring_mirror() -> None:
+    """Verify Goldbach partitions, comet series, Hardy–Littlewood envelope, and twin mirror."""
+    assert goldbach_pairs(4) == [(2, 2)]
+    assert goldbach_pairs(100) == [(3, 97), (11, 89), (17, 83), (29, 71), (41, 59), (47, 53)]
+    assert goldbach_count(100) == 6
+    assert 0.66 < TWIN_PRIME_CONSTANT < 0.67
+
+    comet = goldbach_comet_series(100)
+    assert comet[-1] == (100, 6)
+    assert len(comet) == 49
+
+    mirror = twin_ring_mirror_silence(100)
+    gb_from_mirror = [(row["t"], row["mirror"]) for row in mirror if row["is_goldbach_pair"]]
+    assert gb_from_mirror == goldbach_pairs(100)
+
+    est = goldbach_hardy_littlewood_estimate(1000)
+    assert 20.0 < est < 120.0
+    assert inspect_integer_across_worlds(113)["goldbach"]["even_target"] == 114
+
+
+def test_gue_spectral_repulsion_and_hofstadter_spacings() -> None:
+    """Verify 100 zeta zeros, GUE Wigner surmise, Montgomery R2, and Hofstadter spacings."""
+    assert len(RIEMANN_ZEROS_100) == 100
+    assert all(
+        math.isclose(a, b, rel_tol=1e-12)
+        for a, b in zip(RIEMANN_ZEROS_30, RIEMANN_ZEROS_100[:30], strict=True)
+    )
+
+    spacings = unfolded_zeta_spacings(100)
+    assert len(spacings) == 99
+    assert 0.85 < sum(spacings) / len(spacings) < 1.15
+    assert all(s > 0.0 for s in spacings)
+
+    assert gue_wigner_surmise(0.0) == 0.0
+    assert math.isclose(poisson_spacing_density(0.0), 1.0, rel_tol=1e-12)
+    assert montgomery_pair_correlation(0.0) == 0.0
+    assert math.isclose(montgomery_pair_correlation(1.0), 1.0, abs_tol=1e-12)
+    assert gue_wigner_surmise(1.0) > 0.5
+
+    h_sp = hofstadter_level_spacings(1, 13)
+    assert len(h_sp) == 12
+    assert math.isclose(sum(h_sp) / len(h_sp), 1.0, rel_tol=1e-12)

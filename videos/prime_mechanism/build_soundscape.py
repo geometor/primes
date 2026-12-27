@@ -1,14 +1,15 @@
-"""Synthesize the 96-second 48 kHz stereo machine soundscape for THE PRIME MECHANISM.
+"""Synthesize the 110-second 48 kHz stereo machine soundscape for THE PRIME MECHANISM (v2).
 
 Pure ``numpy`` + stdlib ``wave`` procedural synthesis matching each movement's
 exact mechanical timbre and timestamps in ``mechanism.html``:
-  - I   (00–14s): Eratosthenes woodblock strikes + One Ring water pulses -> 12 clash -> 13 stillness
-  - II  (14–28s): Brass watch escapements + Ford water drops -> 12 clunk -> 13 bell
-  - III (28–44s): Plucked parabola harp chords + river hush plateaus on 113 & 127
-  - IV  (44–58s): Gyroscopic hum + Mertens balance pendulum ticks
-  - V   (58–74s): Pulsar arpeggio across coprime galaxy arms + phase-lock swells
-  - VI  (74–88s): Primorial gear ratchets (6 -> 30 -> 210) + caustic organ drone
-  - VII (88–96s): Six-voice unison lock -> 528 Hz circumpunct decay
+  - I    (00–14s): Eratosthenes woodblock strikes + One Ring water pulses
+  - II   (14–28s): Brass watch escapements + Ford water drops -> 12 clunk -> 13 bell
+  - III  (28–42s): Quantum Butterfly Harper bell chords splitting into q partials
+  - IV   (42–58s): Plucked parabola harp chords + river hush plateaus on 113 & 127
+  - V    (58–72s): Gyroscopic hum + Mertens balance pendulum ticks
+  - VI   (72–88s): Pulsar arpeggio across coprime galaxy arms + phase-lock swells
+  - VII  (88–102s): Primorial gear ratchets (6 -> 30 -> 210) + caustic organ drone
+  - VIII (102–110s): Six-voice unison lock -> 528 Hz circumpunct decay
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 SR = 48_000
-DURATION = 96.0
+DURATION = 110.0
 N_SAMPLES = int(SR * DURATION)
 
 
@@ -126,7 +127,7 @@ def build_soundscape(out_wav: Path) -> Path:
     right = np.zeros(N_SAMPLES, dtype=np.float64)
 
     # Subtle room-tone bed across entire film
-    _add_drone(left, right, 0.0, 96.0, [(66.0, 0.6), (132.0, 0.25)], 0.055, fade=2.5)
+    _add_drone(left, right, 0.0, 110.0, [(66.0, 0.6), (132.0, 0.25)], 0.055, fade=2.5)
 
     # --- Movement I (0–14s): Eratosthenes woodblock + One Ring water pulses ---
     for i, n in enumerate(range(2, 12)):
@@ -164,11 +165,34 @@ def build_soundscape(out_wav: Path) -> Path:
     _add_tone(left, right, 24.1, 3.0, 528.0, 0.24, kind="bell", decay=1.8)
     _add_tone(left, right, 24.1, 3.0, 792.0, 0.12, kind="sine", decay=2.2)
 
-    # --- Movement III (28–44s): Plucked parabola harp + river hush plateaus ---
+    # --- Movement III (28–42s): Quantum Butterfly Harper bell chords + Farey ticks ---
+    flux_qs = (4, 3, 5, 2, 5, 3, 4)
+    for mi, q_val in enumerate(flux_qs):
+        ts = 28.4 + mi * 1.95
+        _add_click(left, right, ts, 1600.0 + q_val * 120.0, 0.075, pan=-0.4 + mi * 0.13)
+        base_f = 264.0 if q_val % 2 == 1 else 330.0
+        for b in range(q_val):
+            ratio = 1.0 + (b / max(1, q_val - 1)) * 1.0
+            _add_tone(
+                left,
+                right,
+                ts + b * 0.05,
+                1.5,
+                base_f * ratio,
+                0.10 / math.sqrt(q_val),
+                kind="bell",
+                pan=-0.5 + b / max(1, q_val - 1),
+                decay=2.8,
+            )
+    _add_drone(
+        left, right, 28.0, 42.0, [(132.0, 0.4), (264.0, 0.25), (396.0, 0.20)], 0.065, fade=1.4
+    )
+
+    # --- Movement IV (42–58s): Plucked parabola harp + river hush plateaus ---
     odd_beats = [113, 115, 117, 119, 121, 123, 125, 127]
     harp_scale = [196.0, 220.0, 261.63, 293.66, 329.63, 392.0]
     for bi, n in enumerate(odd_beats):
-        ts = 28.0 + bi * 2.0
+        ts = 42.0 + bi * 2.0
         if n in (113, 127):
             _add_tone(left, right, ts, 1.9, 528.0, 0.20, kind="bell", decay=2.0)
             _add_tone(left, right, ts, 1.8, 264.0, 0.14, kind="harp", decay=2.4)
@@ -191,7 +215,7 @@ def build_soundscape(out_wav: Path) -> Path:
                 )
             _add_click(left, right, ts, 720.0, 0.10, pan=0.35)
     # Filtered river-rush shimmer during composite intervals
-    i0, i1 = int(28.0 * SR), int(44.0 * SR)
+    i0, i1 = int(42.0 * SR), int(58.0 * SR)
     noise = rng.normal(0.0, 0.025, i1 - i0)
     kernel = np.ones(48) / 48.0
     smooth = np.convolve(noise, kernel, mode="same")
@@ -200,12 +224,12 @@ def build_soundscape(out_wav: Path) -> Path:
     left[i0:i1] += smooth * rush_env
     right[i0:i1] += np.roll(smooth, 120) * rush_env
 
-    # --- Movement IV (44–58s): Gyroscopic hum + balance pendulum ticks ---
+    # --- Movement V (58–72s): Gyroscopic hum + balance pendulum ticks ---
     _add_drone(
-        left, right, 44.0, 58.0, [(110.0, 0.7), (165.0, 0.42), (220.0, 0.18)], 0.11, fade=1.5
+        left, right, 58.0, 72.0, [(110.0, 0.7), (165.0, 0.42), (220.0, 0.18)], 0.11, fade=1.5
     )
     for k in range(28):
-        ts = 44.2 + k * 0.48
+        ts = 58.2 + k * 0.48
         _add_click(
             left,
             right,
@@ -215,10 +239,10 @@ def build_soundscape(out_wav: Path) -> Path:
             pan=-0.35 if k % 2 == 0 else 0.35,
         )
 
-    # --- Movement V (58–74s): Pulsar arpeggio + golden phase-lock swell ---
+    # --- Movement VI (72–88s): Pulsar arpeggio + golden phase-lock swell ---
     arp = [264.0, 330.0, 396.0, 528.0, 660.0, 792.0]
     for k in range(64):
-        ts = 58.1 + k * 0.24
+        ts = 72.1 + k * 0.24
         f = arp[k % len(arp)] * (1.0 if k % 8 != 7 else 1.5)
         _add_tone(
             left,
@@ -232,28 +256,28 @@ def build_soundscape(out_wav: Path) -> Path:
             decay=7.5,
         )
     _add_drone(
-        left, right, 68.0, 74.0, [(264.0, 0.5), (396.0, 0.35), (528.0, 0.28)], 0.08, fade=2.0
+        left, right, 82.0, 88.0, [(264.0, 0.5), (396.0, 0.35), (528.0, 0.28)], 0.08, fade=2.0
     )
 
-    # --- Movement VI (74–88s): Primorial gear ratchets + caustic organ drone ---
-    for ts_base, count, freq in ((74.3, 6, 980.0), (76.7, 12, 1240.0), (79.4, 24, 1520.0)):
+    # --- Movement VII (88–102s): Primorial gear ratchets + caustic organ drone ---
+    for ts_base, count, freq in ((88.3, 6, 980.0), (90.7, 12, 1240.0), (93.4, 24, 1520.0)):
         for j in range(count):
             _add_click(left, right, ts_base + j * (1.9 / count), freq, 0.095, pan=-0.45)
     _add_drone(
         left,
         right,
-        74.5,
-        88.0,
+        88.5,
+        102.0,
         [(132.0, 0.65), (198.0, 0.45), (264.0, 0.38), (396.0, 0.28), (528.0, 0.16)],
         0.13,
         fade=2.2,
     )
-    # Brief tension dissonance during N=114 composite fracture (83.5–85.2s)
-    _add_drone(left, right, 83.5, 85.2, [(140.0, 0.4), (205.0, 0.3)], 0.08, fade=0.35)
+    # Brief tension dissonance during N=114 composite fracture (97.5–99.2s)
+    _add_drone(left, right, 97.5, 99.2, [(140.0, 0.4), (205.0, 0.3)], 0.08, fade=0.35)
 
-    # --- Movement VII (88–96s): Six-voice unison lock -> circumpunct stillness ---
+    # --- Movement VIII (102–110s): Six-voice unison lock -> circumpunct stillness ---
     for bi, n in enumerate((113, 115, 121, 127)):
-        ts = 88.1 + bi * 1.4
+        ts = 102.1 + bi * 1.4
         if n in (113, 127):
             _add_tone(left, right, ts, 2.2, 264.0, 0.15, kind="harp", decay=1.8)
             _add_tone(left, right, ts, 2.4, 528.0, 0.22, kind="bell", decay=1.5)
@@ -262,7 +286,7 @@ def build_soundscape(out_wav: Path) -> Path:
             _add_tone(left, right, ts, 0.8, 198.0, 0.15, kind="tri", decay=4.5)
     # Final glowing circumpunct chord decay
     _add_drone(
-        left, right, 93.4, 96.0, [(264.0, 0.6), (396.0, 0.35), (528.0, 0.42)], 0.16, fade=1.2
+        left, right, 107.4, 110.0, [(264.0, 0.6), (396.0, 0.35), (528.0, 0.42)], 0.16, fade=1.2
     )
 
     # Normalize cleanly to -1.5 dBFS

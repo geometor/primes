@@ -1,7 +1,7 @@
-Comparative Table of All 20 Prime Models
+Comparative Table of All 23 Prime Models
 =========================================
 
-Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.20``.
+Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.23``.
 
 .. list-table::
    :widths: 6 22 21 15 9 13 14
@@ -154,3 +154,24 @@ Side-by-side comparison of geometric families, domains, exact algebraic number f
      - 1874
      - :math:`\mathbb{Z}/P_k\#\mathbb{Z},\; \mathbb{Q}(\sqrt{3})`
      - ``modular`` · SVG + PNG
+   * - ``P.21``
+     - ``apollonian_ford_spheres``
+     - :doc:`Apollonian Gasket & 3D Ford Spheres <01-wave-and-circle-sieves/06-apollonian-ford-spheres/index>`
+     - Descartes, Ford
+     - 1643–1938
+     - :math:`\mathbb{Q}^2,\; \mathbb{Q}(i)^3`
+     - ``apollonian`` · SVG + PNG
+   * - ``P.22``
+     - ``goldbach_mirror``
+     - :doc:`Goldbach Comet & Twin One-Ring Mirror <01-wave-and-circle-sieves/07-goldbach-mirror/index>`
+     - Goldbach, Hardy–Littlewood
+     - 1742–1923
+     - :math:`2\mathbb{N},\; S^1 \times S^1`
+     - ``goldbach`` · PNG
+   * - ``P.23``
+     - ``gue_spectral_repulsion``
+     - :doc:`GUE Zeta Repulsion & Butterfly <05-complex-lattices-and-spectral/05-gue-spectral-repulsion/index>`
+     - Montgomery, Odlyzko
+     - 1973–1987
+     - :math:`\gamma_1\dots\gamma_{100},\; \mathbb{R}_{>0}`
+     - ``spectral`` · PNG

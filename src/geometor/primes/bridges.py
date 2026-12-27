@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, Any
 import sympy as sp
 
 from .ford import farey_sequence, ford_prime_comb, ford_water_drops
+from .goldbach import goldbach_pairs
 from .hpim import (
     hpim_continuous_area,
     hpim_divisor_jump,
@@ -228,6 +229,15 @@ def inspect_integer_across_worlds(n: int) -> dict[str, Any]:
             "mod_30_coprime": math.gcd(n, 30) == 1,
             "mod_210_coprime": math.gcd(n, 210) == 1,
             "is_2_primitive_root": is_primitive_root(2, n) if is_p else False,
+        },
+        "apollonian": {
+            "ford_strip_bend": 2 * n * n,
+            "gaussian_splits": n % 4 == 1,
+        },
+        "goldbach": {
+            "even_target": (n if n % 2 == 0 else n + 1),
+            "pair_count": len(gb_pairs := goldbach_pairs(n if n % 2 == 0 else n + 1)),
+            "sample_pair": gb_pairs[0] if gb_pairs else None,
         },
         "complex_lattices": {
             "gaussian_inert": is_gaussian_prime(n, 0),

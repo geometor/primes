@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+from .apollonian import (
+    apollonian_gasket_strip,
+    are_ford_spheres_tangent,
+    build_apollonian_ford_model,
+    descartes_fourth_bend,
+    gaussian_ford_spheres,
+)
 from .app import main, run
 from .bridges import (
     build_hyperbola_triad_model,
@@ -24,6 +31,14 @@ from .gaps import (
     verify_firoozbakht,
     verify_legendre,
     verify_oppermann,
+)
+from .goldbach import (
+    TWIN_PRIME_CONSTANT,
+    goldbach_comet_series,
+    goldbach_count,
+    goldbach_hardy_littlewood_estimate,
+    goldbach_pairs,
+    twin_ring_mirror_silence,
 )
 from .hofstadter import (
     farey_mediant,
@@ -92,8 +107,14 @@ from .sieves import (
 )
 from .spectral import (
     RIEMANN_ZEROS_30,
+    RIEMANN_ZEROS_100,
     chebyshev_psi_exact,
     chebyshev_psi_spectral,
+    gue_wigner_surmise,
+    hofstadter_level_spacings,
+    montgomery_pair_correlation,
+    poisson_spacing_density,
+    unfolded_zeta_spacings,
 )
 from .spirals import (
     GOLDEN_ANGLE,
@@ -113,22 +134,27 @@ from .spirals import (
     vogel_polar_exact,
 )
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 
 __all__ = [
     "EULER_GAMMA",
     "GOLDEN_ANGLE",
     "GOLDEN_RATIO",
     "RIEMANN_ZEROS_30",
+    "RIEMANN_ZEROS_100",
+    "TWIN_PRIME_CONSTANT",
     "__version__",
     "andrica_diff_exact",
     "andrica_gap_bound",
+    "apollonian_gasket_strip",
+    "are_ford_spheres_tangent",
     "are_ford_tangent",
     "atg_birth",
     "atg_completed_volume_exact",
     "atg_diameter_budget",
     "atg_integer_ruler",
     "atg_last_return",
+    "build_apollonian_ford_model",
     "build_atg_kz_model",
     "build_ford_circles_model",
     "build_hpim_stone_water_model",
@@ -141,6 +167,7 @@ __all__ = [
     "build_ulam_spiral_model",
     "chebyshev_psi_exact",
     "chebyshev_psi_spectral",
+    "descartes_fourth_bend",
     "divisor_hyperbola_pairs",
     "eratosthenes_primes",
     "farey_exponential_sum",
@@ -151,11 +178,18 @@ __all__ = [
     "ford_prime_comb",
     "ford_water_drops",
     "franel_discrepancy",
+    "gaussian_ford_spheres",
     "gaussian_moat_component",
+    "goldbach_comet_series",
+    "goldbach_count",
+    "goldbach_hardy_littlewood_estimate",
+    "goldbach_pairs",
+    "gue_wigner_surmise",
     "harper_potential_quadrance_exact",
     "hofstadter_bands",
     "hofstadter_butterfly_points",
     "hofstadter_ford_gap_triples",
+    "hofstadter_level_spacings",
     "hpim_continuous_area",
     "hpim_divisor_jump",
     "hpim_lattice_count",
@@ -175,12 +209,14 @@ __all__ = [
     "mertens_M",
     "mobius_mu",
     "modular_multiplication_chords",
+    "montgomery_pair_correlation",
     "multiplicative_order",
     "odd_return_count",
     "parabola_chord_intercept",
     "phase_point_exact",
     "pi_convergent_arm_families",
     "poincare_disk_map",
+    "poisson_spacing_density",
     "polar_prime_coords",
     "prime_factors",
     "primitive_roots",
@@ -197,7 +233,9 @@ __all__ = [
     "spiral_residue_arms",
     "stern_brocot_tree",
     "tilted_ruler_next",
+    "twin_ring_mirror_silence",
     "ulam_coords",
+    "unfolded_zeta_spacings",
     "verify_andrica",
     "verify_firoozbakht",
     "verify_legendre",

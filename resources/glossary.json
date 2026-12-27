@@ -148,5 +148,20 @@
     "headword": "Primorial Wheel",
     "translation": "P_k# = p_1 p_2 … p_k (6, 30, 210, 2310)",
     "definition": "Modular sieve wheel isolating the φ(P_k#) coprime spokes capable of carrying primes > p_k. Spoke survival decays as e^{−γ} / ln(p_k) by Mertens's third theorem (1874)."
+  },
+  "apollonian-ford-gasket": {
+    "headword": "Apollonian–Ford Strip Gasket",
+    "translation": "b' = 2(b₁+b₂+b₃) − b₄ in [0, 1] × [0, 1]",
+    "definition": "Exact integer Descartes circle packing between y=0, y=1, C(0/1), and C(1/1) containing every Ford circle C(p/q) along the floor plus interior non-Ford cavities."
+  },
+  "goldbach-mirror": {
+    "headword": "Twin One-Ring Goldbach Mirror",
+    "translation": "R(t) > 0 and R(2n − t) > 0",
+    "definition": "Counter-propagating One Ring pools whose simultaneous silences enumerate every Goldbach partition 2n = p + q."
+  },
+  "gue-level-repulsion": {
+    "headword": "GUE Level Repulsion",
+    "translation": "P(s) = (32/π²) s² e^{−4s²/π}",
+    "definition": "Gaussian Unitary Ensemble spacing statistics observed in unfolded Riemann zeta zeros, exhibiting P(0) = 0 in contrast to uncorrelated Poisson gaps."
   }
 }

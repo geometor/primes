@@ -1,0 +1,14 @@
+{
+  "prefix": "primes_ford_butterfly",
+  "mode": "motion",
+  "html": "primer.html",
+  "duration_sec": 72.0,
+  "fps": 30,
+  "warmup_frames": 3,
+  "scale_factor": 1.0,
+  "audio_wav": "primes_ford_butterfly.wav",
+  "wide_mp4": "primes_ford_butterfly_qhd.mp4",
+  "wide_thumb": "primes_ford_butterfly_thumb.png",
+  "thumb_sec": 44.0,
+  "render_short": false
+}

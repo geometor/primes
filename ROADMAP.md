@@ -77,3 +77,11 @@
 - [x] **Catalog `P.20` — Concentric Primorial Wheel Sieves**: Published `primorial_wheel_plate.png` + exact zero-float `primorial_wheel_6.svg` (`6 · 30 · 210` & Mertens third theorem curve).
 - [x] **Crossroads 20-World Upgrade**: Added Bridge 10 (`P.1–P.2 ↔ P.17–P.20`).
 - [x] **PHOTON Studio Video Overture (`videos/prime_mechanism/`)**: Pure-graphical 96-second `2560×1440 @ 30 fps` film (*THE PRIME MECHANISM*, Movements I–VII) with 48 kHz procedural machine soundscape (`build_soundscape.py`).
+
+## Phase 12 — Apollonian–Ford, Goldbach Mirror, GUE & Ford/Butterfly Films (`v0.9.0`)
+
+- [x] **Apollonian & 3D Ford Spheres (`geometor.primes.apollonian`, `P.21`)**: Exact integer Descartes strip gasket, zero-float `apollonian_ford_gasket.svg`, and 3D Gaussian Ford spheres over `Z[i]`.
+- [x] **Goldbach Comet & Twin One-Ring Mirror (`geometor.primes.goldbach`, `P.22`)**: Counter-propagating One Ring double-silence chords and Hardy–Littlewood stratification mod 6.
+- [x] **Montgomery–Odlyzko GUE & Butterfly Spacings (`geometor.primes.spectral`, `P.23`)**: `RIEMANN_ZEROS_100`, GUE Wigner surmise, Montgomery `R_2(u)`, and Hofstadter `q=37` band-center spacing comparison.
+- [x] **Crossroads 23-World Upgrade**: 8 live Rosetta lenses (`Goldbach Mirror`, `Apollonian / GUE`, enhanced `Butterfly & 4sin²`) and 13 structural bridges.
+- [x] **THE PRIME MECHANISM v2 Cut & Primer 01 (`videos/ford_butterfly/`)**: Dedicated `FORD ↔ BUTTERFLY` movement (`F_36` Chambers band data) added to the overture (`110.0s`) plus standalone 72-second `PRIMER 01 · FORD & BUTTERFLY` QHD film.

@@ -213,6 +213,33 @@
       "module": "geometor.primes.modular",
       "exact_model": true,
       "assets": ["primorial_wheel_6.svg", "primorial_wheel_plate.png"]
+    },
+    {
+      "canonical_id": "P.21",
+      "canonical_name": "apollonian_ford_spheres",
+      "family": "01-wave-and-circle-sieves",
+      "path": "catalog/01-wave-and-circle-sieves/06-apollonian-ford-spheres/index",
+      "module": "geometor.primes.apollonian",
+      "exact_model": true,
+      "assets": ["apollonian_ford_gasket.svg", "apollonian_ford_plate.png"]
+    },
+    {
+      "canonical_id": "P.22",
+      "canonical_name": "goldbach_mirror",
+      "family": "01-wave-and-circle-sieves",
+      "path": "catalog/01-wave-and-circle-sieves/07-goldbach-mirror/index",
+      "module": "geometor.primes.goldbach",
+      "exact_model": false,
+      "assets": ["goldbach_comet_plate.png"]
+    },
+    {
+      "canonical_id": "P.23",
+      "canonical_name": "gue_spectral_repulsion",
+      "family": "05-complex-lattices-and-spectral",
+      "path": "catalog/05-complex-lattices-and-spectral/05-gue-spectral-repulsion/index",
+      "module": "geometor.primes.spectral",
+      "exact_model": false,
+      "assets": ["gue_butterfly_plate.png"]
     }
   ]
 }

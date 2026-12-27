@@ -1,13 +1,13 @@
-:kicker: Unified Observatory · P.1–P.20 · Ten Structural Bridges
-:description: Explore a single integer simultaneously across all 20 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses, river-teeth Web Audio, and ten dark archival bridges.
+:kicker: Unified Observatory · P.1–P.23 · Thirteen Structural Bridges
+:description: Explore a single integer simultaneously across all 23 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, eight live Rosetta lenses, river-teeth Web Audio, and thirteen dark archival bridges.
 :card_image: catalog/crossroads/bridge_04_ford_rosetta.png
 
-Crossroads: How All 20 Prime Models Intersect
+Crossroads: How All 23 Prime Models Intersect
 =============================================
 
-*We learn when we dwell.* Across five geometric families (**P.1–P.20**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an unbroken **Ford Prime Comb** on :math:`[0, 1]`, a horocycle in the **Poincaré disk**, a prime-bearing arm in the **Polar Prime Galaxy** and **Vogel Golden-Angle Sunflower**, a coprime rail on the **Primorial Wheel**, a crisp bijection in **Modular Cardioids**, an untouched abscissa on Matiyasevich–Stechkin’s parabola, a **volume plateau** :math:`J(p) = 0` in HPIM-ATG-3D, a resonance of Harper’s potential inside Hofstadter’s butterfly, a balanced step in the **Mertens–Ford center of mass** :math:`M(Q)`, and a constructive spike in Riemann’s zeta-zero harmonics.
+*We learn when we dwell.* Across five geometric families (**P.1–P.23**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an unbroken **Ford Prime Comb** on :math:`[0, 1]`, a horocycle in the **Poincaré disk**, an integer **Apollonian–Ford** Descartes circle & 3D Gaussian sphere, a double-silence **Goldbach Mirror** chord, a prime-bearing arm in the **Polar Prime Galaxy** and **Vogel Golden-Angle Sunflower**, a coprime rail on the **Primorial Wheel**, a crisp bijection in **Modular Cardioids**, an untouched abscissa on Matiyasevich–Stechkin’s parabola, a **volume plateau** :math:`J(p) = 0` in HPIM-ATG-3D, a resonance of Harper’s potential inside Hofstadter’s butterfly, a balanced step in the **Mertens–Ford center of mass** :math:`M(Q)`, a level-repelled **GUE** spacing in Riemann’s zeros, and a constructive spike in Riemann’s zeta-zero harmonics.
 
-1. Interactive Observatory: One Integer Across All 20 Worlds
+1. Interactive Observatory: One Integer Across All 23 Worlds
 ------------------------------------------------------------
 
 Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, **529**, or Mac’s river-stone frame **6,251**), type any integer :math:`n \ge 4`, step odd beats or jump between primes, and toggle **River Audio** to hear returning teeth ripple across the stone versus crystalline silence at every prime.
@@ -157,7 +157,7 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
      <div class="xr-grid">
        <div class="xr-box xr-wide">
          <div class="xr-bar" style="justify-content:space-between;margin-bottom:4px;">
-           <h4 style="margin:0;">Rosetta Lens (P.1–P.3 · P.13–P.18)</h4>
+           <h4 style="margin:0;">Rosetta Lens (P.1–P.3 · P.13–P.23)</h4>
            <div class="xr-bar" style="margin:0;">
              <button class="xr-fmode xr-active" data-mode="comb">Prime Comb</button>
              <button class="xr-fmode" data-mode="drops">Water Drops</button>
@@ -165,6 +165,8 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
              <button class="xr-fmode" data-mode="mertens">Balance M(Q)</button>
              <button class="xr-fmode" data-mode="poincare">Poincaré 𝔻</button>
              <button class="xr-fmode" data-mode="spiral">Spiral Galaxy</button>
+             <button class="xr-fmode" data-mode="goldbach">Goldbach Mirror</button>
+             <button class="xr-fmode" data-mode="apollonian">Apollonian / GUE</button>
            </div>
          </div>
          <div id="xr-flux-row" class="xr-bar" style="display:none;margin:4px 0;">
@@ -489,6 +491,117 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          return;
        }
 
+       if (fordMode === 'goldbach') {
+         const evenT = n % 2 === 0 ? n : n + 1;
+         const half = evenT / 2;
+         const pairs = [];
+         ctx.fillStyle = '#080b10';
+         ctx.fillRect(0, 0, W, H);
+         const padL = 36, padR = 24, yFwd = H * 0.28, yRev = H * 0.72, yMid = H * 0.50;
+         const X = (v) => padL + ((v - 2) / Math.max(2, half - 2)) * (W - padL - padR);
+         ctx.strokeStyle = skyline; ctx.lineWidth = 0.8; ctx.setLineDash([4, 4]);
+         ctx.beginPath(); ctx.moveTo(padL, yFwd); ctx.lineTo(W - padR, yFwd);
+         ctx.moveTo(padL, yRev); ctx.lineTo(W - padR, yRev); ctx.stroke(); ctx.setLineDash([]);
+         ctx.strokeStyle = st.getPropertyValue('--xr-border');
+         ctx.beginPath(); ctx.moveTo(padL, yMid); ctx.lineTo(W - padR, yMid); ctx.stroke();
+         const stride = half > 240 ? Math.ceil(half / 240) : 1;
+         for (let t = 2; t <= half; t++) {
+           const pf = isPrime(t), pr = isPrime(evenT - t);
+           const x = X(t);
+           if (pf && pr) {
+             pairs.push([t, evenT - t]);
+             ctx.strokeStyle = gold; ctx.lineWidth = half <= 120 ? 2.0 : 1.1;
+             ctx.beginPath(); ctx.moveTo(x, yFwd); ctx.lineTo(x, yRev); ctx.stroke();
+             ctx.fillStyle = emerald;
+             ctx.beginPath(); ctx.arc(x, yFwd, 3.6, 0, Math.PI * 2); ctx.fill();
+             ctx.beginPath(); ctx.arc(x, yRev, 3.6, 0, Math.PI * 2); ctx.fill();
+           } else if (t % stride === 0) {
+             if (pf) { ctx.fillStyle = teal; ctx.beginPath(); ctx.arc(x, yFwd, 2.1, 0, Math.PI * 2); ctx.fill(); }
+             if (pr) { ctx.fillStyle = rose; ctx.beginPath(); ctx.arc(x, yRev, 2.1, 0, Math.PI * 2); ctx.fill(); }
+           }
+         }
+         ctx.fillStyle = teal; ctx.font = '10.5px monospace'; ctx.fillText('t', 12, yFwd + 3);
+         ctx.fillStyle = rose; ctx.fillText('2n−t', 4, yRev + 3);
+         const ex = pairs.slice(0, 5).map(([a, b]) => a + '+' + b).join(', ');
+         info.innerHTML = '<b>Goldbach Twin One-Ring Mirror (P.22 · 2n = ' + evenT + '):</b> <b>' + pairs.length +
+           '</b> double-silence chord' + (pairs.length === 1 ? '' : 's') + (ex ? ' — ' + ex + (pairs.length > 5 ? ' …' : '') : '') + '.';
+         return;
+       }
+
+       if (fordMode === 'apollonian') {
+         ctx.fillStyle = '#080b10';
+         ctx.fillRect(0, 0, W, H);
+         // Left half: Apollonian-Ford strip gasket via exact integer Descartes reflections
+         const gw = W * 0.44, gh = H - 34, gx0 = 24, gy0 = H - 18;
+         const GX = (x) => gx0 + x * gw, GY = (y) => gy0 - y * gh;
+         ctx.strokeStyle = gold; ctx.lineWidth = 1.2;
+         ctx.beginPath(); ctx.moveTo(gx0, GY(0)); ctx.lineTo(gx0 + gw, GY(0));
+         ctx.moveTo(gx0, GY(1)); ctx.lineTo(gx0 + gw, GY(1)); ctx.stroke();
+         const qSeed = [[0,0,-1],[0,0,1],[2,0,1],[2,2,1]];
+         const seenC = new Map([['2,0,1', [2,0,1]], ['2,2,1', [2,2,1]]]);
+         const seenQ = new Set();
+         const bfs = [[qSeed, 0]];
+         while (bfs.length > 0 && seenC.size < 220) {
+           const [qd, dp] = bfs.shift();
+           if (dp >= 5) continue;
+           for (let i = 0; i < 4; i++) {
+             const o = qd.filter((_, j) => j !== i), old = qd[i];
+             const nb = 2 * (o[0][0] + o[1][0] + o[2][0]) - old[0];
+             const nwx = 2 * (o[0][1] + o[1][1] + o[2][1]) - old[1];
+             const nwy = 2 * (o[0][2] + o[1][2] + o[2][2]) - old[2];
+             if (nb <= 0 || nb > 160 || nwx < 0 || nwx > nb || nwy <= 0 || nwy >= nb) continue;
+             const key = nb + ',' + nwx + ',' + nwy;
+             if (seenC.has(key)) continue;
+             seenC.set(key, [nb, nwx, nwy]);
+             const nq = [...o, [nb, nwx, nwy]];
+             const qk = nq.map(c => c.join(',')).sort().join('|');
+             if (!seenQ.has(qk)) { seenQ.add(qk); bfs.push([nq, dp + 1]); }
+           }
+         }
+         seenC.forEach(([b, wx, wy]) => {
+           const r = 1 / b, cx = wx / b, cy = wy / b;
+           const isF = wy === 1 && Number.isInteger(Math.sqrt(b / 2));
+           ctx.strokeStyle = b === 2 ? gold : (isF ? emerald : teal);
+           ctx.lineWidth = b <= 8 ? 1.5 : 0.9;
+           ctx.beginPath(); ctx.ellipse(GX(cx), GY(cy), r * gw, r * gh, 0, 0, Math.PI * 2); ctx.stroke();
+         });
+         // Right half: GUE Wigner surmise vs Poisson + unfolded zeta spacings (first 30)
+         const rx0 = W * 0.54, rw = W * 0.43, ry0 = H - 24, rh = H - 46;
+         const RX = (s) => rx0 + (s / 2.6) * rw, RY = (p) => ry0 - (p / 1.1) * rh;
+         ctx.strokeStyle = skyline; ctx.lineWidth = 1;
+         ctx.beginPath(); ctx.moveTo(rx0, ry0); ctx.lineTo(rx0 + rw, ry0); ctx.stroke();
+         const sps = [];
+         for (let i = 0; i + 1 < ZEROS.length; i++) {
+           const d = Math.log((ZEROS[i] + ZEROS[i + 1]) / (4 * Math.PI)) / (2 * Math.PI);
+           sps.push((ZEROS[i + 1] - ZEROS[i]) * d);
+         }
+         const bins = new Array(10).fill(0), bw = 2.6 / 10;
+         sps.forEach(s => { const bi = Math.min(9, Math.floor(s / bw)); bins[bi]++; });
+         ctx.fillStyle = 'rgba(56,189,248,0.34)'; ctx.strokeStyle = teal;
+         bins.forEach((cnt, i) => {
+           const dens = cnt / (sps.length * bw);
+           ctx.fillRect(RX(i * bw), RY(dens), RX((i + 1) * bw) - RX(i * bw) - 2, ry0 - RY(dens));
+           ctx.strokeRect(RX(i * bw), RY(dens), RX((i + 1) * bw) - RX(i * bw) - 2, ry0 - RY(dens));
+         });
+         ctx.strokeStyle = gold; ctx.lineWidth = 2.0; ctx.beginPath();
+         for (let i = 0; i <= 100; i++) {
+           const s = (i / 100) * 2.6, p = (32 / (Math.PI * Math.PI)) * s * s * Math.exp(-4 * s * s / Math.PI);
+           if (i === 0) ctx.moveTo(RX(s), RY(p)); else ctx.lineTo(RX(s), RY(p));
+         }
+         ctx.stroke();
+         ctx.strokeStyle = rose; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]); ctx.beginPath();
+         for (let i = 0; i <= 80; i++) {
+           const s = (i / 80) * 2.6, p = Math.exp(-s);
+           if (i === 0) ctx.moveTo(RX(s), RY(p)); else ctx.lineTo(RX(s), RY(p));
+         }
+         ctx.stroke(); ctx.setLineDash([]);
+         ctx.fillStyle = gold; ctx.font = 'bold 11px system-ui';
+         ctx.fillText('Apollonian–Ford Strip (P.21)', gx0, 16);
+         ctx.fillText('GUE Repulsion vs Poisson (P.23 · γ₁..γ₃₀)', rx0, 16);
+         info.innerHTML = '<b>Apollonian–Ford &amp; GUE Repulsion (P.21 × P.23):</b> Exact Descartes strip bends (left, Ford circles emerald/gold) paired with unfolded Riemann zeta-zero spacings matching the GUE Wigner surmise P(0) = 0 (right).';
+         return;
+       }
+
        const Q = Math.min(n, 20);
        const g = drawFordSkyline(ctx, W, H, Q, st);
 
@@ -552,6 +665,20 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          }
          info.innerHTML = '<b>Water Drops δ_k(' + tCont.toFixed(2) + ') = frac(t/k):</b> Switch to <b>Flow</b> clock &amp; press Play to watch drops glide continuously across the Ford skyline and snap into C(0/1) at composites.';
        } else {
+         // Draw Harper/Butterfly spectral dots aligned over Ford circles
+         const bandTop = g.padT + 4, bandH = (g.Y(0) - g.padT) * 0.56;
+         ctx.fillStyle = 'rgba(56,189,248,0.52)';
+         for (let q = 1; q <= 9; q++) {
+           for (let p = 0; p <= q; p++) {
+             if (gcd(p, q) !== 1) continue;
+             const a = p / q;
+             for (let m = 0; m < q; m++) {
+               const u = q === 1 ? 0.5 : m / (q - 1);
+               const yE = bandTop + u * bandH;
+               ctx.fillRect(g.X(a) - 1.3, yE - 1.3, 2.6, 2.6);
+             }
+           }
+         }
          ctx.strokeStyle = gold; ctx.lineWidth = 1.65;
          ctx.beginPath();
          const nDisp = Math.min(n, 24);
@@ -570,7 +697,7 @@ Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, *
          ctx.beginPath(); ctx.ellipse(g.X(near.p / near.q), g.Y(ar), ar * g.scaleX, ar * g.scaleY, 0, 0, Math.PI * 2); ctx.stroke();
          const qVal = 4 * Math.sin(Math.PI * nDisp * (near.p / near.q)) ** 2;
          document.getElementById('xr-alpha-lbl').textContent = near.p + '/' + near.q + ' (' + fluxAlpha.toFixed(3) + ')';
-         info.innerHTML = '<b>Incantation III · Winged Shtuka Cursor:</b> Nearest Farey/Ford circle <b>C(' + near.p + '/' + near.q + ')</b> · Harper/One Ring potential V = <b>' + qVal.toFixed(4) + '</b> (|ps−qr|=1 locks surrounding gaps).';
+         info.innerHTML = '<b>Incantation III · Winged Shtuka &amp; Ford–Butterfly Cursor:</b> Nearest Farey/Ford circle <b>C(' + near.p + '/' + near.q + ')</b> (' + near.q + ' Bloch bands) · Harper/One Ring potential V = <b>' + qVal.toFixed(4) + '</b>.';
        }
      }
 
@@ -1034,7 +1161,37 @@ Exact Symbolic :math:`P_2\# = 6` Hexagon
 .. picture:: 02-parabolic-and-classical-sieves/03-primorial-wheel/primorial_wheel_6.svg
    :alt: Exact zero-float Explorer SVG of the P_2# = 6 Primorial Wheel
 
-12. Executable Python Bridge (``geometor.primes``)
+12. Bridge 11 · Apollonian Gasket & 3D Gaussian Ford Spheres (``P.3 ↔ P.11 ↔ P.21``)
+-------------------------------------------------------------------------------------
+
+Applying Descartes’ Circle Theorem to the unit Ford strip fills ``[0, 1] × [0, 1]`` with exact integer bends — every Ford circle :math:`C(p/q)` rises organically alongside interior non-Ford cavities, while lifting :math:`\mathbb{Q}` to :math:`\mathbb{Q}(i)` generates tangent **3D Ford spheres** over :math:`\mathbb{Z}[i]` (:doc:`P.21 <01-wave-and-circle-sieves/06-apollonian-ford-spheres/index>`).
+
+.. image:: 01-wave-and-circle-sieves/06-apollonian-ford-spheres/apollonian_ford_plate.png
+   :alt: Bridge 11 — Apollonian strip gasket and 3D Gaussian Ford spheres
+   :width: 100%
+
+.. picture:: 01-wave-and-circle-sieves/06-apollonian-ford-spheres/apollonian_ford_gasket.svg
+   :alt: Exact zero-float Explorer SVG of the Apollonian-Ford strip gasket
+
+13. Bridge 12 · Goldbach Twin One-Ring Mirror (``P.1 ↔ P.20 ↔ P.22``)
+---------------------------------------------------------------------
+
+Counter-propagating two copies of the One Ring pool (:math:`t` forward, :math:`2n - t` backward) maps **Goldbach partitions** :math:`2n = p + q` onto simultaneous double-silence chords, stratified mod :math:`6` by the same :math:`P_2\# = 6` primorial wheel symmetry (:doc:`P.22 <01-wave-and-circle-sieves/07-goldbach-mirror/index>`).
+
+.. image:: 01-wave-and-circle-sieves/07-goldbach-mirror/goldbach_comet_plate.png
+   :alt: Bridge 12 — Goldbach Comet and Twin One-Ring Mirror at 2n = 100
+   :width: 100%
+
+14. Bridge 13 · GUE Zeta Repulsion & Butterfly Spacings (``P.3 ↔ P.12 ↔ P.14 ↔ P.23``)
+---------------------------------------------------------------------------------------
+
+Unfolding the first **100** nontrivial Riemann zeta zeros exposes strong level repulsion :math:`P(0) = 0` matching the **GUE Wigner surmise**, placed beside the edge-clustered band-center spacings of Hofstadter’s Butterfly at prime flux :math:`q = 37` (:doc:`P.23 <05-complex-lattices-and-spectral/05-gue-spectral-repulsion/index>`).
+
+.. image:: 05-complex-lattices-and-spectral/05-gue-spectral-repulsion/gue_butterfly_plate.png
+   :alt: Bridge 13 — GUE zeta-zero spacing histogram vs Hofstadter q=37 band spacings
+   :width: 100%
+
+15. Executable Python Bridge (``geometor.primes``)
 --------------------------------------------------
 
 .. code-block:: python

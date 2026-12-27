@@ -99,3 +99,12 @@ Canonical terms and invariants across ``geometor.primes`` (synchronized with ``r
 
    Primorial Wheel
       :math:`P_k\# = p_1 p_2 \cdots p_k` (``6, 30, 210, 2310``). Concentric modular sieve isolating the :math:`\varphi(P_k\#)` coprime spokes capable of carrying primes :math:`> p_k`; survival decays as :math:`e^{-\gamma}/\ln p_k` by Mertens’s third theorem (1874).
+
+   Apollonian–Ford Strip Gasket
+      :math:`b' = 2(b_1 + b_2 + b_3) - b_4` (*Descartes, 1643; Ford, 1938*). Exact integer circle packing filling ``[0, 1] × [0, 1]`` containing every Ford circle :math:`C(p/q)` and interior non-Ford cavities; generalizes to 3D Ford spheres over :math:`\mathbb{Z}[i]`.
+
+   Twin One-Ring Goldbach Mirror
+      :math:`\mathcal{R}(t) > 0 \;\land\; \mathcal{R}(2n - t) > 0`. Counter-propagating One Ring pools whose simultaneous double silences enumerate every Goldbach partition :math:`2n = p + q`.
+
+   GUE Level Repulsion
+      :math:`P_{\mathrm{GUE}}(s) = (32/\pi^2) s^2 e^{-4s^2/\pi}` (*Montgomery, 1973; Odlyzko, 1987*). Unfolded spacing distribution of Riemann zeta zeros showing :math:`P(0) = 0`, contrasted with uncorrelated Poisson gaps :math:`e^{-s}`.
