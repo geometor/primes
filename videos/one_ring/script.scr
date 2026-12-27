@@ -1,32 +1,34 @@
-# GEOMETOR · PRIMER 00 — THE ONE RING (Slow Metronome Walkthrough + Split-to-Ford Morph)
-# Pure voice track for Argon III-C. All metronome ticks, soft taps, rim pings,
-# and 1760/k composite return chords are stamped in build_soundscape.py from narration.json.
+# GEOMETOR · PRIMER 00 — THE ONE RING (v2 — Clock-First, Starting 0 -> 1)
+# Isolated cue words ("Tap.", "Hold.") and tight inter-beat travel phrases so
+# build_soundscape.py can place every voice clip onto a rock-steady metronome clock.
 
-=== 01_empty_ring ===
+=== 01_intro_beats ===
 [style:resonant]
-say: Begin with a single circle, and a steady beat. One center. Radius one half.
+say: One circle, and a steady beat. From zero, moving to one.
+say: Beat one passes. Watch the center as we reach two.
 
-=== 02_slow_walkthrough ===
+=== 02_cues ===
 [style:resonant]
-say: Beat two. Nothing returns to the center. Silence. Tap — sending a teal ripple outward at speed one half.
-say: At beat three, wave two meets the rim, flashes gold, and folds back inward. The center is still silent. Tap again, launching a slower wave for three.
-say: At four, wave two returns home. Hear the strike. Hold your hand — do not tap. Four is composite.
-say: At five, both waves are away from the center. Silence returns. Tap for five.
-say: At six, waves two and three arrive together — a chord of returning divisors. Hold your hand.
+say: Tap.
+say: Hold.
 
-=== 03_rhythm_to_13 ===
+=== 03_walkthrough_travel ===
 [style:resonant]
-say: Listen now as the beat keeps time. Every composite rings the chord of its returning waves. Every prime is silence.
-say: At twelve, two and three collide at the center once again.
-say: At thirteen, every wave is still in flight. Total silence marks a prime.
+say: Silence at two. Wave two glides outward.
+say: Gold reflection at the rim. Wave three launches.
+say: Wave two strikes home. Four is composite.
+say: Both waves are in flight. Five is prime.
+say: Two and three collide. Now keep the beat.
 
-=== 04_accelerate_mandala ===
+=== 04_rhythm_and_accel ===
 [style:resonant]
-say: Now let the rhythm accelerate, and simply listen.
+say: Twelve collides.
+say: Thirteen — pure silence. Now accelerate.
 
 === 05_slice_to_ford ===
 [style:resonant]
-say: Now hold the ring still, and trace each wave's progress as a single point on the rim.
-say: Slice the circle at zero, and unroll it flat. The seam splits into zero on the left and one on the right.
-say: Exact Euclidean Ford circles rise directly from that unrolled line. At twelve, returning waves collapse onto zero.
-say: At thirteen, every point floats cleanly on its own Ford crown, never touching zero — the geometry of prime silence. <long pause>
+say: Hold the ring still, and trace each wave as a point on the rim.
+say: Slice the circle at zero, and unroll it flat. The seam splits into zero and one.
+say: Exact Euclidean Ford circles rise directly from that unrolled line.
+say: At twelve, returning waves collapse onto zero.
+say: At thirteen, every point floats on its own Ford crown — the geometry of prime silence. <long pause>

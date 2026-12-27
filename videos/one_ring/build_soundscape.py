@@ -1,14 +1,14 @@
-"""Build frame-locked timeline.js and 48 kHz stereo audio for PRIMER 00 · THE ONE RING.
+"""Build clock-first timeline.js and 48 kHz stereo audio for PRIMER 00 · THE ONE RING (v2).
 
-Single source of truth:
-    narration.json + narration.wav -> timeline.js + motion.json + primes_one_ring.wav
-
-Acoustic grammar matches the original interactive One Ring instrument:
-  - Light watchmaker metronome tick on every integer beat (1..60) + 3-tick count-in
-  - Soft woody finger-tap ONLY on prime beats (pure harmonic silence!)
-  - Whisper-soft 1760 Hz rim-reflection ping on early tutorial bounces (k = 2, 3, 5)
-  - Octave-folded subharmonic bell chords (1760 / k folded into [110, 880] Hz)
-    on every composite return beat, matching returning prime divisors k
+Single source of truth starting at ``0 -> 1``:
+  - Rock-steady constant slow beat (``SLOW_BEAT_SEC >= 6.0s``) across ``n = 0..7`` with
+    quarter-beat watchmaker sub-ticks (``TOCK · tick · tick · tick · TOCK``)
+  - Isolated ``"Tap."`` clip trimmed of leading silence and placed dead-on prime downbeats
+    ``2, 3, 5``; ``"Hold."`` placed immediately after composite strikes ``4, 6``
+  - Steady medium beat (``2.0s``) across ``n = 8..13`` with half-beat sub-ticks
+  - Smooth accelerating mandala across ``n = 14..60`` (~22 s)
+  - Act V: split-and-unroll at ``0/1`` into true 1:1 Euclidean Ford circles, snapping
+    ``12`` and ``13`` straight onto the narration timestamps
 """
 
 from __future__ import annotations
@@ -23,8 +23,7 @@ from typing import Any
 import numpy as np
 
 SR = 48_000
-COUNT_IN_SEC = 2.4
-INTERLUDE_SEC = 22.0
+MED_BEAT_SEC = 2.0
 TAIL_SEC = 2.0
 PKG_DIR = Path(__file__).resolve().parent
 
@@ -95,6 +94,50 @@ def _load_narration_48k(wav_path: Path) -> np.ndarray:
     return np.frombuffer(proc.stdout, dtype="<f4").astype(np.float64)
 
 
+def _extract_trimmed_clip(raw_voice: np.ndarray, start_sec: float, end_sec: float) -> np.ndarray:
+    """Slice ``[start_sec, end_sec]``, trim leading/trailing silence, and apply 10 ms fades."""
+    i0 = max(0, int(round(start_sec * SR)))
+    i1 = min(raw_voice.shape[0], int(round(end_sec * SR)))
+    clip = raw_voice[i0:i1].copy()
+    if clip.size == 0:
+        return clip
+    peak = float(np.max(np.abs(clip)))
+    if peak > 1e-5:
+        thresh = 0.015 * peak
+        active = np.flatnonzero(np.abs(clip) > thresh)
+        if active.size > 0:
+            pad = int(0.015 * SR)
+            lo = max(0, int(active[0]) - pad)
+            hi = min(clip.size, int(active[-1]) + pad)
+            clip = clip[lo:hi].copy()
+    fade = min(clip.size // 4, int(0.010 * SR))
+    if fade > 0:
+        ramp = np.linspace(0.0, 1.0, fade, dtype=np.float64)
+        clip[:fade] *= ramp
+        clip[-fade:] *= ramp[::-1]
+    return clip
+
+
+def _place_clip(
+    buf: np.ndarray,
+    clip: np.ndarray,
+    start_sec: float,
+    placements: list[dict[str, Any]],
+    label: str,
+) -> tuple[float, float]:
+    """Mix a trimmed voice clip into ``buf`` at ``start_sec`` and record placement."""
+    dst0 = max(0, int(round(start_sec * SR)))
+    copy_n = min(clip.size, buf.shape[0] - dst0)
+    if copy_n > 0:
+        buf[dst0 : dst0 + copy_n] += clip[:copy_n]
+    dur = clip.size / SR
+    end_sec = start_sec + dur
+    placements.append(
+        {"label": label, "start": round(start_sec, 3), "end": round(end_sec, 3)}
+    )
+    return start_sec, end_sec
+
+
 def _voice_activity_env(voice: np.ndarray, win_ms: float = 80.0) -> np.ndarray:
     """Compute a smooth [0, 1] voice-activity envelope for clean bed ducking."""
     win = max(1, int(SR * win_ms / 1000.0))
@@ -111,37 +154,39 @@ def _add_tick(
     start_sec: float,
     freq: float,
     amp: float,
+    *,
     pan: float = 0.0,
+    decay: float = 72.0,
 ) -> None:
     """Stamp a crisp watchmaker metronome tick."""
     n_samples = buf_l.shape[0]
     i0 = max(0, int(round(start_sec * SR)))
-    n = min(n_samples - i0, int(round(0.032 * SR)))
+    n = min(n_samples - i0, int(round(0.036 * SR)))
     if n <= 0:
         return
     t = np.arange(n, dtype=np.float64) / SR
-    sig = np.sin(2.0 * math.pi * freq * t) * np.exp(-t * 75.0)
+    sig = np.sin(2.0 * math.pi * freq * t) * np.exp(-t * decay)
     p = max(-1.0, min(1.0, pan))
     buf_l[i0 : i0 + n] += sig * amp * math.sqrt(0.5 * (1.0 - p))
     buf_r[i0 : i0 + n] += sig * amp * math.sqrt(0.5 * (1.0 + p))
 
 
 def _add_tap(buf_l: np.ndarray, buf_r: np.ndarray, start_sec: float, amp: float) -> None:
-    """Stamp a warm woody finger-on-water prime launch tap (no bell tone)."""
+    """Stamp a warm woody finger-on-water prime launch tap (pure silence harmonically)."""
     n_samples = buf_l.shape[0]
     i0 = max(0, int(round(start_sec * SR)))
-    n = min(n_samples - i0, int(round(0.11 * SR)))
+    n = min(n_samples - i0, int(round(0.12 * SR)))
     if n <= 0:
         return
     t = np.arange(n, dtype=np.float64) / SR
-    sig = np.sin(2.0 * math.pi * 190.0 * t) * np.minimum(1.0, t / 0.005) * np.exp(-t * 28.0)
+    sig = np.sin(2.0 * math.pi * 185.0 * t) * np.minimum(1.0, t / 0.004) * np.exp(-t * 26.0)
     gain = amp * math.sqrt(0.5)
     buf_l[i0 : i0 + n] += sig * gain
     buf_r[i0 : i0 + n] += sig * gain
 
 
 def _add_rim_ping(
-    buf_l: np.ndarray, buf_r: np.ndarray, start_sec: float, amp: float = 0.055
+    buf_l: np.ndarray, buf_r: np.ndarray, start_sec: float, amp: float = 0.06
 ) -> None:
     """Stamp a whisper-soft 1760 Hz glass ping on early tutorial rim reflections."""
     n_samples = buf_l.shape[0]
@@ -161,7 +206,7 @@ def _add_return_chord(
     buf_r: np.ndarray,
     start_sec: float,
     divs: list[int],
-    amp: float = 0.24,
+    amp: float = 0.25,
 ) -> None:
     """Stamp the original One Ring octave-folded subharmonic chord for returning divisors."""
     if not divs:
@@ -229,7 +274,7 @@ def _interpolate_beat_time(beats: list[dict[str, Any]], t_math: float) -> float:
 
 
 def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
-    """Place narration, emit ``timeline.js`` & ``motion.json``, and write master WAV."""
+    """Build constant-tempo clock starting at ``0 -> 1``, emit timeline.js & master WAV."""
     nar_json = pkg_dir / "narration.json"
     nar_wav = pkg_dir / "narration.wav"
     if not nar_json.exists() or not nar_wav.exists():
@@ -240,137 +285,146 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
     if len(segs) != 5:
         raise ValueError(f"Expected 5 narration segments for one_ring, got {len(segs)}")
 
+    expected_subs = [2, 2, 5, 2, 5]
+    for i, exp in enumerate(expected_subs):
+        got = len(segs[i].get("subsegments", []))
+        if got != exp:
+            raise ValueError(f"Segment {i}: expected {exp} subsegments, got {got}")
+
     raw_voice = _load_narration_48k(nar_wav)
 
-    # Compute master placement offsets (count-in before seg0, 22s mandala between seg3 and seg4)
-    placed_segs: list[dict[str, Any]] = []
-    offsets: list[float] = []
-    cur_t = COUNT_IN_SEC
-    for idx, seg in enumerate(segs):
-        s_start = float(seg["start_sec"])
-        s_end = float(seg["end_sec"])
-        dur = s_end - s_start
-        delta = cur_t - s_start
-        offsets.append(delta)
-        placed_segs.append(
-            {
-                "index": idx,
-                "start": round(cur_t, 3),
-                "end": round(cur_t + dur, 3),
-                "subs": [
-                    {
-                        "start": round(float(sub["start_sec"]) + delta, 3),
-                        "end": round(float(sub["end_sec"]) + delta, 3),
-                        "text": str(sub.get("text", "")),
-                    }
-                    for sub in seg.get("subsegments", [])
-                ],
-            }
-        )
-        cur_t += dur
-        if idx == 3:
-            cur_t += INTERLUDE_SEC
+    def clip_of(seg_idx: int, sub_idx: int) -> np.ndarray:
+        sub = segs[seg_idx]["subsegments"][sub_idx]
+        return _extract_trimmed_clip(raw_voice, float(sub["start_sec"]), float(sub["end_sec"]))
 
-    duration = round(cur_t + TAIL_SEC, 3)
-    n_samples = int(round(duration * SR))
+    intro_clips = [clip_of(0, 0), clip_of(0, 1)]
+    tap_clip = clip_of(1, 0)
+    hold_clip = clip_of(1, 1)
+    travel_clips = [clip_of(2, i) for i in range(5)]
+    twelve_clip = clip_of(3, 0)
+    thirteen_clip = clip_of(3, 1)
+    act5_clips = [clip_of(4, i) for i in range(5)]
 
-    # Build master voice buffer cleanly from placed slices
-    voice_master = np.zeros(n_samples, dtype=np.float64)
-    for seg, placed in zip(segs, placed_segs, strict=True):
-        rs0 = max(0, int(round(float(seg["start_sec"]) * SR)))
-        rs1 = min(raw_voice.shape[0], int(round(float(seg["end_sec"]) * SR)))
-        dst0 = max(0, int(round(float(placed["start"]) * SR)))
-        copy_n = min(rs1 - rs0, n_samples - dst0)
-        if copy_n > 0:
-            voice_master[dst0 : dst0 + copy_n] = raw_voice[rs0 : rs0 + copy_n]
+    # Measure longest travel phrase so EVERY slow beat 0 -> 1 -> ... -> 7 is identical!
+    max_travel_dur = max(c.size / SR for c in (*intro_clips, *travel_clips))
+    slow_beat_sec = max(6.0, round(max_travel_dur + 1.8, 1))
 
-    p0, p1, p2, p3, p4 = placed_segs
+    # Build exact variable-tempo beat table starting at n = 0!
+    beat_times: dict[int, float] = {}
+    for n in range(0, 8):
+        beat_times[n] = round(n * slow_beat_sec, 3)
 
-    # Exact variable-tempo beat table (n = 1..60)
-    beats: list[dict[str, Any]] = []
-    beat_times: dict[int, float] = {1: float(p0["start"])}
+    # Steady medium beat across n = 8..13
+    for n in range(8, 14):
+        beat_times[n] = round(beat_times[7] + (n - 7) * MED_BEAT_SEC, 3)
 
-    # Act II: one narrated beat per subsegment (2, 3, 4, 5, 6)
-    for i, n in enumerate((2, 3, 4, 5, 6)):
-        sub = p1["subs"][min(i, len(p1["subs"]) - 1)]
-        beat_times[n] = float(sub["start"]) + 0.35
-
-    # Act III: beats 7..11 evenly across sub[0], 12 at sub[1], 13 at sub[2]
-    b7_start = float(p2["subs"][0]["start"]) + 0.30
-    b12_t = float(p2["subs"][1]["start"]) + 0.35
-    b13_t = float(p2["subs"][2]["start"]) + 0.35
-    span_7_12 = max(1.0, b12_t - b7_start)
-    for i, n in enumerate((7, 8, 9, 10, 11)):
-        beat_times[n] = b7_start + i * (span_7_12 / 5.0)
-    beat_times[12] = b12_t
-    beat_times[13] = b13_t
-
-    # Act IV: smooth exponential acceleration (n = 14..60 across 22s mandala interlude)
-    acc_start = float(p3["end"]) + 0.25
-    acc_end = float(p4["start"]) - 0.80
-    n_steps = 60 - 13  # 47 intervals
-    raw_weights = [math.pow(0.16 / 0.90, i / max(1, n_steps - 1)) for i in range(n_steps)]
+    # Smooth accelerating mandala n = 14..60 (keep playhead gliding during "Thirteen...")
+    n_accel = 60 - 13  # 47 intervals
+    total_accel_sec = 25.0
+    raw_weights = [math.pow(0.16 / 1.85, i / max(1, n_accel - 1)) for i in range(n_accel)]
     w_sum = sum(raw_weights)
-    t_acc = acc_start
+    t_acc = beat_times[13]
     for i, n in enumerate(range(14, 61)):
-        dt = (acc_end - acc_start) * (raw_weights[i] / w_sum)
-        t_acc += dt
-        beat_times[n] = t_acc
+        t_acc += total_accel_sec * (raw_weights[i] / w_sum)
+        beat_times[n] = round(t_acc, 3)
 
-    for n in range(1, 61):
-        divs = _prime_divisors(n)
+    beats: list[dict[str, Any]] = []
+    for n in range(0, 61):
         beats.append(
             {
                 "n": n,
-                "t": round(beat_times[n], 3),
+                "t": beat_times[n],
                 "prime": _is_prime(n),
-                "divs": divs,
+                "divs": _prime_divisors(n),
             }
         )
 
-    # Act V: Wire-free split & unroll into 1:1 Euclidean Ford circles
-    phase_start = float(p4["subs"][0]["start"])
-    unroll_start = float(p4["subs"][1]["start"])
-    unroll_dur = min(5.0, max(2.8, float(p4["subs"][1]["end"]) - unroll_start))
-    unroll_end = unroll_start + unroll_dur
-    ford_bloom_start = float(p4["subs"][2]["start"])
-    ford_12_t = ford_bloom_start + 0.52 * max(
-        1.5, float(p4["subs"][2]["end"]) - ford_bloom_start
-    )
-    ford_13_t = float(p4["subs"][3]["start"]) + 0.35
-    finale_start = max(ford_13_t + 2.0, float(p4["subs"][3]["end"]) - 1.2)
+    # Quarter-beat watchmaker ticks (0..6) and half-beat ticks (7..12)
+    sub_ticks: list[float] = []
+    for n in range(0, 7):
+        for q in (0.25, 0.50, 0.75):
+            sub_ticks.append(round(beat_times[n] + q * slow_beat_sec, 3))
+    for n in range(7, 13):
+        sub_ticks.append(round(beat_times[n] + 0.50 * MED_BEAT_SEC, 3))
+
+    # Schedule Act V clip starts cleanly after beat 60
+    act5_t = beat_times[60] + 1.2
+    a5_starts: list[float] = []
+    a5_ends: list[float] = []
+    for idx, clip in enumerate(act5_clips):
+        a5_starts.append(round(act5_t, 3))
+        end_t = act5_t + clip.size / SR
+        a5_ends.append(round(end_t, 3))
+        act5_t = end_t + (0.45 if idx < len(act5_clips) - 1 else 0.0)
+
+    duration = round(a5_ends[-1] + TAIL_SEC, 3)
+    n_samples = int(round(duration * SR))
+
+    # Place every trimmed voice clip dead-on the beat clock!
+    voice_master = np.zeros(n_samples, dtype=np.float64)
+    placements: list[dict[str, Any]] = []
+    _place_clip(voice_master, intro_clips[0], beat_times[0] + 0.45, placements, "intro_0_to_1")
+    _place_clip(voice_master, intro_clips[1], beat_times[1] + 0.45, placements, "intro_1_to_2")
+
+    # Dead-on downbeat "Tap." for primes 2, 3, 5; immediate "Hold." after strikes 4, 6
+    _place_clip(voice_master, tap_clip, beat_times[2], placements, "tap_2")
+    _place_clip(voice_master, travel_clips[0], beat_times[2] + 0.85, placements, "travel_2_to_3")
+    _place_clip(voice_master, tap_clip, beat_times[3], placements, "tap_3")
+    _place_clip(voice_master, travel_clips[1], beat_times[3] + 0.85, placements, "travel_3_to_4")
+    _place_clip(voice_master, hold_clip, beat_times[4] + 0.30, placements, "hold_4")
+    _place_clip(voice_master, travel_clips[2], beat_times[4] + 1.05, placements, "travel_4_to_5")
+    _place_clip(voice_master, tap_clip, beat_times[5], placements, "tap_5")
+    _place_clip(voice_master, travel_clips[3], beat_times[5] + 0.85, placements, "travel_5_to_6")
+    _place_clip(voice_master, hold_clip, beat_times[6] + 0.30, placements, "hold_6")
+    _place_clip(voice_master, travel_clips[4], beat_times[6] + 1.05, placements, "travel_6_to_7")
+
+    _place_clip(voice_master, twelve_clip, beat_times[12] + 0.30, placements, "twelve")
+    _place_clip(voice_master, thirteen_clip, beat_times[13] + 0.30, placements, "thirteen")
+
+    for i, clip in enumerate(act5_clips):
+        _place_clip(voice_master, clip, a5_starts[i], placements, f"act5_{i}")
+
+    # Report any accidental clip overlap clearly
+    placements_sorted = sorted(placements, key=lambda p: p["start"])
+    overlaps = []
+    for a, b in zip(placements_sorted, placements_sorted[1:], strict=False):
+        if a["end"] > b["start"] + 0.02:
+            overlaps.append((a["label"], b["label"], round(a["end"] - b["start"], 3)))
+    if overlaps:
+        print(f"[warn] voice overlaps detected: {overlaps}", flush=True)
 
     act5 = {
-        "phase_start": round(phase_start, 3),
-        "unroll_start": round(unroll_start, 3),
-        "unroll_end": round(unroll_end, 3),
-        "ford_bloom_start": round(ford_bloom_start, 3),
-        "ford_12_t": round(ford_12_t, 3),
-        "ford_13_t": round(ford_13_t, 3),
-        "finale_start": round(finale_start, 3),
+        "phase_start": a5_starts[0],
+        "unroll_start": a5_starts[1],
+        "unroll_end": round(min(a5_ends[1], a5_starts[1] + 5.0), 3),
+        "ford_bloom_start": a5_starts[2],
+        "ford_12_t": round(a5_starts[3] + 0.25, 3),
+        "ford_13_t": round(a5_starts[4] + 0.25, 3),
+        "finale_start": round(max(a5_starts[4] + 3.0, a5_ends[4] - 1.0), 3),
     }
 
-    count_in_ticks = [0.0, 0.8, 1.6]
     rim_pings = [
         {"k": k, "t": round(_interpolate_beat_time(beats, 1.5 * k), 3)} for k in (2, 3, 5)
     ]
+    thumb_sec = round(act5["unroll_start"] + 0.55 * (act5["unroll_end"] - act5["unroll_start"]), 3)
 
-    thumb_sec = round(unroll_start + 0.55 * (unroll_end - unroll_start), 3)
     timeline = {
         "film": "PRIMER 00 · THE ONE RING",
         "duration": duration,
         "thumb_sec": thumb_sec,
-        "count_in_ticks": count_in_ticks,
-        "acts": placed_segs,
+        "slow_beat_sec": slow_beat_sec,
+        "med_beat_sec": MED_BEAT_SEC,
+        "sub_ticks": sub_ticks,
         "beats": beats,
         "rim_pings": rim_pings,
         "act5": act5,
+        "voice_cues": placements_sorted,
     }
-
     (pkg_dir / "timeline.js").write_text(
         f"window.GEOMETOR_TIMELINE = {json.dumps(timeline, indent=2)};\n",
         encoding="utf-8",
     )
+
     motion_cfg = {
         "prefix": "primes_one_ring",
         "mode": "motion",
@@ -387,74 +441,73 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
     }
     (pkg_dir / "motion.json").write_text(json.dumps(motion_cfg, indent=2) + "\n", encoding="utf-8")
 
-    # Separate drone & crisp event cue buffers
+    # Separate drone bed & crisp event cues
     drone_l = np.zeros(n_samples, dtype=np.float64)
     drone_r = np.zeros(n_samples, dtype=np.float64)
     cue_l = np.zeros(n_samples, dtype=np.float64)
     cue_r = np.zeros(n_samples, dtype=np.float64)
 
-    # Very gentle observatory room tone across entire film
-    _add_drone(drone_l, drone_r, 0.0, duration, [(66.0, 0.55), (132.0, 0.22)], 0.045, fade=2.5)
+    _add_drone(drone_l, drone_r, 0.0, duration, [(66.0, 0.55), (132.0, 0.22)], 0.04, fade=2.2)
 
-    # 3 calm watchmaker count-in ticks on the empty circle
-    for ti, ts in enumerate(count_in_ticks):
-        _add_tick(cue_l, cue_r, ts, 1440.0 if ti == 0 else 1220.0, 0.11)
+    # Subtle quarter/half watchmaker sub-ticks
+    for ts in sub_ticks:
+        _add_tick(cue_l, cue_r, ts, 980.0, 0.06, decay=90.0)
 
-    # Every integer beat (1..60): metronome tick + prime silent tap OR composite return chord
+    # Every integer beat downbeat (0..60)
     for beat in beats:
         n = int(beat["n"])
         ts = float(beat["t"])
         is_p = bool(beat["prime"])
-        in_accel = n >= 7
-        tick_amp = 0.135 if in_accel else 0.095
-        tick_freq = 1440.0 if is_p else 1220.0
-        _add_tick(cue_l, cue_r, ts, tick_freq, tick_amp, pan=0.08 if is_p else -0.08)
+        _add_tick(
+            cue_l,
+            cue_r,
+            ts,
+            1440.0 if is_p else 1220.0,
+            0.145 if n <= 13 else 0.13,
+            pan=0.08 if is_p else -0.08,
+        )
         if is_p:
-            # Prime beat = pure harmonic silence + soft woody finger tap
-            _add_tap(cue_l, cue_r, ts, 0.14 if n <= 13 else 0.065)
+            _add_tap(cue_l, cue_r, ts, 0.18 if n <= 13 else 0.08)
         elif beat["divs"]:
-            # Composite beat = octave-folded 1760/k return bell chord!
-            _add_return_chord(cue_l, cue_r, ts, beat["divs"], amp=0.26 if n <= 13 else 0.22)
+            _add_return_chord(cue_l, cue_r, ts, beat["divs"], amp=0.27 if n <= 13 else 0.22)
 
-    # Whisper-soft rim-reflection pings on early tutorial waves k = 2, 3, 5
+    # Whisper-soft rim reflection pings on early tutorial bounces
     for rp in rim_pings:
-        _add_rim_ping(cue_l, cue_r, float(rp["t"]), amp=0.055)
+        _add_rim_ping(cue_l, cue_r, float(rp["t"]), amp=0.06)
 
-    # Act V: crystalline unroll shimmer, 12 chord, 13 pure silence, finale 528 Hz fade
+    # Act V audio cues
     _add_drone(
         drone_l,
         drone_r,
-        unroll_start,
-        ford_12_t,
+        act5["unroll_start"],
+        act5["ford_12_t"],
         [(132.0, 0.45), (198.0, 0.30), (264.0, 0.22)],
         0.065,
-        fade=1.2,
+        fade=1.1,
     )
-    _add_return_chord(cue_l, cue_r, ford_12_t, [2, 3], amp=0.28)
-    _add_tick(cue_l, cue_r, ford_12_t, 1220.0, 0.11)
-    # t = 13: pure silence + soft emerald tick/tap!
-    _add_tick(cue_l, cue_r, ford_13_t, 1440.0, 0.11)
-    _add_tap(cue_l, cue_r, ford_13_t, 0.13)
-    # Gentle circumpunct tail chord
+    _add_return_chord(cue_l, cue_r, act5["ford_12_t"], [2, 3], amp=0.28)
+    _add_tick(cue_l, cue_r, act5["ford_12_t"], 1220.0, 0.13)
+    _add_tick(cue_l, cue_r, act5["ford_13_t"], 1440.0, 0.13)
+    _add_tap(cue_l, cue_r, act5["ford_13_t"], 0.16)
     _add_drone(
         drone_l,
         drone_r,
-        finale_start,
+        act5["finale_start"],
         duration,
         [(264.0, 0.58), (396.0, 0.35), (528.0, 0.42)],
         0.13,
         fade=1.0,
     )
 
-    # Normalize voice prominently and duck beds gently beneath Argon III-C
+    # Normalize voice and duck gently so metronome & taps ALWAYS stay crisp
     v_peak = max(float(np.max(np.abs(voice_master))), 1e-6)
     voice_master *= 0.88 / v_peak
     v_env = _voice_activity_env(voice_master)
 
     drone_gain = 1.0 - 0.65 * v_env
-    cue_gain = 1.0 - 0.32 * v_env
-    mix_l = voice_master + drone_l * drone_gain * 0.55 + cue_l * cue_gain * 0.72
-    mix_r = voice_master + drone_r * drone_gain * 0.55 + cue_r * cue_gain * 0.72
+    cue_gain = 1.0 - 0.25 * v_env  # -2.5 dB max duck on ticks/taps/chords!
+    mix_l = voice_master + drone_l * drone_gain * 0.55 + cue_l * cue_gain * 0.78
+    mix_r = voice_master + drone_r * drone_gain * 0.55 + cue_r * cue_gain * 0.78
 
     peak = max(float(np.max(np.abs(mix_l))), float(np.max(np.abs(mix_r))), 1e-9)
     norm = (10.0 ** (-1.5 / 20.0)) / peak
@@ -475,4 +528,7 @@ if __name__ == "__main__":
     tl_data = json.loads(
         (PKG_DIR / "timeline.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";")
     )
-    print(f"Synthesized {dest} ({tl_data['duration']:.3f}s @ {SR} Hz stereo)")
+    print(
+        f"Synthesized {dest} ({tl_data['duration']:.3f}s @ {SR} Hz stereo, "
+        f"slow_beat={tl_data['slow_beat_sec']:.1f}s)"
+    )

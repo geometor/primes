@@ -1,141 +1,66 @@
 window.GEOMETOR_TIMELINE = {
   "film": "PRIMER 00 \u00b7 THE ONE RING",
-  "duration": 144.83,
-  "thumb_sec": 115.39,
-  "count_in_ticks": [
-    0.0,
-    0.8,
-    1.6
-  ],
-  "acts": [
-    {
-      "index": 0,
-      "start": 2.4,
-      "end": 9.01,
-      "subs": [
-        {
-          "start": 2.4,
-          "end": 9.01,
-          "text": "Begin with a single circle, and a steady beat. One center. Radius one half."
-        }
-      ]
-    },
-    {
-      "index": 1,
-      "start": 9.01,
-      "end": 57.67,
-      "subs": [
-        {
-          "start": 9.01,
-          "end": 18.24,
-          "text": "Beat two. Nothing returns to the center. Silence. Tap \u2014 sending a teal ripple outward at speed one half."
-        },
-        {
-          "start": 18.24,
-          "end": 31.14,
-          "text": "At beat three, wave two meets the rim, flashes gold, and folds back inward. The center is still silent. Tap again, launching a slower wave for three."
-        },
-        {
-          "start": 31.14,
-          "end": 41.61,
-          "text": "At four, wave two returns home. Hear the strike. Hold your hand \u2014 do not tap. Four is composite."
-        },
-        {
-          "start": 41.61,
-          "end": 48.83,
-          "text": "At five, both waves are away from the center. Silence returns. Tap for five."
-        },
-        {
-          "start": 48.83,
-          "end": 57.67,
-          "text": "At six, waves two and three arrive together \u2014 a chord of returning divisors. Hold your hand."
-        }
-      ]
-    },
-    {
-      "index": 2,
-      "start": 57.67,
-      "end": 79.74,
-      "subs": [
-        {
-          "start": 57.67,
-          "end": 67.45,
-          "text": "Listen now as the beat keeps time. Every composite rings the chord of its returning waves. Every prime is silence."
-        },
-        {
-          "start": 67.45,
-          "end": 72.39,
-          "text": "At twelve, two and three collide at the center once again."
-        },
-        {
-          "start": 72.39,
-          "end": 79.74,
-          "text": "At thirteen, every wave is still in flight. Total silence marks a prime."
-        }
-      ]
-    },
-    {
-      "index": 3,
-      "start": 79.74,
-      "end": 84.01,
-      "subs": [
-        {
-          "start": 79.74,
-          "end": 84.01,
-          "text": "Now let the rhythm accelerate, and simply listen."
-        }
-      ]
-    },
-    {
-      "index": 4,
-      "start": 106.01,
-      "end": 142.83,
-      "subs": [
-        {
-          "start": 106.01,
-          "end": 112.64,
-          "text": "Now hold the ring still, and trace each wave's progress as a single point on the rim."
-        },
-        {
-          "start": 112.64,
-          "end": 121.91,
-          "text": "Slice the circle at zero, and unroll it flat. The seam splits into zero on the left and one on the right."
-        },
-        {
-          "start": 121.91,
-          "end": 132.31,
-          "text": "Exact Euclidean Ford circles rise directly from that unrolled line. At twelve, returning waves collapse onto zero."
-        },
-        {
-          "start": 132.31,
-          "end": 142.83,
-          "text": "At thirteen, every point floats cleanly on its own Ford crown, never touching zero \u2014 the geometry of prime silence. <long pause>"
-        }
-      ]
-    }
+  "duration": 124.763,
+  "thumb_sec": 99.503,
+  "slow_beat_sec": 7.6,
+  "med_beat_sec": 2.0,
+  "sub_ticks": [
+    1.9,
+    3.8,
+    5.7,
+    9.5,
+    11.4,
+    13.3,
+    17.1,
+    19.0,
+    20.9,
+    24.7,
+    26.6,
+    28.5,
+    32.3,
+    34.2,
+    36.1,
+    39.9,
+    41.8,
+    43.7,
+    47.5,
+    49.4,
+    51.3,
+    54.2,
+    56.2,
+    58.2,
+    60.2,
+    62.2,
+    64.2
   ],
   "beats": [
     {
+      "n": 0,
+      "t": 0.0,
+      "prime": false,
+      "divs": []
+    },
+    {
       "n": 1,
-      "t": 2.4,
+      "t": 7.6,
       "prime": false,
       "divs": []
     },
     {
       "n": 2,
-      "t": 9.36,
+      "t": 15.2,
       "prime": true,
       "divs": []
     },
     {
       "n": 3,
-      "t": 18.59,
+      "t": 22.8,
       "prime": true,
       "divs": []
     },
     {
       "n": 4,
-      "t": 31.49,
+      "t": 30.4,
       "prime": false,
       "divs": [
         2
@@ -143,13 +68,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 5,
-      "t": 41.96,
+      "t": 38.0,
       "prime": true,
       "divs": []
     },
     {
       "n": 6,
-      "t": 49.18,
+      "t": 45.6,
       "prime": false,
       "divs": [
         2,
@@ -158,13 +83,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 7,
-      "t": 57.97,
+      "t": 53.2,
       "prime": true,
       "divs": []
     },
     {
       "n": 8,
-      "t": 59.936,
+      "t": 55.2,
       "prime": false,
       "divs": [
         2
@@ -172,7 +97,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 9,
-      "t": 61.902,
+      "t": 57.2,
       "prime": false,
       "divs": [
         3
@@ -180,7 +105,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 10,
-      "t": 63.868,
+      "t": 59.2,
       "prime": false,
       "divs": [
         2,
@@ -189,13 +114,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 11,
-      "t": 65.834,
+      "t": 61.2,
       "prime": true,
       "divs": []
     },
     {
       "n": 12,
-      "t": 67.8,
+      "t": 63.2,
       "prime": false,
       "divs": [
         2,
@@ -204,13 +129,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 13,
-      "t": 72.74,
+      "t": 65.2,
       "prime": true,
       "divs": []
     },
     {
       "n": 14,
-      "t": 85.192,
+      "t": 66.611,
       "prime": false,
       "divs": [
         2,
@@ -219,7 +144,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 15,
-      "t": 86.089,
+      "t": 67.949,
       "prime": false,
       "divs": [
         3,
@@ -228,7 +153,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 16,
-      "t": 86.953,
+      "t": 69.218,
       "prime": false,
       "divs": [
         2
@@ -236,13 +161,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 17,
-      "t": 87.785,
+      "t": 70.421,
       "prime": true,
       "divs": []
     },
     {
       "n": 18,
-      "t": 88.587,
+      "t": 71.562,
       "prime": false,
       "divs": [
         2,
@@ -251,13 +176,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 19,
-      "t": 89.359,
+      "t": 72.643,
       "prime": true,
       "divs": []
     },
     {
       "n": 20,
-      "t": 90.103,
+      "t": 73.669,
       "prime": false,
       "divs": [
         2,
@@ -266,7 +191,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 21,
-      "t": 90.819,
+      "t": 74.641,
       "prime": false,
       "divs": [
         3,
@@ -275,7 +200,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 22,
-      "t": 91.509,
+      "t": 75.563,
       "prime": false,
       "divs": [
         2,
@@ -284,13 +209,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 23,
-      "t": 92.173,
+      "t": 76.438,
       "prime": true,
       "divs": []
     },
     {
       "n": 24,
-      "t": 92.813,
+      "t": 77.267,
       "prime": false,
       "divs": [
         2,
@@ -299,7 +224,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 25,
-      "t": 93.429,
+      "t": 78.052,
       "prime": false,
       "divs": [
         5
@@ -307,7 +232,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 26,
-      "t": 94.023,
+      "t": 78.798,
       "prime": false,
       "divs": [
         2,
@@ -316,7 +241,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 27,
-      "t": 94.595,
+      "t": 79.504,
       "prime": false,
       "divs": [
         3
@@ -324,7 +249,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 28,
-      "t": 95.146,
+      "t": 80.174,
       "prime": false,
       "divs": [
         2,
@@ -333,13 +258,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 29,
-      "t": 95.676,
+      "t": 80.81,
       "prime": true,
       "divs": []
     },
     {
       "n": 30,
-      "t": 96.187,
+      "t": 81.412,
       "prime": false,
       "divs": [
         2,
@@ -349,13 +274,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 31,
-      "t": 96.679,
+      "t": 81.983,
       "prime": true,
       "divs": []
     },
     {
       "n": 32,
-      "t": 97.153,
+      "t": 82.525,
       "prime": false,
       "divs": [
         2
@@ -363,7 +288,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 33,
-      "t": 97.609,
+      "t": 83.038,
       "prime": false,
       "divs": [
         3,
@@ -372,7 +297,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 34,
-      "t": 98.049,
+      "t": 83.525,
       "prime": false,
       "divs": [
         2,
@@ -381,7 +306,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 35,
-      "t": 98.472,
+      "t": 83.987,
       "prime": false,
       "divs": [
         5,
@@ -390,7 +315,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 36,
-      "t": 98.88,
+      "t": 84.424,
       "prime": false,
       "divs": [
         2,
@@ -399,13 +324,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 37,
-      "t": 99.273,
+      "t": 84.839,
       "prime": true,
       "divs": []
     },
     {
       "n": 38,
-      "t": 99.651,
+      "t": 85.233,
       "prime": false,
       "divs": [
         2,
@@ -414,7 +339,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 39,
-      "t": 100.015,
+      "t": 85.606,
       "prime": false,
       "divs": [
         3,
@@ -423,7 +348,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 40,
-      "t": 100.366,
+      "t": 85.96,
       "prime": false,
       "divs": [
         2,
@@ -432,13 +357,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 41,
-      "t": 100.704,
+      "t": 86.295,
       "prime": true,
       "divs": []
     },
     {
       "n": 42,
-      "t": 101.03,
+      "t": 86.613,
       "prime": false,
       "divs": [
         2,
@@ -448,13 +373,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 43,
-      "t": 101.344,
+      "t": 86.915,
       "prime": true,
       "divs": []
     },
     {
       "n": 44,
-      "t": 101.646,
+      "t": 87.201,
       "prime": false,
       "divs": [
         2,
@@ -463,7 +388,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 45,
-      "t": 101.936,
+      "t": 87.472,
       "prime": false,
       "divs": [
         3,
@@ -472,7 +397,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 46,
-      "t": 102.217,
+      "t": 87.729,
       "prime": false,
       "divs": [
         2,
@@ -481,13 +406,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 47,
-      "t": 102.486,
+      "t": 87.973,
       "prime": true,
       "divs": []
     },
     {
       "n": 48,
-      "t": 102.746,
+      "t": 88.204,
       "prime": false,
       "divs": [
         2,
@@ -496,7 +421,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 49,
-      "t": 102.997,
+      "t": 88.423,
       "prime": false,
       "divs": [
         7
@@ -504,7 +429,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 50,
-      "t": 103.238,
+      "t": 88.631,
       "prime": false,
       "divs": [
         2,
@@ -513,7 +438,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 51,
-      "t": 103.47,
+      "t": 88.828,
       "prime": false,
       "divs": [
         3,
@@ -522,7 +447,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 52,
-      "t": 103.693,
+      "t": 89.015,
       "prime": false,
       "divs": [
         2,
@@ -531,13 +456,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 53,
-      "t": 103.909,
+      "t": 89.192,
       "prime": true,
       "divs": []
     },
     {
       "n": 54,
-      "t": 104.116,
+      "t": 89.36,
       "prime": false,
       "divs": [
         2,
@@ -546,7 +471,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 55,
-      "t": 104.316,
+      "t": 89.519,
       "prime": false,
       "divs": [
         5,
@@ -555,7 +480,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 56,
-      "t": 104.509,
+      "t": 89.67,
       "prime": false,
       "divs": [
         2,
@@ -564,7 +489,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 57,
-      "t": 104.694,
+      "t": 89.813,
       "prime": false,
       "divs": [
         3,
@@ -573,7 +498,7 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 58,
-      "t": 104.872,
+      "t": 89.949,
       "prime": false,
       "divs": [
         2,
@@ -582,13 +507,13 @@ window.GEOMETOR_TIMELINE = {
     },
     {
       "n": 59,
-      "t": 105.044,
+      "t": 90.078,
       "prime": true,
       "divs": []
     },
     {
       "n": 60,
-      "t": 105.21,
+      "t": 90.2,
       "prime": false,
       "divs": [
         2,
@@ -600,24 +525,121 @@ window.GEOMETOR_TIMELINE = {
   "rim_pings": [
     {
       "k": 2,
-      "t": 18.59
+      "t": 22.8
     },
     {
       "k": 3,
-      "t": 36.725
+      "t": 34.2
     },
     {
       "k": 5,
-      "t": 58.953
+      "t": 54.2
     }
   ],
   "act5": {
-    "phase_start": 106.01,
-    "unroll_start": 112.64,
-    "unroll_end": 117.64,
-    "ford_bloom_start": 121.91,
-    "ford_12_t": 127.318,
-    "ford_13_t": 132.66,
-    "finale_start": 141.63
-  }
+    "phase_start": 91.4,
+    "unroll_start": 96.753,
+    "unroll_end": 101.753,
+    "ford_bloom_start": 103.886,
+    "ford_12_t": 109.816,
+    "ford_13_t": 114.519,
+    "finale_start": 121.763
+  },
+  "voice_cues": [
+    {
+      "label": "intro_0_to_1",
+      "start": 0.45,
+      "end": 6.23
+    },
+    {
+      "label": "intro_1_to_2",
+      "start": 8.05,
+      "end": 12.948
+    },
+    {
+      "label": "tap_2",
+      "start": 15.2,
+      "end": 15.631
+    },
+    {
+      "label": "travel_2_to_3",
+      "start": 16.05,
+      "end": 20.099
+    },
+    {
+      "label": "tap_3",
+      "start": 22.8,
+      "end": 23.231
+    },
+    {
+      "label": "travel_3_to_4",
+      "start": 23.65,
+      "end": 28.221
+    },
+    {
+      "label": "hold_4",
+      "start": 30.7,
+      "end": 31.275
+    },
+    {
+      "label": "travel_4_to_5",
+      "start": 31.45,
+      "end": 35.687
+    },
+    {
+      "label": "tap_5",
+      "start": 38.0,
+      "end": 38.431
+    },
+    {
+      "label": "travel_5_to_6",
+      "start": 38.85,
+      "end": 43.303
+    },
+    {
+      "label": "hold_6",
+      "start": 45.9,
+      "end": 46.475
+    },
+    {
+      "label": "travel_6_to_7",
+      "start": 46.65,
+      "end": 51.373
+    },
+    {
+      "label": "twelve",
+      "start": 63.5,
+      "end": 64.945
+    },
+    {
+      "label": "thirteen",
+      "start": 65.5,
+      "end": 70.319
+    },
+    {
+      "label": "act5_0",
+      "start": 91.4,
+      "end": 96.303
+    },
+    {
+      "label": "act5_1",
+      "start": 96.753,
+      "end": 103.436
+    },
+    {
+      "label": "act5_2",
+      "start": 103.886,
+      "end": 109.116
+    },
+    {
+      "label": "act5_3",
+      "start": 109.566,
+      "end": 113.819
+    },
+    {
+      "label": "act5_4",
+      "start": 114.269,
+      "end": 122.762
+    }
+  ]
 };

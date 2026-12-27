@@ -136,10 +136,10 @@
     return true;
   }
 
-  // Piecewise linear mapping from master tSec -> exact continuous beat tCont
+  // Piecewise linear mapping from master tSec -> exact continuous beat tCont starting at 0 -> 1
   function beatStateAt(tSec) {
-    if (!BEATS.length || tSec < BEATS[0].t) {
-      return { tCont: 1.0, active: { n: 1, t: 0, prime: false, divs: [] }, pulse: 0, countIn: true };
+    if (!BEATS.length) {
+      return { tCont: 0.0, active: { n: 0, t: 0, prime: false, divs: [] }, pulse: 0, subPulse: 0 };
     }
     let idx = 0;
     for (let i = 0; i < BEATS.length; i++) {
@@ -153,11 +153,18 @@
       const u = clamp01((tSec - a.t) / Math.max(1e-5, b.t - a.t));
       tCont = a.n + u * (b.n - a.n);
     }
+    let subPulse = 0;
+    if (TL && TL.sub_ticks) {
+      for (let i = 0; i < TL.sub_ticks.length; i++) {
+        const sp = cuePulse(tSec, TL.sub_ticks[i], 9.0);
+        if (sp > subPulse) subPulse = sp;
+      }
+    }
     return {
       tCont,
       active: a,
-      pulse: cuePulse(tSec, a.t, a.n <= 13 ? 4.2 : 7.5),
-      countIn: false,
+      pulse: cuePulse(tSec, a.t, a.n <= 13 ? 4.4 : 7.5),
+      subPulse,
     };
   }
 
@@ -204,43 +211,82 @@
     roundRect(bx, by, bw, bh, 25 * S); ctx.fillStyle = bf; ctx.fill();
     ctx.lineWidth = 2.4 * S; ctx.strokeStyle = bc; ctx.stroke();
     ctx.fillStyle = bc; ctx.textAlign = "center"; ctx.fillText(badgeTxt, bx + bw / 2, by + 34 * S);
-    const tx0 = 80 * S, tx1 = W - 80 * S, ty = H - 46 * S;
-    ctx.strokeStyle = C.border; ctx.lineWidth = 2.2 * S;
-    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx1, ty); ctx.stroke();
-    const frac = clamp01(tSec / DURATION);
-    ctx.strokeStyle = C.gold; ctx.lineWidth = 3.6 * S;
-    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx0 + frac * (tx1 - tx0), ty); ctx.stroke();
-    const marks = TL ? [0, ...TL.acts.map((a) => a.start), ACT5.unroll_start, ACT5.ford_bloom_start, DURATION] : [0, DURATION];
-    for (const sec of marks) {
-      const mx = tx0 + (sec / DURATION) * (tx1 - tx0);
-      ctx.strokeStyle = sec <= tSec ? C.gold : C.borderLit; ctx.lineWidth = 2.2 * S;
-      ctx.beginPath(); ctx.moveTo(mx, ty - 8 * S); ctx.lineTo(mx, ty + 8 * S); ctx.stroke();
-    }
-    ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(tx0 + frac * (tx1 - tx0), ty, 7.0 * S, 0, Math.PI * 2); ctx.fill();
   }
 
-  function drawBeatRibbon(curN, beatPulse, isP) {
-    const rx0 = 160 * S, rx1 = W - 160 * S, ry = 1252 * S;
-    const maxShow = curN <= 13 ? 13 : Math.max(15, Math.min(60, curN + 2));
-    const minShow = curN <= 13 ? 1 : Math.max(1, maxShow - 24);
+  function drawBeatRibbon(tCont, curN, beatPulse, subPulse) {
+    const rx0 = 160 * S, rx1 = W - 160 * S, ry = 196 * S;
+    const minShow = tCont <= 13.5 ? 0 : Math.max(0, Math.min(60, Math.ceil(tCont) + 2) - 24);
+    const maxShow = tCont <= 13.5 ? 13 : Math.min(60, Math.ceil(tCont) + 2);
     const count = maxShow - minShow + 1;
     const dx = (rx1 - rx0) / Math.max(1, count - 1);
+    const X = (val) => rx0 + (val - minShow) * dx;
 
-    ctx.strokeStyle = C.border; ctx.lineWidth = 2.0 * S;
+    // Base track
+    ctx.strokeStyle = C.border; ctx.lineWidth = 2.2 * S;
     ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(rx1, ry); ctx.stroke();
 
+    // Subtle quarter-beat (0..7) and half-beat (7..13) ticks so rhythm is unmistakable
+    if (tCont <= 13.5) {
+      for (let n = 0; n < 13; n++) {
+        const subs = n < 7 ? [0.25, 0.5, 0.75] : [0.5];
+        for (const q of subs) {
+          const sx = X(n + q);
+          const past = n + q <= tCont;
+          const th = q === 0.5 ? 11 * S : 7 * S;
+          ctx.strokeStyle = past ? "rgba(240, 190, 89, 0.55)" : "rgba(71, 85, 105, 0.55)";
+          ctx.lineWidth = 1.6 * S;
+          ctx.beginPath(); ctx.moveTo(sx, ry - th); ctx.lineTo(sx, ry + th); ctx.stroke();
+        }
+      }
+    }
+
+    // Continuous lit golden progress track up to exact tCont
+    const px = X(Math.max(minShow, Math.min(maxShow, tCont)));
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 4.2 * S;
+    ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(px, ry); ctx.stroke();
+
+    // Arrival bloom ring at exact integer node when the slider meets the number
+    if (curN >= minShow && curN <= maxShow && beatPulse > 0.04) {
+      const hitCol = curN < 2 ? C.gold : (isPrime(curN) ? C.emerald : C.rose);
+      ctx.save(); ctx.globalAlpha = beatPulse * 0.85;
+      glowCircle(X(curN), ry, (24 + (1 - beatPulse) * 44) * S, hitCol, 3.0, 20);
+      ctx.restore();
+    }
+
+    // Continuous glowing golden playhead needle gliding from 0 -> 1 -> 2 -> ... (drawn under pill digits)
+    const needleH = (26 + subPulse * 7 + beatPulse * 9) * S;
+    ctx.save();
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 3.2 * S;
+    ctx.shadowColor = C.gold; ctx.shadowBlur = 16 * S;
+    ctx.beginPath(); ctx.moveTo(px, ry - needleH); ctx.lineTo(px, ry + needleH); ctx.stroke();
+    ctx.fillStyle = C.gold;
+    ctx.beginPath();
+    ctx.moveTo(px, ry - needleH - 2 * S);
+    ctx.lineTo(px - 10 * S, ry - needleH - 16 * S);
+    ctx.lineTo(px + 10 * S, ry - needleH - 16 * S);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+
     for (let n = minShow; n <= maxShow; n++) {
-      const x = rx0 + (n - minShow) * dx;
+      const x = X(n);
       const seen = n <= curN;
       const now = n === curN;
       const pFlag = isPrime(n);
-      if (seen && pFlag) {
+      if (n === 0) {
+        ctx.fillStyle = now ? C.gold : "rgba(240, 190, 89, 0.30)";
+        ctx.strokeStyle = C.gold; ctx.lineWidth = 2.4 * S;
+        ctx.beginPath(); ctx.arc(x, ry, (now ? 16 + beatPulse * 4 : 11) * S, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = `700 ${21 * S}px ${MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "top";
+        ctx.fillStyle = C.gold;
+        ctx.fillText("0", x, ry + 20 * S);
+      } else if (seen && pFlag) {
         const rad = (now ? 22 + beatPulse * 5 : 16) * S;
         if (now) glowCircle(x, ry, rad + 8 * S, C.gold, 2.2, 16);
         ctx.fillStyle = now ? C.emerald : "rgba(74, 222, 128, 0.25)";
         ctx.strokeStyle = C.emerald; ctx.lineWidth = 2.4 * S;
         ctx.beginPath(); ctx.arc(x, ry, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        ctx.font = `700 ${(count <= 15 ? 24 : 19) * S}px ${MONO}`;
+        ctx.font = `700 ${(count <= 16 ? 24 : 19) * S}px ${MONO}`;
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillStyle = now ? "#070a0f" : C.emerald;
         ctx.fillText(String(n), x, ry + 1 * S);
@@ -258,7 +304,7 @@
       } else {
         ctx.fillStyle = C.dim;
         ctx.beginPath(); ctx.arc(x, ry, 4.5 * S, 0, Math.PI * 2); ctx.fill();
-        if (count <= 15) {
+        if (count <= 16) {
           ctx.font = `700 ${19 * S}px ${MONO}`;
           ctx.textAlign = "center"; ctx.textBaseline = "top";
           ctx.fillStyle = C.dim;
@@ -266,6 +312,7 @@
         }
       }
     }
+
     ctx.textBaseline = "alphabetic";
   }
 
@@ -280,13 +327,9 @@
     const isP = st.active.prime;
     const isComp = n >= 2 && !isP;
     const pulse = st.pulse;
+    const subPulse = st.subPulse;
 
-    let countInPulse = 0;
-    if (st.countIn && TL && TL.count_in_ticks) {
-      for (const ct of TL.count_in_ticks) countInPulse = Math.max(countInPulse, cuePulse(tSec, ct, 6.0));
-    }
-
-    const cx = 1280 * S, cy = 664 * S, R = 446 * S;
+    const cx = 1280 * S, cy = 758 * S, R = 402 * S;
 
     // Subtle pool backing tint
     ctx.fillStyle = isP && pulse > 0.08
@@ -367,9 +410,9 @@
     const rimLit = anyRimHit || pingGlow > 0.12;
     glowCircle(cx, cy, R, rimLit ? C.gold : C.ink, rimLit ? 5.2 : 3.2, rimLit ? 28 : 10);
 
-    // Subtle metronome heartbeat ring during count-in & normal beats
-    const tickGlow = st.countIn ? countInPulse : pulse * 0.45;
-    if (tickGlow > 0.04 && (st.countIn || n <= 13)) {
+    // Subtle metronome heartbeat ring on sub-ticks & early downbeats
+    const tickGlow = n <= 13 ? Math.max(pulse * 0.55, subPulse * 0.42) : 0;
+    if (tickGlow > 0.04) {
       ctx.save(); ctx.globalAlpha = tickGlow * 0.55;
       glowCircle(cx, cy, (42 + (1 - tickGlow) * 95) * S, C.gold, 2.2, 12);
       ctx.restore();
@@ -392,40 +435,48 @@
       }
     }
 
-    // Center badge showing current beat number cleanly
-    const cCol = st.countIn ? C.gold : (isP ? C.emerald : (isComp ? C.rose : C.gold));
+    // Center badge showing current beat number cleanly (starting at 0)
+    const cCol = n < 2 ? C.gold : (isP ? C.emerald : C.rose);
     ctx.fillStyle = "#080c13";
     ctx.beginPath(); ctx.arc(cx, cy, 42 * S, 0, Math.PI * 2); ctx.fill();
     glowCircle(cx, cy, 42 * S, cCol, 3.2, 18);
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.font = `700 ${36 * S}px ${MONO}`;
     ctx.fillStyle = cCol;
-    ctx.fillText(st.countIn ? "⊙" : String(n), cx, cy + 2 * S);
+    ctx.fillText(String(n), cx, cy + 2 * S);
     ctx.textBaseline = "alphabetic";
 
-    // Calm minimal action callout under pool during slow walkthrough
-    if (n <= 6 && !st.countIn) {
+    // Calm minimal action callout cleanly positioned above the ring (clear of bottom CC zone)
+    if (n === 0) {
+      ctx.font = `700 ${30 * S}px ${SANS}`;
+      ctx.textAlign = "center"; ctx.fillStyle = C.gold;
+      ctx.fillText("ZERO  →  ONE", cx, 294 * S);
+    } else if (n === 1) {
+      ctx.font = `700 ${30 * S}px ${SANS}`;
+      ctx.textAlign = "center"; ctx.fillStyle = C.gold;
+      ctx.fillText("STEADY BEAT", cx, 294 * S);
+    } else if (n <= 6) {
       ctx.font = `700 ${30 * S}px ${SANS}`;
       ctx.textAlign = "center";
       ctx.fillStyle = isP ? C.emerald : C.rose;
       const cue = isP ? "SILENCE  ·  TAP" : `RETURN (${divs.join(" · ")})  ·  HOLD`;
-      ctx.fillText(cue, cx, 1172 * S);
+      ctx.fillText(cue, cx, 294 * S);
     } else if (n === 13) {
       ctx.font = `700 ${30 * S}px ${SANS}`;
       ctx.textAlign = "center"; ctx.fillStyle = C.emerald;
-      ctx.fillText("TOTAL SILENCE  ·  PRIME", cx, 1172 * S);
+      ctx.fillText("TOTAL SILENCE  ·  PRIME", cx, 294 * S);
     }
 
-    drawBeatRibbon(st.countIn ? 0 : n, pulse, isP);
+    drawBeatRibbon(tCont, n, pulse, subPulse);
 
-    const badge = st.countIn
-      ? "READY"
-      : isP
-        ? `t = ${n}  ·  PRIME`
-        : isComp
-          ? `t = ${n}  ·  ${divs.join(" × ")}`
-          : `t = ${n}`;
-    const mode = st.countIn ? "gold" : (isP ? "prime" : (isComp ? "rose" : "gold"));
+    const badge = n === 0
+      ? `t = ${tCont.toFixed(2)}  ·  READY`
+      : n === 1
+        ? `t = ${tCont.toFixed(2)}  ·  STEADY BEAT`
+        : isP
+          ? `t = ${n}  ·  PRIME`
+          : `t = ${n}  ·  ${divs.join(" × ")}`;
+    const mode = n < 2 ? "gold" : (isP ? "prime" : "rose");
     drawChrome(tSec, "PRIMER 00  ·  THE ONE RING", badge, mode);
   }
 
@@ -435,7 +486,7 @@
   function drawFordSkyline(x0, yBase, w, maxQ, bloom, alpha = 0.80) {
     // True 1:1 Euclidean circles (scaleX === scaleY === w), clipped cleanly to panel
     ctx.save();
-    ctx.beginPath(); ctx.rect(80 * S, 130 * S, W - 160 * S, 1140 * S); ctx.clip();
+    ctx.beginPath(); ctx.rect(80 * S, 130 * S, W - 160 * S, 960 * S); ctx.clip();
     const X = (a) => x0 + a * w;
     const Y = (v) => yBase - v * w;
     ctx.lineWidth = 1.9 * S;
@@ -459,10 +510,10 @@
 
   function drawActV(tSec) {
     const cx = 1280 * S;
-    const L = 1800 * S;
+    const L = 1760 * S;
     const x0 = cx - L / 2;
-    const yBase = 1140 * S;
-    const R0 = L / (2 * Math.PI); // ≈ 286.5 * S (constant arc length!)
+    const yBase = 1060 * S;
+    const R0 = L / (2 * Math.PI); // ≈ 280.1 * S (constant arc length!)
 
     const tShow = tSec >= ACT5.ford_12_t && tSec < ACT5.ford_13_t ? 12 : 13;
     const isP = tShow === 13;
@@ -474,8 +525,8 @@
 
     // Stage V-A: shrink & settle centered pool -> Phase Ring of radius R0
     const morphA = smoothstep(ACT5.phase_start, ACT5.unroll_start - 0.25, tSec);
-    const Rcur = 446 * S + (R0 - 446 * S) * morphA;
-    const cyCur = 664 * S + ((yBase - R0) - 664 * S) * morphA;
+    const Rcur = 402 * S + (R0 - 402 * S) * morphA;
+    const cyCur = 758 * S + ((yBase - R0) - 758 * S) * morphA;
 
     // Stage V-B: slice at top (0/1) & unroll at constant arc length L (Θ: 2π -> 0)
     const uUnroll = easeInOut(smoothstep(ACT5.unroll_start, ACT5.unroll_end, tSec));
@@ -608,7 +659,7 @@
     const aBtn = document.getElementById("btn-audio");
     scrub.max = String(DURATION);
     hud.style.display = "flex";
-    let tNow = INITIAL_T, playing = false, lastTs = null, audioOn = false, ac = null, lastBeat = 0;
+    let tNow = INITIAL_T, playing = false, lastTs = null, audioOn = false, ac = null, lastBeat = -1, lastSub = -1;
 
     function playLiveTick(freq, amp) {
       if (!ac) return;
@@ -634,7 +685,7 @@
       lbl.textContent = `t = ${tNow.toFixed(1)}s`;
       renderAt(tNow);
     };
-    scrub.oninput = () => { tNow = parseFloat(scrub.value); lastBeat = 0; upd(); };
+    scrub.oninput = () => { tNow = parseFloat(scrub.value); lastBeat = -1; lastSub = -1; upd(); };
     aBtn.onclick = () => {
       audioOn = !audioOn;
       aBtn.textContent = audioOn ? "🔊 Audio" : "🔇 Audio";
@@ -655,10 +706,18 @@
       lastTs = ts;
       if (audioOn && ac && tNow < ACT5.phase_start) {
         const st = beatStateAt(tNow);
-        if (!st.countIn && st.active.n !== lastBeat) {
+        if (st.active.n !== lastBeat) {
           lastBeat = st.active.n;
-          playLiveTick(st.active.prime ? 1440 : 1220, 0.08);
-          if (!st.active.prime) playLiveChord(st.active.divs);
+          playLiveTick(st.active.prime ? 1440 : 1220, 0.085);
+          if (st.active.n >= 2 && !st.active.prime) playLiveChord(st.active.divs);
+        }
+        if (TL && TL.sub_ticks) {
+          for (let i = 0; i < TL.sub_ticks.length; i++) {
+            if (tNow >= TL.sub_ticks[i] && tNow < TL.sub_ticks[i] + 0.09 && i !== lastSub) {
+              lastSub = i;
+              playLiveTick(980, 0.04);
+            }
+          }
         }
       }
       upd();

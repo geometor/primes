@@ -2,13 +2,13 @@
   "prefix": "primes_one_ring",
   "mode": "motion",
   "html": "one_ring.html",
-  "duration_sec": 144.83,
+  "duration_sec": 124.763,
   "fps": 30,
   "warmup_frames": 3,
   "scale_factor": 1.0,
   "audio_wav": "primes_one_ring.wav",
   "wide_mp4": "primes_one_ring_qhd.mp4",
   "wide_thumb": "primes_one_ring_thumb.png",
-  "thumb_sec": 115.39,
+  "thumb_sec": 99.503,
   "render_short": false
 }
