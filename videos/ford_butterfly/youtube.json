@@ -1,16 +1,31 @@
 {
   "channel": "@geometor",
-  "privacy": "unlisted",
-  "category_id": "28",
-  "title": "PRIMER 01 · Ford Circles & Hofstadter's Butterfly — The Prime Mechanism",
-  "description": "Pure-graphical QHD primer connecting Farey mediants, Ford circles, the One Ring prime comb, Harper's 4sin² potential, Hofstadter's fractal butterfly (F_36), Apollonian strip gaskets, Poincaré disk horocycles, and Riemann GUE level repulsion.\n\nInteractive archive: https://geometor.github.io/primes/catalog/crossroads.html",
+  "short_code": "PRIMER-01",
+  "version": 1,
+  "title": "PRIMER 01 \u00b7 FORD CIRCLES & HOFSTADTER'S BUTTERFLY \u2014 From Farey Mediants to Quantum Repulsion",
+  "title_1080p": "PRIMER 01 \u00b7 FORD CIRCLES & HOFSTADTER'S BUTTERFLY \u2014 From Farey Mediants to Quantum Repulsion",
+  "description": "Picking up directly from PRIMER 00's unrolled ring, this watchmaker-paced primer builds exact Euclidean Ford circles via Farey mediants, reveals why composite denominators eclipse earlier circles in the prime comb, sets One Ring water drops and Harper's 4sin\u00b2 wave back in motion, aligns Hofstadter's fractal butterfly (F\u2083\u2086) over the Ford skyline, folds the Apollonian strip through the Cayley transform into the Poincar\u00e9 disk, and ends on Riemann's GUE level repulsion and the circumpunct.\n\n00:00 Farey Mediants \u2014 Birthing exact Euclidean Ford circles (|ps \u2212 qr| = 1)\n00:28 Prime Comb vs Eclipse \u2014 11 unbroken, 12 collapses to parents, 13 fresh\n01:03 Water Drops & Harper 4sin\u00b2 \u2014 1/k\u00b2 crowns & t = 12 collision\n01:33 Hofstadter's Butterfly (F\u2083\u2086) \u2014 Rational flux locked over the Ford skyline\n02:07 Apollonian Strip & Poincar\u00e9 Disk \u2014 Descartes' theorem & Cayley transform\n02:28 Riemann GUE Repulsion \u2014 Level repulsion & return to the circumpunct\n\nSeries & Interactive Archive:\n\u2022 Watch PRIMER 00 \u00b7 THE ONE RING: https://youtu.be/nBIxBum77qI\n\u2022 GEOMETOR Primes Playlist: https://www.youtube.com/playlist?list=PLdd0AmPJMULk\n\u2022 Crossroads Observatory: https://geometor.github.io/primes/catalog/crossroads.html\n\u2022 GitHub: https://github.com/geometor/primes",
   "tags": [
     "ford circles",
     "hofstadter butterfly",
     "farey sequence",
+    "primes",
     "prime numbers",
     "apollonian gasket",
+    "poincare disk",
     "riemann zeros",
+    "gue",
+    "number theory",
     "geometor"
-  ]
+  ],
+  "categoryId": "27",
+  "privacyStatus": "unlisted",
+  "files": {
+    "wide_1080p_mp4": "primes_ford_butterfly_qhd.mp4",
+    "thumbnail_16x9_png": "primes_ford_butterfly_thumb.png"
+  },
+  "uploads": {},
+  "history": {
+    "wide_1080p": []
+  }
 }

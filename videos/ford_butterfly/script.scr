@@ -1,36 +1,37 @@
-# GEOMETOR · PRIMER 01 — FORD & BUTTERFLY (v2 — Narrated & Frame-Locked)
+# GEOMETOR · PRIMER 01 — FORD CIRCLES & HOFSTADTER'S BUTTERFLY (v3 — Watchmaker Edition)
 # Pure voice track for Argon III-C. All machine SFX are stamped in build_soundscape.py
 # directly from the exact timestamps in narration.json.
 
 === 01_farey_mediants ===
 [style:resonant]
-say: Start with zero over one and one over one, and repeatedly insert the Farey mediant between neighbors.
-say: Every tangent pair satisfies p times s minus q times r equals one, packing exact Euclidean Ford circles along the real line.
+say: Pick up where the unrolled ring left off — zero over one and one over one kissing above the line.
+say: Between any two tangent circles, add numerators and denominators to birth the Farey mediant.
+say: Every kissing pair obeys p times s minus q times r equals one, packing exact Euclidean Ford circles across the skyline.
 
 === 02_prime_comb ===
 [style:resonant]
-say: At prime eleven, every fraction k over eleven is already reduced, forming ten unbroken teeth across the skyline.
-say: At composite twelve, shared factors eclipse earlier Ford circles and collapse inward in rose.
-say: At prime thirteen, the entire comb rises fresh and unbroken once again.
+say: Now test the number line itself. At prime eleven, every fraction k over eleven is already reduced — ten unbroken teeth rising clear of the skyline.
+say: At composite twelve, shared factors eclipse earlier Ford circles — six twelfths snaps down to one half, four twelfths to one third, leaving only four fresh teeth standing.
+say: At prime thirteen, every eclipse vanishes and the entire comb rises unbroken once again.
 
 === 03_water_harper ===
 [style:resonant]
-say: As continuous time flows, each pulse remainder lands on its exact Ford circle crown at height one over k squared.
-say: At twelve, returning waves collide directly on zero over one, while Harper's four sine-squared wave floats above one half.
-say: At thirteen, zero clears completely and the center returns to silence.
+say: Set the One Ring waves back in motion along this flat line. Each pulse remainder glides to its exact Ford crown at height one over k squared.
+say: At twelve, returning waves collide on zero over one, while Harper's four sine-squared wave overhead locks its zeros onto the same rational ticks.
+say: At thirteen, zero clears completely and the line returns to prime silence.
 
 === 04_butterfly ===
 [style:resonant]
-say: Align Hofstadter's butterfly directly above the Ford skyline across the Farey sequence of order thirty-six.
-say: At one half, the largest Ford circle anchors the central crossing, splitting the quantum spectrum into two symmetric wings.
-say: From one quarter through two fifths to three quarters, each rational flux selects both its Ford circle and its exact q energy bands.
+say: Slide the Ford skyline down and raise Hofstadter's quantum butterfly directly above it across the Farey sequence of order thirty-six.
+say: At one half, the largest Ford circle anchors the central crossing, splitting the spectrum into two symmetric wings.
+say: Sweep from one quarter through one third and two fifths to three quarters — each rational flux selects both its Ford circle below and its exact q energy bands above.
 
 === 05_apollonian_poincare ===
 [style:resonant]
-say: By Descartes' theorem, the Ford circles belong to an integer-bend Apollonian strip packing between two parallel lines.
-say: Under the Cayley transform, those same tangent circles fold seamlessly into horocycles kissing the boundary of the Poincare disk.
+say: Cap the skyline with an upper tangent line, and the Ford circles reveal an integer-bend Apollonian strip packing governed by Descartes' theorem.
+say: Fold that strip through the Cayley transform, and every tangent circle becomes a horocycle kissing the boundary of the Poincare disk.
 
 === 06_gue_repulsion ===
 [style:resonant]
-say: Unfolding the spacings of Riemann's zeta zeros reveals the signature of quantum chaos — levels repel each other so zero spacing vanishes.
-say: Geometry, spectrum, and prime silence converge on a single point: the circumpunct. <long pause>
+say: Unfold the spacings of Riemann's zeta zeros and watch the quantum signature emerge — levels repel each other so zero spacing vanishes.
+say: From ripples on a ring to Ford circles, fractals, and spectral silence — every path returns to the circumpunct. <long pause>

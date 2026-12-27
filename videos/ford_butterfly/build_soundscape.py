@@ -130,6 +130,44 @@ def _add_click(
     buf_r[i0 : i0 + n] += sig * amp * gain_r
 
 
+def _fold_freq(k: int) -> float:
+    """Fold ``1760 / k`` Hz into ``[110, 880]`` Hz — exact PRIMER 00 One Ring tuning."""
+    f = 1760.0 / max(1, k)
+    while f < 110.0:
+        f *= 2.0
+    while f > 880.0:
+        f /= 2.0
+    return f
+
+
+def _add_one_ring_chord(
+    buf_l: np.ndarray,
+    buf_r: np.ndarray,
+    start_sec: float,
+    divisors: list[int],
+    amp: float = 0.22,
+    *,
+    dur_sec: float = 1.45,
+) -> None:
+    """Stamp the octave-folded ``1760/k`` composite return chord shared with PRIMER 00."""
+    if not divisors:
+        return
+    scale = amp / math.sqrt(len(divisors))
+    for i, k in enumerate(divisors):
+        pan = -0.35 + (0.70 * i / max(1, len(divisors) - 1)) if len(divisors) > 1 else 0.0
+        _add_tone(
+            buf_l,
+            buf_r,
+            start_sec,
+            dur_sec,
+            _fold_freq(k),
+            scale,
+            pan=pan,
+            kind="sine",
+            decay=2.9,
+        )
+
+
 def _add_drone(
     buf_l: np.ndarray,
     buf_r: np.ndarray,
@@ -214,11 +252,16 @@ def build_timeline(manifest: dict[str, Any]) -> dict[str, Any]:
 
     s0, s1, s2, s3, s4, s5 = segs
 
-    # Movement I: Farey mediants F_1 -> F_8
-    m1_span = max(1.0, float(movements[0]["end"]) - float(s0["start_sec"]) - 0.5)
+    # Movement I: Start on q=1 (0/1 & 1/1), birth q=2 (1/2) at sub[1], then q=3..8
+    m1_s1 = _sub_start(s0, 1, 0.30)
+    m1_end = float(movements[0]["end"]) - 0.8
+    m1_rest_step = max(0.8, (m1_end - m1_s1) / 7.0)
     m1_farey = [
-        {"q": q, "t": round(float(s0["start_sec"]) + 0.15 + (q - 1) * (m1_span / 8.0), 3)}
-        for q in range(1, 9)
+        {"q": 1, "t": round(float(s0["start_sec"]) + 0.15, 3)},
+        {"q": 2, "t": round(m1_s1, 3)},
+    ] + [
+        {"q": q, "t": round(m1_s1 + (q - 2) * m1_rest_step, 3)}
+        for q in range(3, 9)
     ]
 
     # Movement II: Prime Comb 11 -> 12 eclipse -> 13 unbroken
@@ -229,37 +272,37 @@ def build_timeline(manifest: dict[str, Any]) -> dict[str, Any]:
     ]
 
     # Movement III: Water Drops & Harper 4sin² (12 at sub[1], 13 at sub[2])
-    m3_t12 = _sub_start(s2, 1, 0.38)
+    m3_t12 = _sub_start(s2, 1, 0.36)
     m3_t13 = _sub_start(s2, 2, 0.72)
     m3_drops: list[float] = []
     cur = float(s2["start_sec"]) + 0.18
     while cur < float(movements[2]["end"]) - 0.15:
         m3_drops.append(round(cur, 3))
-        cur += 0.38
+        cur += 0.42
 
-    # Movement IV: Hofstadter Butterfly F_36 (1/2 EXACTLY at sub[1].start_sec)
-    m4_half_t = _sub_start(s3, 1, 0.38)
-    m4_s2_t = _sub_start(s3, 2, 0.66)
-    m4_end_t = float(movements[3]["end"])
-    pre_step = (m4_half_t - float(s3["start_sec"])) / 3.0
-    post_step = max(0.4, (m4_end_t - m4_s2_t) / 3.0)
+    # Movement IV: Hofstadter Butterfly F_36 — bloom on 1/2 at sub[1], then sweep sub[2]
+    m4_half_t = _sub_start(s3, 1, 0.34)
+    m4_s2_t = _sub_start(s3, 2, 0.62)
+    m4_end_t = float(movements[3]["end"]) - 0.8
+    sweep_fracs = [
+        (1, 4, 0.25),
+        (1, 3, round(1.0 / 3.0, 6)),
+        (2, 5, 0.4),
+        (3, 5, 0.6),
+        (2, 3, round(2.0 / 3.0, 6)),
+        (3, 4, 0.75),
+    ]
+    sweep_step = max(0.8, (m4_end_t - m4_s2_t) / len(sweep_fracs))
     m4_milestones = [
-        {"p": 1, "q": 4, "a": 0.25, "t": round(float(s3["start_sec"]), 3)},
-        {
-            "p": 1,
-            "q": 3,
-            "a": round(1.0 / 3.0, 6),
-            "t": round(float(s3["start_sec"]) + pre_step, 3),
-        },
-        {"p": 2, "q": 5, "a": 0.4, "t": round(float(s3["start_sec"]) + 2.0 * pre_step, 3)},
-        {"p": 1, "q": 2, "a": 0.5, "t": round(m4_half_t, 3)},
-        {"p": 3, "q": 5, "a": 0.6, "t": round(m4_s2_t, 3)},
-        {"p": 2, "q": 3, "a": round(2.0 / 3.0, 6), "t": round(m4_s2_t + post_step, 3)},
-        {"p": 3, "q": 4, "a": 0.75, "t": round(m4_s2_t + 2.0 * post_step, 3)},
+        {"p": 1, "q": 2, "a": 0.5, "t": round(float(s3["start_sec"]), 3), "bloom": True},
+        {"p": 1, "q": 2, "a": 0.5, "t": round(m4_half_t, 3), "bloom": False},
+    ] + [
+        {"p": p, "q": q, "a": a, "t": round(m4_s2_t + i * sweep_step, 3), "bloom": False}
+        for i, (p, q, a) in enumerate(sweep_fracs)
     ]
 
     # Movement V: Apollonian strip & Poincaré disk
-    m5_span = max(1.0, float(movements[4]["end"]) - float(s4["start_sec"]) - 0.5)
+    m5_span = max(1.0, float(movements[4]["end"]) - float(s4["start_sec"]) - 0.6)
     bends = [8, 16, 28, 42, 58, 76, 98, 120]
     m5_bends = [
         {
@@ -280,7 +323,7 @@ def build_timeline(manifest: dict[str, Any]) -> dict[str, Any]:
     return {
         "film": "PRIMER 01 · FORD & BUTTERFLY",
         "duration": duration,
-        "thumb_sec": round(m4_half_t + 0.35, 3),
+        "thumb_sec": round(m4_half_t + 1.2, 3),
         "movements": movements,
         "cues": {
             "m1_farey": m1_farey,
@@ -348,23 +391,28 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
             decay=3.2,
         )
 
-    # Movement II: Prime Comb 11 -> 12 eclipse -> 13 unbroken
+    # Movement II: Prime Comb 11 -> 12 eclipse (PRIMER 00 1760/k chord!) -> 13 unbroken
     for item in cues["m2_comb"]:
         n = int(item["n"])
         ts = float(item["t"])
         if n == 11:
-            _add_tone(cue_l, cue_r, ts, 2.5, 528.0, 0.20, kind="bell", decay=1.8)
-            _add_tone(cue_l, cue_r, ts, 2.3, 264.0, 0.14, kind="harp", decay=2.0)
+            _add_tone(cue_l, cue_r, ts, 2.5, 528.0, 0.18, kind="bell", decay=1.8)
+            _add_tone(cue_l, cue_r, ts, 2.3, 264.0, 0.12, kind="harp", decay=2.0)
         elif n == 12:
-            for f, p in ((132.0, -0.3), (198.0, 0.3), (146.8, 0.0)):
-                _add_tone(cue_l, cue_r, ts, 1.6, f, 0.20, kind="tri", pan=p, decay=3.2)
+            _add_one_ring_chord(cue_l, cue_r, ts, [2, 3, 4, 6], amp=0.25, dur_sec=1.6)
             for k in range(7):
                 _add_click(
-                    cue_l, cue_r, ts + k * 0.14, 540.0 + k * 40.0, 0.085, pan=-0.4 + k * 0.13
+                    cue_l,
+                    cue_r,
+                    ts + 0.12 + k * 0.16,
+                    560.0 - k * 28.0,
+                    0.085,
+                    pan=-0.45 + k * 0.15,
                 )
         else:
-            _add_tone(cue_l, cue_r, ts, 2.8, 528.0, 0.24, kind="bell", decay=1.6)
-            _add_tone(cue_l, cue_r, ts, 2.6, 792.0, 0.12, kind="sine", decay=2.0)
+            # Pure silence beat first, then gentle emerald bloom shimmer
+            _add_tone(cue_l, cue_r, ts + 0.35, 2.8, 528.0, 0.18, kind="bell", decay=1.6)
+            _add_tone(cue_l, cue_r, ts + 0.35, 2.6, 792.0, 0.10, kind="sine", decay=2.0)
 
     # Movement III: Water drops & Harper 4sin² breathing
     _add_drone(
@@ -373,7 +421,7 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
         float(movs[2]["start"]),
         float(movs[2]["end"]),
         [(132.0, 0.55), (198.0, 0.35), (264.0, 0.25)],
-        0.085,
+        0.080,
         fade=1.5,
     )
     for k, ts in enumerate(cues["m3_drops"]):
@@ -382,16 +430,15 @@ def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
             cue_l,
             cue_r,
             float(ts),
-            0.45,
+            0.42,
             f,
-            0.075,
+            0.068,
             kind="sine",
             pan=math.sin(k * 0.4) * 0.6,
-            decay=6.5,
+            decay=6.8,
         )
-    _add_tone(cue_l, cue_r, float(cues["m3_t12"]), 1.1, 132.0, 0.24, kind="tri", decay=4.2)
-    _add_tone(cue_l, cue_r, float(cues["m3_t12"]), 1.0, 198.0, 0.18, kind="tri", decay=4.5)
-    _add_tone(cue_l, cue_r, float(cues["m3_t13"]), 2.6, 528.0, 0.24, kind="bell", decay=1.8)
+    _add_one_ring_chord(cue_l, cue_r, float(cues["m3_t12"]), [2, 3, 4, 6], amp=0.26, dur_sec=1.55)
+    _add_tone(cue_l, cue_r, float(cues["m3_t13"]) + 0.30, 2.6, 528.0, 0.19, kind="bell", decay=1.8)
 
     # Movement IV: Hofstadter Butterfly F_36 band-splitting bells
     _add_drone(

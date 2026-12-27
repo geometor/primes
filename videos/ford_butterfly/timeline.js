@@ -1,122 +1,127 @@
 window.GEOMETOR_TIMELINE = {
   "film": "PRIMER 01 \u00b7 FORD & BUTTERFLY",
-  "duration": 140.05,
-  "thumb_sec": 78.08,
+  "duration": 172.13,
+  "thumb_sec": 105.4,
   "movements": [
     {
       "id": "01_farey_mediants",
       "start": 0.0,
-      "end": 19.35,
+      "end": 28.04,
       "subs": [
         {
           "start": 0.0,
-          "end": 7.37,
-          "text": "Start with zero over one and one over one, and repeatedly insert the Farey mediant between neighbors."
+          "end": 7.25,
+          "text": "Pick up where the unrolled ring left off \u2014 zero over one and one over one kissing above the line."
         },
         {
-          "start": 7.37,
-          "end": 19.35,
-          "text": "Every tangent pair satisfies p times s minus q times r equals one, packing exact Euclidean Ford circles along the real line."
+          "start": 7.25,
+          "end": 16.18,
+          "text": "Between any two tangent circles, add numerators and denominators to birth the Farey mediant."
+        },
+        {
+          "start": 16.18,
+          "end": 28.04,
+          "text": "Every kissing pair obeys p times s minus q times r equals one, packing exact Euclidean Ford circles across the skyline."
         }
       ]
     },
     {
       "id": "02_prime_comb",
-      "start": 19.35,
-      "end": 44.61,
+      "start": 28.04,
+      "end": 63.59,
       "subs": [
         {
-          "start": 19.35,
-          "end": 29.05,
-          "text": "At prime eleven, every fraction k over eleven is already reduced, forming ten unbroken teeth across the skyline."
+          "start": 28.04,
+          "end": 41.64,
+          "text": "Now test the number line itself. At prime eleven, every fraction k over eleven is already reduced \u2014 ten unbroken teeth rising clear of the skyline."
         },
         {
-          "start": 29.05,
-          "end": 38.16,
-          "text": "At composite twelve, shared factors eclipse earlier Ford circles and collapse inward in rose."
+          "start": 41.64,
+          "end": 55.82,
+          "text": "At composite twelve, shared factors eclipse earlier Ford circles \u2014 six twelfths snaps down to one half, four twelfths to one third, leaving only four fresh teeth standing."
         },
         {
-          "start": 38.16,
-          "end": 44.61,
-          "text": "At prime thirteen, the entire comb rises fresh and unbroken once again."
+          "start": 55.82,
+          "end": 63.59,
+          "text": "At prime thirteen, every eclipse vanishes and the entire comb rises unbroken once again."
         }
       ]
     },
     {
       "id": "03_water_harper",
-      "start": 44.61,
-      "end": 70.2,
+      "start": 63.59,
+      "end": 93.55,
       "subs": [
         {
-          "start": 44.61,
-          "end": 54.51,
-          "text": "As continuous time flows, each pulse remainder lands on its exact Ford circle crown at height one over k squared."
+          "start": 63.59,
+          "end": 75.43,
+          "text": "Set the One Ring waves back in motion along this flat line. Each pulse remainder glides to its exact Ford crown at height one over k squared."
         },
         {
-          "start": 54.51,
-          "end": 64.28,
-          "text": "At twelve, returning waves collide directly on zero over one, while Harper's four sine-squared wave floats above one half."
+          "start": 75.43,
+          "end": 86.74,
+          "text": "At twelve, returning waves collide on zero over one, while Harper's four sine-squared wave overhead locks its zeros onto the same rational ticks."
         },
         {
-          "start": 64.28,
-          "end": 70.2,
-          "text": "At thirteen, zero clears completely and the center returns to silence."
+          "start": 86.74,
+          "end": 93.55,
+          "text": "At thirteen, zero clears completely and the line returns to prime silence."
         }
       ]
     },
     {
       "id": "04_butterfly",
-      "start": 70.2,
-      "end": 99.5,
+      "start": 93.55,
+      "end": 127.99,
       "subs": [
         {
-          "start": 70.2,
-          "end": 77.73,
-          "text": "Align Hofstadter's butterfly directly above the Ford skyline across the Farey sequence of order thirty-six."
+          "start": 93.55,
+          "end": 104.2,
+          "text": "Slide the Ford skyline down and raise Hofstadter's quantum butterfly directly above it across the Farey sequence of order thirty-six."
         },
         {
-          "start": 77.73,
-          "end": 87.65,
-          "text": "At one half, the largest Ford circle anchors the central crossing, splitting the quantum spectrum into two symmetric wings."
+          "start": 104.2,
+          "end": 113.74,
+          "text": "At one half, the largest Ford circle anchors the central crossing, splitting the spectrum into two symmetric wings."
         },
         {
-          "start": 87.65,
-          "end": 99.5,
-          "text": "From one quarter through two fifths to three quarters, each rational flux selects both its Ford circle and its exact q energy bands."
+          "start": 113.74,
+          "end": 127.99,
+          "text": "Sweep from one quarter through one third and two fifths to three quarters \u2014 each rational flux selects both its Ford circle below and its exact q energy bands above."
         }
       ]
     },
     {
       "id": "05_apollonian_poincare",
-      "start": 99.5,
-      "end": 118.63,
+      "start": 127.99,
+      "end": 148.4,
       "subs": [
         {
-          "start": 99.5,
-          "end": 108.88,
-          "text": "By Descartes' theorem, the Ford circles belong to an integer-bend Apollonian strip packing between two parallel lines."
+          "start": 127.99,
+          "end": 138.62,
+          "text": "Cap the skyline with an upper tangent line, and the Ford circles reveal an integer-bend Apollonian strip packing governed by Descartes' theorem."
         },
         {
-          "start": 108.88,
-          "end": 118.63,
-          "text": "Under the Cayley transform, those same tangent circles fold seamlessly into horocycles kissing the boundary of the Poincare disk."
+          "start": 138.62,
+          "end": 148.4,
+          "text": "Fold that strip through the Cayley transform, and every tangent circle becomes a horocycle kissing the boundary of the Poincare disk."
         }
       ]
     },
     {
       "id": "06_gue_repulsion",
-      "start": 118.63,
-      "end": 140.05,
+      "start": 148.4,
+      "end": 172.13,
       "subs": [
         {
-          "start": 118.63,
-          "end": 130.55,
-          "text": "Unfolding the spacings of Riemann's zeta zeros reveals the signature of quantum chaos \u2014 levels repel each other so zero spacing vanishes."
+          "start": 148.4,
+          "end": 159.92,
+          "text": "Unfold the spacings of Riemann's zeta zeros and watch the quantum signature emerge \u2014 levels repel each other so zero spacing vanishes."
         },
         {
-          "start": 130.55,
-          "end": 138.25,
-          "text": "Geometry, spectrum, and prime silence converge on a single point: the circumpunct. <long pause>"
+          "start": 159.92,
+          "end": 170.33,
+          "text": "From ripples on a ring to Ford circles, fractals, and spectral silence \u2014 every path returns to the circumpunct. <long pause>"
         }
       ]
     }
@@ -129,210 +134,228 @@ window.GEOMETOR_TIMELINE = {
       },
       {
         "q": 2,
-        "t": 2.506
+        "t": 7.25
       },
       {
         "q": 3,
-        "t": 4.863
+        "t": 10.106
       },
       {
         "q": 4,
-        "t": 7.219
+        "t": 12.961
       },
       {
         "q": 5,
-        "t": 9.575
+        "t": 15.817
       },
       {
         "q": 6,
-        "t": 11.931
+        "t": 18.673
       },
       {
         "q": 7,
-        "t": 14.288
+        "t": 21.529
       },
       {
         "q": 8,
-        "t": 16.644
+        "t": 24.384
       }
     ],
     "m2_comb": [
       {
         "n": 11,
-        "t": 19.35
+        "t": 28.04
       },
       {
         "n": 12,
-        "t": 29.05
+        "t": 41.64
       },
       {
         "n": 13,
-        "t": 38.16
+        "t": 55.82
       }
     ],
-    "m3_t12": 54.51,
-    "m3_t13": 64.28,
+    "m3_t12": 75.43,
+    "m3_t13": 86.74,
     "m3_drops": [
-      44.79,
-      45.17,
-      45.55,
-      45.93,
-      46.31,
-      46.69,
-      47.07,
-      47.45,
-      47.83,
-      48.21,
-      48.59,
-      48.97,
-      49.35,
-      49.73,
-      50.11,
-      50.49,
-      50.87,
-      51.25,
-      51.63,
-      52.01,
-      52.39,
-      52.77,
-      53.15,
-      53.53,
-      53.91,
-      54.29,
-      54.67,
-      55.05,
-      55.43,
-      55.81,
-      56.19,
-      56.57,
-      56.95,
-      57.33,
-      57.71,
-      58.09,
-      58.47,
-      58.85,
-      59.23,
-      59.61,
-      59.99,
-      60.37,
-      60.75,
-      61.13,
-      61.51,
-      61.89,
-      62.27,
-      62.65,
-      63.03,
-      63.41,
-      63.79,
-      64.17,
-      64.55,
-      64.93,
-      65.31,
-      65.69,
-      66.07,
-      66.45,
-      66.83,
-      67.21,
-      67.59,
+      63.77,
+      64.19,
+      64.61,
+      65.03,
+      65.45,
+      65.87,
+      66.29,
+      66.71,
+      67.13,
+      67.55,
       67.97,
-      68.35,
-      68.73,
-      69.11,
-      69.49,
-      69.87
+      68.39,
+      68.81,
+      69.23,
+      69.65,
+      70.07,
+      70.49,
+      70.91,
+      71.33,
+      71.75,
+      72.17,
+      72.59,
+      73.01,
+      73.43,
+      73.85,
+      74.27,
+      74.69,
+      75.11,
+      75.53,
+      75.95,
+      76.37,
+      76.79,
+      77.21,
+      77.63,
+      78.05,
+      78.47,
+      78.89,
+      79.31,
+      79.73,
+      80.15,
+      80.57,
+      80.99,
+      81.41,
+      81.83,
+      82.25,
+      82.67,
+      83.09,
+      83.51,
+      83.93,
+      84.35,
+      84.77,
+      85.19,
+      85.61,
+      86.03,
+      86.45,
+      86.87,
+      87.29,
+      87.71,
+      88.13,
+      88.55,
+      88.97,
+      89.39,
+      89.81,
+      90.23,
+      90.65,
+      91.07,
+      91.49,
+      91.91,
+      92.33,
+      92.75,
+      93.17
     ],
     "m4_milestones": [
       {
         "p": 1,
-        "q": 4,
-        "a": 0.25,
-        "t": 70.2
-      },
-      {
-        "p": 1,
-        "q": 3,
-        "a": 0.333333,
-        "t": 72.71
-      },
-      {
-        "p": 2,
-        "q": 5,
-        "a": 0.4,
-        "t": 75.22
+        "q": 2,
+        "a": 0.5,
+        "t": 93.55,
+        "bloom": true
       },
       {
         "p": 1,
         "q": 2,
         "a": 0.5,
-        "t": 77.73
+        "t": 104.2,
+        "bloom": false
+      },
+      {
+        "p": 1,
+        "q": 4,
+        "a": 0.25,
+        "t": 113.74,
+        "bloom": false
+      },
+      {
+        "p": 1,
+        "q": 3,
+        "a": 0.333333,
+        "t": 115.982,
+        "bloom": false
+      },
+      {
+        "p": 2,
+        "q": 5,
+        "a": 0.4,
+        "t": 118.223,
+        "bloom": false
       },
       {
         "p": 3,
         "q": 5,
         "a": 0.6,
-        "t": 87.65
+        "t": 120.465,
+        "bloom": false
       },
       {
         "p": 2,
         "q": 3,
         "a": 0.666667,
-        "t": 91.6
+        "t": 122.707,
+        "bloom": false
       },
       {
         "p": 3,
         "q": 4,
         "a": 0.75,
-        "t": 95.55
+        "t": 124.948,
+        "bloom": false
       }
     ],
     "m5_bends": [
       {
         "b": 8,
         "q": 2,
-        "t": 99.65
+        "t": 128.14
       },
       {
         "b": 16,
         "q": 3,
-        "t": 101.979
+        "t": 130.616
       },
       {
         "b": 28,
         "q": 4,
-        "t": 104.308
+        "t": 133.093
       },
       {
         "b": 42,
         "q": 5,
-        "t": 106.636
+        "t": 135.569
       },
       {
         "b": 58,
         "q": 6,
-        "t": 108.965
+        "t": 138.045
       },
       {
         "b": 76,
         "q": 7,
-        "t": 111.294
+        "t": 140.521
       },
       {
         "b": 98,
         "q": 8,
-        "t": 113.623
+        "t": 142.998
       },
       {
         "b": 120,
         "q": 9,
-        "t": 115.951
+        "t": 145.474
       }
     ],
     "m6_gue_steps": [
-      118.63,
-      121.61,
-      124.59,
-      127.57
+      148.4,
+      151.28,
+      154.16,
+      157.04
     ],
-    "m6_finale_start": 130.55
+    "m6_finale_start": 159.92
   }
 };
