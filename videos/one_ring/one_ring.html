@@ -290,15 +290,25 @@
         ctx.textAlign = "center"; ctx.textBaseline = "middle";
         ctx.fillStyle = now ? "#070a0f" : C.emerald;
         ctx.fillText(String(n), x, ry + 1 * S);
+      } else if (seen && now) {
+        const rad = (20 + beatPulse * 5) * S;
+        glowCircle(x, ry, rad + 7 * S, C.rose, 2.2, 16);
+        ctx.fillStyle = "#2b1219";
+        ctx.strokeStyle = C.rose; ctx.lineWidth = 2.8 * S;
+        ctx.beginPath(); ctx.arc(x, ry, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = `700 ${(count <= 16 ? 24 : 19) * S}px ${MONO}`;
+        ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        ctx.fillStyle = C.rose;
+        ctx.fillText(String(n), x, ry + 1 * S);
       } else if (seen) {
-        const hTick = (now ? 22 + beatPulse * 8 : 13) * S;
-        ctx.strokeStyle = now ? C.rose : "rgba(251, 113, 133, 0.48)";
-        ctx.lineWidth = (now ? 4.4 : 2.6) * S;
+        const hTick = 13 * S;
+        ctx.strokeStyle = "rgba(251, 113, 133, 0.48)";
+        ctx.lineWidth = 2.6 * S;
         ctx.beginPath(); ctx.moveTo(x, ry - hTick); ctx.lineTo(x, ry + hTick); ctx.stroke();
-        if (count <= 18 || now) {
-          ctx.font = `700 ${(now ? 24 : 19) * S}px ${MONO}`;
+        if (count <= 18) {
+          ctx.font = `700 ${19 * S}px ${MONO}`;
           ctx.textAlign = "center"; ctx.textBaseline = "top";
-          ctx.fillStyle = now ? C.rose : C.dim;
+          ctx.fillStyle = C.dim;
           ctx.fillText(String(n), x, ry + hTick + 8 * S);
         }
       } else {
@@ -329,7 +339,23 @@
     const pulse = st.pulse;
     const subPulse = st.subPulse;
 
-    const cx = 1280 * S, cy = 758 * S, R = 402 * S;
+    // Smooth horizontal-radius zoom during acceleration (n = 15..56 -> zoom back out for Act V)
+    const tZoomIn0 = BEATS[15] ? BEATS[15].t : 68.5;
+    const tZoomIn1 = BEATS[26] ? BEATS[26].t : 77.5;
+    const tZoomOut0 = BEATS[56] ? BEATS[56].t : 89.4;
+    const tZoomOut1 = ACT5.phase_start;
+    const zoomU = easeInOut(smoothstep(tZoomIn0, tZoomIn1, tSec)) *
+                  (1.0 - easeInOut(smoothstep(tZoomOut0, tZoomOut1, tSec)));
+
+    const cx = (1280 + (220 - 1280) * zoomU) * S;
+    const cy = 758 * S;
+    const R = (402 + (2120 - 402) * zoomU) * S;
+
+    // Safe-area clip keeps zoomed arcs clear of top timeline (y=196) & bottom 20% CC zone
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(64 * S, 265 * S, W - 128 * S, 910 * S);
+    ctx.clip();
 
     // Subtle pool backing tint
     ctx.fillStyle = isP && pulse > 0.08
@@ -352,8 +378,9 @@
     let anyRimHit = false;
     const labelAngles = { 2: -0.68, 3: 0.42, 5: 2.38, 7: -2.28, 11: 1.56 };
 
-    const alphaScale = Math.max(0.28, Math.min(0.95, 2.5 / Math.sqrt(Math.max(1, activePrimes.length))));
+    const alphaScale = Math.max(0.32, Math.min(0.95, 2.5 / Math.sqrt(Math.max(1, activePrimes.length))));
     const baseLw = activePrimes.length > 9 ? 2.4 : 3.8;
+    const nearTick = Math.abs(tCont - Math.round(tCont)) < 0.04;
 
     for (let i = 0; i < activePrimes.length; i++) {
       const k = activePrimes[i];
@@ -365,8 +392,8 @@
       const atRim = Math.abs(frac - 0.5) < 0.032;
       if (atRim && (k <= 11 || n <= 24)) anyRimHit = true;
 
-      if (radPx >= 8 * S) {
-        const isReturning = rNorm < 0.045 && isComp && pulse > 0.1;
+      if (radPx >= 1.0 * S) {
+        const isReturning = rNorm < 0.045 && isComp && (pulse > 0.08 || nearTick);
         ctx.save();
         if (isReturning) {
           ctx.strokeStyle = C.rose;
@@ -388,11 +415,19 @@
         ctx.beginPath(); ctx.arc(cx, cy, radPx, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
 
+        // Horizontal-radius beads make dense waves razor-distinct during zoom
+        if (zoomU > 0.12) {
+          const beadCol = isReturning ? C.rose : (atRim ? C.gold : (outward ? C.teal : C.blue));
+          ctx.save(); ctx.globalAlpha = smoothstep(0.12, 0.45, zoomU);
+          glowDot(cx + radPx, cy, (isReturning || atRim ? 8.5 : 6.2) * S, beadCol, 12);
+          ctx.restore();
+        }
+
         // Clean wave index label during slow tutorial (t <= 13.5)
-        if (tCont <= 13.5 && labelAngles[k] !== undefined && radPx > 56 * S) {
+        if (tCont <= 13.5 && labelAngles[k] !== undefined && radPx > 32 * S) {
           const ang = labelAngles[k];
-          const lx = cx + (radPx + 26 * S) * Math.cos(ang);
-          const ly = cy + (radPx + 26 * S) * Math.sin(ang);
+          const lx = cx + (radPx + 24 * S) * Math.cos(ang);
+          const ly = cy + (radPx + 24 * S) * Math.sin(ang);
           ctx.font = `700 ${26 * S}px ${MONO}`;
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillStyle = atRim ? C.gold : (outward ? C.teal : C.blue);
@@ -410,41 +445,50 @@
     const rimLit = anyRimHit || pingGlow > 0.12;
     glowCircle(cx, cy, R, rimLit ? C.gold : C.ink, rimLit ? 5.2 : 3.2, rimLit ? 28 : 10);
 
-    // Subtle metronome heartbeat ring on sub-ticks & early downbeats
-    const tickGlow = n <= 13 ? Math.max(pulse * 0.55, subPulse * 0.42) : 0;
-    if (tickGlow > 0.04) {
-      ctx.save(); ctx.globalAlpha = tickGlow * 0.55;
-      glowCircle(cx, cy, (42 + (1 - tickGlow) * 95) * S, C.gold, 2.2, 12);
+    // Highlighted horizontal radius ruler during zoom (CENTER · 0 -> RIM · ½)
+    if (zoomU > 0.04) {
+      const zA = smoothstep(0.04, 0.35, zoomU);
+      ctx.save(); ctx.globalAlpha = zA;
+      ctx.strokeStyle = "rgba(240, 190, 89, 0.72)"; ctx.lineWidth = 2.8 * S;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + R, cy); ctx.stroke();
+      glowDot(cx + R, cy, 8 * S, rimLit ? C.gold : C.ink, 14);
+      ctx.font = `700 ${22 * S}px ${MONO}`;
+      ctx.textAlign = "left"; ctx.fillStyle = C.gold;
+      const lbl0X = Math.max(88 * S, cx - 10 * S);
+      ctx.fillStyle = "rgba(7, 10, 15, 0.82)";
+      ctx.fillRect(lbl0X - 10 * S, 294 * S, 168 * S, 36 * S);
+      ctx.fillStyle = C.gold;
+      ctx.fillText("CENTER · 0", lbl0X, 320 * S);
+
+      ctx.textAlign = "right";
+      const lbl1X = Math.min(W - 88 * S, cx + R - 26 * S);
+      ctx.fillStyle = "rgba(7, 10, 15, 0.82)";
+      ctx.fillRect(lbl1X - 134 * S, 294 * S, 144 * S, 36 * S);
+      ctx.fillStyle = C.muted;
+      ctx.fillText("RIM · ½", lbl1X, 320 * S);
       ctx.restore();
     }
 
-    // Center O: emerald bloom on prime silence, rose shock rings on composite return
-    if (isP && pulse > 0.02) {
-      ctx.save(); ctx.globalAlpha = pulse * 0.85;
-      const bR = (42 + (1 - pulse) * 120) * S;
-      ctx.fillStyle = C.emeraldSoft;
-      ctx.beginPath(); ctx.arc(cx, cy, bR, 0, Math.PI * 2); ctx.fill();
-      glowCircle(cx, cy, bR, C.gold, 3.0, 20);
+    // Pure geometric center point ⊙ (NO opaque blocker — returning rings visibly reach r=0!)
+    const tickGlow = n <= 13 ? Math.max(pulse * 0.45, subPulse * 0.36) : 0;
+    if (tickGlow > 0.05) {
+      ctx.save(); ctx.globalAlpha = tickGlow * 0.50;
+      glowCircle(cx, cy, (14 + (1 - tickGlow) * 34) * S, C.gold, 2.0, 10);
       ctx.restore();
-    } else if (isComp && pulse > 0.02) {
-      const rings = Math.min(Math.max(1, divs.length), 4);
-      for (let j = 0; j < rings; j++) {
-        ctx.save(); ctx.globalAlpha = pulse * 0.85;
-        glowCircle(cx, cy, (38 + j * 26 + (1 - pulse) * 86) * S, C.rose, 3.4, 22);
-        ctx.restore();
-      }
     }
-
-    // Center badge showing current beat number cleanly (starting at 0)
+    if (pulse > 0.04) {
+      const fCol = n < 2 ? C.gold : (isP ? C.emerald : C.rose);
+      ctx.save(); ctx.globalAlpha = pulse * 0.90;
+      glowCircle(cx, cy, (10 + (1 - pulse) * 44) * S, fCol, 3.0, 18);
+      ctx.restore();
+    }
     const cCol = n < 2 ? C.gold : (isP ? C.emerald : C.rose);
-    ctx.fillStyle = "#080c13";
-    ctx.beginPath(); ctx.arc(cx, cy, 42 * S, 0, Math.PI * 2); ctx.fill();
-    glowCircle(cx, cy, 42 * S, cCol, 3.2, 18);
-    ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.font = `700 ${36 * S}px ${MONO}`;
-    ctx.fillStyle = cCol;
-    ctx.fillText(String(n), cx, cy + 2 * S);
-    ctx.textBaseline = "alphabetic";
+    glowDot(cx, cy, (7.5 + pulse * 3.5) * S, cCol, 18);
+    ctx.save(); ctx.globalAlpha = 0.45;
+    glowCircle(cx, cy, 15 * S, cCol, 1.6, 8);
+    ctx.restore();
+
+    ctx.restore(); // end safe-area clip
 
     // Calm minimal action callout cleanly positioned above the ring (clear of bottom CC zone)
     if (n === 0) {
@@ -610,18 +654,16 @@
       const cenCol = endPulse > 0.08 ? C.rose : (startPulse > 0.08 ? C.emerald : C.gold);
       if (endPulse > 0.04) {
         ctx.save(); ctx.globalAlpha = endPulse * 0.85;
-        glowCircle(cx, cy, (42 + (1 - endPulse) * 95) * S, C.rose, 3.2, 22);
+        glowCircle(cx, cy, (10 + (1 - endPulse) * 44) * S, C.rose, 3.0, 18);
         ctx.restore();
         ctx.save(); ctx.globalAlpha = endPulse * 0.85;
-        glowCircle(cx, cy - R, (18 + (1 - endPulse) * 58) * S, C.rose, 3.0, 20);
+        glowCircle(cx, cy - R, (16 + (1 - endPulse) * 48) * S, C.rose, 3.0, 18);
         ctx.restore();
       }
-      ctx.fillStyle = "#080c13";
-      ctx.beginPath(); ctx.arc(cx, cy, 40 * S, 0, Math.PI * 2); ctx.fill();
-      glowCircle(cx, cy, 40 * S, cenCol, 3.2, 18);
-      ctx.font = `700 ${32 * S}px ${MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillStyle = cenCol; ctx.fillText("2", cx, cy + 2 * S);
-      ctx.textBaseline = "alphabetic";
+      glowDot(cx, cy, 8.5 * S, cenCol, 18);
+      ctx.save(); ctx.globalAlpha = 0.45;
+      glowCircle(cx, cy, 16 * S, cenCol, 1.6, 8);
+      ctx.restore();
 
       // Clean calm cue line above circle
       ctx.font = `700 ${28 * S}px ${SANS}`; ctx.textAlign = "center";
@@ -720,14 +762,15 @@
       const cCol = near12 ? C.rose : (isP ? C.emerald : C.gold);
       if (pB12 > 0.04) {
         ctx.save(); ctx.globalAlpha = rippleAlpha * pB12 * 0.85;
-        glowCircle(cx, cyCur, (40 + (1 - pB12) * 85) * S, C.rose, 3.0, 20);
+        glowCircle(cx, cyCur, (10 + (1 - pB12) * 44) * S, C.rose, 3.0, 18);
         ctx.restore();
       }
-      ctx.fillStyle = "#080c13";
-      ctx.beginPath(); ctx.arc(cx, cyCur, 34 * S, 0, Math.PI * 2); ctx.fill();
-      glowCircle(cx, cyCur, 34 * S, cCol, 2.8, 14);
-      ctx.font = `700 ${28 * S}px ${MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillStyle = cCol; ctx.fillText(near12 ? "12" : (isP ? "13" : tShow.toFixed(1)), cx, cyCur + 2 * S);
+      glowDot(cx, cyCur, 8.5 * S, cCol, 18);
+      ctx.save(); ctx.globalAlpha = rippleAlpha * 0.45;
+      glowCircle(cx, cyCur, 16 * S, cCol, 1.6, 8);
+      ctx.restore();
+      ctx.font = `700 ${22 * S}px ${MONO}`; ctx.textAlign = "center"; ctx.textBaseline = "top";
+      ctx.fillStyle = cCol; ctx.fillText(near12 ? "12" : (isP ? "13" : tShow.toFixed(1)), cx, cyCur + 24 * S);
       ctx.textBaseline = "alphabetic";
       ctx.restore();
     }
