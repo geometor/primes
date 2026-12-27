@@ -262,5 +262,13 @@
     "year": "2019",
     "url": "https://www.3blue1brown.com/lessons/prime-spirals",
     "note": "Popularizes polar (p, p) prime galaxies and explains how 44/7 and 710/113 convergents of 2π combine with Dirichlet's theorem to carve prime vs. ghost arms."
+  },
+  "mertens-1874": {
+    "author": "Franz Mertens",
+    "work": "Ein Beitrag zur analytischen Zahlentheorie",
+    "locus": "Journal für die reine und angewandte Mathematik 78, pp. 46–62",
+    "year": "1874",
+    "url": "",
+    "note": "Establishes Mertens's third theorem: prod_{p<=x} (1 - 1/p) ~ e^{-gamma}/ln(x), quantifying exact coprime spoke decay across primorial wheel sieves P_k#."
   }
 }

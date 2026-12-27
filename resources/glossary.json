@@ -138,5 +138,15 @@
     "headword": "Vogel Golden Spiral",
     "translation": "r = √n, θ = 2πn(2 − φ) (Vogel, 1979)",
     "definition": "Phyllotaxis sunflower spiral using the golden angle (~137.508°). Primes survive on φ(F_k) of the F_k Fibonacci parastichy arms, exposing stark contrast between prime (13, 89, 233) and composite (21, 34, 55, 144) Fibonacci counts."
+  },
+  "modular-cardioid": {
+    "headword": "Modular Cardioid",
+    "translation": "k ↦ m·k (mod N) on S¹",
+    "definition": "Times-table chord envelope on the unit circle. Prime moduli yield unbroken bijections and crisp (m−1)-cusp caustics (cardioid at m=2, nephroid at m=3); primitive roots trace single-orbit Hamiltonian webs."
+  },
+  "primorial-wheel": {
+    "headword": "Primorial Wheel",
+    "translation": "P_k# = p_1 p_2 … p_k (6, 30, 210, 2310)",
+    "definition": "Modular sieve wheel isolating the φ(P_k#) coprime spokes capable of carrying primes > p_k. Spoke survival decays as e^{−γ} / ln(p_k) by Mertens's third theorem (1874)."
   }
 }

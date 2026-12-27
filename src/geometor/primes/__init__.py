@@ -64,6 +64,16 @@ from .mertens import (
     redheffer_matrix,
     stern_brocot_tree,
 )
+from .modular import (
+    EULER_GAMMA,
+    build_primorial_wheel_model,
+    is_primitive_root,
+    modular_multiplication_chords,
+    multiplicative_order,
+    primitive_roots,
+    primorial,
+    primorial_wheel_spokes,
+)
 from .one_ring import (
     build_phase_model,
     build_pool_model,
@@ -103,9 +113,10 @@ from .spirals import (
     vogel_polar_exact,
 )
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 __all__ = [
+    "EULER_GAMMA",
     "GOLDEN_ANGLE",
     "GOLDEN_RATIO",
     "RIEMANN_ZEROS_30",
@@ -125,6 +136,7 @@ __all__ = [
     "build_parabola_sieve_model",
     "build_phase_model",
     "build_pool_model",
+    "build_primorial_wheel_model",
     "build_stern_brocot_model",
     "build_ulam_spiral_model",
     "chebyshev_psi_exact",
@@ -154,6 +166,7 @@ __all__ = [
     "inspect_integer_across_worlds",
     "is_eisenstein_prime",
     "is_gaussian_prime",
+    "is_primitive_root",
     "jagged_depth",
     "jagged_profile",
     "jagged_roughness",
@@ -161,6 +174,8 @@ __all__ = [
     "main",
     "mertens_M",
     "mobius_mu",
+    "modular_multiplication_chords",
+    "multiplicative_order",
     "odd_return_count",
     "parabola_chord_intercept",
     "phase_point_exact",
@@ -168,6 +183,9 @@ __all__ = [
     "poincare_disk_map",
     "polar_prime_coords",
     "prime_factors",
+    "primitive_roots",
+    "primorial",
+    "primorial_wheel_spokes",
     "proper_divisors",
     "quadrance_exact",
     "redheffer_matrix",

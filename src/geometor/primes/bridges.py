@@ -37,6 +37,7 @@ from .jagged_surface import (
     tilted_ruler_next,
 )
 from .mertens import mertens_M, mobius_mu
+from .modular import is_primitive_root
 from .one_ring import prime_factors, proper_divisors, silence_product_log
 from .spectral import chebyshev_psi_exact, chebyshev_psi_spectral
 from .spirals import (
@@ -221,6 +222,12 @@ def inspect_integer_across_worlds(n: int) -> dict[str, Any]:
         "mertens": {
             "mu": mobius_mu(n),
             "M": mertens_M(n),
+        },
+        "modular": {
+            "mod_6_coprime": math.gcd(n, 6) == 1,
+            "mod_30_coprime": math.gcd(n, 30) == 1,
+            "mod_210_coprime": math.gcd(n, 210) == 1,
+            "is_2_primitive_root": is_primitive_root(2, n) if is_p else False,
         },
         "complex_lattices": {
             "gaussian_inert": is_gaussian_prime(n, 0),

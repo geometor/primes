@@ -6,13 +6,13 @@
       "id": "01-wave-and-circle-sieves",
       "order": 1,
       "title": "Wave, Phase & Circle Sieves",
-      "entries": ["P.1", "P.2", "P.3", "P.15"]
+      "entries": ["P.1", "P.2", "P.3", "P.15", "P.19"]
     },
     {
       "id": "02-parabolic-and-classical-sieves",
       "order": 2,
       "title": "Parabolic & Classical Sieves",
-      "entries": ["P.4", "P.5"]
+      "entries": ["P.4", "P.5", "P.20"]
     },
     {
       "id": "03-spirals-and-quadratics",
@@ -195,6 +195,24 @@
       "module": "geometor.primes.spirals",
       "exact_model": false,
       "assets": ["vogel_golden_spiral_plate.png"]
+    },
+    {
+      "canonical_id": "P.19",
+      "canonical_name": "modular_cardioids",
+      "family": "01-wave-and-circle-sieves",
+      "path": "catalog/01-wave-and-circle-sieves/05-modular-cardioids/index",
+      "module": "geometor.primes.modular",
+      "exact_model": false,
+      "assets": ["modular_cardioids_plate.png"]
+    },
+    {
+      "canonical_id": "P.20",
+      "canonical_name": "primorial_wheel",
+      "family": "02-parabolic-and-classical-sieves",
+      "path": "catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/index",
+      "module": "geometor.primes.modular",
+      "exact_model": true,
+      "assets": ["primorial_wheel_6.svg", "primorial_wheel_plate.png"]
     }
   ]
 }

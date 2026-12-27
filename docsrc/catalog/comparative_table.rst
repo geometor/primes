@@ -1,7 +1,7 @@
-Comparative Table of All 18 Prime Models
+Comparative Table of All 20 Prime Models
 =========================================
 
-Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.18``.
+Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing :mod:`geometor.primes` modules for ``P.1`` through ``P.20``.
 
 .. list-table::
    :widths: 6 22 21 15 9 13 14
@@ -140,3 +140,17 @@ Side-by-side comparison of geometric families, domains, exact algebraic number f
      - 1979
      - :math:`(\sqrt{n},\; 2\pi n(2-\varphi))`
      - ``spirals`` · PNG
+   * - ``P.19``
+     - ``modular_cardioids``
+     - :doc:`Modular Cardioids & Caustics <01-wave-and-circle-sieves/05-modular-cardioids/index>`
+     - One Ring × Modular
+     - 2026
+     - :math:`S^1,\; \mathbb{Z}/N\mathbb{Z}`
+     - ``modular`` · PNG
+   * - ``P.20``
+     - ``primorial_wheel``
+     - :doc:`Concentric Primorial Wheels <02-parabolic-and-classical-sieves/03-primorial-wheel/index>`
+     - Eratosthenes, Mertens
+     - 1874
+     - :math:`\mathbb{Z}/P_k\#\mathbb{Z},\; \mathbb{Q}(\sqrt{3})`
+     - ``modular`` · SVG + PNG

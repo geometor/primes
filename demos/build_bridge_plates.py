@@ -50,6 +50,11 @@ from geometor.primes.mertens import (  # noqa: E402
     poincare_disk_map,
     stern_brocot_tree,
 )
+from geometor.primes.modular import (  # noqa: E402
+    build_primorial_wheel_model,
+    modular_multiplication_chords,
+    primorial_wheel_spokes,
+)
 from geometor.primes.one_ring import ripple_radius_exact  # noqa: E402
 from geometor.primes.spectral import RIEMANN_ZEROS_30  # noqa: E402
 from geometor.primes.spirals import (  # noqa: E402
@@ -87,6 +92,14 @@ VOGEL_DIR = (
     REPO_ROOT / "docsrc" / "catalog" / "03-spirals-and-quadratics" / "05-vogel-golden-spiral"
 )
 VOGEL_DIR.mkdir(parents=True, exist_ok=True)
+CARDIOIDS_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "01-wave-and-circle-sieves" / "05-modular-cardioids"
+)
+CARDIOIDS_DIR.mkdir(parents=True, exist_ok=True)
+WHEEL_DIR = (
+    REPO_ROOT / "docsrc" / "catalog" / "02-parabolic-and-classical-sieves" / "03-primorial-wheel"
+)
+WHEEL_DIR.mkdir(parents=True, exist_ok=True)
 
 BG = "#0e1217"
 PANEL_BG = "#141a22"
@@ -1537,6 +1550,147 @@ def build_ulam_spiral_svg() -> None:
     write_model_svg(model, ULAM_DIR / "ulam_spiral_49.svg", theme="dark")
 
 
+def build_modular_cardioids_plate() -> None:
+    """Catalog P.19: Modular multiplication cardioids/nephroids & composite fracture."""
+    fig, axes = plt.subplots(1, 3, figsize=(13.2, 5.2))
+    fig.subplots_adjust(left=0.04, right=0.97, top=0.77, bottom=0.12, wspace=0.12)
+    _header(
+        fig,
+        "GEOMETOR Primes · Catalog P.19 · Modular Multiplication Envelopes",
+        "Modular Cardioids & Caustics: k ↦ m·k (mod N)",
+        "On prime N = 113, every multiplier m traces a crisp (m−1)-cusp caustic; "
+        "on composite N = 114, divisors collapse chords into fractured collisions",
+    )
+
+    configs = [
+        (113, 2, EMERALD, "N = 113, m = 2  (Cardioid · Prime Bijection)"),
+        (113, 3, GOLD, "N = 113, m = 3  (Nephroid · Prime Bijection)"),
+        (114, 3, ROSE, "N = 114, m = 3  (Composite 3×38 Fracture)"),
+    ]
+    for ax, (n_mod, mult, accent, title) in zip(axes, configs, strict=True):
+        ax.set_facecolor("#090d12")
+        chords = modular_multiplication_chords(n_mod, mult)
+        theta_ring = np.linspace(0.0, 2.0 * math.pi, 256)
+        ax.plot(np.cos(theta_ring), np.sin(theta_ring), color=accent, lw=1.35, alpha=0.85, zorder=3)
+        for k, tgt in chords:
+            a1 = (2.0 * math.pi * k) / n_mod - math.pi
+            a2 = (2.0 * math.pi * tgt) / n_mod - math.pi
+            col = ROSE if (n_mod == 114 and math.gcd(k, 3) > 1) else accent
+            ax.plot(
+                [math.cos(a1), math.cos(a2)],
+                [math.sin(a1), math.sin(a2)],
+                color=col,
+                lw=0.62,
+                alpha=0.38 if n_mod == 113 else 0.44,
+                zorder=2,
+            )
+        ax.set_xlim(-1.14, 1.14)
+        ax.set_ylim(-1.14, 1.14)
+        ax.set_aspect("equal")
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for spine in ax.spines.values():
+            spine.set_edgecolor(BORDER)
+            spine.set_linewidth(0.9)
+        ax.set_title(title, fontsize=9.0, color=INK, pad=8)
+
+    _footer(
+        fig,
+        "geometor.primes.modular · One Ring S¹ chords: primitive root g=3 (mod 113) "
+        "visits all 112 nonzero residues in a single unbroken orbit",
+    )
+    fig.savefig(CARDIOIDS_DIR / "modular_cardioids_plate.png")
+    plt.close(fig)
+
+
+def build_primorial_wheel_plate() -> None:
+    """Catalog P.20: Concentric Primorial Wheels (6, 30, 210) & Mertens survival curve."""
+    fig, (ax1, ax2) = plt.subplots(
+        1, 2, figsize=(12.2, 5.6), gridspec_kw={"width_ratios": [1.06, 1.0]}
+    )
+    fig.subplots_adjust(left=0.05, right=0.96, top=0.79, bottom=0.14, wspace=0.22)
+    _header(
+        fig,
+        "GEOMETOR Primes · Catalog P.20 · Concentric Primorial Wheel Sieves",
+        "Primorial Wheels (6 · 30 · 210) & Mertens’s Third Theorem",
+        "Only φ(P_k#) coprime spokes can carry primes > p_k; "
+        "survival decays steadily as e^{−γ} / ln(p_k)",
+    )
+
+    ax1.set_facecolor("#090d12")
+    rings = [(6, 0.25, 0.44), (30, 0.50, 0.69), (210, 0.75, 0.96)]
+    th_circle = np.linspace(0.0, 2.0 * math.pi, 240)
+    for mod, r0, r1 in rings:
+        ax1.plot(r0 * np.cos(th_circle), r0 * np.sin(th_circle), color=BORDER, lw=0.9)
+        ax1.plot(r1 * np.cos(th_circle), r1 * np.sin(th_circle), color=BORDER, lw=0.9)
+        for m in range(mod):
+            ang = (2.0 * math.pi * m) / mod - math.pi / 2.0
+            cop = math.gcd(m, mod) == 1
+            col = EMERALD if cop else ROSE
+            lw = (1.5 if mod <= 30 else 0.9) if cop else (0.55 if mod <= 30 else 0.25)
+            alph = 0.92 if cop else 0.22
+            ax1.plot(
+                [r0 * math.cos(ang), r1 * math.cos(ang)],
+                [r0 * math.sin(ang), r1 * math.sin(ang)],
+                color=col,
+                lw=lw,
+                alpha=alph,
+                zorder=3 if cop else 2,
+            )
+    ax1.text(
+        0, 0, "6 · 30 · 210", ha="center", va="center", color=GOLD, fontsize=9.0, fontweight="bold"
+    )
+    ax1.set_xlim(-1.08, 1.08)
+    ax1.set_ylim(-1.08, 1.08)
+    ax1.set_aspect("equal")
+    ax1.set_xticks([])
+    ax1.set_yticks([])
+    for spine in ax1.spines.values():
+        spine.set_edgecolor(BORDER)
+    ax1.set_title("Concentric Wheels: P₂#=6 (2) · P₃#=30 (8) · P₄#=210 (48)", fontsize=9.4, pad=8)
+
+    # Right panel: survival ratio phi(P_k#)/P_k# vs Mertens estimate e^-gamma / ln(p_k)
+    ks = list(range(1, 13))
+    stats = [primorial_wheel_spokes(k) for k in ks]
+    labels = [f"p{k}={s['p_k']}" for k, s in zip(ks, stats, strict=True)]
+    ratios = [100.0 * float(s["survival_ratio"]) for s in stats]
+    mertens_est = [100.0 * float(s["mertens_estimate"]) for s in stats]
+    x_pos = np.arange(len(ks))
+    ax2.bar(x_pos, ratios, color=EMERALD, width=0.62, alpha=0.84, label="Exact φ(P_k#) / P_k# (%)")
+    ax2.plot(
+        x_pos[1:],
+        mertens_est[1:],
+        color=GOLD,
+        marker="o",
+        lw=1.8,
+        markersize=5,
+        label="Mertens e^{−γ} / ln(p_k)",
+    )
+    ax2.set_xticks(x_pos)
+    ax2.set_xticklabels(labels, rotation=40, ha="right", fontsize=7.5)
+    ax2.set_ylim(0, 62)
+    ax2.set_ylabel("Coprime Spoke Survival (%)")
+    ax2.set_title("Sieve Spoke Decay vs. Mertens’s Third Theorem", fontsize=9.4, pad=8)
+    ax2.grid(axis="y", color=BORDER, linestyle=":", lw=0.55)
+    ax2.legend(
+        loc="upper right", frameon=True, facecolor=PANEL_BG, edgecolor=BORDER, fontsize=7.5
+    )
+
+    _footer(
+        fig,
+        "Mertens (1874) · P₂#=6 (33.3%) → P₃#=30 (26.7%) → P₄#=210 (22.9%) → P₅#=2310 (20.8%) · "
+        "geometor.primes.modular",
+    )
+    fig.savefig(WHEEL_DIR / "primorial_wheel_plate.png")
+    plt.close(fig)
+
+
+def build_primorial_wheel_svg() -> None:
+    """Export exact zero-float Explorer SVG of the P_2# = 6 Primorial Wheel."""
+    model = build_primorial_wheel_model(2)
+    write_model_svg(model, WHEEL_DIR / "primorial_wheel_6.svg", theme="dark")
+
+
 def main() -> None:
     """Build all Crossroads SVGs and archival bridge plates."""
     build_svg()
@@ -1551,6 +1705,9 @@ def main() -> None:
     build_polar_prime_galaxy_plate()
     build_vogel_golden_spiral_plate()
     build_ulam_spiral_svg()
+    build_modular_cardioids_plate()
+    build_primorial_wheel_plate()
+    build_primorial_wheel_svg()
     print("Generated Crossroads SVGs and all archival bridge plates.")
 
 

@@ -69,3 +69,11 @@
 - [x] **Exact Ulam Explorer SVG (`P.7`)**: Added zero-float `ulam_spiral_49.svg` highlighting diagonals `43-7-3-13-31` and `19-7-23-47`.
 - [x] **Interactive Spiral Galaxy Observatory**: Built 5-world dark observatory (`observatory.rst`) with live turn-angle sweep (`φ`, `1/(2π)`, `√2`, `7/44`, `113/710`, `1/6`), residue colorizers, Euler overlay, Master Time Engine, Stage Mode, and `2560×1440` QHD PNG export.
 - [x] **Crossroads 18-World Upgrade**: Added `Spiral Galaxy` 6th Rosetta lens, `Polar mod 44` / `Vogel φ-turn` readouts, and Bridge 9 (`P.3 ↔ P.15 ↔ P.17 ↔ P.18`).
+
+## Phase 11 — Modular Cardioids, Primorial Wheels & *The Prime Mechanism* (`v0.8.0`)
+
+- [x] **Modular Library (`geometor.primes.modular`)**: Added `primorial`, `primorial_wheel_spokes`, `modular_multiplication_chords`, `multiplicative_order`, `is_primitive_root`, `primitive_roots`, and zero-float `build_primorial_wheel_model(2)` in `Q(sqrt(3))`.
+- [x] **Catalog `P.19` — Modular Cardioids & Primitive-Root Webs**: Published `modular_cardioids_plate.png` (`N=113, m=2` cardioid, `N=113, m=3` nephroid, `N=114, m=3` composite fracture).
+- [x] **Catalog `P.20` — Concentric Primorial Wheel Sieves**: Published `primorial_wheel_plate.png` + exact zero-float `primorial_wheel_6.svg` (`6 · 30 · 210` & Mertens third theorem curve).
+- [x] **Crossroads 20-World Upgrade**: Added Bridge 10 (`P.1–P.2 ↔ P.17–P.20`).
+- [x] **PHOTON Studio Video Overture (`videos/prime_mechanism/`)**: Pure-graphical 96-second `2560×1440 @ 30 fps` film (*THE PRIME MECHANISM*, Movements I–VII) with 48 kHz procedural machine soundscape (`build_soundscape.py`).

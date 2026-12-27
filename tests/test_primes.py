@@ -24,6 +24,7 @@ from geometor.primes import (
     build_parabola_sieve_model,
     build_phase_model,
     build_pool_model,
+    build_primorial_wheel_model,
     build_stern_brocot_model,
     build_ulam_spiral_model,
     chebyshev_psi_exact,
@@ -53,12 +54,15 @@ from geometor.primes import (
     inspect_integer_across_worlds,
     is_eisenstein_prime,
     is_gaussian_prime,
+    is_primitive_root,
     jagged_depth,
     jagged_profile,
     jagged_roughness,
     klauber_coords,
     mertens_M,
     mobius_mu,
+    modular_multiplication_chords,
+    multiplicative_order,
     odd_return_count,
     parabola_chord_intercept,
     phase_point_exact,
@@ -66,6 +70,9 @@ from geometor.primes import (
     poincare_disk_map,
     polar_prime_coords,
     prime_factors,
+    primitive_roots,
+    primorial,
+    primorial_wheel_spokes,
     proper_divisors,
     quadrance_exact,
     redheffer_matrix,
@@ -461,3 +468,24 @@ def test_polar_galaxies_vogel_and_ulam_model() -> None:
 
     _assert_no_floats(build_ulam_spiral_model(49))
     assert inspect_integer_across_worlds(113)["spirals"]["polar_mod_44_coprime"] is True
+
+
+def test_primorial_wheels_cardioids_and_primitive_roots() -> None:
+    """Verify primorial wheels, Mertens survival ratio, primitive roots, and cardioids."""
+    assert [primorial(k) for k in range(1, 6)] == [2, 6, 30, 210, 2310]
+    w2 = primorial_wheel_spokes(2)
+    assert w2["coprime_spokes"] == [1, 5] and w2["totient"] == 2
+    assert primorial_wheel_spokes(3)["totient"] == 8
+    assert primorial_wheel_spokes(4)["totient"] == 48
+
+    assert primitive_roots(13) == [2, 6, 7, 11]
+    assert multiplicative_order(2, 13) == 12
+    assert is_primitive_root(3, 113) is True
+    assert is_primitive_root(2, 113) is False
+
+    chords = modular_multiplication_chords(113, 3)
+    assert len(chords) == 113
+    assert chords[0] == (0, 0) and chords[40] == (40, 7)
+
+    _assert_no_floats(build_primorial_wheel_model(2))
+    assert inspect_integer_across_worlds(113)["modular"]["mod_210_coprime"] is True

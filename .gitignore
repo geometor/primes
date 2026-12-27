@@ -37,6 +37,12 @@ demos/output/
 stage_3d/*.blend1
 *.mp4
 *.wav
+videos/**/frames/
+videos/**/test_frames/
+videos/**/style_frames/
+videos/**/.tts_cache/
+videos/**/segments/
+videos/**/*_thumb.png
 
 # Editor & OS scratch files
 *.swp

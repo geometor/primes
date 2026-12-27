@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GEOMETOR · The Prime Mechanism</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #070a0f; overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  canvas#gl { display: block; width: 100vw; height: 100vh; }
+  #hud-controls {
+    position: fixed; left: 16px; right: 16px; bottom: 14px;
+    display: flex; gap: 10px; align-items: center;
+    background: rgba(11, 15, 22, 0.85); border: 1px solid #2c3646;
+    border-radius: 8px; padding: 7px 12px; color: #ece7dc; font-size: 13px;
+    backdrop-filter: blur(6px);
+  }
+  #hud-controls button {
+    background: #101620; color: #ece7dc; border: 1px solid #2c3646;
+    border-radius: 5px; padding: 4px 10px; cursor: pointer; font-family: inherit;
+  }
+  #hud-controls input[type="range"] { flex: 1; accent-color: #f0be59; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud-controls" style="display:none;">
+  <button id="btn-play">▶ Play</button>
+  <input id="scrub" type="range" min="0" max="96" step="0.05" value="7.5" />
+  <span id="lbl-t">t = 7.5s</span>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const params = new URLSearchParams(window.location.search);
+  const DURATION = 96.0;
+  const W = parseInt(params.get("w") || params.get("__studio_w") || "2560", 10);
+  const H = parseInt(params.get("h") || params.get("__studio_h") || "1440", 10);
+  const HEADLESS = params.has("t") || params.has("__studio_w");
+  const INITIAL_T = parseFloat(params.get("t") || "7.5");
+
+  const C = {
+    bg: "#070a0f",
+    bgInner: "#0b111a",
+    panel: "rgba(13, 19, 28, 0.72)",
+    grid: "rgba(44, 54, 70, 0.22)",
+    gridMajor: "rgba(72, 88, 112, 0.30)",
+    border: "#283344",
+    borderLit: "#3d4e66",
+    ink: "#ece7dc",
+    muted: "#9aa8bc",
+    dim: "#475569",
+    emerald: "#4ade80",
+    emeraldSoft: "rgba(74, 222, 128, 0.16)",
+    rose: "#fb7185",
+    roseSoft: "rgba(251, 113, 133, 0.15)",
+    teal: "#38bdf8",
+    gold: "#f0be59",
+    goldSoft: "rgba(240, 190, 89, 0.14)",
+    skyline: "#4f627c",
+  };
+
+  // Offscreen 2D drafting canvas -> fullscreen WebGL quad
+  const off = document.createElement("canvas");
+  off.width = W;
+  off.height = H;
+  const ctx = off.getContext("2d");
+
+  const glCanvas = document.getElementById("gl");
+  glCanvas.width = W;
+  glCanvas.height = H;
+  const gl = glCanvas.getContext("webgl", {
+    preserveDrawingBuffer: true,
+    antialias: true,
+    powerPreference: "high-performance",
+  });
+
+  let tex = null;
+  if (gl) {
+    const vsSrc = `
+      attribute vec2 aPos;
+      varying vec2 vUv;
+      void main() {
+        vUv = aPos * 0.5 + 0.5;
+        gl_Position = vec4(aPos, 0.0, 1.0);
+      }`;
+    const fsSrc = `
+      precision mediump float;
+      varying vec2 vUv;
+      uniform sampler2D uTex;
+      void main() {
+        gl_FragColor = texture2D(uTex, vUv);
+      }`;
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.viewport(0, 0, W, H);
+  }
+
+  function blitToGL() {
+    if (!gl || !tex) return;
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, off);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // Exact arithmetic helpers
+  const MAX_SIEVE = 100000;
+  const isPrimeArr = new Uint8Array(MAX_SIEVE + 1);
+  isPrimeArr.fill(1);
+  isPrimeArr[0] = 0; isPrimeArr[1] = 0;
+  for (let i = 2; i * i <= MAX_SIEVE; i++) {
+    if (isPrimeArr[i]) for (let j = i * i; j <= MAX_SIEVE; j += i) isPrimeArr[j] = 0;
+  }
+  const PRIMES = [];
+  for (let i = 2; i <= MAX_SIEVE; i++) if (isPrimeArr[i]) PRIMES.push(i);
+
+  function isPrime(n) {
+    const k = Math.floor(n);
+    return k >= 2 && k <= MAX_SIEVE && isPrimeArr[k] === 1;
+  }
+  function gcd(a, b) {
+    a = Math.abs(a); b = Math.abs(b);
+    while (b) { const t = a % b; a = b; b = t; }
+    return a;
+  }
+  function mobiusMu(n) {
+    if (n === 1) return 1;
+    let cnt = 0, x = n;
+    for (let d = 2; d * d <= x; d++) {
+      if (x % d === 0) {
+        x /= d;
+        if (x % d === 0) return 0;
+        cnt++;
+      }
+    }
+    if (x > 1) cnt++;
+    return cnt % 2 === 0 ? 1 : -1;
+  }
+  const M_ARR = new Int32Array(145);
+  for (let q = 1; q <= 140; q++) M_ARR[q] = M_ARR[q - 1] + mobiusMu(q);
+
+  function poincareMap(re, im) {
+    const ux = 2 * re - 1, uy = 2 * im;
+    const nr = ux, ni = uy - 1, dr = ux, di = uy + 1;
+    const den = dr * dr + di * di || 1e-12;
+    const qr = (nr * dr + ni * di) / den;
+    const qi = (ni * dr - nr * di) / den;
+    return [-qi, qr];
+  }
+  function jaggedProfile(t) {
+    const h = Math.floor(Math.sqrt(t));
+    const out = [];
+    for (let k = 3; k <= h + 1; k += 2) {
+      const q = Math.floor(t / k);
+      const z = k * (2 * Math.floor((q - 1) / 2) + 1);
+      out.push({ k, z, u: z + 2 * k, sh: k > h });
+    }
+    return out;
+  }
+  function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+  function smoothstep(a, b, x) {
+    const u = clamp01((x - a) / (b - a));
+    return u * u * (3 - 2 * u);
+  }
+  function easeInOut(u) { u = clamp01(u); return u * u * (3 - 2 * u); }
+
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const GOLDEN_TURN = 2 - PHI;
+  const PI_TURN = 1 / (2 * Math.PI);
+
+  const S = W / 2560;
+  const MONO = '"DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+  const SANS = '"DejaVu Sans", system-ui, -apple-system, sans-serif';
+
+  function roundRect(x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function clipPanel(x, y, w, h, padTop = 64) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x + 2 * S, y + padTop * S, w - 4 * S, h - padTop * S - 2 * S);
+    ctx.clip();
+  }
+
+  function drawPanelFrame(x, y, w, h, title, accent = C.borderLit) {
+    ctx.save();
+    roundRect(x, y, w, h, 14 * S);
+    ctx.fillStyle = C.panel;
+    ctx.fill();
+    ctx.lineWidth = 1.6 * S;
+    ctx.strokeStyle = C.border;
+    ctx.stroke();
+
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 3.0 * S;
+    ctx.beginPath();
+    ctx.moveTo(x + 26 * S, y);
+    ctx.lineTo(x + 165 * S, y);
+    ctx.stroke();
+
+    if (title) {
+      ctx.font = `700 ${26 * S}px ${MONO}`;
+      ctx.fillStyle = C.muted;
+      ctx.textAlign = "left";
+      ctx.fillText(title, x + 28 * S, y + 46 * S);
+    }
+    ctx.restore();
+  }
+
+  function drawBackdrop() {
+    const rg = ctx.createRadialGradient(W * 0.5, H * 0.5, 120 * S, W * 0.5, H * 0.5, W * 0.65);
+    rg.addColorStop(0, C.bgInner);
+    rg.addColorStop(1, C.bg);
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    const step = 40 * S;
+    ctx.lineWidth = 1 * S;
+    ctx.strokeStyle = C.grid;
+    ctx.beginPath();
+    for (let x = 80 * S; x <= W - 80 * S; x += step) {
+      ctx.moveTo(x, 114 * S); ctx.lineTo(x, H - 72 * S);
+    }
+    for (let y = 114 * S; y <= H - 72 * S; y += step) {
+      ctx.moveTo(80 * S, y); ctx.lineTo(W - 80 * S, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = C.gridMajor;
+    ctx.beginPath();
+    for (let x = 80 * S; x <= W - 80 * S; x += step * 4) {
+      ctx.moveTo(x, 114 * S); ctx.lineTo(x, H - 72 * S);
+    }
+    for (let y = 114 * S; y <= H - 72 * S; y += step * 4) {
+      ctx.moveTo(80 * S, y); ctx.lineTo(W - 80 * S, y);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1.6 * S;
+    ctx.strokeRect(48 * S, 32 * S, W - 96 * S, H - 64 * S);
+
+    const bl = 30 * S;
+    ctx.strokeStyle = C.gold;
+    ctx.lineWidth = 3.0 * S;
+    const corners = [
+      [48 * S, 32 * S, 1, 1],
+      [W - 48 * S, 32 * S, -1, 1],
+      [48 * S, H - 32 * S, 1, -1],
+      [W - 48 * S, H - 32 * S, -1, -1],
+    ];
+    for (const [cx, cy, dx, dy] of corners) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + dy * bl); ctx.lineTo(cx, cy); ctx.lineTo(cx + dx * bl, cy);
+      ctx.stroke();
+    }
+  }
+
+  function drawChrome(tSec, movHeader, badgeTxt, badgeMode) {
+    ctx.textAlign = "left";
+    ctx.font = `700 ${34 * S}px ${SANS}`;
+    ctx.fillStyle = C.gold;
+    ctx.fillText("⊙", 80 * S, 86 * S);
+    ctx.fillStyle = C.ink;
+    ctx.fillText(movHeader, 128 * S, 86 * S);
+
+    const badgeCol = badgeMode === "prime" ? C.emerald : (badgeMode === "gold" ? C.gold : C.rose);
+    const badgeFill = badgeMode === "prime" ? C.emeraldSoft : (badgeMode === "gold" ? C.goldSoft : C.roseSoft);
+    ctx.font = `700 ${26 * S}px ${MONO}`;
+    const tw = ctx.measureText(badgeTxt).width;
+    const bw = tw + 52 * S, bh = 50 * S;
+    const bx = W - 80 * S - bw, by = 50 * S;
+    roundRect(bx, by, bw, bh, 25 * S);
+    ctx.fillStyle = badgeFill; ctx.fill();
+    ctx.lineWidth = 2.4 * S; ctx.strokeStyle = badgeCol; ctx.stroke();
+    ctx.fillStyle = badgeCol; ctx.textAlign = "center";
+    ctx.fillText(badgeTxt, bx + bw / 2, by + 34 * S);
+
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1.5 * S;
+    ctx.beginPath();
+    ctx.moveTo(80 * S, 114 * S); ctx.lineTo(W - 80 * S, 114 * S);
+    ctx.stroke();
+
+    const tx0 = 80 * S, tx1 = W - 80 * S, ty = H - 46 * S;
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 2.2 * S;
+    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx1, ty); ctx.stroke();
+
+    const frac = clamp01(tSec / DURATION);
+    ctx.strokeStyle = C.gold;
+    ctx.lineWidth = 3.6 * S;
+    ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx0 + frac * (tx1 - tx0), ty); ctx.stroke();
+
+    for (const sec of [0, 14, 28, 44, 58, 74, 88, 96]) {
+      const mx = tx0 + (sec / DURATION) * (tx1 - tx0);
+      ctx.strokeStyle = sec <= tSec ? C.gold : C.borderLit;
+      ctx.lineWidth = 2.2 * S;
+      ctx.beginPath(); ctx.moveTo(mx, ty - 8 * S); ctx.lineTo(mx, ty + 8 * S); ctx.stroke();
+    }
+    ctx.fillStyle = C.gold;
+    ctx.beginPath(); ctx.arc(tx0 + frac * (tx1 - tx0), ty, 7.0 * S, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function glowCircle(x, y, r, color, lw = 2.4, blur = 16) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw * S;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur * S;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  function glowDot(x, y, r, color, blur = 14) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = blur * S;
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function drawFordSkyline(x0, yBase, w, h, maxQ, alpha = 0.72, showTicks = true) {
+    const yMax = 0.56;
+    const X = (a) => x0 + a * w;
+    const Y = (v) => yBase - (v / yMax) * h;
+    ctx.save();
+    ctx.lineWidth = 1.65 * S;
+    for (let q = 1; q <= maxQ; q++) {
+      const r = 1 / (2 * q * q);
+      for (let p = 0; p <= q; p++) {
+        if (gcd(p, q) !== 1) continue;
+        ctx.strokeStyle = q <= 2 ? `rgba(240,190,89,${alpha * 0.80})` : `rgba(86,104,130,${alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(X(p / q), Y(r), r * w, r * (h / yMax), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = C.ink;
+    ctx.lineWidth = 2.4 * S;
+    ctx.beginPath(); ctx.moveTo(x0 - 16 * S, yBase); ctx.lineTo(x0 + w + 16 * S, yBase); ctx.stroke();
+    if (showTicks) {
+      ctx.font = `700 ${20 * S}px ${MONO}`;
+      ctx.fillStyle = C.muted;
+      ctx.textAlign = "center";
+      [[0, "0/1"], [0.5, "1/2"], [1, "1/1"]].forEach(([v, lbl]) => {
+        ctx.fillText(lbl, X(v), yBase + 32 * S);
+      });
+    }
+    ctx.restore();
+    return { X, Y, scaleX: w, scaleY: h / yMax };
+  }
+
+  // Smooth piecewise beat mapping so t=12 and t=13 linger visibly
+  function mapMovementIBeat(tSec) {
+    if (tSec < 7.0) return 2.0 + (tSec / 7.0) * 9.5;          // 2.0 -> 11.5
+    if (tSec < 10.0) return 11.5 + smoothstep(7.0, 10.0, tSec) * 0.5; // settle on 12.0
+    if (tSec < 11.2) return 12.0;                            // hold composite 12
+    if (tSec < 12.6) return 12.0 + smoothstep(11.2, 12.6, tSec) * 1.0; // glide 12 -> 13
+    return 13.0;                                             // hold silent prime 13
+  }
+
+  // =========================================================================
+  // MOVEMENT I · Eratosthenes Sieve → One Ring Pool (t = 2 → 12 → 13)
+  // =========================================================================
+  function drawMovementI(tSec) {
+    const tCont = mapMovementIBeat(tSec);
+    const tInt = Math.round(tCont);
+    const isExactBeat = Math.abs(tCont - tInt) < 0.08;
+    const isP = isPrime(tInt);
+
+    drawPanelFrame(80 * S, 144 * S, 1160 * S, 1184 * S, "ERATOSTHENES", isP ? C.emerald : C.rose);
+    drawPanelFrame(1280 * S, 144 * S, 1200 * S, 1184 * S, "ONE RING  POOL", C.teal);
+
+    // Left: 6x6 integer sieve grid (1..36)
+    const gx0 = 160 * S, gy0 = 264 * S, gw = 1000 * S, gh = 980 * S;
+    const cols = 6, rows = 6, gap = 20 * S;
+    const cw = (gw - (cols - 1) * gap) / cols;
+    const ch = (gh - (rows - 1) * gap) / rows;
+    const cellCenter = {};
+
+    for (let n = 1; n <= 36; n++) {
+      const idx = n - 1, ci = idx % cols, ri = Math.floor(idx / cols);
+      const x = gx0 + ci * (cw + gap), y = gy0 + ri * (ch + gap);
+      const cx = x + cw / 2, cy = y + ch / 2;
+      cellCenter[n] = [cx, cy, x, y];
+
+      const primeFlag = isPrime(n);
+      const revealed = n <= Math.floor(tCont + 0.01);
+      const struck = n > 1 && !primeFlag && (n <= tInt || n % 2 === 0 && tCont >= 4 || n % 3 === 0 && tCont >= 6 || n % 5 === 0 && tCont >= 10);
+      const isActive = n === tInt && isExactBeat;
+      const isHitEmitter = primeFlag && n < tInt && tInt % n === 0 && isExactBeat;
+      const isWaitEmitter = primeFlag && n < tCont && !isHitEmitter;
+
+      ctx.save();
+      roundRect(x, y, cw, ch, 12 * S);
+      if (isActive) {
+        const ac = primeFlag ? C.emerald : C.rose;
+        ctx.fillStyle = primeFlag ? "rgba(74, 222, 128, 0.25)" : "rgba(251, 113, 133, 0.28)";
+        ctx.fill();
+        ctx.strokeStyle = ac; ctx.lineWidth = 4.0 * S;
+        ctx.shadowColor = ac; ctx.shadowBlur = 22 * S; ctx.stroke();
+      } else if (isHitEmitter) {
+        ctx.fillStyle = "rgba(240, 190, 89, 0.14)"; ctx.fill();
+        ctx.strokeStyle = C.gold; ctx.lineWidth = 3.2 * S;
+        ctx.shadowColor = C.gold; ctx.shadowBlur = 14 * S; ctx.stroke();
+      } else if (isWaitEmitter) {
+        ctx.fillStyle = "rgba(56, 189, 248, 0.11)"; ctx.fill();
+        ctx.strokeStyle = C.teal; ctx.lineWidth = 2.6 * S; ctx.stroke();
+      } else if (primeFlag) {
+        ctx.fillStyle = revealed ? "rgba(74, 222, 128, 0.10)" : "rgba(74, 222, 128, 0.04)"; ctx.fill();
+        ctx.strokeStyle = revealed ? C.emerald : "rgba(74, 222, 128, 0.34)";
+        ctx.lineWidth = 2.0 * S; ctx.stroke();
+      } else if (struck) {
+        ctx.fillStyle = "rgba(251, 113, 133, 0.05)"; ctx.fill();
+        ctx.strokeStyle = "rgba(251, 113, 133, 0.24)"; ctx.lineWidth = 1.4 * S; ctx.stroke();
+        ctx.strokeStyle = "rgba(251, 113, 133, 0.36)"; ctx.lineWidth = 2.2 * S;
+        ctx.beginPath(); ctx.moveTo(x + 20 * S, y + ch - 20 * S); ctx.lineTo(x + cw - 20 * S, y + 20 * S); ctx.stroke();
+      } else {
+        ctx.fillStyle = "rgba(71, 85, 105, 0.08)"; ctx.fill();
+        ctx.strokeStyle = C.border; ctx.lineWidth = 1.4 * S; ctx.stroke();
+      }
+      ctx.restore();
+
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = `700 ${isActive ? 46 * S : 38 * S}px ${MONO}`;
+      ctx.fillStyle = isActive
+        ? (primeFlag ? C.emerald : C.rose)
+        : isHitEmitter
+          ? C.gold
+          : isWaitEmitter
+            ? C.teal
+            : primeFlag
+              ? (revealed ? C.emerald : "rgba(74, 222, 128, 0.45)")
+              : struck
+                ? "rgba(251, 113, 133, 0.44)"
+                : C.dim;
+      ctx.fillText(String(n), cx, cy + 2 * S);
+    }
+    ctx.textBaseline = "alphabetic";
+
+    // Right: One Ring Circular Pool at continuous beat tCont
+    const pcx = 1880 * S, pcy = 758 * S, R = 440 * S;
+    ctx.fillStyle = "rgba(8, 12, 19, 0.85)";
+    ctx.beginPath(); ctx.arc(pcx, pcy, R, 0, Math.PI * 2); ctx.fill();
+    glowCircle(pcx, pcy, R, isP && isExactBeat ? C.emerald : C.borderLit, 3.0, 14);
+
+    ctx.strokeStyle = C.gridMajor; ctx.lineWidth = 1.3 * S;
+    ctx.beginPath();
+    ctx.moveTo(pcx - R - 24 * S, pcy); ctx.lineTo(pcx + R + 24 * S, pcy);
+    ctx.moveTo(pcx, pcy - R - 24 * S); ctx.lineTo(pcx, pcy + R + 24 * S);
+    ctx.stroke();
+
+    const activePrimes = [2, 3, 5, 7, 11].filter((p) => p <= tCont + 0.01);
+    const waveTargets = {};
+    const hitEmitters = [];
+    for (const p of activePrimes) {
+      const u = (((tCont - p) / p) % 1 + 1) % 1;
+      const rad = (0.5 - Math.abs(u - 0.5)) * 2 * R;
+      const hitting = p < tCont - 0.1 && (rad < 26 * S);
+      if (hitting) {
+        hitEmitters.push(p);
+        const impactR = 56 * S + hitEmitters.length * 24 * S;
+        glowCircle(pcx, pcy, impactR, C.rose, 3.2, 22);
+        waveTargets[p] = [pcx - impactR, pcy - (hitEmitters.length === 1 ? 18 : -6) * S];
+      } else {
+        if (rad >= 58 * S) {
+          glowCircle(pcx, pcy, rad, C.teal, p === 5 ? 2.8 : 2.2, 16);
+          const ang = p === 2 ? Math.PI * 0.78 : p === 3 ? Math.PI * 0.94 : p === 5 ? Math.PI * 0.88 : p === 7 ? Math.PI * 1.06 : Math.PI * 1.18;
+          const wx = pcx + rad * Math.cos(ang), wy = pcy + rad * Math.sin(ang);
+          glowDot(wx, wy, 7.2 * S, C.teal, 14);
+          waveTargets[p] = [wx, wy];
+        } else {
+          waveTargets[p] = [pcx - 54 * S, pcy];
+        }
+      }
+    }
+
+    const nucCol = isP ? C.emerald : C.rose;
+    ctx.fillStyle = isP ? "rgba(74, 222, 128, 0.16)" : "rgba(251, 113, 133, 0.16)";
+    ctx.beginPath(); ctx.arc(pcx, pcy, 54 * S, 0, Math.PI * 2); ctx.fill();
+    glowCircle(pcx, pcy, 44 * S, nucCol, 3.0, 20);
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `700 ${46 * S}px ${MONO}`;
+    ctx.fillStyle = nucCol;
+    ctx.fillText(String(tInt), pcx, pcy + 2 * S);
+    ctx.textBaseline = "alphabetic";
+
+    const drawLinkEdge = (n, side, tx, ty, col, lw, glow, arcLift = 0) => {
+      if (!cellCenter[n]) return;
+      const [cx, cy, x, y] = cellCenter[n];
+      ctx.save();
+      ctx.strokeStyle = col; ctx.lineWidth = lw * S;
+      if (glow) { ctx.shadowColor = col; ctx.shadowBlur = glow * S; }
+      let sx = x + cw, sy = cy;
+      if (side === "top") {
+        // Exit top of row-1 cell into open upper margin above the grid
+        sx = cx; sy = y;
+        const busY = gy0 - Math.max(30, arcLift * 0.36) * S;
+        const exitX = gx0 + gw + 42 * S;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, busY);
+        ctx.lineTo(exitX, busY);
+        ctx.bezierCurveTo(exitX + 180 * S, busY, tx - 220 * S, ty - 60 * S, tx, ty);
+        ctx.stroke();
+      } else if (side === "bottom") {
+        // Drop cleanly into the 20px horizontal gutter between rows, then exit right
+        sx = cx; sy = y + ch;
+        const busY = y + ch + (n === 7 ? 7 : 13) * S;
+        const exitX = gx0 + gw + 42 * S;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx, busY);
+        ctx.lineTo(exitX, busY);
+        ctx.bezierCurveTo(exitX + 180 * S, busY, tx - 220 * S, ty + 60 * S, tx, ty);
+        ctx.stroke();
+      } else {
+        // Active beat: route cleanly along the bottom of its own row gutter
+        const rowGutterY = y + ch + 10 * S;
+        const exitX = gx0 + gw + 42 * S;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy);
+        ctx.lineTo(sx + 10 * S, sy);
+        ctx.lineTo(sx + 10 * S, rowGutterY);
+        ctx.lineTo(exitX, rowGutterY);
+        ctx.bezierCurveTo(exitX + 160 * S, rowGutterY, tx - 180 * S, ty, tx, ty);
+        ctx.stroke();
+      }
+      ctx.restore();
+      glowDot(sx, sy, 5.8 * S, col, 10);
+    };
+
+    for (const p of activePrimes) {
+      const hit = hitEmitters.includes(p);
+      const side = p <= 5 ? "top" : "bottom";
+      const lift = p === 2 ? 148 : p === 3 ? 108 : p === 5 ? 74 : p === 7 ? 90 : 54;
+      drawLinkEdge(p, side, waveTargets[p][0], waveTargets[p][1], hit ? C.gold : "rgba(56, 189, 248, 0.56)", hit ? 3.0 : 1.9, hit ? 14 : 6, lift);
+    }
+    if (isExactBeat && tInt >= 2) {
+      drawLinkEdge(tInt, "right", pcx - 44 * S, pcy + 8 * S, nucCol, 2.8, 16);
+    }
+
+    drawChrome(tSec, "I  ·  SIEVE → ONE RING", `t = ${tCont.toFixed(1)}  ·  ${isP ? "PRIME" : "COMPOSITE"}`, isP ? "prime" : "rose");
+  }
+
+  // =========================================================================
+  // MOVEMENT II · Ring → Ford (Continuous Flow t ∈ [11.5, 13.5])
+  // =========================================================================
+  function drawMovementII(tSec) {
+    const u = clamp01((tSec - 14.0) / 14.0);
+    // Smooth flow from 11.4 -> 12.0 (hold briefly) -> 13.0 (hold cleanly)
+    let tCont = 11.4;
+    if (u < 0.25) tCont = 11.4 + (u / 0.25) * 0.6;
+    else if (u < 0.40) tCont = 12.0;
+    else if (u < 0.72) tCont = 12.0 + smoothstep(0.40, 0.72, u) * 1.0;
+    else tCont = 13.0;
+
+    const near12 = Math.abs(tCont - 12.0) < 0.06;
+    const near13 = Math.abs(tCont - 13.0) < 0.06;
+    const ringCol = near12 ? C.rose : (near13 ? C.emerald : C.teal);
+    const combGrow = smoothstep(0.05, 0.55, u);
+
+    drawPanelFrame(80 * S, 144 * S, 760 * S, 1184 * S, "ONE RING  S¹", ringCol);
+    drawPanelFrame(880 * S, 144 * S, 1600 * S, 790 * S, "FORD SKYLINE", C.teal);
+    drawPanelFrame(880 * S, 968 * S, 1600 * S, 360 * S, "12  VS  13", C.gold);
+
+    const rcx = 460 * S, rcy = 760 * S, R = 290 * S;
+    glowCircle(rcx, rcy, R, ringCol, 3.2, 20);
+    ctx.strokeStyle = C.gridMajor; ctx.lineWidth = 1.4 * S;
+    ctx.beginPath();
+    ctx.moveTo(rcx - R - 38 * S, rcy); ctx.lineTo(rcx + R + 38 * S, rcy);
+    ctx.moveTo(rcx, rcy - R - 38 * S); ctx.lineTo(rcx, rcy + R + 38 * S);
+    ctx.stroke();
+
+    const fx0 = 960 * S, fyBase = 842 * S, fw = 1440 * S, fh = 600 * S;
+    clipPanel(880 * S, 144 * S, 1600 * S, 790 * S, 64);
+    const g = drawFordSkyline(fx0, fyBase, fw, fh, 13, 0.78, true);
+    ctx.restore();
+
+    ctx.font = `700 ${20 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "center";
+    [[0, "0/1"], [0.5, "1/2"], [1, "1/1"]].forEach(([v, lbl]) => ctx.fillText(lbl, g.X(v), fyBase + 34 * S));
+
+    const cutX = rcx + R, cutY = rcy;
+    glowDot(cutX, cutY, 10 * S, C.gold, 20);
+
+    let zeroReturns = 0;
+    for (let k = 2; k <= 12; k++) {
+      const rem = ((tCont / k) % 1 + 1) % 1;
+      const th = 2 * Math.PI * rem;
+      const px = rcx + R * Math.cos(th), py = rcy - R * Math.sin(th);
+      const isZero = Math.abs(rem) < 0.015 || Math.abs(1 - rem) < 0.015;
+      if (isZero) zeroReturns++;
+
+      const tx = g.X(isZero ? 0 : rem);
+      const yScale = isZero ? 0.02 : Math.min(0.45, 0.5 / (k * k * 0.14 + 1));
+      const ty = g.Y(yScale);
+      const strokeCol = isZero ? C.rose : (near13 ? C.emerald : C.teal);
+
+      ctx.strokeStyle = isZero ? "rgba(251,113,133,0.68)" : "rgba(56,189,248,0.45)";
+      ctx.lineWidth = (isZero ? 2.6 : 1.9) * S;
+      ctx.beginPath(); ctx.moveTo(cutX, cutY); ctx.lineTo(px, py); ctx.stroke();
+
+      ctx.save();
+      const grad = ctx.createLinearGradient(px, py, tx, ty);
+      grad.addColorStop(0, "rgba(56, 189, 248, 0.72)");
+      grad.addColorStop(0.55, isZero ? "rgba(251, 113, 133, 0.65)" : "rgba(240, 190, 89, 0.40)");
+      grad.addColorStop(1, strokeCol);
+      ctx.strokeStyle = grad; ctx.lineWidth = (k <= 5 || isZero ? 2.7 : 1.6) * S;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.bezierCurveTo(px + 220 * S, py, tx - 140 * S, ty - 70 * S, tx, ty); ctx.stroke();
+      ctx.restore();
+
+      glowDot(px, py, (isZero ? 9.0 : 7.0) * S, strokeCol, 14);
+      glowDot(tx, ty, (isZero ? 11.0 : 6.8) * S, strokeCol, 16);
+    }
+
+    ctx.textAlign = "center";
+    ctx.font = `700 ${78 * S}px ${MONO}`;
+    ctx.fillStyle = ringCol;
+    ctx.fillText(near12 ? "12" : (near13 ? "13" : tCont.toFixed(1)), rcx, rcy + 28 * S);
+
+    glowCircle(g.X(0), g.Y(0.02), zeroReturns > 0 ? 28 * S : 18 * S, zeroReturns > 0 ? C.rose : C.emerald, 3.2, 20);
+
+    const drawCombMini = (cx0, cw, nn, isP) => {
+      const yb = 1264 * S;
+      ctx.strokeStyle = isP ? C.emerald : C.rose; ctx.lineWidth = 2.6 * S;
+      ctx.beginPath(); ctx.moveTo(cx0, yb); ctx.lineTo(cx0 + cw, yb); ctx.stroke();
+      ctx.textAlign = "left"; ctx.font = `700 ${28 * S}px ${MONO}`;
+      ctx.fillStyle = isP ? C.emerald : C.rose;
+      ctx.fillText(`${nn}`, cx0, yb - 166 * S);
+
+      for (let k = 1; k < nn; k++) {
+        const d = gcd(k, nn), sx = cx0 + (k / nn) * cw;
+        const hGrow = (d === 1 ? 120 : 46) * S * combGrow;
+        const col = d === 1 ? C.emerald : C.rose;
+        ctx.strokeStyle = col; ctx.lineWidth = (d === 1 ? 3.2 : 2.4) * S;
+        ctx.beginPath(); ctx.moveTo(sx, yb); ctx.lineTo(sx, yb - hGrow); ctx.stroke();
+        if (combGrow > 0.1) glowDot(sx, yb - hGrow, (d === 1 ? 8 : 7.2) * S, col, 13);
+      }
+      ctx.font = `700 ${20 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "center";
+      ctx.fillText("0/1", cx0, yb + 30 * S); ctx.fillText("1/1", cx0 + cw, yb + 30 * S);
+    };
+    drawCombMini(940 * S, 680 * S, 12, false);
+    drawCombMini(1740 * S, 680 * S, 13, true);
+
+    drawChrome(tSec, "II  ·  RING → FORD", near12 ? "t = 12  ·  COMPOSITE" : (near13 ? "t = 13  ·  PRIME" : `t = ${tCont.toFixed(2)}`), near12 ? "rose" : (near13 ? "prime" : "gold"));
+  }
+
+  // =========================================================================
+  // MOVEMENT III · Stone & Water (Odd beats 113, 115, 117, 119, 121, 123, 125, 127)
+  // =========================================================================
+  function drawMovementIII(tSec) {
+    const u = clamp01((tSec - 28.0) / 16.0);
+    const oddBeats = [113, 115, 117, 119, 121, 123, 125, 127];
+    const bIdx = Math.min(oddBeats.length - 1, Math.floor(u * oddBeats.length));
+    const n = oddBeats[bIdx];
+    const isP = isPrime(n);
+    const isSq = n === 121;
+    const accent = isP ? C.emerald : (isSq ? C.gold : C.rose);
+
+    drawPanelFrame(80 * S, 144 * S, 1170 * S, 616 * S, "PARABOLA  x = y²", accent);
+    drawPanelFrame(1290 * S, 144 * S, 1190 * S, 616 * S, "JAGGED STONE", C.gold);
+    drawPanelFrame(80 * S, 796 * S, 2400 * S, 532 * S, "FORD WATER DROPS", C.teal);
+
+    // Top-left: Parabola x = y^2
+    clipPanel(80 * S, 144 * S, 1170 * S, 616 * S, 64);
+    const px0 = 150 * S, pyMid = 480 * S, pw = 1030 * S, ph = 460 * S;
+    const xMin = 92, xMax = 130, yLim = 11.8;
+    const PX = (x) => px0 + ((x - xMin) / (xMax - xMin)) * pw;
+    const PY = (y) => pyMid - (y / yLim) * (ph * 0.48);
+
+    ctx.strokeStyle = C.borderLit; ctx.lineWidth = 2.0 * S;
+    ctx.beginPath(); ctx.moveTo(px0, pyMid); ctx.lineTo(px0 + pw, pyMid); ctx.stroke();
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 3.2 * S;
+    for (const sgn of [1, -1]) {
+      ctx.beginPath();
+      for (let i = 0; i <= 120; i++) {
+        const xv = xMin + (i / 120) * (xMax - xMin);
+        if (i === 0) ctx.moveTo(PX(xv), PY(sgn * Math.sqrt(xv)));
+        else ctx.lineTo(PX(xv), PY(sgn * Math.sqrt(xv)));
+      }
+      ctx.stroke();
+    }
+    for (let comp = 96; comp <= 126; comp++) {
+      if (isPrime(comp)) continue;
+      for (let k = 2; k * k <= comp; k++) {
+        if (comp % k !== 0) continue;
+        const m = comp / k;
+        if (k < 7 || m > 13) continue;
+        const active = comp === n;
+        ctx.strokeStyle = active ? (isSq ? C.gold : C.rose) : (comp === 121 ? "rgba(240,190,89,0.52)" : "rgba(251,113,133,0.30)");
+        ctx.lineWidth = (active ? 3.8 : 1.7) * S;
+        ctx.beginPath(); ctx.moveTo(PX(k * k), PY(-k)); ctx.lineTo(PX(m * m), PY(m)); ctx.stroke();
+        glowDot(PX(comp), pyMid, (active ? 10 : 4.2) * S, comp === 121 ? C.gold : C.rose, active ? 18 : 6);
+      }
+    }
+    for (const p of [97, 101, 103, 107, 109, 113, 127]) {
+      glowDot(PX(p), pyMid, (p === n ? 12 : 5.8) * S, C.emerald, p === n ? 22 : 9);
+    }
+    ctx.strokeStyle = accent; ctx.setLineDash([7 * S, 7 * S]); ctx.lineWidth = 2.4 * S;
+    ctx.beginPath(); ctx.moveTo(PX(n), 248 * S); ctx.lineTo(PX(n), 720 * S); ctx.stroke(); ctx.setLineDash([]);
+    ctx.font = `700 ${26 * S}px ${MONO}`; ctx.textAlign = "center";
+    const nLbl = String(n);
+    const nTw = ctx.measureText(nLbl).width;
+    ctx.fillStyle = "rgba(8, 12, 19, 0.90)";
+    ctx.fillRect(PX(n) - nTw / 2 - 8 * S, 210 * S, nTw + 16 * S, 34 * S);
+    ctx.fillStyle = accent;
+    ctx.fillText(nLbl, PX(n), 236 * S);
+    ctx.restore();
+
+    // Top-right: Odd Jagged Surface at beat n
+    const prof = jaggedProfile(n);
+    const jx0 = 1390 * S, jyBot = 708 * S, jw = 980 * S, jh = 410 * S;
+    const minZ = 92, maxZ = 140;
+    const JY = (z) => jyBot - ((z - minZ) / (maxZ - minZ)) * jh;
+
+    ctx.strokeStyle = accent; ctx.lineWidth = 3.2 * S;
+    ctx.beginPath(); ctx.moveTo(jx0 - 20 * S, JY(n)); ctx.lineTo(jx0 + jw + 20 * S, JY(n)); ctx.stroke();
+
+    const Tval = Math.min(...prof.map((e) => e.u));
+    ctx.strokeStyle = C.rose; ctx.setLineDash([9 * S, 7 * S]); ctx.lineWidth = 2.6 * S;
+    const dxJ = jw / prof.length;
+    ctx.beginPath();
+    ctx.moveTo(jx0 + dxJ * 0.5, JY(Tval - 2 * prof[0].k));
+    ctx.lineTo(jx0 + dxJ * (prof.length - 0.5), JY(Tval - 2 * prof[prof.length - 1].k));
+    ctx.stroke(); ctx.setLineDash([]);
+
+    const colAnchors = [];
+    prof.forEach((e, i) => {
+      const cx = jx0 + dxJ * (i + 0.5), bw = 82 * S, colTop = JY(e.z);
+      ctx.fillStyle = e.sh ? "rgba(240,190,89,0.28)" : "rgba(56,189,248,0.28)";
+      ctx.strokeStyle = e.sh ? C.gold : C.teal; ctx.lineWidth = 2.6 * S;
+      ctx.fillRect(cx - bw / 2, colTop, bw, jyBot - colTop);
+      ctx.strokeRect(cx - bw / 2, colTop, bw, jyBot - colTop);
+      ctx.strokeStyle = C.rose; ctx.lineWidth = 2.6 * S;
+      ctx.beginPath(); ctx.arc(cx, JY(e.u), 10 * S, 0, Math.PI * 2);
+      if (e.u === Tval) { ctx.fillStyle = C.rose; ctx.fill(); } else ctx.stroke();
+      colAnchors.push({ cx, k: e.k, rem: (n % e.k) / e.k, sh: e.sh });
+    });
+
+    // Bottom: Ford Water Drops skyline
+    const fx0 = 180 * S, fyBase = 1246 * S, fw = 2200 * S, fh = 340 * S;
+    clipPanel(80 * S, 796 * S, 2400 * S, 532 * S, 64);
+    const g = drawFordSkyline(fx0, fyBase, fw, fh, 17, 0.78, true);
+    ctx.restore();
+
+    ctx.font = `700 ${20 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "center";
+    [[0, "0/1"], [0.5, "1/2"], [1, "1/1"]].forEach(([v, lbl]) => ctx.fillText(lbl, g.X(v), fyBase + 34 * S));
+
+    let hits = 0;
+    for (let k = 2; k <= 45; k++) {
+      const rem = (n % k) / k;
+      if (rem === 0) { hits++; continue; }
+      const sx = g.X(rem), yTop = g.Y(Math.min(0.46, 0.9 / Math.pow(k, 1.35) + 0.04));
+      const isOddProf = k % 2 === 1 && k <= 11;
+      ctx.strokeStyle = isOddProf ? (k === 11 ? C.gold : C.teal) : "rgba(56,189,248,0.45)";
+      ctx.lineWidth = (isOddProf ? 3.4 : 1.5) * S;
+      ctx.beginPath(); ctx.moveTo(sx, fyBase); ctx.lineTo(sx, yTop); ctx.stroke();
+      glowDot(sx, yTop, (isOddProf ? 8.5 : 4.5) * S, k === 11 ? C.gold : C.teal, isOddProf ? 16 : 6);
+    }
+
+    for (const a of colAnchors) {
+      const tx = g.X(a.rem);
+      ctx.save();
+      ctx.strokeStyle = a.rem === 0 ? C.rose : (a.sh ? "rgba(240,190,89,0.58)" : "rgba(56,189,248,0.48)");
+      ctx.setLineDash([6 * S, 6 * S]); ctx.lineWidth = 2.0 * S;
+      ctx.beginPath(); ctx.moveTo(a.cx, jyBot + 6 * S); ctx.bezierCurveTo(a.cx, 800 * S, tx, 860 * S, tx, fyBase - 270 * S); ctx.stroke();
+      ctx.restore();
+    }
+
+    glowCircle(g.X(0), g.Y(0.03), (hits > 0 ? 28 : 18) * S, hits > 0 ? C.rose : C.emerald, 3.2, 20);
+    drawChrome(tSec, "III  ·  STONE & WATER", `t = ${n}  ·  ${isP ? "PRIME" : (isSq ? "11²" : "COMPOSITE")}`, isP ? "prime" : (isSq ? "gold" : "rose"));
+  }
+
+  // =========================================================================
+  // MOVEMENT IV · Disk & Balance (Unfolding Q = 1 → 140)
+  // =========================================================================
+  function drawMovementIV(tSec) {
+    const u = clamp01((tSec - 44.0) / 14.0);
+    const maxHorQ = Math.max(1, Math.min(7, 1 + Math.floor(u * 7.2)));
+    const qCur = Math.max(2, Math.min(140, Math.round(2 + easeInOut(u) * 138)));
+    const mCur = M_ARR[qCur];
+
+    drawPanelFrame(80 * S, 144 * S, 1140 * S, 1184 * S, "POINCARÉ 𝔻", C.gold);
+    drawPanelFrame(1260 * S, 144 * S, 1220 * S, 574 * S, `M(${qCur}) = ${mCur}`, C.teal);
+    drawPanelFrame(1260 * S, 754 * S, 1220 * S, 574 * S, "M(Q)  ±√Q", C.emerald);
+
+    const cx = 650 * S, cy = 768 * S, R = 468 * S;
+    ctx.fillStyle = "#080c13";
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    glowCircle(cx, cy, R, C.gold, 3.2, 20);
+
+    for (let q = 1; q <= maxHorQ; q++) {
+      const r = 1 / (2 * q * q);
+      for (let p = 0; p <= q; p++) {
+        if (gcd(p, q) !== 1) continue;
+        const col = q === 1 ? C.gold : (q === 2 ? C.rose : (q <= 4 ? C.teal : C.skyline));
+        ctx.strokeStyle = col;
+        ctx.lineWidth = (q <= 2 ? 3.0 : (q <= 4 ? 2.0 : 1.2)) * S;
+        ctx.beginPath();
+        for (let s = 0; s <= 72; s++) {
+          const a = (s / 72) * Math.PI * 2;
+          const [wx, wy] = poincareMap(p / q + r * Math.cos(a), r + r * Math.sin(a));
+          if (s === 0) ctx.moveTo(cx + wx * R, cy - wy * R);
+          else ctx.lineTo(cx + wx * R, cy - wy * R);
+        }
+        ctx.stroke();
+      }
+    }
+    ctx.font = `700 ${24 * S}px ${MONO}`; ctx.fillStyle = C.gold; ctx.textAlign = "center";
+    for (const [v, lbl] of [[0, "0/1"], [0.5, "1/2"], [1, "1/1"]]) {
+      const [wx, wy] = poincareMap(v, 0);
+      ctx.fillText(lbl, cx + wx * R * 1.11, cy - wy * R * 1.11 + 8 * S);
+    }
+    ctx.fillText("∞", cx, cy - R * 1.07);
+
+    // Top-right: Wrapping F_qRing (capped at 22 for crisp points)
+    const qRing = Math.min(22, Math.max(2, Math.round(2 + u * 20)));
+    const mcx = 1870 * S, mcy = 456 * S, mR = 208 * S;
+    glowCircle(mcx, mcy, mR, C.ink, 2.4, 12);
+    ctx.strokeStyle = C.gridMajor; ctx.lineWidth = 1.4 * S;
+    ctx.beginPath();
+    ctx.moveTo(mcx - mR - 28 * S, mcy); ctx.lineTo(mcx + mR + 28 * S, mcy);
+    ctx.moveTo(mcx, mcy - mR - 28 * S); ctx.lineTo(mcx, mcy + mR + 28 * S);
+    ctx.stroke();
+    for (let q = 1; q <= qRing; q++) {
+      const mu = mobiusMu(q);
+      const col = mu > 0 ? C.emerald : (mu < 0 ? C.rose : C.dim);
+      for (let p = 1; p <= q; p++) {
+        if (gcd(p, q) !== 1) continue;
+        const th = (2 * Math.PI * p) / q;
+        glowDot(mcx + Math.cos(th) * mR, mcy - Math.sin(th) * mR, (mu === 0 ? 3.5 : 5.5) * S, col, mu === 0 ? 0 : 8);
+      }
+    }
+    const arrowLen = Math.max(-mR * 0.88, Math.min(mR * 0.88, (mCur / 6.0) * mR));
+    ctx.strokeStyle = C.gold; ctx.lineWidth = 6.5 * S;
+    ctx.beginPath(); ctx.moveTo(mcx, mcy); ctx.lineTo(mcx + arrowLen, mcy); ctx.stroke();
+    glowDot(mcx + arrowLen, mcy, 11 * S, C.gold, 20);
+
+    // Bottom-right: Live-tracing M(Q) staircase
+    const sx0 = 1320 * S, sx1 = 2420 * S, sy0 = 845 * S, sy1 = 1265 * S;
+    const qMax = 140;
+    const Xq = (q) => sx0 + (q / qMax) * (sx1 - sx0);
+    const Ym = (m) => 0.5 * (sy0 + sy1) - (m / 8) * 0.5 * (sy1 - sy0);
+
+    ctx.fillStyle = C.goldSoft;
+    ctx.beginPath();
+    for (let q = 1; q <= qMax; q++) { const e = 0.55 * Math.sqrt(q); if (q === 1) ctx.moveTo(Xq(q), Ym(e)); else ctx.lineTo(Xq(q), Ym(e)); }
+    for (let q = qMax; q >= 1; q--) ctx.lineTo(Xq(q), Ym(-0.55 * Math.sqrt(q)));
+    ctx.closePath(); ctx.fill();
+
+    ctx.strokeStyle = C.gold; ctx.setLineDash([8 * S, 6 * S]); ctx.lineWidth = 2.0 * S;
+    ctx.beginPath();
+    for (let q = 1; q <= qMax; q++) { const e = 0.55 * Math.sqrt(q); if (q === 1) ctx.moveTo(Xq(q), Ym(e)); else ctx.lineTo(Xq(q), Ym(e)); }
+    ctx.stroke();
+    ctx.beginPath();
+    for (let q = 1; q <= qMax; q++) { const e = -0.55 * Math.sqrt(q); if (q === 1) ctx.moveTo(Xq(q), Ym(e)); else ctx.lineTo(Xq(q), Ym(e)); }
+    ctx.stroke(); ctx.setLineDash([]);
+
+    ctx.strokeStyle = C.borderLit; ctx.lineWidth = 1.5 * S;
+    ctx.beginPath(); ctx.moveTo(sx0, Ym(0)); ctx.lineTo(sx1, Ym(0)); ctx.stroke();
+
+    ctx.strokeStyle = C.teal; ctx.lineWidth = 3.6 * S;
+    ctx.beginPath();
+    for (let q = 1; q <= qCur; q++) {
+      if (q === 1) ctx.moveTo(Xq(q), Ym(M_ARR[q]));
+      else { ctx.lineTo(Xq(q), Ym(M_ARR[q - 1])); ctx.lineTo(Xq(q), Ym(M_ARR[q])); }
+    }
+    ctx.stroke();
+    glowDot(Xq(qCur), Ym(mCur), 10 * S, C.gold, 18);
+
+    drawChrome(tSec, "IV  ·  DISK & BALANCE", `M(${qCur}) = ${mCur}`, "gold");
+  }
+
+  // =========================================================================
+  // MOVEMENT V · Galaxies (Polar zoom 300→70,000 + Vogel angle sweep 1/2π→φ)
+  // =========================================================================
+  function drawMovementV(tSec) {
+    const u = clamp01((tSec - 58.0) / 16.0);
+    const pMax = Math.round(300 * Math.pow(70000 / 300, easeInOut(u)));
+    const turnFrac = PI_TURN + easeInOut(Math.min(1, u * 1.15)) * (GOLDEN_TURN - PI_TURN);
+    const vAngle = 2 * Math.PI * turnFrac;
+
+    drawPanelFrame(80 * S, 144 * S, 1170 * S, 1020 * S, "POLAR  (p, p)", C.teal);
+    drawPanelFrame(1290 * S, 144 * S, 1190 * S, 1020 * S, "VOGEL  φ", C.gold);
+    drawPanelFrame(80 * S, 1194 * S, 2400 * S, 134 * S, "", C.gold);
+
+    // Left: Polar Prime Galaxy zooming continuously
+    const pcx = 665 * S, pcy = 682 * S, pR = 432 * S;
+    const pScale = pR / pMax;
+    const pSz = pMax > 30000 ? 2.4 * S : (pMax > 8000 ? 3.8 * S : 5.8 * S);
+    const pal = [C.teal, C.emerald, C.gold, "#60a5fa"];
+    for (let i = 0; i < PRIMES.length; i++) {
+      const p = PRIMES[i]; if (p > pMax) break;
+      const x = pcx + p * Math.cos(p) * pScale;
+      const y = pcy - p * Math.sin(p) * pScale;
+      ctx.fillStyle = pal[p % 4];
+      ctx.fillRect(x - pSz * 0.5, y - pSz * 0.5, pSz, pSz);
+    }
+    glowCircle(pcx, pcy, pR + 14 * S, C.border, 1.8, 0);
+
+    // Right: Vogel Sunflower sweeping angle from 1/(2π) -> φ
+    const vcx = 1885 * S, vcy = 682 * S, vR = 432 * S;
+    const vMax = 4500, vScale = vR / Math.sqrt(vMax);
+    ctx.fillStyle = "rgba(86, 104, 130, 0.28)";
+    for (let k = 1; k <= vMax; k++) {
+      if (isPrimeArr[k]) continue;
+      const r = Math.sqrt(k) * vScale, th = k * vAngle;
+      ctx.fillRect(vcx + r * Math.cos(th) - 1.4 * S, vcy - r * Math.sin(th) - 1.4 * S, 2.8 * S, 2.8 * S);
+    }
+    for (let i = 0; i < PRIMES.length; i++) {
+      const p = PRIMES[i]; if (p > vMax) break;
+      const r = Math.sqrt(p) * vScale, th = p * vAngle;
+      ctx.fillStyle = p % 89 === 0 || p % 233 === 0 ? C.emerald : C.gold;
+      ctx.beginPath(); ctx.arc(vcx + r * Math.cos(th), vcy - r * Math.sin(th), 4.0 * S, 0, Math.PI * 2); ctx.fill();
+    }
+    glowCircle(vcx, vcy, vR + 14 * S, C.border, 1.8, 0);
+
+    // Bottom vernier with live sliding needle
+    const vx0 = 220 * S, vx1 = 2340 * S, vy = 1264 * S;
+    const vLo = 0.12, vHi = 0.45;
+    const VX = (f) => vx0 + ((f - vLo) / (vHi - vLo)) * (vx1 - vx0);
+    ctx.strokeStyle = C.borderLit; ctx.lineWidth = 3.0 * S;
+    ctx.beginPath(); ctx.moveTo(vx0, vy); ctx.lineTo(vx1, vy); ctx.stroke();
+    for (let f = 0.12; f <= 0.451; f += 0.01) {
+      const maj = Math.abs(Math.round(f * 20) - f * 20) < 0.01;
+      const mx = VX(f);
+      ctx.strokeStyle = maj ? C.muted : C.dim; ctx.lineWidth = (maj ? 2.2 : 1.3) * S;
+      ctx.beginPath(); ctx.moveTo(mx, vy - (maj ? 15 : 8) * S); ctx.lineTo(mx, vy + (maj ? 15 : 8) * S); ctx.stroke();
+    }
+    glowDot(VX(PI_TURN), vy, 8 * S, C.emerald, 14);
+    glowDot(VX(GOLDEN_TURN), vy, 8 * S, C.gold, 14);
+    ctx.font = `700 ${24 * S}px ${MONO}`; ctx.textAlign = "center";
+    ctx.fillStyle = C.emerald; ctx.fillText("1/(2π)", VX(PI_TURN), vy - 26 * S);
+    ctx.fillStyle = C.gold; ctx.fillText("φ", VX(GOLDEN_TURN), vy - 26 * S);
+    glowDot(VX(turnFrac), vy, 12 * S, C.ink, 20);
+
+    drawChrome(tSec, "V  ·  GALAXIES", `N = ${pMax.toLocaleString()}`, u > 0.8 ? "gold" : "prime");
+  }
+
+  // =========================================================================
+  // MOVEMENT VI · Wheels & Caustics (P.20 engaging 6→30→210, P.19 m = 1→5)
+  // =========================================================================
+  function drawMovementVI(tSec) {
+    const u = clamp01((tSec - 74.0) / 14.0);
+    const mult = 1.2 + u * 3.8; // smooth sweep 1.2 -> 5.0
+    const showComposite = u > 0.68 && u < 0.80;
+    const N = showComposite ? 114 : 113;
+
+    drawPanelFrame(80 * S, 144 * S, 1140 * S, 1184 * S, "PRIMORIAL WHEELS", C.emerald);
+    drawPanelFrame(1260 * S, 144 * S, 1220 * S, 1184 * S, "MODULAR CAUSTIC", showComposite ? C.rose : C.gold);
+
+    const wcx = 650 * S, wcy = 760 * S;
+    const wheels = [
+      { M: 6, r0: 112 * S, r1: 208 * S, a: smoothstep(0.0, 0.16, u) },
+      { M: 30, r0: 238 * S, r1: 334 * S, a: smoothstep(0.18, 0.36, u) },
+      { M: 210, r0: 364 * S, r1: 468 * S, a: smoothstep(0.38, 0.56, u) },
+    ];
+    for (const wh of wheels) {
+      if (wh.a <= 0.01) continue;
+      ctx.save();
+      ctx.globalAlpha = wh.a;
+      ctx.strokeStyle = C.borderLit; ctx.lineWidth = 1.8 * S;
+      ctx.beginPath(); ctx.arc(wcx, wcy, wh.r0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(wcx, wcy, wh.r1, 0, Math.PI * 2); ctx.stroke();
+      const rot = (1 - u) * 0.25 * (wh.M === 6 ? 1 : (wh.M === 30 ? -1 : 0.6));
+      for (let k = 0; k < wh.M; k++) {
+        const th = (2 * Math.PI * k) / wh.M - Math.PI / 2 + rot;
+        const cop = gcd(k, wh.M) === 1;
+        ctx.strokeStyle = cop ? C.emerald : "rgba(251, 113, 133, 0.24)";
+        ctx.lineWidth = (cop ? (wh.M === 210 ? 2.8 : 4.8) : (wh.M === 210 ? 1.1 : 2.0)) * S;
+        ctx.beginPath();
+        ctx.moveTo(wcx + wh.r0 * Math.cos(th), wcy + wh.r0 * Math.sin(th));
+        ctx.lineTo(wcx + wh.r1 * Math.cos(th), wcy + wh.r1 * Math.sin(th));
+        ctx.stroke();
+        if (cop && wh.M <= 30) glowDot(wcx + wh.r1 * Math.cos(th), wcy + wh.r1 * Math.sin(th), 6.5 * S, C.emerald, 12);
+      }
+      ctx.restore();
+    }
+    ctx.textAlign = "center"; ctx.font = `700 ${26 * S}px ${MONO}`; ctx.fillStyle = C.gold;
+    ctx.fillText("6 · 30 · 210", wcx, wcy + 9 * S);
+
+    // Modular caustic blooming smoothly
+    const ccx = 1870 * S, ccy = 760 * S, cR = 456 * S;
+    glowCircle(ccx, ccy, cR, showComposite ? C.rose : C.gold, 2.6, 18);
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (let k = 0; k < N; k++) {
+      const a1 = (2 * Math.PI * k) / N - Math.PI;
+      const a2 = (2 * Math.PI * ((mult * k) % N)) / N - Math.PI;
+      const x1 = ccx + cR * Math.cos(a1), y1 = ccy + cR * Math.sin(a1);
+      const x2 = ccx + cR * Math.cos(a2), y2 = ccy + cR * Math.sin(a2);
+      if (showComposite) {
+        ctx.strokeStyle = k % 3 === 0 ? "rgba(251, 113, 133, 0.44)" : "rgba(240, 190, 89, 0.24)";
+      } else {
+        const grad = ctx.createLinearGradient(x1, y1, x2, y2);
+        grad.addColorStop(0, "rgba(240, 190, 89, 0.38)");
+        grad.addColorStop(0.5, "rgba(56, 189, 248, 0.32)");
+        grad.addColorStop(1, "rgba(74, 222, 128, 0.38)");
+        ctx.strokeStyle = grad;
+      }
+      ctx.lineWidth = 2.2 * S;
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    ctx.restore();
+
+    for (let k = 0; k < N; k++) {
+      const a = (2 * Math.PI * k) / N - Math.PI;
+      ctx.fillStyle = showComposite ? C.rose : (k === 0 ? C.gold : C.emerald);
+      ctx.beginPath(); ctx.arc(ccx + cR * Math.cos(a), ccy + cR * Math.sin(a), 3.4 * S, 0, Math.PI * 2); ctx.fill();
+    }
+
+    drawChrome(tSec, "VI  ·  WHEELS & CAUSTICS", `N = ${N}  ·  m = ${mult.toFixed(2)}`, showComposite ? "rose" : "prime");
+  }
+
+  // =========================================================================
+  // MOVEMENT VII · Unison Matrix → Circumpunct Finale
+  // =========================================================================
+  function drawMovementVII(tSec) {
+    const u = clamp01((tSec - 88.0) / 8.0);
+    const finale = smoothstep(0.70, 0.96, u);
+    const beats = [113, 115, 121, 127];
+    const n = beats[Math.min(3, Math.floor(Math.min(0.99, u / 0.72) * 4))];
+    const isP = isPrime(n);
+    const col = isP ? C.emerald : (n === 121 ? C.gold : C.rose);
+
+    const cols = 3, rows = 2, gap = 36 * S;
+    const mx = 80 * S, my = 148 * S;
+    const pw = (W - 2 * mx - (cols - 1) * gap) / cols;
+    const ph = (H - my - 102 * S - (rows - 1) * gap) / rows;
+    const titles = ["ONE RING", "FORD COMB", "PARABOLA", "POINCARÉ", "GALAXY", "CAUSTIC"];
+
+    ctx.save();
+    ctx.globalAlpha = 1.0 - finale;
+    titles.forEach((title, idx) => {
+      const ci = idx % cols, ri = Math.floor(idx / cols);
+      const x = mx + ci * (pw + gap), y = my + ri * (ph + gap);
+      drawPanelFrame(x, y, pw, ph, title, col);
+      const cx = x + pw / 2, cy = y + ph / 2 + 28 * S;
+      const r = Math.min(pw, ph) * 0.35;
+      glowDot(x + pw - 30 * S, y + 36 * S, 8 * S, col, 16);
+
+      if (idx === 0) {
+        for (let j = 1; j <= 5; j++) glowCircle(cx, cy, r * (j / 5), j === 5 ? col : "rgba(56,189,248,0.48)", j === 5 ? 3.2 : 1.7, 12);
+        glowDot(cx, cy, 10 * S, col, 20);
+      } else if (idx === 1) {
+        const bx = x + 56 * S, bw = pw - 112 * S, by = cy + 106 * S;
+        clipPanel(x, y, pw, ph, 64);
+        drawFordSkyline(bx, by, bw, 200 * S, 9, 0.78, false);
+        ctx.restore();
+        glowCircle(bx, by - 12 * S, (isP ? 13 : 22) * S, col, 2.8, 16);
+      } else if (idx === 2) {
+        clipPanel(x, y, pw, ph, 64);
+        ctx.strokeStyle = C.teal; ctx.lineWidth = 3.0 * S;
+        ctx.beginPath();
+        for (let i = -30; i <= 30; i++) {
+          const yy = (i / 30) * r * 1.1, xx = x + 76 * S + ((i * i) / 900) * (pw - 152 * S);
+          if (i === -30) ctx.moveTo(xx, cy + yy); else ctx.lineTo(xx, cy + yy);
+        }
+        ctx.stroke();
+        ctx.strokeStyle = col; ctx.lineWidth = 2.2 * S;
+        ctx.beginPath(); ctx.moveTo(x + 76 * S, cy); ctx.lineTo(x + pw - 76 * S, cy); ctx.stroke();
+        glowDot(cx + (n - 118) * 6 * S, cy, 11 * S, col, 22);
+        ctx.restore();
+      } else if (idx === 3) {
+        glowCircle(cx, cy, r * 1.05, C.gold, 2.6, 14);
+        for (let q = 1; q <= 5; q++) {
+          const rr = 1 / (2 * q * q);
+          for (let p = 0; p <= q; p++) {
+            if (gcd(p, q) !== 1) continue;
+            ctx.strokeStyle = q <= 2 ? C.gold : (q <= 3 ? C.teal : col);
+            ctx.lineWidth = (q <= 2 ? 2.2 : 1.2) * S;
+            ctx.beginPath();
+            for (let s = 0; s <= 40; s++) {
+              const a = (s / 40) * Math.PI * 2;
+              const [wx, wy] = poincareMap(p / q + rr * Math.cos(a), rr + rr * Math.sin(a));
+              if (s === 0) ctx.moveTo(cx + wx * r * 1.05, cy - wy * r * 1.05);
+              else ctx.lineTo(cx + wx * r * 1.05, cy - wy * r * 1.05);
+            }
+            ctx.stroke();
+          }
+        }
+      } else if (idx === 4) {
+        const sc = (r * 1.08) / 2200;
+        for (let i = 0; i < PRIMES.length; i++) {
+          const p = PRIMES[i]; if (p > 2200) break;
+          ctx.fillStyle = p % 4 === 1 ? C.emerald : C.gold;
+          ctx.fillRect(cx + p * Math.cos(p) * sc - 1.8 * S, cy - p * Math.sin(p) * sc - 1.8 * S, 3.6 * S, 3.6 * S);
+        }
+        glowDot(cx + n * Math.cos(n) * sc, cy - n * Math.sin(n) * sc, 9 * S, col, 16);
+      } else {
+        const mult = 2.0 + u * 2.0;
+        glowCircle(cx, cy, r * 1.02, col, 2.4, 14);
+        ctx.save(); ctx.globalCompositeOperation = "lighter";
+        for (let k = 0; k < 67; k++) {
+          const a1 = (2 * Math.PI * k) / 67 - Math.PI;
+          const a2 = (2 * Math.PI * ((mult * k) % 67)) / 67 - Math.PI;
+          ctx.strokeStyle = isP ? "rgba(74,222,128,0.42)" : "rgba(251,113,133,0.40)";
+          ctx.lineWidth = 1.9 * S;
+          ctx.beginPath(); ctx.moveTo(cx + r * Math.cos(a1), cy + r * Math.sin(a1)); ctx.lineTo(cx + r * Math.cos(a2), cy + r * Math.sin(a2)); ctx.stroke();
+        }
+        ctx.restore();
+      }
+    });
+    ctx.restore();
+
+    if (finale > 0.01) {
+      ctx.save();
+      ctx.globalAlpha = finale;
+      glowCircle(W / 2, H / 2, 165 * S, C.gold, 4.2, 28);
+      glowDot(W / 2, H / 2, 22 * S, C.emerald, 32);
+      ctx.restore();
+    }
+
+    drawChrome(tSec, "VII  ·  UNISON", finale > 0.65 ? "⊙" : `t = ${n}  ·  ${isP ? "LOCKED" : (n === 121 ? "11²" : "COMPOSITE")}`, isP || finale > 0.65 ? "prime" : (n === 121 ? "gold" : "rose"));
+  }
+
+  function renderAt(tSec) {
+    drawBackdrop();
+    if (tSec < 14) drawMovementI(tSec);
+    else if (tSec < 28) drawMovementII(tSec);
+    else if (tSec < 44) drawMovementIII(tSec);
+    else if (tSec < 58) drawMovementIV(tSec);
+    else if (tSec < 74) drawMovementV(tSec);
+    else if (tSec < 88) drawMovementVI(tSec);
+    else drawMovementVII(tSec);
+    blitToGL();
+  }
+
+  window.__studioStep = async (idx, tSec) => { renderAt(tSec); };
+
+  renderAt(INITIAL_T);
+  if (!HEADLESS) {
+    const hud = document.getElementById("hud-controls");
+    const scrub = document.getElementById("scrub");
+    const lbl = document.getElementById("lbl-t");
+    const btn = document.getElementById("btn-play");
+    hud.style.display = "flex";
+    let tNow = INITIAL_T, playing = false, lastTs = null;
+    const upd = () => {
+      scrub.value = tNow.toFixed(2);
+      lbl.textContent = `t = ${tNow.toFixed(1)}s`;
+      renderAt(tNow);
+    };
+    scrub.oninput = () => { tNow = parseFloat(scrub.value); upd(); };
+    btn.onclick = () => {
+      playing = !playing;
+      btn.textContent = playing ? "⏸ Pause" : "▶ Play";
+      lastTs = null;
+      if (playing) requestAnimationFrame(tick);
+    };
+    const tick = (ts) => {
+      if (!playing) return;
+      if (lastTs === null) lastTs = ts;
+      tNow = (tNow + Math.min(0.08, (ts - lastTs) / 1000)) % DURATION;
+      lastTs = ts;
+      upd();
+      requestAnimationFrame(tick);
+    };
+  }
+})();
+</script>
+</body>
+</html>

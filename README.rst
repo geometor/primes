@@ -14,7 +14,7 @@ Mission
 Capabilities & Interactive Docs
 -------------------------------
 
-- `Catalog of Geometric Prime Models (P.1–P.18) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs (including zero-float Ulam spiral ``1..49``), and 16 Dark Observatory archival plates.
+- `Catalog of Geometric Prime Models (P.1–P.20) <https://geometor.github.io/primes/catalog/>`_ — Five geometric families with Master Comparative Table, canonical Explorer SVGs (including zero-float Ulam spiral ``1..49`` and ``P_2#=6`` Primorial Wheel), and 18 Dark Observatory archival plates.
 - `Interactive Spiral Galaxy Observatory <https://geometor.github.io/primes/catalog/03-spirals-and-quadratics/observatory.html>`_ — Live 5-spiral explorer (Polar Galaxy ``(p, p)``, Vogel Sunflower with turn-angle sweep, Sacks, Ulam, Klauber), residue colorizers, Master Time Engine, and ``2560×1440`` QHD export.
 - `Interactive Studies <https://geometor.github.io/primes/studies/>`_ — Mac Baconai’s *One Ring to Rule Them All* (unbounded ripple instrument, Web Audio, 12-page PDF) and *ATG Andrica & The Jagged Surface* (live 3D convex-hull simulator, *ATG / Stone & Water* continuous water surface simulator, 29-page notebook PDF, and *The Three-Surfaced Stone* poem).
 - ``geometor.primes.one_ring`` — Exact rational circular pool & Euler phase-ring ``geometor.model`` constructors.
@@ -27,7 +27,8 @@ Capabilities & Interactive Docs
 - ``geometor.primes.hpim`` — HPIM-ATG-3D Stone & Water conservation (``A(t)``, ``L(t)``, ``R(t)``, ``J(n)``), logarithmic flattening, Page 8 exact residual identity, and zero-float Stone–Water models.
 - ``geometor.primes.hofstadter`` — Hofstadter’s Butterfly Chambers band-edge solver, exact Harper–One Ring quadrance identity, and Farey/Ford tangent gap triples (``P.14``).
 - ``geometor.primes.mertens`` — Exact Möbius/Mertens functions, Redheffer matrix (``det(R_n) = M(n)``), Farey/Ford exponential sum on the One Ring (``P.16``), Stern–Brocot mediant tree, and conformal Poincaré disk mapping (``P.15``).
-- ``geometor.primes.bridges`` — Unified 18-world integer inspector, Franel–Landau Farey discrepancy, and exact divisor-hyperbola triad models (`Crossroads <https://geometor.github.io/primes/catalog/crossroads.html>`_).
+- ``geometor.primes.modular`` — **Modular Multiplication Cardioids** & primitive-root webs (``P.19``), **Concentric Primorial Wheels** ``6, 30, 210, 2310``, Mertens survival decay, and zero-float ``build_primorial_wheel_model(2)`` in ``Q(sqrt(3))`` (``P.20``).
+- ``geometor.primes.bridges`` — Unified 20-world integer inspector, Franel–Landau Farey discrepancy, and exact divisor-hyperbola triad models (`Crossroads <https://geometor.github.io/primes/catalog/crossroads.html>`_).
 
 Repository Contents
 -------------------
