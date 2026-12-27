@@ -1,0 +1,84 @@
+src.geometor.primes.apollonian
+==============================
+
+.. py:module:: src.geometor.primes.apollonian
+
+.. autoapi-nested-parse::
+
+   Apollonian strip gaskets, Descartes' Circle Theorem, and 3D Gaussian Ford spheres.
+
+   Extends Lester R. Ford Sr.'s rational circle packing (**P.3**) in two exact
+   symbolic directions (**P.21**):
+
+   1. **Apollonian Ford Strip Gasket**: Starting from the four mutually tangent
+      generalized circles bounding the unit Ford strip — the floor ``y = 0``,
+      ceiling ``y = 1``, and Ford circles ``C(0/1)`` and ``C(1/1)`` — exact
+      integer Descartes reflections ``(b', wx', wy') = 2*(b1+b2+b3) - b4`` generate
+      every Ford circle ``C(p/q)`` (``b = 2*q^2, wy = 1``) alongside the infinitely
+      nested interior Apollonian circles filling the upper gaps.
+   2. **3D Gaussian Ford Spheres**: Over the Gaussian integers ``Z[i]``, each
+      coprime fraction ``alpha / beta`` spawns a sphere centered at
+      ``(Re(alpha/beta), Im(alpha/beta), 1/(2*|beta|^2))`` tangent to the complex
+      plane ``z = 0``.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.apollonian.descartes_fourth_bend
+   src.geometor.primes.apollonian.apollonian_gasket_strip
+   src.geometor.primes.apollonian.gaussian_ford_spheres
+   src.geometor.primes.apollonian.are_ford_spheres_tangent
+   src.geometor.primes.apollonian.build_apollonian_ford_model
+
+
+Module Contents
+---------------
+
+.. py:function:: descartes_fourth_bend(b1: int, b2: int, b3: int) -> tuple[int, int]
+
+   Return the two exact integer bends ``b4`` solving Descartes' Circle Theorem.
+
+   Solves ``(b1 + b2 + b3 + b4)^2 = 2*(b1^2 + b2^2 + b3^2 + b4^2)`` as
+   ``b4 = b1 + b2 + b3 ± 2*sqrt(b1*b2 + b2*b3 + b3*b1)``.
+
+
+.. py:function:: apollonian_gasket_strip(max_depth: int = 5, max_bend: int = 120) -> list[dict[str, Any]]
+
+   Generate exact integer Apollonian and Ford circles inside ``[0, 1] × [0, 1]``.
+
+   Uses complex Descartes reflections ``c' = 2*(c1 + c2 + c3) - c4`` starting
+   from the mutually tangent quadruple ``{floor y=0, ceiling y=1, C(0/1), C(1/1)}``:
+
+   - Floor ``y = 0``: ``(b=0, wx=0, wy=-1)``
+   - Ceiling ``y = 1``: ``(b=0, wx=0, wy=+1)``
+   - ``C(0/1)``: ``(b=2, wx=0, wy=+1)``
+   - ``C(1/1)``: ``(b=2, wx=2, wy=+1)``
+
+
+.. py:function:: gaussian_ford_spheres(max_norm: int = 9) -> list[dict[str, Any]]
+
+   Return exact 3D Gaussian Ford spheres over ``[0, 1] + [0, 1]i`` up to ``max_norm``.
+
+   Each coprime pair ``(alpha, beta)`` in ``Z[i]`` with ``1 <= |beta|^2 <= max_norm``
+   yields a sphere centered at ``(Re(alpha/beta), Im(alpha/beta), 1/(2*|beta|^2))``
+   with radius ``1/(2*|beta|^2)`` tangent to the complex plane ``z = 0``.
+
+
+.. py:function:: are_ford_spheres_tangent(s1: dict[str, Any], s2: dict[str, Any]) -> bool
+
+   Return ``True`` if two 3D Ford spheres are externally tangent in exact ``Q^3``.
+
+
+.. py:function:: build_apollonian_ford_model(max_bend: int = 36) -> geometor.model.Model
+
+   Build an exact zero-float ``geometor.model.Model`` of the Apollonian–Ford strip.
+
+   Places the floor ``y = 0``, ceiling ``y = 1``, Ford baseline circles
+   (``classes=["ford"]``), and interior Apollonian circles (``classes=["apollonian"]``)
+   in exact rational coordinates ``Q^2``.
+
+

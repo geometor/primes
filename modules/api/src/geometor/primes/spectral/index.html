@@ -109,6 +109,9 @@
         <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.RIEMANN_ZEROS_30" title="src.geometor.primes.spectral.RIEMANN_ZEROS_30"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RIEMANN_ZEROS_30</span></code></a></p></td>
         <td><p></p></td>
         </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.RIEMANN_ZEROS_100" title="src.geometor.primes.spectral.RIEMANN_ZEROS_100"><code class="xref py py-obj docutils literal notranslate"><span class="pre">RIEMANN_ZEROS_100</span></code></a></p></td>
+        <td><p></p></td>
+        </tr>
         </tbody>
         </table>
         </section>
@@ -122,6 +125,21 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.chebyshev_psi_spectral" title="src.geometor.primes.spectral.chebyshev_psi_spectral"><code class="xref py py-obj docutils literal notranslate"><span class="pre">chebyshev_psi_spectral</span></code></a>(x[, num_zeros]) → float</p></td>
         <td><p>Approximate <code class="docutils literal notranslate"><span class="pre">psi(x)</span></code> using the truncated von Mangoldt explicit formula.</p></td>
         </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.unfolded_zeta_spacings" title="src.geometor.primes.spectral.unfolded_zeta_spacings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unfolded_zeta_spacings</span></code></a>([num_zeros]) → list[float]</p></td>
+        <td><p>Return unfolded nearest-neighbor spacings of the first <code class="docutils literal notranslate"><span class="pre">num_zeros</span></code> zeta zeros.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.gue_wigner_surmise" title="src.geometor.primes.spectral.gue_wigner_surmise"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gue_wigner_surmise</span></code></a>(s) → float</p></td>
+        <td><p>Return the GUE Wigner surmise density <code class="docutils literal notranslate"><span class="pre">(32/pi^2)</span> <span class="pre">*</span> <span class="pre">s^2</span> <span class="pre">*</span> <span class="pre">exp(-4*s^2/pi)</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.poisson_spacing_density" title="src.geometor.primes.spectral.poisson_spacing_density"><code class="xref py py-obj docutils literal notranslate"><span class="pre">poisson_spacing_density</span></code></a>(s) → float</p></td>
+        <td><p>Return the uncorrelated Poisson spacing density <code class="docutils literal notranslate"><span class="pre">exp(-s)</span></code> for <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.montgomery_pair_correlation" title="src.geometor.primes.spectral.montgomery_pair_correlation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">montgomery_pair_correlation</span></code></a>(u) → float</p></td>
+        <td><p>Return Montgomery's GUE pair correlation <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">(sin(pi*u)</span> <span class="pre">/</span> <span class="pre">(pi*u))^2</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.spectral.hofstadter_level_spacings" title="src.geometor.primes.spectral.hofstadter_level_spacings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hofstadter_level_spacings</span></code></a>(p, q) → list[float]</p></td>
+        <td><p>Return mean-1 normalized nearest-neighbor band-center spacings for flux <code class="docutils literal notranslate"><span class="pre">p/q</span></code>.</p></td>
+        </tr>
         </tbody>
         </table>
         </section>
@@ -130,6 +148,11 @@
         <dl class="py data">
         <dt class="sig sig-object py" id="src.geometor.primes.spectral.RIEMANN_ZEROS_30">
         <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spectral.</span></span><span class="sig-name descname"><span class="pre">RIEMANN_ZEROS_30</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(14.134725141734693,</span> <span class="pre">21.022039638771556,</span> <span class="pre">25.01085758014569,</span> <span class="pre">30.424876125859512,...</span></span><a class="headerlink" href="#src.geometor.primes.spectral.RIEMANN_ZEROS_30" title="Link to this definition">¶</a></dt>
+        <dd></dd></dl>
+
+        <dl class="py data">
+        <dt class="sig sig-object py" id="src.geometor.primes.spectral.RIEMANN_ZEROS_100">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spectral.</span></span><span class="sig-name descname"><span class="pre">RIEMANN_ZEROS_100</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(14.134725141734693,</span> <span class="pre">21.022039638771556,</span> <span class="pre">25.01085758014569,</span> <span class="pre">30.424876125859512,...</span></span><a class="headerlink" href="#src.geometor.primes.spectral.RIEMANN_ZEROS_100" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         <dl class="py function">
@@ -164,6 +187,38 @@
         <dd class="field-even"><p>Spectral approximation to <code class="docutils literal notranslate"><span class="pre">psi(x)</span></code>.</p>
         </dd>
         </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spectral.unfolded_zeta_spacings">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spectral.</span></span><span class="sig-name descname"><span class="pre">unfolded_zeta_spacings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">num_zeros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">100</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spectral.unfolded_zeta_spacings" title="Link to this definition">¶</a></dt>
+        <dd><p>Return unfolded nearest-neighbor spacings of the first <code class="docutils literal notranslate"><span class="pre">num_zeros</span></code> zeta zeros.</p>
+        <p>Scales each raw gap <code class="docutils literal notranslate"><span class="pre">g_{k+1}</span> <span class="pre">-</span> <span class="pre">g_k</span></code> by the local Riemann–von Mangoldt
+        density <code class="docutils literal notranslate"><span class="pre">ln((g_k</span> <span class="pre">+</span> <span class="pre">g_{k+1})</span> <span class="pre">/</span> <span class="pre">(4*pi))</span> <span class="pre">/</span> <span class="pre">(2*pi)</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spectral.gue_wigner_surmise">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spectral.</span></span><span class="sig-name descname"><span class="pre">gue_wigner_surmise</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.spectral.gue_wigner_surmise" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the GUE Wigner surmise density <code class="docutils literal notranslate"><span class="pre">(32/pi^2)</span> <span class="pre">*</span> <span class="pre">s^2</span> <span class="pre">*</span> <span class="pre">exp(-4*s^2/pi)</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spectral.poisson_spacing_density">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spectral.</span></span><span class="sig-name descname"><span class="pre">poisson_spacing_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.spectral.poisson_spacing_density" title="Link to this definition">¶</a></dt>
+        <dd><p>Return the uncorrelated Poisson spacing density <code class="docutils literal notranslate"><span class="pre">exp(-s)</span></code> for <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">&gt;=</span> <span class="pre">0</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spectral.montgomery_pair_correlation">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spectral.</span></span><span class="sig-name descname"><span class="pre">montgomery_pair_correlation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.spectral.montgomery_pair_correlation" title="Link to this definition">¶</a></dt>
+        <dd><p>Return Montgomery’s GUE pair correlation <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">-</span> <span class="pre">(sin(pi*u)</span> <span class="pre">/</span> <span class="pre">(pi*u))^2</span></code>.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.spectral.hofstadter_level_spacings">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.spectral.</span></span><span class="sig-name descname"><span class="pre">hofstadter_level_spacings</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.spectral.hofstadter_level_spacings" title="Link to this definition">¶</a></dt>
+        <dd><p>Return mean-1 normalized nearest-neighbor band-center spacings for flux <code class="docutils literal notranslate"><span class="pre">p/q</span></code>.</p>
         </dd></dl>
 
         </section>
@@ -217,6 +272,7 @@
       <h3>Tags</h3>
       <ul>
         <li><a href="../../../../../../tags/andrica.html">andrica</a></li>
+        <li><a href="../../../../../../tags/apollonian.html">apollonian</a></li>
         <li><a href="../../../../../../tags/archimedean-spiral.html">archimedean-spiral</a></li>
         <li><a href="../../../../../../tags/atg-solid.html">atg-solid</a></li>
         <li><a href="../../../../../../tags/baconai.html">baconai</a></li>
@@ -238,10 +294,13 @@
         <li><a href="../../../../../../tags/fibonacci.html">fibonacci</a></li>
         <li><a href="../../../../../../tags/film.html">film</a></li>
         <li><a href="../../../../../../tags/firoozbakht.html">firoozbakht</a></li>
+        <li><a href="../../../../../../tags/ford.html">ford</a></li>
         <li><a href="../../../../../../tags/ford-circles.html">ford-circles</a></li>
         <li><a href="../../../../../../tags/fullscreen.html">fullscreen</a></li>
         <li><a href="../../../../../../tags/gaussian-primes.html">gaussian-primes</a></li>
+        <li><a href="../../../../../../tags/goldbach.html">goldbach</a></li>
         <li><a href="../../../../../../tags/golden-angle.html">golden-angle</a></li>
+        <li><a href="../../../../../../tags/gue.html">gue</a></li>
         <li><a href="../../../../../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
         <li><a href="../../../../../../tags/hofstadter.html">hofstadter</a></li>
         <li><a href="../../../../../../tags/hpim.html">hpim</a></li>
@@ -340,7 +399,7 @@
 
   <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../../_static/documentation_options.js?v=486e5634"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=39bb1c6d"></script>
   <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>

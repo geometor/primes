@@ -16,10 +16,12 @@ Submodules
    :maxdepth: 1
 
    /modules/api/src/geometor/primes/__main__/index
+   /modules/api/src/geometor/primes/apollonian/index
    /modules/api/src/geometor/primes/app/index
    /modules/api/src/geometor/primes/bridges/index
    /modules/api/src/geometor/primes/ford/index
    /modules/api/src/geometor/primes/gaps/index
+   /modules/api/src/geometor/primes/goldbach/index
    /modules/api/src/geometor/primes/hofstadter/index
    /modules/api/src/geometor/primes/hpim/index
    /modules/api/src/geometor/primes/jagged_surface/index
@@ -36,8 +38,10 @@ Attributes
 
 .. autoapisummary::
 
+   src.geometor.primes.TWIN_PRIME_CONSTANT
    src.geometor.primes.EULER_GAMMA
    src.geometor.primes.RIEMANN_ZEROS_30
+   src.geometor.primes.RIEMANN_ZEROS_100
    src.geometor.primes.GOLDEN_ANGLE
    src.geometor.primes.GOLDEN_RATIO
    src.geometor.primes.__version__
@@ -48,6 +52,11 @@ Functions
 
 .. autoapisummary::
 
+   src.geometor.primes.apollonian_gasket_strip
+   src.geometor.primes.are_ford_spheres_tangent
+   src.geometor.primes.build_apollonian_ford_model
+   src.geometor.primes.descartes_fourth_bend
+   src.geometor.primes.gaussian_ford_spheres
    src.geometor.primes.main
    src.geometor.primes.run
    src.geometor.primes.build_hyperbola_triad_model
@@ -66,6 +75,11 @@ Functions
    src.geometor.primes.verify_firoozbakht
    src.geometor.primes.verify_legendre
    src.geometor.primes.verify_oppermann
+   src.geometor.primes.goldbach_comet_series
+   src.geometor.primes.goldbach_count
+   src.geometor.primes.goldbach_hardy_littlewood_estimate
+   src.geometor.primes.goldbach_pairs
+   src.geometor.primes.twin_ring_mirror_silence
    src.geometor.primes.farey_mediant
    src.geometor.primes.harper_potential_quadrance_exact
    src.geometor.primes.hofstadter_bands
@@ -118,6 +132,11 @@ Functions
    src.geometor.primes.parabola_chord_intercept
    src.geometor.primes.chebyshev_psi_exact
    src.geometor.primes.chebyshev_psi_spectral
+   src.geometor.primes.gue_wigner_surmise
+   src.geometor.primes.hofstadter_level_spacings
+   src.geometor.primes.montgomery_pair_correlation
+   src.geometor.primes.poisson_spacing_density
+   src.geometor.primes.unfolded_zeta_spacings
    src.geometor.primes.build_ulam_spiral_model
    src.geometor.primes.fibonacci_parastichy_survival
    src.geometor.primes.gaussian_moat_component
@@ -135,6 +154,50 @@ Functions
 
 Package Contents
 ----------------
+
+.. py:function:: apollonian_gasket_strip(max_depth: int = 5, max_bend: int = 120) -> list[dict[str, Any]]
+
+   Generate exact integer Apollonian and Ford circles inside ``[0, 1] × [0, 1]``.
+
+   Uses complex Descartes reflections ``c' = 2*(c1 + c2 + c3) - c4`` starting
+   from the mutually tangent quadruple ``{floor y=0, ceiling y=1, C(0/1), C(1/1)}``:
+
+   - Floor ``y = 0``: ``(b=0, wx=0, wy=-1)``
+   - Ceiling ``y = 1``: ``(b=0, wx=0, wy=+1)``
+   - ``C(0/1)``: ``(b=2, wx=0, wy=+1)``
+   - ``C(1/1)``: ``(b=2, wx=2, wy=+1)``
+
+
+.. py:function:: are_ford_spheres_tangent(s1: dict[str, Any], s2: dict[str, Any]) -> bool
+
+   Return ``True`` if two 3D Ford spheres are externally tangent in exact ``Q^3``.
+
+
+.. py:function:: build_apollonian_ford_model(max_bend: int = 36) -> geometor.model.Model
+
+   Build an exact zero-float ``geometor.model.Model`` of the Apollonian–Ford strip.
+
+   Places the floor ``y = 0``, ceiling ``y = 1``, Ford baseline circles
+   (``classes=["ford"]``), and interior Apollonian circles (``classes=["apollonian"]``)
+   in exact rational coordinates ``Q^2``.
+
+
+.. py:function:: descartes_fourth_bend(b1: int, b2: int, b3: int) -> tuple[int, int]
+
+   Return the two exact integer bends ``b4`` solving Descartes' Circle Theorem.
+
+   Solves ``(b1 + b2 + b3 + b4)^2 = 2*(b1^2 + b2^2 + b3^2 + b4^2)`` as
+   ``b4 = b1 + b2 + b3 ± 2*sqrt(b1*b2 + b2*b3 + b3*b1)``.
+
+
+.. py:function:: gaussian_ford_spheres(max_norm: int = 9) -> list[dict[str, Any]]
+
+   Return exact 3D Gaussian Ford spheres over ``[0, 1] + [0, 1]i`` up to ``max_norm``.
+
+   Each coprime pair ``(alpha, beta)`` in ``Z[i]`` with ``1 <= |beta|^2 <= max_norm``
+   yields a sphere centered at ``(Re(alpha/beta), Im(alpha/beta), 1/(2*|beta|^2))``
+   with radius ``1/(2*|beta|^2)`` tangent to the complex plane ``z = 0``.
+
 
 .. py:function:: main() -> None
 
@@ -300,6 +363,43 @@ Package Contents
    :param n_max: Maximum integer ``n`` to test (``n_max >= 2``).
 
    :returns: ``True`` if every half-interval contains at least one prime.
+
+
+.. py:data:: TWIN_PRIME_CONSTANT
+   :type:  float
+   :value: 0.6601618158468696
+
+
+.. py:function:: goldbach_comet_series(max_even: int) -> list[tuple[int, int]]
+
+   Return ``[(2m, g(2m))]`` for all even ``4 <= 2m <= max_even`` via sieve lookup.
+
+
+.. py:function:: goldbach_count(even_n: int) -> int
+
+   Return the Goldbach partition count ``g(even_n)``.
+
+
+.. py:function:: goldbach_hardy_littlewood_estimate(even_n: int) -> float
+
+   Return the Hardy–Littlewood asymptotic estimate for unordered Goldbach pairs ``g(even_n)``.
+
+   Uses ``C_2 * (even_n / ln(even_n)^2) * prod_{p | (even_n/2), p > 2} (p - 1)/(p - 2)``
+   multiplied by ``2`` to match the standard singular-series Goldbach envelope
+   (note: for unordered pairs ``p <= q``, dividing by 2 matches the center band).
+
+
+.. py:function:: goldbach_pairs(even_n: int) -> list[tuple[int, int]]
+
+   Return all prime pairs ``(p, q)`` with ``p <= q`` and ``p + q == even_n``.
+
+
+.. py:function:: twin_ring_mirror_silence(even_n: int) -> list[dict[str, Any]]
+
+   Evaluate twin counter-rotating One Ring pools ``(t, even_n - t)`` for ``2 <= t <= even_n/2``.
+
+   Each beat where both ``t`` and ``even_n - t`` have zero returning waves is
+   an exact Goldbach double-silence chord.
 
 
 .. py:function:: farey_mediant(f1: sympy.Rational, f2: sympy.Rational) -> sympy.Rational
@@ -763,6 +863,11 @@ Package Contents
    :value: (14.134725141734693, 21.022039638771556, 25.01085758014569, 30.424876125859512,...
 
 
+.. py:data:: RIEMANN_ZEROS_100
+   :type:  tuple[float, ...]
+   :value: (14.134725141734693, 21.022039638771556, 25.01085758014569, 30.424876125859512,...
+
+
 .. py:function:: chebyshev_psi_exact(x: int) -> float
 
    Compute the exact Chebyshev function ``psi(x) = sum_{p^k <= x} ln(p)``.
@@ -785,6 +890,34 @@ Package Contents
    :param num_zeros: Number of zeta-zero pairs to include (``1 <= num_zeros <= 30``).
 
    :returns: Spectral approximation to ``psi(x)``.
+
+
+.. py:function:: gue_wigner_surmise(s: float) -> float
+
+   Return the GUE Wigner surmise density ``(32/pi^2) * s^2 * exp(-4*s^2/pi)``.
+
+
+.. py:function:: hofstadter_level_spacings(p: int, q: int) -> list[float]
+
+   Return mean-1 normalized nearest-neighbor band-center spacings for flux ``p/q``.
+
+
+.. py:function:: montgomery_pair_correlation(u: float) -> float
+
+   Return Montgomery's GUE pair correlation ``1 - (sin(pi*u) / (pi*u))^2``.
+
+
+.. py:function:: poisson_spacing_density(s: float) -> float
+
+   Return the uncorrelated Poisson spacing density ``exp(-s)`` for ``s >= 0``.
+
+
+.. py:function:: unfolded_zeta_spacings(num_zeros: int = 100) -> list[float]
+
+   Return unfolded nearest-neighbor spacings of the first ``num_zeros`` zeta zeros.
+
+   Scales each raw gap ``g_{k+1} - g_k`` by the local Riemann–von Mangoldt
+   density ``ln((g_k + g_{k+1}) / (4*pi)) / (2*pi)``.
 
 
 .. py:data:: GOLDEN_ANGLE
@@ -955,6 +1088,6 @@ Package Contents
 
 
 .. py:data:: __version__
-   :value: '0.8.0'
+   :value: '0.9.0'
 
 

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="geometor-svg euclid-graphic" viewBox="-0.78 -1.46 2.56 1.92" data-initial-viewbox="-0.78 -1.46 2.56 1.92" data-coord-space="math" data-graphic-id="apollonian_ford_36" data-geom-theme="dark">
+  <defs>
+    <marker id="marker" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-polygon-stroke, #36c9)"/></marker>
+    <marker id="marker-section-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="rgba(51, 102, 204, 0.25)"/></marker>
+    <marker id="marker-section" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-section-active, #36c9)"/></marker>
+    <marker id="marker-gold-dim" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="rgba(255, 215, 0, 0.25)"/></marker>
+    <marker id="marker-gold" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-golden, gold)"/></marker>
+    <marker id="marker-gold-light" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="#cc6"/></marker>
+    <marker id="marker-segment" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-segment, #90ee90)"/></marker>
+    <marker id="marker-select" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="0.0608" markerHeight="0.0608" markerUnits="userSpaceOnUse" orient="auto-start-reverse" data-geom-dot-marker="1"><circle cx="3" cy="3" r="3" fill="var(--geom-select, #0ff)"/></marker>
+    <marker id="geom-tick-1" viewBox="-6 -6 12 12" refX="0" refY="0" markerWidth="0.0448" markerHeight="0.0448" markerUnits="userSpaceOnUse" orient="auto" data-geom-tick-marker="1"><line x1="0" y1="-4.5" x2="0" y2="4.5" class="geom-tick-mark"/></marker>
+    <marker id="geom-tick-2" viewBox="-6 -6 12 12" refX="0" refY="0" markerWidth="0.0448" markerHeight="0.0448" markerUnits="userSpaceOnUse" orient="auto" data-geom-tick-marker="1"><line x1="-1.8" y1="-4.5" x2="-1.8" y2="4.5" class="geom-tick-mark"/><line x1="1.8" y1="-4.5" x2="1.8" y2="4.5" class="geom-tick-mark"/></marker>
+    <marker id="geom-tick-3" viewBox="-6 -6 12 12" refX="0" refY="0" markerWidth="0.0448" markerHeight="0.0448" markerUnits="userSpaceOnUse" orient="auto" data-geom-tick-marker="1"><line x1="-3.2" y1="-4.5" x2="-3.2" y2="4.5" class="geom-tick-mark"/><line x1="0" y1="-4.5" x2="0" y2="4.5" class="geom-tick-mark"/><line x1="3.2" y1="-4.5" x2="3.2" y2="4.5" class="geom-tick-mark"/></marker>
+  </defs>
+  <g data-layer="graphics" id="graphics">
+    <path data-id="floor" data-ref="floor" data-type="segment" data-step-index="4" class="segment given" data-category="graphics" d="M 0 0 L 0.5 0 L 1 0" fill="none" marker-start="url(#marker-segment)" marker-end="url(#marker-segment)"/>
+    <path data-id="ceiling" data-ref="ceiling" data-type="segment" data-step-index="5" class="segment given" data-category="graphics" d="M 0 -1 L 0.5 -1 L 1 -1" fill="none" marker-start="url(#marker-segment)" marker-end="url(#marker-segment)"/>
+  </g>
+  <g data-layer="highlights" id="highlights" style="pointer-events: none;">
+    <circle data-highlight-for="F0" cx="0" cy="0" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="F1" cx="1" cy="0" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_0" cx="0" cy="-1" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_1" cx="1" cy="-1" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="C_0" cx="0" cy="-0.5" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_0_b2" class="highlight-segment" points="0,-0.5 0,-1" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_1" cx="1" cy="-0.5" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_1_b2" class="highlight-segment" points="1,-0.5 1,-1" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_2" cx="0.5" cy="-0.125" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_2" cx="0.5" cy="-0.25" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_2_b8" class="highlight-segment" points="0.5,-0.125 0.5,-0.25" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_3" cx="0.5" cy="-0.875" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_3" cx="0.5" cy="-1" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_3_b8" class="highlight-segment" points="0.5,-0.875 0.5,-1" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_4" cx="0.33333" cy="-0.05556" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_4" cx="0.33333" cy="-0.11111" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_4_b18" class="highlight-segment" points="0.33333,-0.05556 0.33333,-0.11111" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_5" cx="0.33333" cy="-0.94444" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_5" cx="0.33333" cy="-1" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_5_b18" class="highlight-segment" points="0.33333,-0.94444 0.33333,-1" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_6" cx="0.66667" cy="-0.05556" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_6" cx="0.66667" cy="-0.11111" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_6_b18" class="highlight-segment" points="0.66667,-0.05556 0.66667,-0.11111" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_7" cx="0.66667" cy="-0.94444" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_7" cx="0.66667" cy="-1" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_7_b18" class="highlight-segment" points="0.66667,-0.94444 0.66667,-1" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_8" cx="0.5" cy="-0.29167" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_8" cx="0.5" cy="-0.33333" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_8_b24" class="highlight-segment" points="0.5,-0.29167 0.5,-0.33333" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_9" cx="0.5" cy="-0.70833" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_9" cx="0.5" cy="-0.75" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_9_b24" class="highlight-segment" points="0.5,-0.70833 0.5,-0.75" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_10" cx="0.25" cy="-0.03125" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_10" cx="0.25" cy="-0.0625" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_10_b32" class="highlight-segment" points="0.25,-0.03125 0.25,-0.0625" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_11" cx="0.25" cy="-0.96875" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_11" cx="0.25" cy="-1" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_11_b32" class="highlight-segment" points="0.25,-0.96875 0.25,-1" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_12" cx="0.75" cy="-0.03125" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_12" cx="0.75" cy="-0.0625" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_12_b32" class="highlight-segment" points="0.75,-0.03125 0.75,-0.0625" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+    <circle data-highlight-for="C_13" cx="0.75" cy="-0.96875" r="0.0304" class="highlight-point" style="display: none;"/>
+    <circle data-highlight-for="R_13" cx="0.75" cy="-1" r="0.0304" class="highlight-point" style="display: none;"/>
+    <polyline data-highlight-for="K_13_b32" class="highlight-segment" points="0.75,-0.96875 0.75,-1" marker-start="url(#marker-select)" marker-end="url(#marker-select)" style="display: none;"/>
+  </g>
+  <g data-layer="elements" id="elements">
+    <circle data-id="K_0_b2" data-ref="K_0_b2" data-type="circle" data-step-index="7" class="circle ford" data-category="elements" cx="0" cy="-0.5" r="0.5" fill="none"/>
+    <circle data-id="K_1_b2" data-ref="K_1_b2" data-type="circle" data-step-index="9" class="circle ford" data-category="elements" cx="1" cy="-0.5" r="0.5" fill="none"/>
+    <circle data-id="K_2_b8" data-ref="K_2_b8" data-type="circle" data-step-index="12" class="circle ford" data-category="elements" cx="0.5" cy="-0.125" r="0.125" fill="none"/>
+    <circle data-id="K_3_b8" data-ref="K_3_b8" data-type="circle" data-step-index="15" class="circle apollonian" data-category="elements" cx="0.5" cy="-0.875" r="0.125" fill="none"/>
+    <circle data-id="K_4_b18" data-ref="K_4_b18" data-type="circle" data-step-index="18" class="circle ford" data-category="elements" cx="0.33333" cy="-0.05556" r="0.05556" fill="none"/>
+    <circle data-id="K_5_b18" data-ref="K_5_b18" data-type="circle" data-step-index="21" class="circle apollonian" data-category="elements" cx="0.33333" cy="-0.94444" r="0.05556" fill="none"/>
+    <circle data-id="K_6_b18" data-ref="K_6_b18" data-type="circle" data-step-index="24" class="circle ford" data-category="elements" cx="0.66667" cy="-0.05556" r="0.05556" fill="none"/>
+    <circle data-id="K_7_b18" data-ref="K_7_b18" data-type="circle" data-step-index="27" class="circle apollonian" data-category="elements" cx="0.66667" cy="-0.94444" r="0.05556" fill="none"/>
+    <circle data-id="K_8_b24" data-ref="K_8_b24" data-type="circle" data-step-index="30" class="circle apollonian" data-category="elements" cx="0.5" cy="-0.29167" r="0.04167" fill="none"/>
+    <circle data-id="K_9_b24" data-ref="K_9_b24" data-type="circle" data-step-index="33" class="circle apollonian" data-category="elements" cx="0.5" cy="-0.70833" r="0.04167" fill="none"/>
+    <circle data-id="K_10_b32" data-ref="K_10_b32" data-type="circle" data-step-index="36" class="circle ford" data-category="elements" cx="0.25" cy="-0.03125" r="0.03125" fill="none"/>
+    <circle data-id="K_11_b32" data-ref="K_11_b32" data-type="circle" data-step-index="39" class="circle apollonian" data-category="elements" cx="0.25" cy="-0.96875" r="0.03125" fill="none"/>
+    <circle data-id="K_12_b32" data-ref="K_12_b32" data-type="circle" data-step-index="42" class="circle ford" data-category="elements" cx="0.75" cy="-0.03125" r="0.03125" fill="none"/>
+    <circle data-id="K_13_b32" data-ref="K_13_b32" data-type="circle" data-step-index="45" class="circle apollonian" data-category="elements" cx="0.75" cy="-0.96875" r="0.03125" fill="none"/>
+  </g>
+  <g data-layer="points" id="points">
+    <circle data-id="F0" data-ref="F0" data-type="point" data-step-index="0" class="point given" data-category="points" cx="0" cy="0" r="0.016" data-latex-x="0" data-latex-y="0"/>
+    <circle data-id="F1" data-ref="F1" data-type="point" data-step-index="1" class="point given" data-category="points" cx="1" cy="0" r="0.016" data-latex-x="1" data-latex-y="0"/>
+    <circle data-id="R_0" data-ref="R_0" data-type="point" data-step-index="2" class="point given" data-category="points" cx="0" cy="-1" r="0.016" data-latex-x="0" data-latex-y="1"/>
+    <circle data-id="R_1" data-ref="R_1" data-type="point" data-step-index="3" class="point given" data-category="points" cx="1" cy="-1" r="0.016" data-latex-x="1" data-latex-y="1"/>
+    <circle data-id="C_0" data-ref="C_0" data-type="point" data-step-index="6" class="point guide" data-category="points" cx="0" cy="-0.5" r="0.016" data-latex-x="0" data-latex-y="\frac{1}{2}"/>
+    <circle data-id="C_1" data-ref="C_1" data-type="point" data-step-index="8" class="point guide" data-category="points" cx="1" cy="-0.5" r="0.016" data-latex-x="1" data-latex-y="\frac{1}{2}"/>
+    <circle data-id="C_2" data-ref="C_2" data-type="point" data-step-index="10" class="point guide" data-category="points" cx="0.5" cy="-0.125" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="\frac{1}{8}"/>
+    <circle data-id="R_2" data-ref="R_2" data-type="point" data-step-index="11" class="point guide" data-category="points" cx="0.5" cy="-0.25" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="\frac{1}{4}"/>
+    <circle data-id="C_3" data-ref="C_3" data-type="point" data-step-index="13" class="point guide" data-category="points" cx="0.5" cy="-0.875" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="\frac{7}{8}"/>
+    <circle data-id="R_3" data-ref="R_3" data-type="point" data-step-index="14" class="point guide" data-category="points" cx="0.5" cy="-1" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="1"/>
+    <circle data-id="C_4" data-ref="C_4" data-type="point" data-step-index="16" class="point guide" data-category="points" cx="0.33333" cy="-0.05556" r="0.016" data-latex-x="\frac{1}{3}" data-latex-y="\frac{1}{18}"/>
+    <circle data-id="R_4" data-ref="R_4" data-type="point" data-step-index="17" class="point guide" data-category="points" cx="0.33333" cy="-0.11111" r="0.016" data-latex-x="\frac{1}{3}" data-latex-y="\frac{1}{9}"/>
+    <circle data-id="C_5" data-ref="C_5" data-type="point" data-step-index="19" class="point guide" data-category="points" cx="0.33333" cy="-0.94444" r="0.016" data-latex-x="\frac{1}{3}" data-latex-y="\frac{17}{18}"/>
+    <circle data-id="R_5" data-ref="R_5" data-type="point" data-step-index="20" class="point guide" data-category="points" cx="0.33333" cy="-1" r="0.016" data-latex-x="\frac{1}{3}" data-latex-y="1"/>
+    <circle data-id="C_6" data-ref="C_6" data-type="point" data-step-index="22" class="point guide" data-category="points" cx="0.66667" cy="-0.05556" r="0.016" data-latex-x="\frac{2}{3}" data-latex-y="\frac{1}{18}"/>
+    <circle data-id="R_6" data-ref="R_6" data-type="point" data-step-index="23" class="point guide" data-category="points" cx="0.66667" cy="-0.11111" r="0.016" data-latex-x="\frac{2}{3}" data-latex-y="\frac{1}{9}"/>
+    <circle data-id="C_7" data-ref="C_7" data-type="point" data-step-index="25" class="point guide" data-category="points" cx="0.66667" cy="-0.94444" r="0.016" data-latex-x="\frac{2}{3}" data-latex-y="\frac{17}{18}"/>
+    <circle data-id="R_7" data-ref="R_7" data-type="point" data-step-index="26" class="point guide" data-category="points" cx="0.66667" cy="-1" r="0.016" data-latex-x="\frac{2}{3}" data-latex-y="1"/>
+    <circle data-id="C_8" data-ref="C_8" data-type="point" data-step-index="28" class="point guide" data-category="points" cx="0.5" cy="-0.29167" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="\frac{7}{24}"/>
+    <circle data-id="R_8" data-ref="R_8" data-type="point" data-step-index="29" class="point guide" data-category="points" cx="0.5" cy="-0.33333" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="\frac{1}{3}"/>
+    <circle data-id="C_9" data-ref="C_9" data-type="point" data-step-index="31" class="point guide" data-category="points" cx="0.5" cy="-0.70833" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="\frac{17}{24}"/>
+    <circle data-id="R_9" data-ref="R_9" data-type="point" data-step-index="32" class="point guide" data-category="points" cx="0.5" cy="-0.75" r="0.016" data-latex-x="\frac{1}{2}" data-latex-y="\frac{3}{4}"/>
+    <circle data-id="C_10" data-ref="C_10" data-type="point" data-step-index="34" class="point guide" data-category="points" cx="0.25" cy="-0.03125" r="0.016" data-latex-x="\frac{1}{4}" data-latex-y="\frac{1}{32}"/>
+    <circle data-id="R_10" data-ref="R_10" data-type="point" data-step-index="35" class="point guide" data-category="points" cx="0.25" cy="-0.0625" r="0.016" data-latex-x="\frac{1}{4}" data-latex-y="\frac{1}{16}"/>
+    <circle data-id="C_11" data-ref="C_11" data-type="point" data-step-index="37" class="point guide" data-category="points" cx="0.25" cy="-0.96875" r="0.016" data-latex-x="\frac{1}{4}" data-latex-y="\frac{31}{32}"/>
+    <circle data-id="R_11" data-ref="R_11" data-type="point" data-step-index="38" class="point guide" data-category="points" cx="0.25" cy="-1" r="0.016" data-latex-x="\frac{1}{4}" data-latex-y="1"/>
+    <circle data-id="C_12" data-ref="C_12" data-type="point" data-step-index="40" class="point guide" data-category="points" cx="0.75" cy="-0.03125" r="0.016" data-latex-x="\frac{3}{4}" data-latex-y="\frac{1}{32}"/>
+    <circle data-id="R_12" data-ref="R_12" data-type="point" data-step-index="41" class="point guide" data-category="points" cx="0.75" cy="-0.0625" r="0.016" data-latex-x="\frac{3}{4}" data-latex-y="\frac{1}{16}"/>
+    <circle data-id="C_13" data-ref="C_13" data-type="point" data-step-index="43" class="point guide" data-category="points" cx="0.75" cy="-0.96875" r="0.016" data-latex-x="\frac{3}{4}" data-latex-y="\frac{31}{32}"/>
+    <circle data-id="R_13" data-ref="R_13" data-type="point" data-step-index="44" class="point guide" data-category="points" cx="0.75" cy="-1" r="0.016" data-latex-x="\frac{3}{4}" data-latex-y="1"/>
+  </g>
+  <g data-layer="labels" id="labels">
+    <text data-point-id="F0" data-ref="F0" data-anchor-x="0" data-anchor-y="0" x="0.0352" y="-0.032" text-anchor="start" font-size="0.0512" class="point-label given-label">F0</text>
+    <text data-point-id="F1" data-ref="F1" data-anchor-x="1" data-anchor-y="0" x="1.0352" y="-0.032" text-anchor="start" font-size="0.0512" class="point-label given-label">F1</text>
+    <text data-point-id="R_0" data-ref="R_0" data-anchor-x="0" data-anchor-y="-1" x="0.0352" y="-1.032" text-anchor="start" font-size="0.0512" class="point-label given-label">R<tspan dy="0.28em" font-size="0.72em">0</tspan></text>
+    <text data-point-id="R_1" data-ref="R_1" data-anchor-x="1" data-anchor-y="-1" x="1.0352" y="-1.032" text-anchor="start" font-size="0.0512" class="point-label given-label">R<tspan dy="0.28em" font-size="0.72em">1</tspan></text>
+    <text data-point-id="C_0" data-ref="C_0" data-anchor-x="0" data-anchor-y="-0.5" x="0.0352" y="-0.532" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">0</tspan></text>
+    <text data-point-id="C_1" data-ref="C_1" data-anchor-x="1" data-anchor-y="-0.5" x="1.0352" y="-0.532" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">1</tspan></text>
+    <text data-point-id="C_2" data-ref="C_2" data-anchor-x="0.5" data-anchor-y="-0.125" x="0.5352" y="-0.157" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">2</tspan></text>
+    <text data-point-id="R_2" data-ref="R_2" data-anchor-x="0.5" data-anchor-y="-0.25" x="0.5352" y="-0.282" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">2</tspan></text>
+    <text data-point-id="C_3" data-ref="C_3" data-anchor-x="0.5" data-anchor-y="-0.875" x="0.5352" y="-0.907" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">3</tspan></text>
+    <text data-point-id="R_3" data-ref="R_3" data-anchor-x="0.5" data-anchor-y="-1" x="0.5352" y="-1.032" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">3</tspan></text>
+    <text data-point-id="C_4" data-ref="C_4" data-anchor-x="0.33333" data-anchor-y="-0.05556" x="0.36853" y="-0.08756" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">4</tspan></text>
+    <text data-point-id="R_4" data-ref="R_4" data-anchor-x="0.33333" data-anchor-y="-0.11111" x="0.36853" y="-0.14311" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">4</tspan></text>
+    <text data-point-id="C_5" data-ref="C_5" data-anchor-x="0.33333" data-anchor-y="-0.94444" x="0.36853" y="-0.97644" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">5</tspan></text>
+    <text data-point-id="R_5" data-ref="R_5" data-anchor-x="0.33333" data-anchor-y="-1" x="0.36853" y="-1.032" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">5</tspan></text>
+    <text data-point-id="C_6" data-ref="C_6" data-anchor-x="0.66667" data-anchor-y="-0.05556" x="0.63147" y="-0.08756" text-anchor="end" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">6</tspan></text>
+    <text data-point-id="R_6" data-ref="R_6" data-anchor-x="0.66667" data-anchor-y="-0.11111" x="0.70187" y="-0.14311" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">6</tspan></text>
+    <text data-point-id="C_7" data-ref="C_7" data-anchor-x="0.66667" data-anchor-y="-0.94444" x="0.70187" y="-0.88684" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">7</tspan></text>
+    <text data-point-id="R_7" data-ref="R_7" data-anchor-x="0.66667" data-anchor-y="-1" x="0.66667" y="-1.0448" text-anchor="middle" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">7</tspan></text>
+    <text data-point-id="C_8" data-ref="C_8" data-anchor-x="0.5" data-anchor-y="-0.29167" x="0.4648" y="-0.32367" text-anchor="end" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">8</tspan></text>
+    <text data-point-id="R_8" data-ref="R_8" data-anchor-x="0.5" data-anchor-y="-0.33333" x="0.5352" y="-0.36533" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">8</tspan></text>
+    <text data-point-id="C_9" data-ref="C_9" data-anchor-x="0.5" data-anchor-y="-0.70833" x="0.5352" y="-0.74033" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">9</tspan></text>
+    <text data-point-id="R_9" data-ref="R_9" data-anchor-x="0.5" data-anchor-y="-0.75" x="0.4648" y="-0.782" text-anchor="end" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">9</tspan></text>
+    <text data-point-id="C_10" data-ref="C_10" data-anchor-x="0.25" data-anchor-y="-0.03125" x="0.2852" y="0.02635" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">10</tspan></text>
+    <text data-point-id="R_10" data-ref="R_10" data-anchor-x="0.25" data-anchor-y="-0.0625" x="0.2148" y="-0.0945" text-anchor="end" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">10</tspan></text>
+    <text data-point-id="C_11" data-ref="C_11" data-anchor-x="0.25" data-anchor-y="-0.96875" x="0.2084" y="-0.95275" text-anchor="end" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">11</tspan></text>
+    <text data-point-id="R_11" data-ref="R_11" data-anchor-x="0.25" data-anchor-y="-1" x="0.25" y="-1.0448" text-anchor="middle" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">11</tspan></text>
+    <text data-point-id="C_12" data-ref="C_12" data-anchor-x="0.75" data-anchor-y="-0.03125" x="0.7852" y="-0.06325" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">12</tspan></text>
+    <text data-point-id="R_12" data-ref="R_12" data-anchor-x="0.75" data-anchor-y="-0.0625" x="0.7852" y="-0.0049" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">12</tspan></text>
+    <text data-point-id="C_13" data-ref="C_13" data-anchor-x="0.75" data-anchor-y="-0.96875" x="0.7852" y="-1.00075" text-anchor="start" font-size="0.0448" class="point-label guide-label">C<tspan dy="0.28em" font-size="0.72em">13</tspan></text>
+    <text data-point-id="R_13" data-ref="R_13" data-anchor-x="0.75" data-anchor-y="-1" x="0.7852" y="-0.9424" text-anchor="start" font-size="0.0448" class="point-label guide-label">R<tspan dy="0.28em" font-size="0.72em">13</tspan></text>
+  </g>
+</svg>

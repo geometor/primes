@@ -20,6 +20,7 @@ Attributes
 .. autoapisummary::
 
    src.geometor.primes.spectral.RIEMANN_ZEROS_30
+   src.geometor.primes.spectral.RIEMANN_ZEROS_100
 
 
 Functions
@@ -29,12 +30,22 @@ Functions
 
    src.geometor.primes.spectral.chebyshev_psi_exact
    src.geometor.primes.spectral.chebyshev_psi_spectral
+   src.geometor.primes.spectral.unfolded_zeta_spacings
+   src.geometor.primes.spectral.gue_wigner_surmise
+   src.geometor.primes.spectral.poisson_spacing_density
+   src.geometor.primes.spectral.montgomery_pair_correlation
+   src.geometor.primes.spectral.hofstadter_level_spacings
 
 
 Module Contents
 ---------------
 
 .. py:data:: RIEMANN_ZEROS_30
+   :type:  tuple[float, ...]
+   :value: (14.134725141734693, 21.022039638771556, 25.01085758014569, 30.424876125859512,...
+
+
+.. py:data:: RIEMANN_ZEROS_100
    :type:  tuple[float, ...]
    :value: (14.134725141734693, 21.022039638771556, 25.01085758014569, 30.424876125859512,...
 
@@ -61,5 +72,33 @@ Module Contents
    :param num_zeros: Number of zeta-zero pairs to include (``1 <= num_zeros <= 30``).
 
    :returns: Spectral approximation to ``psi(x)``.
+
+
+.. py:function:: unfolded_zeta_spacings(num_zeros: int = 100) -> list[float]
+
+   Return unfolded nearest-neighbor spacings of the first ``num_zeros`` zeta zeros.
+
+   Scales each raw gap ``g_{k+1} - g_k`` by the local Riemann–von Mangoldt
+   density ``ln((g_k + g_{k+1}) / (4*pi)) / (2*pi)``.
+
+
+.. py:function:: gue_wigner_surmise(s: float) -> float
+
+   Return the GUE Wigner surmise density ``(32/pi^2) * s^2 * exp(-4*s^2/pi)``.
+
+
+.. py:function:: poisson_spacing_density(s: float) -> float
+
+   Return the uncorrelated Poisson spacing density ``exp(-s)`` for ``s >= 0``.
+
+
+.. py:function:: montgomery_pair_correlation(u: float) -> float
+
+   Return Montgomery's GUE pair correlation ``1 - (sin(pi*u) / (pi*u))^2``.
+
+
+.. py:function:: hofstadter_level_spacings(p: int, q: int) -> list[float]
+
+   Return mean-1 normalized nearest-neighbor band-center spacings for flux ``p/q``.
 
 

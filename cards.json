@@ -174,6 +174,48 @@
         "p.19"
       ]
     },
+    "catalog/01-wave-and-circle-sieves/06-apollonian-ford-spheres/index": {
+      "id": "catalog/01-wave-and-circle-sieves/06-apollonian-ford-spheres/index",
+      "docname": "catalog/01-wave-and-circle-sieves/06-apollonian-ford-spheres/index",
+      "type": "construction",
+      "title": "Apollonian Gasket & 3D Gaussian Ford Spheres",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/06-apollonian-ford-spheres/",
+      "subtitle": "Descartes’ Circle Theorem, Integer Bends & Z[i] Sphere Packings",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "P.21 · Family 01 · Descartes (1643) & Ford (1938)",
+      "description": "Exact integer Descartes reflections filling the unit Ford strip [0, 1] × [0, 1] and 3D Ford spheres over the Gaussian integers Z[i].",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/apollonian_ford_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/apollonian_ford_plate_thumb_72ed767f30.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 233,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/apollonian_ford_plate_hero_05f22bdc2d.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 465,
+      "image_alt": "Apollonian Strip Gasket and 3D Gaussian Ford Spheres"
+    },
+    "catalog/01-wave-and-circle-sieves/07-goldbach-mirror/index": {
+      "id": "catalog/01-wave-and-circle-sieves/07-goldbach-mirror/index",
+      "docname": "catalog/01-wave-and-circle-sieves/07-goldbach-mirror/index",
+      "type": "construction",
+      "title": "Goldbach Comet & Twin One-Ring Mirror",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/07-goldbach-mirror/",
+      "subtitle": "Counter-Propagating Wave Pools & Double-Silence Chords",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "P.22 · Family 01 · Goldbach (1742) & Hardy–Littlewood (1923)",
+      "description": "Counter-propagating One Ring pools (t forward, 2n − t backward) turn Goldbach partitions 2n = p + q into simultaneous double-silence chords.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/goldbach_comet_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/goldbach_comet_plate_thumb_f16814c432.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 225,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/goldbach_comet_plate_hero_400c763921.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 451,
+      "image_alt": "Goldbach Comet and Twin One-Ring Mirror double-silence chords at 2n = 100"
+    },
     "catalog/01-wave-and-circle-sieves/index": {
       "id": "catalog/01-wave-and-circle-sieves/index",
       "docname": "catalog/01-wave-and-circle-sieves/index",
@@ -754,6 +796,27 @@
         "p.16"
       ]
     },
+    "catalog/05-complex-lattices-and-spectral/05-gue-spectral-repulsion/index": {
+      "id": "catalog/05-complex-lattices-and-spectral/05-gue-spectral-repulsion/index",
+      "docname": "catalog/05-complex-lattices-and-spectral/05-gue-spectral-repulsion/index",
+      "type": "construction",
+      "title": "Montgomery–Odlyzko GUE & Butterfly Repulsion",
+      "url": "https://geometor.github.io/primes/catalog/05-complex-lattices-and-spectral/05-gue-spectral-repulsion/",
+      "subtitle": "Zeta-Zero Level Repulsion & Hofstadter Quantum Band Spacings",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "P.23 · Family 05 · Montgomery (1973) & Odlyzko (1987)",
+      "description": "Unfolded spacing statistics of the first 100 Riemann zeta zeros matching the GUE Wigner surmise P(0) = 0, contrasted with Hofstadter’s butterfly spectrum.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/gue_butterfly_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/gue_butterfly_plate_thumb_4f2e93cbac.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 225,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/gue_butterfly_plate_hero_e1b8b83dc1.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 451,
+      "image_alt": "Riemann zeta-zero spacing histogram against GUE Wigner surmise and Hofstadter band-center spacings at q = 37"
+    },
     "catalog/05-complex-lattices-and-spectral/index": {
       "id": "catalog/05-complex-lattices-and-spectral/index",
       "docname": "catalog/05-complex-lattices-and-spectral/index",
@@ -777,23 +840,23 @@
       "id": "catalog/comparative_table",
       "docname": "catalog/comparative_table",
       "type": "article",
-      "title": "Comparative Table of All 20 Prime Models",
+      "title": "Comparative Table of All 23 Prime Models",
       "url": "https://geometor.github.io/primes/catalog/comparative_table.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.20.",
+      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.23.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image_alt": "Comparative Table of All 20 Prime Models"
+      "image_alt": "Comparative Table of All 23 Prime Models"
     },
     "catalog/crossroads": {
       "id": "catalog/crossroads",
       "docname": "catalog/crossroads",
       "type": "article",
-      "title": "Crossroads: How All 20 Prime Models Intersect",
+      "title": "Crossroads: How All 23 Prime Models Intersect",
       "url": "https://geometor.github.io/primes/catalog/crossroads.html",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Unified Observatory · P.1–P.20 · Ten Structural Bridges",
-      "description": "Explore a single integer simultaneously across all 20 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses, river-teeth Web Audio, and ten dark archival bridges.",
+      "hero_kicker": "Unified Observatory · P.1–P.23 · Thirteen Structural Bridges",
+      "description": "Explore a single integer simultaneously across all 23 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, eight live Rosetta lenses, river-teeth Web Audio, and thirteen dark archival bridges.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/bridge_04_ford_rosetta.png",
@@ -813,8 +876,8 @@
       "url": "https://geometor.github.io/primes/catalog/",
       "subtitle": "Five Families in Exact Symbolic Algebra & Visual Number Theory",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Primes Index · P.1–P.20 · 5 Geometric Families",
-      "description": "Twenty geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool, Ford circles, Stern–Brocot/Poincaré Disk, and modular cardioids to primorial wheels, parabola sieves, Polar Prime Galaxies, Vogel…",
+      "hero_kicker": "Primes Index · P.1–P.23 · 5 Geometric Families",
+      "description": "Twenty-three geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool, Ford circles, Stern–Brocot/Poincaré Disk, Apollonian gaskets, 3D Gaussian Ford spheres, Goldbach mirror, and modular cardioids…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
@@ -1102,6 +1165,31 @@
         ]
       }
     },
+    "log/26.360-180000/index": {
+      "id": "log/26.360-180000/index",
+      "docname": "log/26.360-180000/index",
+      "type": "log",
+      "title": "Release v0.9.0: Apollonian–Ford, Goldbach Mirror, GUE & Butterfly Films",
+      "url": "https://geometor.github.io/primes/log/26.360-180000/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Quiet v0.9.0 wave uniting three major missing pillars of the geometric prime atlas (P.21–P.23) with two pure-graphical native 2560×1440 PHOTON Studio films centering Ford Circles and Hofstadter’s Butterfly.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release v0.9.0: Apollonian–Ford, Goldbach Mirror, GUE & Butterfly Films",
+      "facets": {
+        "date": "2026-12-26",
+        "tags": [
+          "release",
+          "apollonian",
+          "goldbach",
+          "gue",
+          "hofstadter",
+          "ford",
+          "film",
+          "crossroads"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -1125,6 +1213,18 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.__main__"
+    },
+    "modules/api/src/geometor/primes/apollonian/index": {
+      "id": "modules/api/src/geometor/primes/apollonian/index",
+      "docname": "modules/api/src/geometor/primes/apollonian/index",
+      "type": "article",
+      "title": "src.geometor.primes.apollonian",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/apollonian/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Apollonian strip gaskets, Descartes’ Circle Theorem, and 3D Gaussian Ford spheres.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.apollonian"
     },
     "modules/api/src/geometor/primes/app/index": {
       "id": "modules/api/src/geometor/primes/app/index",
@@ -1173,6 +1273,18 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.gaps"
+    },
+    "modules/api/src/geometor/primes/goldbach/index": {
+      "id": "modules/api/src/geometor/primes/goldbach/index",
+      "docname": "modules/api/src/geometor/primes/goldbach/index",
+      "type": "article",
+      "title": "src.geometor.primes.goldbach",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/goldbach/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Goldbach Comet, Hardy–Littlewood twin-prime estimate, and Twin One-Ring Mirror.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.goldbach"
     },
     "modules/api/src/geometor/primes/hofstadter/index": {
       "id": "modules/api/src/geometor/primes/hofstadter/index",

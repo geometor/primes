@@ -1,0 +1,77 @@
+src.geometor.primes.goldbach
+============================
+
+.. py:module:: src.geometor.primes.goldbach
+
+.. autoapi-nested-parse::
+
+   Goldbach Comet, Hardy–Littlewood twin-prime estimate, and Twin One-Ring Mirror.
+
+   Models Christian Goldbach's 1742 conjecture (**P.22**) inside the wave geometry
+   of Mac Baconai's One Ring (**P.1**): running two counter-propagating circular
+   pools — ``t`` forward and ``2n - t`` backward — turns every Goldbach partition
+   ``2n = p + q`` into a **double-silence chord** where neither pool hears a
+   returning composite pulse.
+
+
+
+Attributes
+----------
+
+.. autoapisummary::
+
+   src.geometor.primes.goldbach.TWIN_PRIME_CONSTANT
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.goldbach.goldbach_pairs
+   src.geometor.primes.goldbach.goldbach_count
+   src.geometor.primes.goldbach.goldbach_comet_series
+   src.geometor.primes.goldbach.twin_ring_mirror_silence
+   src.geometor.primes.goldbach.goldbach_hardy_littlewood_estimate
+
+
+Module Contents
+---------------
+
+.. py:data:: TWIN_PRIME_CONSTANT
+   :type:  float
+   :value: 0.6601618158468696
+
+
+.. py:function:: goldbach_pairs(even_n: int) -> list[tuple[int, int]]
+
+   Return all prime pairs ``(p, q)`` with ``p <= q`` and ``p + q == even_n``.
+
+
+.. py:function:: goldbach_count(even_n: int) -> int
+
+   Return the Goldbach partition count ``g(even_n)``.
+
+
+.. py:function:: goldbach_comet_series(max_even: int) -> list[tuple[int, int]]
+
+   Return ``[(2m, g(2m))]`` for all even ``4 <= 2m <= max_even`` via sieve lookup.
+
+
+.. py:function:: twin_ring_mirror_silence(even_n: int) -> list[dict[str, Any]]
+
+   Evaluate twin counter-rotating One Ring pools ``(t, even_n - t)`` for ``2 <= t <= even_n/2``.
+
+   Each beat where both ``t`` and ``even_n - t`` have zero returning waves is
+   an exact Goldbach double-silence chord.
+
+
+.. py:function:: goldbach_hardy_littlewood_estimate(even_n: int) -> float
+
+   Return the Hardy–Littlewood asymptotic estimate for unordered Goldbach pairs ``g(even_n)``.
+
+   Uses ``C_2 * (even_n / ln(even_n)^2) * prod_{p | (even_n/2), p > 2} (p - 1)/(p - 2)``
+   multiplied by ``2`` to match the standard singular-series Goldbach envelope
+   (note: for unordered pairs ``p <= q``, dividing by 2 matches the center band).
+
+
