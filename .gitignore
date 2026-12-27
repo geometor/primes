@@ -43,6 +43,7 @@ videos/**/style_frames/
 videos/**/.tts_cache/
 videos/**/segments/
 videos/**/*_thumb.png
+videos/**/narration.json
 
 # Editor & OS scratch files
 *.swp

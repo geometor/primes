@@ -34,12 +34,19 @@
 </div>
 
 <script src="butterfly_data.js"></script>
+<script src="timeline.js"></script>
 <script>
 (() => {
   "use strict";
 
   const params = new URLSearchParams(window.location.search);
-  const DURATION = 110.0;
+  const TL = window.GEOMETOR_TIMELINE || null;
+  const DURATION = TL ? TL.duration : 110.0;
+  const MOVS = TL ? TL.movements : [
+    { start: 0, end: 14 }, { start: 14, end: 28 }, { start: 28, end: 42 }, { start: 42, end: 58 },
+    { start: 58, end: 72 }, { start: 72, end: 88 }, { start: 88, end: 102 }, { start: 102, end: 110 },
+  ];
+  const CUES = TL ? TL.cues : null;
   const W = parseInt(params.get("w") || params.get("__studio_w") || "2560", 10);
   const H = parseInt(params.get("h") || params.get("__studio_h") || "1440", 10);
   const HEADLESS = params.has("t") || params.has("__studio_w");
@@ -189,10 +196,22 @@
   }
   function clamp01(x) { return Math.max(0, Math.min(1, x)); }
   function smoothstep(a, b, x) {
-    const u = clamp01((x - a) / (b - a));
+    const u = clamp01((x - a) / Math.max(1e-6, b - a));
     return u * u * (3 - 2 * u);
   }
   function easeInOut(u) { u = clamp01(u); return u * u * (3 - 2 * u); }
+  function cuePulse(tSec, cueT, decay = 6.5) {
+    const dt = tSec - cueT;
+    return dt >= 0 && dt < 0.75 ? Math.exp(-dt * decay) : 0;
+  }
+  function activeItem(list, tSec) {
+    let cur = list[0];
+    for (let i = 0; i < list.length; i++) {
+      if (tSec >= list[i].t) cur = list[i];
+      else break;
+    }
+    return cur;
+  }
 
   const PHI = (1 + Math.sqrt(5)) / 2;
   const GOLDEN_TURN = 2 - PHI;
@@ -333,7 +352,8 @@
     ctx.lineWidth = 3.6 * S;
     ctx.beginPath(); ctx.moveTo(tx0, ty); ctx.lineTo(tx0 + frac * (tx1 - tx0), ty); ctx.stroke();
 
-    for (const sec of [0, 14, 28, 42, 58, 72, 88, 102, 110]) {
+    const tickSecs = MOVS.map((m) => m.start).concat([DURATION]);
+    for (const sec of tickSecs) {
       const mx = tx0 + (sec / DURATION) * (tx1 - tx0);
       ctx.strokeStyle = sec <= tSec ? C.gold : C.borderLit;
       ctx.lineWidth = 2.2 * S;
@@ -363,18 +383,20 @@
   }
 
   function drawFordSkyline(x0, yBase, w, h, maxQ, alpha = 0.72, showTicks = true) {
-    const yMax = 0.56;
+    // Enforce exact 1:1 Euclidean scale (scaleX === scaleY === w) so Ford circles stay true circles.
+    const yMax = h / w;
     const X = (a) => x0 + a * w;
-    const Y = (v) => yBase - (v / yMax) * h;
+    const Y = (v) => yBase - v * w;
     ctx.save();
     ctx.lineWidth = 1.65 * S;
     for (let q = 1; q <= maxQ; q++) {
       const r = 1 / (2 * q * q);
+      if (2 * r > yMax + 0.002 && q > 2) continue;
       for (let p = 0; p <= q; p++) {
         if (gcd(p, q) !== 1) continue;
         ctx.strokeStyle = q <= 2 ? `rgba(240,190,89,${alpha * 0.80})` : `rgba(86,104,130,${alpha})`;
         ctx.beginPath();
-        ctx.ellipse(X(p / q), Y(r), r * w, r * (h / yMax), 0, 0, Math.PI * 2);
+        ctx.arc(X(p / q), Y(r), r * w, 0, Math.PI * 2);
         ctx.stroke();
       }
     }
@@ -390,16 +412,35 @@
       });
     }
     ctx.restore();
-    return { X, Y, scaleX: w, scaleY: h / yMax };
+    return { X, Y, scaleX: w, scaleY: w, yMax };
   }
 
-  // Smooth piecewise beat mapping so t=12 and t=13 linger visibly
+  // Smooth piecewise beat mapping synced directly to TL.cues.m1_steps
   function mapMovementIBeat(tSec) {
-    if (tSec < 7.0) return 2.0 + (tSec / 7.0) * 9.5;          // 2.0 -> 11.5
-    if (tSec < 10.0) return 11.5 + smoothstep(7.0, 10.0, tSec) * 0.5; // settle on 12.0
-    if (tSec < 11.2) return 12.0;                            // hold composite 12
-    if (tSec < 12.6) return 12.0 + smoothstep(11.2, 12.6, tSec) * 1.0; // glide 12 -> 13
-    return 13.0;                                             // hold silent prime 13
+    if (CUES && CUES.m1_steps && CUES.m1_steps.length >= 2) {
+      const steps = CUES.m1_steps;
+      if (tSec <= steps[0].t) return steps[0].n;
+      for (let i = 0; i < steps.length - 1; i++) {
+        const a = steps[i], b = steps[i + 1];
+        if (tSec <= b.t) {
+          if (a.n === 11 && b.n === 12) {
+            return 11.0 + smoothstep(a.t, b.t, tSec) * 1.0;
+          }
+          if (a.n === 12 && b.n === 13) {
+            const holdEnd = a.t + (b.t - a.t) * 0.45;
+            if (tSec <= holdEnd) return 12.0;
+            return 12.0 + smoothstep(holdEnd, b.t, tSec) * 1.0;
+          }
+          return a.n + (b.n - a.n) * clamp01((tSec - a.t) / Math.max(0.05, b.t - a.t));
+        }
+      }
+      return steps[steps.length - 1].n;
+    }
+    if (tSec < 7.0) return 2.0 + (tSec / 7.0) * 9.5;
+    if (tSec < 10.0) return 11.5 + smoothstep(7.0, 10.0, tSec) * 0.5;
+    if (tSec < 11.2) return 12.0;
+    if (tSec < 12.6) return 12.0 + smoothstep(11.2, 12.6, tSec) * 1.0;
+    return 13.0;
   }
 
   // =========================================================================
@@ -410,6 +451,7 @@
     const tInt = Math.round(tCont);
     const isExactBeat = Math.abs(tCont - tInt) < 0.08;
     const isP = isPrime(tInt);
+    const stepPulse = CUES ? cuePulse(tSec, activeItem(CUES.m1_steps, tSec).t, 6.0) : 0;
 
     drawPanelFrame(80 * S, 144 * S, 1160 * S, 1184 * S, "ERATOSTHENES", isP ? C.emerald : C.rose);
     drawPanelFrame(1280 * S, 144 * S, 1200 * S, 1184 * S, "ONE RING  POOL", C.teal);
@@ -520,8 +562,13 @@
 
     const nucCol = isP ? C.emerald : C.rose;
     ctx.fillStyle = isP ? "rgba(74, 222, 128, 0.16)" : "rgba(251, 113, 133, 0.16)";
-    ctx.beginPath(); ctx.arc(pcx, pcy, 54 * S, 0, Math.PI * 2); ctx.fill();
-    glowCircle(pcx, pcy, 44 * S, nucCol, 3.0, 20);
+    ctx.beginPath(); ctx.arc(pcx, pcy, (54 + stepPulse * 14) * S, 0, Math.PI * 2); ctx.fill();
+    glowCircle(pcx, pcy, (44 + stepPulse * 10) * S, nucCol, 3.0 + stepPulse * 2.2, 20 + stepPulse * 16);
+    if (stepPulse > 0.04) {
+      ctx.save(); ctx.globalAlpha = stepPulse * 0.72;
+      glowCircle(pcx, pcy, (58 + (1 - stepPulse) * 130) * S, nucCol, 2.8, 18);
+      ctx.restore();
+    }
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.font = `700 ${46 * S}px ${MONO}`;
     ctx.fillStyle = nucCol;
@@ -590,13 +637,19 @@
   // MOVEMENT II · Ring → Ford (Continuous Flow t ∈ [11.5, 13.5])
   // =========================================================================
   function drawMovementII(tSec) {
-    const u = clamp01((tSec - 14.0) / 14.0);
-    // Smooth flow from 11.4 -> 12.0 (hold briefly) -> 13.0 (hold cleanly)
+    const m = MOVS[1];
+    const u = clamp01((tSec - m.start) / Math.max(0.1, m.end - m.start));
+    const t12 = CUES ? CUES.m2_t12 : m.start + 0.25 * (m.end - m.start);
+    const t13 = CUES ? CUES.m2_t13 : m.start + 0.72 * (m.end - m.start);
+    const hold12 = t12 + Math.min(1.6, (t13 - t12) * 0.35);
     let tCont = 11.4;
-    if (u < 0.25) tCont = 11.4 + (u / 0.25) * 0.6;
-    else if (u < 0.40) tCont = 12.0;
-    else if (u < 0.72) tCont = 12.0 + smoothstep(0.40, 0.72, u) * 1.0;
+    if (tSec < t12) tCont = 11.4 + smoothstep(m.start, t12, tSec) * 0.6;
+    else if (tSec < hold12) tCont = 12.0;
+    else if (tSec < t13) tCont = 12.0 + smoothstep(hold12, t13, tSec) * 1.0;
     else tCont = 13.0;
+    const p12 = cuePulse(tSec, t12, 4.8);
+    const p13 = cuePulse(tSec, t13, 3.8);
+    const hitPulse = Math.max(p12, p13);
 
     const near12 = Math.abs(tCont - 12.0) < 0.06;
     const near13 = Math.abs(tCont - 13.0) < 0.06;
@@ -617,7 +670,7 @@
 
     const fx0 = 960 * S, fyBase = 842 * S, fw = 1440 * S, fh = 600 * S;
     clipPanel(880 * S, 144 * S, 1600 * S, 790 * S, 64);
-    const g = drawFordSkyline(fx0, fyBase, fw, fh, 13, 0.78, true);
+    const g = drawFordSkyline(fx0, fyBase, fw, fh, 13, 0.78, false);
     ctx.restore();
 
     ctx.font = `700 ${20 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "center";
@@ -635,7 +688,7 @@
       if (isZero) zeroReturns++;
 
       const tx = g.X(isZero ? 0 : rem);
-      const yScale = isZero ? 0.02 : Math.min(0.45, 0.5 / (k * k * 0.14 + 1));
+      const yScale = isZero ? 0.02 : 1 / (k * k);
       const ty = g.Y(yScale);
       const strokeCol = isZero ? C.rose : (near13 ? C.emerald : C.teal);
 
@@ -661,7 +714,12 @@
     ctx.fillStyle = ringCol;
     ctx.fillText(near12 ? "12" : (near13 ? "13" : tCont.toFixed(1)), rcx, rcy + 28 * S);
 
-    glowCircle(g.X(0), g.Y(0.02), zeroReturns > 0 ? 28 * S : 18 * S, zeroReturns > 0 ? C.rose : C.emerald, 3.2, 20);
+    glowCircle(g.X(0), g.Y(0.02), (zeroReturns > 0 ? 28 : 18) * S + hitPulse * 14 * S, zeroReturns > 0 ? C.rose : C.emerald, 3.2 + hitPulse * 2.0, 20 + hitPulse * 16);
+    if (hitPulse > 0.04) {
+      ctx.save(); ctx.globalAlpha = hitPulse * 0.7;
+      glowCircle(g.X(0), g.Y(0.02), (24 + (1 - hitPulse) * 90) * S, p13 > p12 ? C.emerald : C.rose, 2.8, 18);
+      ctx.restore();
+    }
 
     const drawCombMini = (cx0, cw, nn, isP) => {
       const yb = 1264 * S;
@@ -695,27 +753,26 @@
   // MOVEMENT III · Ford ↔ Butterfly (F_36 Hofstadter Spectrum locked 1:1)
   // =========================================================================
   function drawFordButterflyMovement(tSec) {
-    const u = clamp01((tSec - 28.0) / 14.0);
+    const m = MOVS[2];
+    const u = clamp01((tSec - m.start) / Math.max(0.1, m.end - m.start));
     const data = (window.GEOMETOR_BUTTERFLY_DATA && window.GEOMETOR_BUTTERFLY_DATA.butterfly) || [];
-    const milestones = [
-      { p: 1, q: 4, a: 0.25 },
-      { p: 1, q: 3, a: 1 / 3 },
-      { p: 2, q: 5, a: 0.4 },
-      { p: 1, q: 2, a: 0.5 },
-      { p: 3, q: 5, a: 0.6 },
-      { p: 2, q: 3, a: 2 / 3 },
-      { p: 3, q: 4, a: 0.75 },
+    const milestones = (CUES && CUES.m3_milestones) || [
+      { p: 1, q: 4, a: 0.25, t: m.start },
+      { p: 1, q: 3, a: 1 / 3, t: m.start + 2.0 },
+      { p: 2, q: 5, a: 0.4, t: m.start + 4.0 },
+      { p: 1, q: 2, a: 0.5, t: m.start + 6.0 },
+      { p: 3, q: 5, a: 0.6, t: m.start + 8.0 },
+      { p: 2, q: 3, a: 2 / 3, t: m.start + 10.0 },
+      { p: 3, q: 4, a: 0.75, t: m.start + 12.0 },
     ];
-    const mFloat = u * (milestones.length - 1);
-    const mIdx = Math.min(milestones.length - 1, Math.round(mFloat));
-    const ms = milestones[mIdx];
-    const alpha = 0.25 + easeInOut(u) * 0.50;
+    const ms = activeItem(milestones, tSec);
+    const msPulse = cuePulse(tSec, ms.t, 5.2);
 
-    drawPanelFrame(80 * S, 144 * S, 2400 * S, 706 * S, "HOFSTADTER  BUTTERFLY  F₃₆", C.teal);
-    drawPanelFrame(80 * S, 882 * S, 2400 * S, 446 * S, "FORD  SKYLINE  α = p / q", C.gold);
+    drawPanelFrame(80 * S, 144 * S, 2400 * S, 580 * S, "HOFSTADTER  BUTTERFLY  F₃₆", C.teal);
+    drawPanelFrame(80 * S, 748 * S, 2400 * S, 580 * S, "FORD  SKYLINE  α = p / q", C.gold);
 
-    const bx0 = 180 * S, bw = 2200 * S;
-    const byTop = 220 * S, byBot = 812 * S, bh = byBot - byTop;
+    const bx0 = 380 * S, bw = 1800 * S;
+    const byTop = 212 * S, byBot = 700 * S, bh = byBot - byTop;
     const BX = (a) => bx0 + a * bw;
     const BY = (e) => byBot - ((e + 4.0) / 8.0) * bh;
 
@@ -748,27 +805,32 @@
     }
     ctx.restore();
 
-    // Bottom: Aligned Ford Circle Skyline (exact 1:1 alpha match)
-    const fyBase = 1252 * S, fh = 320 * S;
-    clipPanel(80 * S, 882 * S, 2400 * S, 446 * S, 64);
+    // Bottom: Aligned Ford Circle Skyline (exact 1:1 Euclidean circles)
+    const fyBase = 1268 * S, fh = 456 * S;
+    clipPanel(80 * S, 748 * S, 2400 * S, 580 * S, 64);
     const g = drawFordSkyline(bx0, fyBase, bw, fh, 18, 0.80, false);
     ctx.restore();
 
-    // Highlight active Ford circle C(p/q)
+    // Highlight active Ford circle C(p/q) as a true 1:1 circle
     const fr = 1 / (2 * ms.q * ms.q);
     ctx.save();
-    ctx.strokeStyle = C.emerald; ctx.lineWidth = 4.2 * S;
-    ctx.shadowColor = C.emerald; ctx.shadowBlur = 22 * S;
+    ctx.strokeStyle = C.emerald; ctx.lineWidth = (4.2 + msPulse * 2.8) * S;
+    ctx.shadowColor = C.emerald; ctx.shadowBlur = (22 + msPulse * 20) * S;
     ctx.beginPath();
-    ctx.ellipse(g.X(ms.a), g.Y(fr), fr * g.scaleX, fr * g.scaleY, 0, 0, Math.PI * 2);
+    ctx.arc(g.X(ms.a), g.Y(fr), fr * g.scaleX, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
+    if (msPulse > 0.04) {
+      ctx.save(); ctx.globalAlpha = msPulse * 0.75;
+      glowCircle(g.X(ms.a), fyBase, (20 + (1 - msPulse) * 90) * S, C.gold, 2.8, 18);
+      ctx.restore();
+    }
 
     // Vertical golden flux scanner linking Butterfly & Ford circle
     ctx.save();
     ctx.strokeStyle = C.gold; ctx.lineWidth = 3.0 * S; ctx.setLineDash([10 * S, 8 * S]);
     ctx.shadowColor = C.gold; ctx.shadowBlur = 14 * S;
-    ctx.beginPath(); ctx.moveTo(BX(alpha), byTop - 10 * S); ctx.lineTo(BX(alpha), fyBase); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(BX(ms.a), byTop - 10 * S); ctx.lineTo(BX(ms.a), fyBase); ctx.stroke();
     ctx.restore();
 
     // Large tick labels under Ford baseline
@@ -782,10 +844,11 @@
   }
 
   function drawMovementIII(tSec) {
-    const u = clamp01((tSec - 42.0) / 16.0);
-    const oddBeats = [113, 115, 117, 119, 121, 123, 125, 127];
-    const bIdx = Math.min(oddBeats.length - 1, Math.floor(u * oddBeats.length));
-    const n = oddBeats[bIdx];
+    const m = MOVS[3];
+    const beatList = (CUES && CUES.m4_beats) || [113, 115, 117, 119, 121, 123, 125, 127].map((nb, idx) => ({ n: nb, t: m.start + idx * ((m.end - m.start) / 8) }));
+    const activeBeat = activeItem(beatList, tSec);
+    const n = activeBeat.n;
+    const beatPulse = cuePulse(tSec, activeBeat.t, 4.8);
     const isP = isPrime(n);
     const isSq = n === 121;
     const accent = isP ? C.emerald : (isSq ? C.gold : C.rose);
@@ -870,37 +933,75 @@
       colAnchors.push({ cx, k: e.k, rem: (n % e.k) / e.k, sh: e.sh });
     });
 
-    // Bottom: Ford Water Drops skyline
-    const fx0 = 180 * S, fyBase = 1246 * S, fw = 2200 * S, fh = 340 * S;
+    // Bottom: Ford Water Drops skyline (exact 1:1 Euclidean circles + 1/q^2 crown heights)
+    const fx0 = 520 * S, fyBase = 1254 * S, fw = 1520 * S, fh = 394 * S;
     clipPanel(80 * S, 796 * S, 2400 * S, 532 * S, 64);
-    const g = drawFordSkyline(fx0, fyBase, fw, fh, 17, 0.78, true);
+    const g = drawFordSkyline(fx0, fyBase, fw, fh, 17, 0.78, false);
     ctx.restore();
 
     ctx.font = `700 ${20 * S}px ${MONO}`; ctx.fillStyle = C.muted; ctx.textAlign = "center";
     [[0, "0/1"], [0.5, "1/2"], [1, "1/1"]].forEach(([v, lbl]) => ctx.fillText(lbl, g.X(v), fyBase + 34 * S));
 
     let hits = 0;
+    const dropMap = new Map();
     for (let k = 2; k <= 45; k++) {
-      const rem = (n % k) / k;
-      if (rem === 0) { hits++; continue; }
-      const sx = g.X(rem), yTop = g.Y(Math.min(0.46, 0.9 / Math.pow(k, 1.35) + 0.04));
+      const rNum = n % k;
+      if (rNum === 0) { hits++; continue; }
+      const d = gcd(rNum, k);
+      const p = rNum / d, q = k / d;
+      const key = `${p}/${q}`;
       const isOddProf = k % 2 === 1 && k <= 11;
-      ctx.strokeStyle = isOddProf ? (k === 11 ? C.gold : C.teal) : "rgba(56,189,248,0.45)";
-      ctx.lineWidth = (isOddProf ? 3.4 : 1.5) * S;
-      ctx.beginPath(); ctx.moveTo(sx, fyBase); ctx.lineTo(sx, yTop); ctx.stroke();
-      glowDot(sx, yTop, (isOddProf ? 8.5 : 4.5) * S, k === 11 ? C.gold : C.teal, isOddProf ? 16 : 6);
+      const isGold = k === 11;
+      const prev = dropMap.get(key);
+      if (!prev) {
+        dropMap.set(key, { p, q, isOddProf, isGold });
+      } else {
+        if (isOddProf) prev.isOddProf = true;
+        if (isGold) prev.isGold = true;
+      }
     }
+    dropMap.forEach((dr) => {
+      const a = dr.p / dr.q;
+      const rad = 1 / (2 * dr.q * dr.q);
+      const crown = 1 / (dr.q * dr.q);
+      const sx = g.X(a), yTop = g.Y(crown);
+      const col = dr.isGold ? C.gold : (dr.isOddProf ? C.teal : "rgba(56,189,248,0.68)");
+      // Subtle glow ring on the exact Ford circle C(p/q)
+      if (dr.isOddProf || dr.q <= 12) {
+        ctx.save();
+        ctx.strokeStyle = dr.isGold ? "rgba(240,190,89,0.72)" : "rgba(56,189,248,0.48)";
+        ctx.lineWidth = (dr.isOddProf ? 2.4 : 1.3) * S;
+        ctx.beginPath(); ctx.arc(sx, g.Y(rad), rad * g.scaleX, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.strokeStyle = col;
+      ctx.lineWidth = (dr.isOddProf ? 3.2 : 1.6) * S;
+      ctx.beginPath(); ctx.moveTo(sx, fyBase); ctx.lineTo(sx, yTop); ctx.stroke();
+      glowDot(sx, yTop, (dr.isOddProf ? 8.2 : 4.6) * S, dr.isGold ? C.gold : C.teal, dr.isOddProf ? 16 : 6);
+    });
 
     for (const a of colAnchors) {
+      const rNum = n % a.k;
       const tx = g.X(a.rem);
+      let ty = fyBase - 28 * S;
+      if (rNum !== 0) {
+        const d = gcd(rNum, a.k);
+        const q = a.k / d;
+        ty = g.Y(1 / (q * q)) - 10 * S;
+      }
       ctx.save();
       ctx.strokeStyle = a.rem === 0 ? C.rose : (a.sh ? "rgba(240,190,89,0.58)" : "rgba(56,189,248,0.48)");
       ctx.setLineDash([6 * S, 6 * S]); ctx.lineWidth = 2.0 * S;
-      ctx.beginPath(); ctx.moveTo(a.cx, jyBot + 6 * S); ctx.bezierCurveTo(a.cx, 800 * S, tx, 860 * S, tx, fyBase - 270 * S); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(a.cx, jyBot + 6 * S); ctx.bezierCurveTo(a.cx, 800 * S, tx, Math.min(ty - 60 * S, 860 * S), tx, ty); ctx.stroke();
       ctx.restore();
     }
 
-    glowCircle(g.X(0), g.Y(0.03), (hits > 0 ? 28 : 18) * S, hits > 0 ? C.rose : C.emerald, 3.2, 20);
+    glowCircle(g.X(0), g.Y(0.03), ((hits > 0 ? 28 : 18) + beatPulse * 14) * S, hits > 0 ? C.rose : C.emerald, 3.2 + beatPulse * 2.0, 20 + beatPulse * 16);
+    if (beatPulse > 0.04) {
+      ctx.save(); ctx.globalAlpha = beatPulse * 0.72;
+      glowCircle(g.X(0), g.Y(0.03), (26 + (1 - beatPulse) * 86) * S, accent, 2.6, 16);
+      ctx.restore();
+    }
     drawChrome(tSec, "IV  ·  STONE & WATER", `t = ${n}  ·  ${isP ? "PRIME" : (isSq ? "11²" : "COMPOSITE")}`, isP ? "prime" : (isSq ? "gold" : "rose"));
   }
 
@@ -908,8 +1009,11 @@
   // MOVEMENT V · Disk & Balance (Unfolding Q = 1 → 140)
   // =========================================================================
   function drawMovementIV(tSec) {
-    const u = clamp01((tSec - 58.0) / 14.0);
-    const maxHorQ = Math.max(1, Math.min(7, 1 + Math.floor(u * 7.2)));
+    const m = MOVS[4];
+    const u = clamp01((tSec - m.start) / Math.max(0.1, m.end - m.start));
+    const maxHorQ = CUES && CUES.m5_horocycles
+      ? activeItem(CUES.m5_horocycles, tSec).q
+      : Math.max(1, Math.min(7, 1 + Math.floor(u * 7.2)));
     const qCur = Math.max(2, Math.min(140, Math.round(2 + easeInOut(u) * 138)));
     const mCur = M_ARR[qCur];
 
@@ -1008,9 +1112,14 @@
   // MOVEMENT VI · Galaxies (Polar zoom 300→70,000 + Vogel angle sweep 1/2π→φ)
   // =========================================================================
   function drawMovementV(tSec) {
-    const u = clamp01((tSec - 72.0) / 16.0);
+    const m = MOVS[5];
+    const u = clamp01((tSec - m.start) / Math.max(0.1, m.end - m.start));
     const pMax = Math.round(300 * Math.pow(70000 / 300, easeInOut(u)));
-    const turnFrac = PI_TURN + easeInOut(Math.min(1, u * 1.15)) * (GOLDEN_TURN - PI_TURN);
+    const vStart = CUES ? CUES.m6_vogel_start : m.start;
+    const vLock = CUES ? CUES.m6_vogel_lock : m.end - 1.5;
+    const vSweep = smoothstep(vStart, vLock, tSec);
+    const lockPulse = CUES ? cuePulse(tSec, vLock, 3.8) : 0;
+    const turnFrac = PI_TURN + vSweep * (GOLDEN_TURN - PI_TURN);
     const vAngle = 2 * Math.PI * turnFrac;
 
     drawPanelFrame(80 * S, 144 * S, 1170 * S, 1020 * S, "POLAR  (p, p)", C.teal);
@@ -1065,7 +1174,12 @@
     ctx.font = `700 ${24 * S}px ${MONO}`; ctx.textAlign = "center";
     ctx.fillStyle = C.emerald; ctx.fillText("1/(2π)", VX(PI_TURN), vy - 26 * S);
     ctx.fillStyle = C.gold; ctx.fillText("φ", VX(GOLDEN_TURN), vy - 26 * S);
-    glowDot(VX(turnFrac), vy, 12 * S, C.ink, 20);
+    glowDot(VX(turnFrac), vy, (12 + lockPulse * 6) * S, C.ink, 20 + lockPulse * 18);
+    if (lockPulse > 0.04) {
+      ctx.save(); ctx.globalAlpha = lockPulse * 0.78;
+      glowCircle(VX(GOLDEN_TURN), vy, (16 + (1 - lockPulse) * 60) * S, C.gold, 2.8, 18);
+      ctx.restore();
+    }
 
     drawChrome(tSec, "VI  ·  GALAXIES", `N = ${pMax.toLocaleString()}`, u > 0.8 ? "gold" : "prime");
   }
@@ -1074,19 +1188,24 @@
   // MOVEMENT VII · Wheels & Caustics (P.20 engaging 6→30→210, P.19 m = 1→5)
   // =========================================================================
   function drawMovementVI(tSec) {
-    const u = clamp01((tSec - 88.0) / 14.0);
-    const mult = 1.2 + u * 3.8; // smooth sweep 1.2 -> 5.0
-    const showComposite = u > 0.68 && u < 0.80;
+    const m = MOVS[6];
+    const u = clamp01((tSec - m.start) / Math.max(0.1, m.end - m.start));
+    const mult = 1.2 + u * 3.8;
+    const t114 = CUES ? CUES.m7_114_start : m.start + 0.68 * (m.end - m.start);
+    const t113Back = CUES ? CUES.m7_113_back : m.start + 0.80 * (m.end - m.start);
+    const showComposite = tSec >= t114 && tSec < t113Back;
+    const snapPulse = Math.max(cuePulse(tSec, t114, 5.0), cuePulse(tSec, t113Back, 4.5));
     const N = showComposite ? 114 : 113;
 
     drawPanelFrame(80 * S, 144 * S, 1140 * S, 1184 * S, "PRIMORIAL WHEELS", C.emerald);
     drawPanelFrame(1260 * S, 144 * S, 1220 * S, 1184 * S, "MODULAR CAUSTIC", showComposite ? C.rose : C.gold);
 
     const wcx = 650 * S, wcy = 760 * S;
+    const wt = CUES && CUES.m7_wheels ? CUES.m7_wheels.map((w) => w.t) : [m.start, m.start + 2.5, m.start + 5.2];
     const wheels = [
-      { M: 6, r0: 112 * S, r1: 208 * S, a: smoothstep(0.0, 0.16, u) },
-      { M: 30, r0: 238 * S, r1: 334 * S, a: smoothstep(0.18, 0.36, u) },
-      { M: 210, r0: 364 * S, r1: 468 * S, a: smoothstep(0.38, 0.56, u) },
+      { M: 6, r0: 112 * S, r1: 208 * S, a: smoothstep(wt[0], wt[0] + 1.0, tSec) },
+      { M: 30, r0: 238 * S, r1: 334 * S, a: smoothstep(wt[1], wt[1] + 1.0, tSec) },
+      { M: 210, r0: 364 * S, r1: 468 * S, a: smoothstep(wt[2], wt[2] + 1.0, tSec) },
     ];
     for (const wh of wheels) {
       if (wh.a <= 0.01) continue;
@@ -1114,7 +1233,7 @@
 
     // Modular caustic blooming smoothly
     const ccx = 1870 * S, ccy = 760 * S, cR = 456 * S;
-    glowCircle(ccx, ccy, cR, showComposite ? C.rose : C.gold, 2.6, 18);
+    glowCircle(ccx, ccy, cR + snapPulse * 10 * S, showComposite ? C.rose : C.gold, 2.6 + snapPulse * 2.4, 18 + snapPulse * 18);
 
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
@@ -1150,10 +1269,15 @@
   // MOVEMENT VIII · Unison Matrix → Circumpunct Finale
   // =========================================================================
   function drawMovementVII(tSec) {
-    const u = clamp01((tSec - 102.0) / 8.0);
-    const finale = smoothstep(0.70, 0.96, u);
-    const beats = [113, 115, 121, 127];
-    const n = beats[Math.min(3, Math.floor(Math.min(0.99, u / 0.72) * 4))];
+    const m = MOVS[7];
+    const u = clamp01((tSec - m.start) / Math.max(0.1, m.end - m.start));
+    const finStart = CUES ? CUES.m8_finale_start : m.start + 0.70 * (m.end - m.start);
+    const finale = smoothstep(finStart, DURATION - 0.6, tSec);
+    const beatList = (CUES && CUES.m8_beats) || [113, 115, 121, 127].map((nb, idx) => ({ n: nb, t: m.start + idx * 1.4 }));
+    const activeBeat = activeItem(beatList, tSec);
+    const n = activeBeat.n;
+    const uPulse = cuePulse(tSec, activeBeat.t, 4.8);
+    const fPulse = cuePulse(tSec, finStart, 2.8);
     const isP = isPrime(n);
     const col = isP ? C.emerald : (n === 121 ? C.gold : C.rose);
 
@@ -1177,7 +1301,7 @@
         for (let j = 1; j <= 5; j++) glowCircle(cx, cy, r * (j / 5), j === 5 ? col : "rgba(56,189,248,0.48)", j === 5 ? 3.2 : 1.7, 12);
         glowDot(cx, cy, 10 * S, col, 20);
       } else if (idx === 1) {
-        const bx = x + 56 * S, bw = pw - 112 * S, by = cy + 106 * S;
+        const bw = 640 * S, bx = x + (pw - bw) / 2, by = cy + 106 * S;
         clipPanel(x, y, pw, ph, 64);
         drawFordSkyline(bx, by, bw, 200 * S, 9, 0.78, false);
         ctx.restore();
@@ -1249,8 +1373,8 @@
     if (finale > 0.01) {
       ctx.save();
       ctx.globalAlpha = finale;
-      glowCircle(W / 2, H / 2, 165 * S, C.gold, 4.2, 28);
-      glowDot(W / 2, H / 2, 22 * S, C.emerald, 32);
+      glowCircle(W / 2, H / 2, (165 + fPulse * 24) * S, C.gold, 4.2 + fPulse * 2.0, 28 + fPulse * 18);
+      glowDot(W / 2, H / 2, (22 + uPulse * 6) * S, C.emerald, 32);
       ctx.restore();
     }
 
@@ -1259,13 +1383,13 @@
 
   function renderAt(tSec) {
     drawBackdrop();
-    if (tSec < 14) drawMovementI(tSec);
-    else if (tSec < 28) drawMovementII(tSec);
-    else if (tSec < 42) drawFordButterflyMovement(tSec);
-    else if (tSec < 58) drawMovementIII(tSec);
-    else if (tSec < 72) drawMovementIV(tSec);
-    else if (tSec < 88) drawMovementV(tSec);
-    else if (tSec < 102) drawMovementVI(tSec);
+    if (tSec < MOVS[0].end) drawMovementI(tSec);
+    else if (tSec < MOVS[1].end) drawMovementII(tSec);
+    else if (tSec < MOVS[2].end) drawFordButterflyMovement(tSec);
+    else if (tSec < MOVS[3].end) drawMovementIII(tSec);
+    else if (tSec < MOVS[4].end) drawMovementIV(tSec);
+    else if (tSec < MOVS[5].end) drawMovementV(tSec);
+    else if (tSec < MOVS[6].end) drawMovementVI(tSec);
     else drawMovementVII(tSec);
     blitToGL();
   }
@@ -1278,6 +1402,7 @@
     const scrub = document.getElementById("scrub");
     const lbl = document.getElementById("lbl-t");
     const btn = document.getElementById("btn-play");
+    scrub.max = String(DURATION);
     hud.style.display = "flex";
     let tNow = INITIAL_T, playing = false, lastTs = null;
     const upd = () => {

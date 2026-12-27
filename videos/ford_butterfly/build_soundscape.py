@@ -1,25 +1,65 @@
-"""Synthesize the 72-second 48 kHz stereo soundscape for PRIMER 01 · FORD & BUTTERFLY.
+"""Build frame-locked timeline.js and narrated 48 kHz stereo audio for PRIMER 01.
 
-Pure ``numpy`` + stdlib ``wave`` procedural synthesis locked to ``primer.html``:
-  - I   (00–12s): Farey mediant brass watch ticks + rising Ford tangency bells
-  - II  (12–24s): Prime Comb (11 emerald chime -> 12 rose eclipse -> 13 emerald bell)
-  - III (24–36s): Water drops shimmer + Harper 4sin² breathing harmonic drone
-  - IV  (36–50s): Hofstadter Butterfly crystalline band-splitting chimes (F_36)
-  - V   (50–62s): Apollonian & Poincaré conformal resonance swell
-  - VI  (62–72s): Quantum repulsion lock -> 528 Hz circumpunct decay
+Single source of truth:
+    narration.json + narration.wav -> timeline.js + motion.json + primes_ford_butterfly.wav
+
+Both ``primer.html`` and the procedural machine SFX read the exact same cue timestamps emitted
+to ``timeline.js``, guaranteeing 0.000 s audio/visual drift while ducking ambient beds cleanly
+under Argon III-C's narration.
 """
 
 from __future__ import annotations
 
+import json
 import math
+import subprocess
 import wave
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
 SR = 48_000
-DURATION = 72.0
-N_SAMPLES = int(SR * DURATION)
+TAIL_SEC = 1.8
+PKG_DIR = Path(__file__).resolve().parent
+
+
+def _load_narration_48k(wav_path: Path, n_samples: int) -> np.ndarray:
+    """Decode and resample ``narration.wav`` (24 kHz mono) to 48 kHz float64."""
+    proc = subprocess.run(
+        [
+            "/usr/bin/ffmpeg",
+            "-nostats",
+            "-loglevel",
+            "error",
+            "-i",
+            str(wav_path),
+            "-ar",
+            str(SR),
+            "-ac",
+            "1",
+            "-f",
+            "f32le",
+            "pipe:1",
+        ],
+        check=True,
+        capture_output=True,
+    )
+    arr = np.frombuffer(proc.stdout, dtype="<f4").astype(np.float64)
+    out = np.zeros(n_samples, dtype=np.float64)
+    copy_n = min(n_samples, arr.shape[0])
+    out[:copy_n] = arr[:copy_n]
+    return out
+
+
+def _voice_activity_env(voice: np.ndarray, win_ms: float = 80.0) -> np.ndarray:
+    """Compute a smooth [0, 1] voice-activity envelope for clean bed ducking."""
+    win = max(1, int(SR * win_ms / 1000.0))
+    rms = np.sqrt(np.maximum(0.0, np.convolve(voice * voice, np.ones(win) / win, mode="same")))
+    peak_rms = max(float(np.percentile(rms, 95)), 1e-4)
+    env = np.clip((rms - 0.06 * peak_rms) / (0.45 * peak_rms), 0.0, 1.0)
+    smooth_win = max(1, int(SR * 0.14))
+    return np.clip(np.convolve(env, np.ones(smooth_win) / smooth_win, mode="same") * 1.15, 0.0, 1.0)
 
 
 def _add_tone(
@@ -35,8 +75,9 @@ def _add_tone(
     decay: float = 4.2,
 ) -> None:
     """Stamp an enveloped harmonic tone onto the stereo buffer."""
-    i0 = max(0, int(start_sec * SR))
-    n = min(N_SAMPLES - i0, int(dur_sec * SR))
+    n_samples = buf_l.shape[0]
+    i0 = max(0, int(round(start_sec * SR)))
+    n = min(n_samples - i0, int(round(dur_sec * SR)))
     if n <= 0:
         return
     t = np.arange(n, dtype=np.float64) / SR
@@ -58,8 +99,9 @@ def _add_tone(
         sig = (2.0 / math.pi) * np.arcsin(np.sin(2.0 * math.pi * freq * t))
 
     env = np.minimum(1.0, t / 0.008) * np.exp(-t * decay)
-    gain_l = math.sqrt(0.5 * (1.0 - max(-1.0, min(1.0, pan))))
-    gain_r = math.sqrt(0.5 * (1.0 + max(-1.0, min(1.0, pan))))
+    p = max(-1.0, min(1.0, pan))
+    gain_l = math.sqrt(0.5 * (1.0 - p))
+    gain_r = math.sqrt(0.5 * (1.0 + p))
     buf_l[i0 : i0 + n] += sig * env * amp * gain_l
     buf_r[i0 : i0 + n] += sig * env * amp * gain_r
 
@@ -74,14 +116,16 @@ def _add_click(
     pan: float = 0.0,
 ) -> None:
     """Stamp a crisp brass escapement tick."""
-    i0 = max(0, int(start_sec * SR))
-    n = min(N_SAMPLES - i0, int(0.042 * SR))
+    n_samples = buf_l.shape[0]
+    i0 = max(0, int(round(start_sec * SR)))
+    n = min(n_samples - i0, int(0.042 * SR))
     if n <= 0:
         return
     t = np.arange(n, dtype=np.float64) / SR
     sig = np.sin(2.0 * math.pi * freq * t) * np.exp(-t * 95.0)
-    gain_l = math.sqrt(0.5 * (1.0 - max(-1.0, min(1.0, pan))))
-    gain_r = math.sqrt(0.5 * (1.0 + max(-1.0, min(1.0, pan))))
+    p = max(-1.0, min(1.0, pan))
+    gain_l = math.sqrt(0.5 * (1.0 - p))
+    gain_r = math.sqrt(0.5 * (1.0 + p))
     buf_l[i0 : i0 + n] += sig * amp * gain_l
     buf_r[i0 : i0 + n] += sig * amp * gain_r
 
@@ -97,13 +141,15 @@ def _add_drone(
     fade: float = 1.6,
 ) -> None:
     """Add a slow harmonic chord bed across ``[start_sec, end_sec]``."""
-    i0 = max(0, int(start_sec * SR))
-    i1 = min(N_SAMPLES, int(end_sec * SR))
+    n_samples = buf_l.shape[0]
+    i0 = max(0, int(round(start_sec * SR)))
+    i1 = min(n_samples, int(round(end_sec * SR)))
     if i1 <= i0:
         return
     t = np.arange(i1 - i0, dtype=np.float64) / SR
     dur = (i1 - i0) / SR
-    env = np.minimum(1.0, t / max(0.05, fade)) * np.minimum(1.0, (dur - t) / max(0.05, fade))
+    f_eff = min(fade, max(0.05, dur * 0.45))
+    env = np.minimum(1.0, t / f_eff) * np.minimum(1.0, (dur - t) / f_eff)
     sig_l = np.zeros_like(t)
     sig_r = np.zeros_like(t)
     for idx, (f, w) in enumerate(freqs):
@@ -114,64 +160,260 @@ def _add_drone(
     buf_r[i0:i1] += sig_r * env * amp
 
 
-def build_soundscape(out_wav: Path) -> Path:
-    """Synthesize and normalize ``primes_ford_butterfly.wav`` to -1.5 dBFS."""
-    left = np.zeros(N_SAMPLES, dtype=np.float64)
-    right = np.zeros(N_SAMPLES, dtype=np.float64)
+def _sub_start(seg: dict[str, Any], idx: int, frac: float = 0.0) -> float:
+    """Safely read a subsegment start timestamp, falling back to segment interpolation."""
+    subs = seg.get("subsegments", [])
+    if idx < len(subs):
+        return float(subs[idx]["start_sec"])
+    return float(seg["start_sec"]) + frac * (float(seg["end_sec"]) - float(seg["start_sec"]))
 
-    # Room tone across entire primer
-    _add_drone(left, right, 0.0, DURATION, [(66.0, 0.6), (132.0, 0.25)], 0.055, fade=2.0)
 
-    # --- Movement I (0–12s): Farey Mediant construction F_1 -> F_8 ---
-    for q in range(1, 9):
-        ts = 0.6 + (q - 1) * 1.38
-        _add_click(left, right, ts, 900.0 + q * 110.0, 0.11, pan=-0.5 + (q - 1) / 7.0)
+def _sub_end(seg: dict[str, Any], idx: int, frac: float = 1.0) -> float:
+    """Safely read a subsegment end timestamp, falling back to segment interpolation."""
+    subs = seg.get("subsegments", [])
+    if idx < len(subs):
+        return float(subs[idx]["end_sec"])
+    return float(seg["start_sec"]) + frac * (float(seg["end_sec"]) - float(seg["start_sec"]))
+
+
+def build_timeline(manifest: dict[str, Any]) -> dict[str, Any]:
+    """Derive exact frame-locked movement boundaries and cues from ``narration.json``."""
+    segs = manifest["segments"]
+    if len(segs) != 6:
+        raise ValueError(f"Expected 6 narration segments for ford_butterfly, got {len(segs)}")
+
+    total_nar = float(manifest["total_duration_sec"])
+    duration = round(total_nar + TAIL_SEC, 3)
+    ids = [
+        "01_farey_mediants",
+        "02_prime_comb",
+        "03_water_harper",
+        "04_butterfly",
+        "05_apollonian_poincare",
+        "06_gue_repulsion",
+    ]
+    movements = []
+    for i, seg in enumerate(segs):
+        start_s = 0.0 if i == 0 else float(seg["start_sec"])
+        end_s = duration if i == 5 else float(segs[i + 1]["start_sec"])
+        movements.append(
+            {
+                "id": ids[i],
+                "start": round(start_s, 3),
+                "end": round(end_s, 3),
+                "subs": [
+                    {
+                        "start": round(float(sub["start_sec"]), 3),
+                        "end": round(float(sub["end_sec"]), 3),
+                        "text": str(sub.get("text", "")),
+                    }
+                    for sub in seg.get("subsegments", [])
+                ],
+            }
+        )
+
+    s0, s1, s2, s3, s4, s5 = segs
+
+    # Movement I: Farey mediants F_1 -> F_8
+    m1_span = max(1.0, float(movements[0]["end"]) - float(s0["start_sec"]) - 0.5)
+    m1_farey = [
+        {"q": q, "t": round(float(s0["start_sec"]) + 0.15 + (q - 1) * (m1_span / 8.0), 3)}
+        for q in range(1, 9)
+    ]
+
+    # Movement II: Prime Comb 11 -> 12 eclipse -> 13 unbroken
+    m2_comb = [
+        {"n": 11, "t": round(_sub_start(s1, 0, 0.0), 3)},
+        {"n": 12, "t": round(_sub_start(s1, 1, 0.34), 3)},
+        {"n": 13, "t": round(_sub_start(s1, 2, 0.68), 3)},
+    ]
+
+    # Movement III: Water Drops & Harper 4sin² (12 at sub[1], 13 at sub[2])
+    m3_t12 = _sub_start(s2, 1, 0.38)
+    m3_t13 = _sub_start(s2, 2, 0.72)
+    m3_drops: list[float] = []
+    cur = float(s2["start_sec"]) + 0.18
+    while cur < float(movements[2]["end"]) - 0.15:
+        m3_drops.append(round(cur, 3))
+        cur += 0.38
+
+    # Movement IV: Hofstadter Butterfly F_36 (1/2 EXACTLY at sub[1].start_sec)
+    m4_half_t = _sub_start(s3, 1, 0.38)
+    m4_s2_t = _sub_start(s3, 2, 0.66)
+    m4_end_t = float(movements[3]["end"])
+    pre_step = (m4_half_t - float(s3["start_sec"])) / 3.0
+    post_step = max(0.4, (m4_end_t - m4_s2_t) / 3.0)
+    m4_milestones = [
+        {"p": 1, "q": 4, "a": 0.25, "t": round(float(s3["start_sec"]), 3)},
+        {
+            "p": 1,
+            "q": 3,
+            "a": round(1.0 / 3.0, 6),
+            "t": round(float(s3["start_sec"]) + pre_step, 3),
+        },
+        {"p": 2, "q": 5, "a": 0.4, "t": round(float(s3["start_sec"]) + 2.0 * pre_step, 3)},
+        {"p": 1, "q": 2, "a": 0.5, "t": round(m4_half_t, 3)},
+        {"p": 3, "q": 5, "a": 0.6, "t": round(m4_s2_t, 3)},
+        {"p": 2, "q": 3, "a": round(2.0 / 3.0, 6), "t": round(m4_s2_t + post_step, 3)},
+        {"p": 3, "q": 4, "a": 0.75, "t": round(m4_s2_t + 2.0 * post_step, 3)},
+    ]
+
+    # Movement V: Apollonian strip & Poincaré disk
+    m5_span = max(1.0, float(movements[4]["end"]) - float(s4["start_sec"]) - 0.5)
+    bends = [8, 16, 28, 42, 58, 76, 98, 120]
+    m5_bends = [
+        {
+            "b": bends[i],
+            "q": i + 2,
+            "t": round(float(s4["start_sec"]) + 0.15 + i * (m5_span / len(bends)), 3),
+        }
+        for i in range(len(bends))
+    ]
+
+    # Movement VI: GUE repulsion -> Circumpunct
+    m6_s0_start = _sub_start(s5, 0, 0.0)
+    m6_s0_end = _sub_end(s5, 0, 0.62)
+    m6_step = max(0.6, (m6_s0_end - m6_s0_start) / 4.0)
+    m6_gue = [round(m6_s0_start + i * m6_step, 3) for i in range(4)]
+    m6_finale = round(_sub_start(s5, 1, 0.68), 3)
+
+    return {
+        "film": "PRIMER 01 · FORD & BUTTERFLY",
+        "duration": duration,
+        "thumb_sec": round(m4_half_t + 0.35, 3),
+        "movements": movements,
+        "cues": {
+            "m1_farey": m1_farey,
+            "m2_comb": m2_comb,
+            "m3_t12": round(m3_t12, 3),
+            "m3_t13": round(m3_t13, 3),
+            "m3_drops": m3_drops,
+            "m4_milestones": m4_milestones,
+            "m5_bends": m5_bends,
+            "m6_gue_steps": m6_gue,
+            "m6_finale_start": m6_finale,
+        },
+    }
+
+
+def build_soundscape(pkg_dir: Path = PKG_DIR) -> Path:
+    """Emit ``timeline.js``, update ``motion.json``, and render ``primes_ford_butterfly.wav``."""
+    nar_json = pkg_dir / "narration.json"
+    nar_wav = pkg_dir / "narration.wav"
+    if not nar_json.exists() or not nar_wav.exists():
+        raise FileNotFoundError(f"Run `studio speak` first — missing {nar_json} or {nar_wav}")
+
+    manifest = json.loads(nar_json.read_text(encoding="utf-8"))
+    tl = build_timeline(manifest)
+    duration = float(tl["duration"])
+    n_samples = int(round(duration * SR))
+    cues = tl["cues"]
+    movs = tl["movements"]
+
+    # Write timeline.js (single source of truth for primer.html)
+    tl_js = pkg_dir / "timeline.js"
+    tl_js.write_text(
+        f"window.GEOMETOR_TIMELINE = {json.dumps(tl, indent=2)};\n",
+        encoding="utf-8",
+    )
+
+    # Update motion.json duration & thumb_sec
+    motion_path = pkg_dir / "motion.json"
+    motion = json.loads(motion_path.read_text(encoding="utf-8"))
+    motion["duration_sec"] = duration
+    motion["thumb_sec"] = float(tl["thumb_sec"])
+    motion_path.write_text(json.dumps(motion, indent=2) + "\n", encoding="utf-8")
+
+    drone_l = np.zeros(n_samples, dtype=np.float64)
+    drone_r = np.zeros(n_samples, dtype=np.float64)
+    cue_l = np.zeros(n_samples, dtype=np.float64)
+    cue_r = np.zeros(n_samples, dtype=np.float64)
+
+    _add_drone(drone_l, drone_r, 0.0, duration, [(66.0, 0.6), (132.0, 0.25)], 0.055, fade=2.0)
+
+    # Movement I: Farey mediant construction F_1 -> F_8
+    for i, item in enumerate(cues["m1_farey"]):
+        q = int(item["q"])
+        ts = float(item["t"])
+        _add_click(cue_l, cue_r, ts, 900.0 + q * 110.0, 0.11, pan=-0.5 + i / 7.0)
         _add_tone(
-            left,
-            right,
-            ts + 0.04,
+            cue_l,
+            cue_r,
+            ts + 0.03,
             1.4,
             198.0 * (1.0 + q * 0.125),
             0.13,
             kind="harp",
-            pan=-0.35 + (q - 1) / 10.0,
+            pan=-0.35 + i / 10.0,
             decay=3.2,
         )
 
-    # --- Movement II (12–24s): Prime Comb 11 -> 12 (eclipse) -> 13 ---
-    _add_tone(left, right, 12.4, 2.8, 528.0, 0.20, kind="bell", decay=1.8)
-    _add_tone(left, right, 12.4, 2.6, 264.0, 0.14, kind="harp", decay=2.0)
-    # Composite 12 eclipse dissonance at 16.4s
-    for f, p in ((132.0, -0.3), (198.0, 0.3), (146.8, 0.0)):
-        _add_tone(left, right, 16.4, 1.8, f, 0.19, kind="tri", pan=p, decay=3.2)
-    for k in range(7):
-        _add_click(left, right, 16.4 + k * 0.14, 540.0 + k * 40.0, 0.09, pan=-0.4 + k * 0.13)
-    # Prime 13 unbroken emerald chime at 20.4s
-    _add_tone(left, right, 20.4, 3.2, 528.0, 0.23, kind="bell", decay=1.6)
-    _add_tone(left, right, 20.4, 3.0, 792.0, 0.12, kind="sine", decay=2.0)
+    # Movement II: Prime Comb 11 -> 12 eclipse -> 13 unbroken
+    for item in cues["m2_comb"]:
+        n = int(item["n"])
+        ts = float(item["t"])
+        if n == 11:
+            _add_tone(cue_l, cue_r, ts, 2.5, 528.0, 0.20, kind="bell", decay=1.8)
+            _add_tone(cue_l, cue_r, ts, 2.3, 264.0, 0.14, kind="harp", decay=2.0)
+        elif n == 12:
+            for f, p in ((132.0, -0.3), (198.0, 0.3), (146.8, 0.0)):
+                _add_tone(cue_l, cue_r, ts, 1.6, f, 0.20, kind="tri", pan=p, decay=3.2)
+            for k in range(7):
+                _add_click(
+                    cue_l, cue_r, ts + k * 0.14, 540.0 + k * 40.0, 0.085, pan=-0.4 + k * 0.13
+                )
+        else:
+            _add_tone(cue_l, cue_r, ts, 2.8, 528.0, 0.24, kind="bell", decay=1.6)
+            _add_tone(cue_l, cue_r, ts, 2.6, 792.0, 0.12, kind="sine", decay=2.0)
 
-    # --- Movement III (24–36s): Water drops & Harper 4sin² wave breathing ---
+    # Movement III: Water drops & Harper 4sin² breathing
     _add_drone(
-        left, right, 24.0, 36.0, [(132.0, 0.55), (198.0, 0.35), (264.0, 0.25)], 0.09, fade=1.5
+        drone_l,
+        drone_r,
+        float(movs[2]["start"]),
+        float(movs[2]["end"]),
+        [(132.0, 0.55), (198.0, 0.35), (264.0, 0.25)],
+        0.085,
+        fade=1.5,
     )
-    for k in range(32):
-        ts = 24.2 + k * 0.35
+    for k, ts in enumerate(cues["m3_drops"]):
         f = 330.0 + 220.0 * (0.5 + 0.5 * math.sin(k * 0.55))
         _add_tone(
-            left, right, ts, 0.45, f, 0.085, kind="sine", pan=math.sin(k * 0.4) * 0.6, decay=6.5
+            cue_l,
+            cue_r,
+            float(ts),
+            0.45,
+            f,
+            0.075,
+            kind="sine",
+            pan=math.sin(k * 0.4) * 0.6,
+            decay=6.5,
         )
+    _add_tone(cue_l, cue_r, float(cues["m3_t12"]), 1.1, 132.0, 0.24, kind="tri", decay=4.2)
+    _add_tone(cue_l, cue_r, float(cues["m3_t12"]), 1.0, 198.0, 0.18, kind="tri", decay=4.5)
+    _add_tone(cue_l, cue_r, float(cues["m3_t13"]), 2.6, 528.0, 0.24, kind="bell", decay=1.8)
 
-    # --- Movement IV (36–50s): Hofstadter Butterfly F_36 band-splitting bells ---
-    for mi, q_val in enumerate((4, 3, 5, 2, 5, 3, 4)):
-        ts = 36.4 + mi * 1.92
-        _add_click(left, right, ts, 1520.0 + q_val * 140.0, 0.08, pan=-0.45 + mi * 0.15)
+    # Movement IV: Hofstadter Butterfly F_36 band-splitting bells
+    _add_drone(
+        drone_l,
+        drone_r,
+        float(movs[3]["start"]),
+        float(movs[3]["end"]),
+        [(132.0, 0.45), (264.0, 0.28), (396.0, 0.22)],
+        0.065,
+        fade=1.4,
+    )
+    for mi, ms in enumerate(cues["m4_milestones"]):
+        ts = float(ms["t"])
+        q_val = int(ms["q"])
+        _add_click(cue_l, cue_r, ts, 1520.0 + q_val * 140.0, 0.08, pan=-0.45 + mi * 0.15)
         base_f = 264.0 if q_val % 2 == 1 else 330.0
         for b in range(q_val):
             ratio = 1.0 + (b / max(1, q_val - 1)) * 1.0
             _add_tone(
-                left,
-                right,
-                ts + b * 0.055,
+                cue_l,
+                cue_r,
+                ts + b * 0.045,
                 1.8,
                 base_f * ratio,
                 0.12 / math.sqrt(q_val),
@@ -179,47 +421,61 @@ def build_soundscape(out_wav: Path) -> Path:
                 pan=-0.5 + b / max(1, q_val - 1),
                 decay=2.5,
             )
-    _add_drone(
-        left, right, 36.0, 50.0, [(132.0, 0.45), (264.0, 0.28), (396.0, 0.22)], 0.07, fade=1.4
-    )
 
-    # --- Movement V (50–62s): Apollonian & Poincaré conformal resonance ---
+    # Movement V: Apollonian & Poincaré conformal resonance
     _add_drone(
-        left,
-        right,
-        50.0,
-        62.0,
+        drone_l,
+        drone_r,
+        float(movs[4]["start"]),
+        float(movs[4]["end"]),
         [(110.0, 0.60), (165.0, 0.42), (220.0, 0.28), (330.0, 0.20)],
-        0.10,
+        0.09,
         fade=1.6,
     )
-    for k in range(18):
-        ts = 50.4 + k * 0.62
+    for k, item in enumerate(cues["m5_bends"]):
         _add_tone(
-            left,
-            right,
-            ts,
+            cue_l,
+            cue_r,
+            float(item["t"]),
             1.1,
             264.0 * (1.0 + (k % 5) * 0.25),
-            0.09,
+            0.095,
             kind="harp",
             pan=-0.5 + (k % 6) * 0.2,
             decay=3.6,
         )
 
-    # --- Movement VI (62–72s): Quantum repulsion lock -> circumpunct decay ---
+    # Movement VI: Quantum repulsion lock -> 528 Hz circumpunct decay
     for bi, f in enumerate((264.0, 330.0, 396.0, 528.0)):
-        _add_tone(left, right, 62.4 + bi * 1.25, 2.4, f, 0.13, kind="bell", decay=2.0)
+        _add_tone(
+            cue_l, cue_r, float(cues["m6_gue_steps"][bi]), 2.2, f, 0.13, kind="bell", decay=2.0
+        )
     _add_drone(
-        left, right, 68.0, 72.0, [(264.0, 0.60), (396.0, 0.36), (528.0, 0.45)], 0.16, fade=1.2
+        drone_l,
+        drone_r,
+        float(cues["m6_finale_start"]),
+        duration,
+        [(264.0, 0.60), (396.0, 0.36), (528.0, 0.45)],
+        0.16,
+        fade=1.0,
     )
 
-    peak = max(float(np.max(np.abs(left))), float(np.max(np.abs(right))), 1e-9)
-    scale = (10.0 ** (-1.5 / 20.0)) / peak
-    stereo = np.stack([left * scale, right * scale], axis=1)
+    voice = _load_narration_48k(nar_wav, n_samples)
+    v_peak = max(float(np.max(np.abs(voice))), 1e-6)
+    voice *= 0.88 / v_peak
+    v_env = _voice_activity_env(voice)
+
+    drone_gain = 1.0 - 0.65 * v_env
+    cue_gain = 1.0 - 0.33 * v_env
+    mix_l = voice + drone_l * drone_gain * 0.52 + cue_l * cue_gain * 0.62
+    mix_r = voice + drone_r * drone_gain * 0.52 + cue_r * cue_gain * 0.62
+
+    peak = max(float(np.max(np.abs(mix_l))), float(np.max(np.abs(mix_r))), 1e-9)
+    norm = (10.0 ** (-1.5 / 20.0)) / peak
+    stereo = np.stack([mix_l * norm, mix_r * norm], axis=1)
     pcm = np.clip(stereo * 32767.0, -32768.0, 32767.0).astype("<i2")
 
-    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    out_wav = pkg_dir / "primes_ford_butterfly.wav"
     with wave.open(str(out_wav), "wb") as wf:
         wf.setnchannels(2)
         wf.setsampwidth(2)
@@ -229,6 +485,8 @@ def build_soundscape(out_wav: Path) -> Path:
 
 
 if __name__ == "__main__":
-    dest = Path(__file__).resolve().parent / "primes_ford_butterfly.wav"
-    build_soundscape(dest)
-    print(f"Synthesized {dest} ({DURATION:.1f}s @ {SR} Hz stereo)")
+    dest = build_soundscape(PKG_DIR)
+    tl_data = json.loads(
+        (PKG_DIR / "timeline.js").read_text(encoding="utf-8").split("=", 1)[1].strip().rstrip(";")
+    )
+    print(f"Synthesized {dest} ({tl_data['duration']:.3f}s @ {SR} Hz stereo)")

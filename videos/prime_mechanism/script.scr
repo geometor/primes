@@ -1,0 +1,50 @@
+# GEOMETOR · THE PRIME MECHANISM (v3 — Narrated & Frame-Locked)
+# Pure voice track for Argon III-C. All machine SFX are stamped in build_soundscape.py
+# directly from the exact timestamps in narration.json.
+
+=== 01_sieve_to_ring ===
+[style:resonant]
+say: Eratosthenes sweeps the integer grid, striking away multiples as each new prime appears.
+say: Mac Baconai turns that sieve into one ring, launching each prime as a pulse from the center at speed one over k.
+say: At twelve, pulses two and three return together — a composite collision.
+say: At thirteen, every earlier pulse is still in transit. Total silence at the center marks a prime.
+
+=== 02_ring_to_ford ===
+[style:resonant]
+say: Slice the one ring at zero and unroll its perimeter onto the Ford circle skyline from zero to one.
+say: At twelve, shared factors eclipse earlier Ford circles and collapse straight onto zero.
+say: At thirteen, no fraction simplifies — every tooth rises in an unbroken prime comb.
+
+=== 03_ford_butterfly ===
+[style:resonant]
+say: Place Hofstadter's quantum butterfly directly above the Ford skyline. Both live on the same rational axis, alpha equals p over q.
+say: Where two Ford circles touch in Farey tangency, the electron spectrum splits cleanly into q energy bands.
+say: From one quarter through one half to three quarters, every rational flux mirrors its exact Ford circle below.
+
+=== 04_stone_water ===
+[style:resonant]
+say: Three independent mechanisms read the same prime gap from one hundred thirteen to one hundred twenty-seven.
+say: Parabola chords cross composites and miss primes, while Mac's jagged stone carves a facet at every composite, peaking at the square, one hundred twenty-one.
+say: Beneath them, every remainder lands on its reduced Ford crown of height one over q squared, collapsing to zero only at composites and clearing completely at prime one hundred twenty-seven.
+
+=== 05_disk_balance ===
+[style:resonant]
+say: A Cayley map folds the Ford skyline into horocycles tangent to the boundary of the Poincare disk.
+say: Wrapping those Farey fractions around the unit circle sums their vectors to the Mertens function, M of Q.
+say: Staying inside the golden square-root envelope as Q grows is equivalent to the Riemann Hypothesis.
+
+=== 06_galaxies ===
+[style:resonant]
+say: Plotting primes in polar coordinates p comma p aligns them along galactic arms governed by rational approximations of two pi.
+say: Sweeping the turn angle from one over two pi to the golden ratio dissolves those arms into Vogel's maximally uniform sunflower.
+
+=== 07_wheels_caustics ===
+[style:resonant]
+say: Concentric primorial wheels six, thirty, and two hundred ten filter away multiples of two, three, five, and seven, leaving narrow coprime spokes.
+say: Multiplying chords around prime one hundred thirteen weaves unbroken golden cardioids and nephroids.
+say: Stepping one integer to composite one hundred fourteen fractures the symmetry along shared divisors, before locking back onto prime one hundred thirteen.
+
+=== 08_unison ===
+[style:resonant]
+say: Six mechanisms, one arithmetic. Across one hundred thirteen, one hundred fifteen, one hundred twenty-one, and one hundred twenty-seven, every lens flips together between collision and silence.
+say: All of them measure one single structure — the circumpunct of the primes. <long pause>

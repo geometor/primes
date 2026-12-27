@@ -1,0 +1,36 @@
+# GEOMETOR · PRIMER 01 — FORD & BUTTERFLY (v2 — Narrated & Frame-Locked)
+# Pure voice track for Argon III-C. All machine SFX are stamped in build_soundscape.py
+# directly from the exact timestamps in narration.json.
+
+=== 01_farey_mediants ===
+[style:resonant]
+say: Start with zero over one and one over one, and repeatedly insert the Farey mediant between neighbors.
+say: Every tangent pair satisfies p times s minus q times r equals one, packing exact Euclidean Ford circles along the real line.
+
+=== 02_prime_comb ===
+[style:resonant]
+say: At prime eleven, every fraction k over eleven is already reduced, forming ten unbroken teeth across the skyline.
+say: At composite twelve, shared factors eclipse earlier Ford circles and collapse inward in rose.
+say: At prime thirteen, the entire comb rises fresh and unbroken once again.
+
+=== 03_water_harper ===
+[style:resonant]
+say: As continuous time flows, each pulse remainder lands on its exact Ford circle crown at height one over k squared.
+say: At twelve, returning waves collide directly on zero over one, while Harper's four sine-squared wave floats above one half.
+say: At thirteen, zero clears completely and the center returns to silence.
+
+=== 04_butterfly ===
+[style:resonant]
+say: Align Hofstadter's butterfly directly above the Ford skyline across the Farey sequence of order thirty-six.
+say: At one half, the largest Ford circle anchors the central crossing, splitting the quantum spectrum into two symmetric wings.
+say: From one quarter through two fifths to three quarters, each rational flux selects both its Ford circle and its exact q energy bands.
+
+=== 05_apollonian_poincare ===
+[style:resonant]
+say: By Descartes' theorem, the Ford circles belong to an integer-bend Apollonian strip packing between two parallel lines.
+say: Under the Cayley transform, those same tangent circles fold seamlessly into horocycles kissing the boundary of the Poincare disk.
+
+=== 06_gue_repulsion ===
+[style:resonant]
+say: Unfolding the spacings of Riemann's zeta zeros reveals the signature of quantum chaos — levels repel each other so zero spacing vanishes.
+say: Geometry, spectrum, and prime silence converge on a single point: the circumpunct. <long pause>
