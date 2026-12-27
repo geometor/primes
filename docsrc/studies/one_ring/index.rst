@@ -1,5 +1,5 @@
 :kicker: Mac Baconai · Circular Pool & Euler Phase Ring
-:description: Unbounded interactive ripple and quadrance instrument (t = 250, 1,299,709+), six archival plates, four Explorer SVGs, and 12-page Development Log PDF.
+:description: PRIMER 00 film, unbounded interactive ripple and quadrance instrument (t = 250, 1,299,709+), six archival plates, four Explorer SVGs, and 12-page Development Log PDF.
 :card_image: studies/one_ring/plate_02_beat12_vs_beat13.png
 
 One Ring to Rule Them All: Modeling Mac Baconai’s Prime Ripples
@@ -8,6 +8,16 @@ One Ring to Rule Them All: Modeling Mac Baconai’s Prime Ripples
 *December 20, 2026* — A GEOMETOR symbolic, visual, and acoustic study of **Mac Baconai’s** circular-pool thought experiment (*“One Ring to Rule Them All”* and its companion dialogue, *“A Mathematician and an Architect”*): touch the center of a circular disk of radius :math:`\frac{1}{2}` at every beat :math:`k \ge 2`, let pulse :math:`k` travel at speed :math:`1/k` and reflect off the rim, and read the **silent beats** as prime numbers.
 
 :download:`Download the 12-Page Development Log PDF (6.2 MB) <one_ring_development_log.pdf>`
+
+PRIMER 00 · THE ONE RING (Film)
+-------------------------------
+
+.. youtube:: nBIxBum77qI
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+Watch the slow, watchmaker-paced introduction to Mac Baconai’s One Ring — from ``0 → 1``, returning ``1760/k`` composite chords, and prime silence through the ``5.3×`` horizontal-radius zoom and constant-arc-length unroll into exact ``1/q²`` Euclidean Ford circles. Part of the public `GEOMETOR Primes Playlist <https://www.youtube.com/playlist?list=PLdd0AmPJMULk>`_ on YouTube.
 
 1. Interactive Ripple & Phase-Ring Instrument
 ---------------------------------------------

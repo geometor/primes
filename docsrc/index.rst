@@ -19,11 +19,11 @@ Catalog, Studies & References
 
 .. card:: catalog/index
    :layout: hero
-   :highlights: Crossroads: All 13 Worlds <catalog/crossroads>, P.1–P.13 Across 5 Families <catalog/index>, Master Comparative Table <catalog/comparative_table>
+   :highlights: Crossroads: All 23 Worlds <catalog/crossroads>, P.1–P.23 Across 5 Families <catalog/index>, Master Comparative Table <catalog/comparative_table>
 
 .. card:: studies/one_ring/index
    :layout: hero
-   :highlights: Interactive Ripple Instrument <studies/one_ring/index>, 12-Page Development Log PDF <studies/one_ring/index>
+   :highlights: PRIMER 00 Film <studies/one_ring/index>, Interactive Ripple Instrument <studies/one_ring/index>, 12-Page Development Log PDF <studies/one_ring/index>
 
 .. card:: studies/jagged_surface/index
    :layout: hero
@@ -32,6 +32,16 @@ Catalog, Studies & References
 .. card:: references/index
    :layout: hero
    :highlights: Andrica & Square-Root Gap Bounds <references/index>, Ulam, Klauber & Sacks Spirals <references/index>
+
+Featured Film: PRIMER 00 · THE ONE RING
+---------------------------------------
+
+.. youtube:: nBIxBum77qI
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+A slow, watchmaker-paced introduction to Mac Baconai’s One Ring — ripples, ``1760/k`` composite chords, prime silence, and slicing the ring open into exact Euclidean Ford circles. Part of the `GEOMETOR Primes Playlist <https://www.youtube.com/playlist?list=PLdd0AmPJMULk>`_ · :doc:`Interactive Study <studies/one_ring/index>` · :doc:`Release Log <log/26.361-124500/index>`.
 
 Key Features
 ------------
@@ -65,7 +75,7 @@ Reference & Project
 
       .. rubric:: Scholarly Apparatus
 
-      * :doc:`Catalog <catalog/index>` — 13 geometric prime models (``P.1``–``P.13``) across 5 families, plus :doc:`Crossroads <catalog/crossroads>` uniting all 13 worlds
+      * :doc:`Catalog <catalog/index>` — 23 geometric prime models (``P.1``–``P.23``) across 5 families, plus :doc:`Crossroads <catalog/crossroads>` uniting all 23 worlds
       * :doc:`Studies <studies/index>` — Interactive instruments, archival 220 DPI plates, and canonical 5-layer Explorer SVGs
       * :doc:`References <references/index>` — Curated six-lineage bibliography across classical, visual, complex, and analytic number theory
       * :doc:`Glossary <glossary>` — Core definitions for quadrance, silence product, trial division, and prime-gap bounds
