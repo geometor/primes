@@ -1,6 +1,10 @@
 {
-  "title": "PRIMER 00 · THE ONE RING — Prime Ripples, Silence & Ford Circles",
-  "description": "A slow, watchmaker-paced introduction to Mac Baconai's One Ring thought experiment: launch prime waves from the center at speed 1/k, listen for returning composite chords (1760/k Hz folded into [110, 880] Hz), recognize prime beats as pure silence, let the rhythm accelerate into a living mandala, and slice the ring open at 0/1 to unroll it directly into exact Euclidean Ford circles.\n\nPart of the GEOMETOR Primes Observatory: https://geometor.github.io/primes/",
+  "channel": "@geometor",
+  "short_code": "PRIMER-00",
+  "version": 1,
+  "title": "PRIMER 00 \u00b7 THE ONE RING \u2014 Prime Ripples, Silence & Ford Circles",
+  "title_1080p": "PRIMER 00 \u00b7 THE ONE RING \u2014 Prime Ripples, Silence & Ford Circles",
+  "description": "A slow, watchmaker-paced introduction to Mac Baconai's One Ring thought experiment: launch prime waves from the center at speed 1/k, listen for returning composite chords (1760/k Hz folded into [110, 880] Hz), recognize prime beats as pure silence, zoom into the horizontal radius as waves multiply, and slice the ring open at 0/1 to unroll it directly into exact Euclidean Ford circles.\n\n00:00 Zero to One \u2014 One circle, one steady beat\n00:15 Slow Walkthrough (Beats 2\u20136: Tap on silence, hold on return)\n00:53 Rhythm to 13 \u2014 Composites chime, primes stay silent\n01:08 Horizontal-Radius Zoom \u2014 Accelerating mandala (15\u201360)\n01:31 Wave to Rim Bridge \u2014 One round trip & all 5 waves\n02:03 Unrolling the Ring \u2014 Constant arc-length slice at 0/1\n02:10 Ford Circles \u2014 1:1 Euclidean crowns at 1/q\u00b2\n\nExplore the GEOMETOR Primes Observatory:\n\u2022 Website: https://geometor.github.io/primes/\n\u2022 One Ring Study: https://geometor.github.io/primes/studies/one_ring/\n\u2022 GitHub: https://github.com/geometor/primes\n\nBased on \"One Ring to Rule Them All\" by Mac Baconai (@Macbaconai).",
   "tags": [
     "primes",
     "one ring",
@@ -13,8 +17,28 @@
     "sonification",
     "prime silence"
   ],
-  "category_id": "27",
-  "privacy_status": "unlisted",
-  "wide_mp4": "primes_one_ring_qhd.mp4",
-  "wide_thumb": "primes_one_ring_thumb.png"
+  "categoryId": "27",
+  "privacyStatus": "unlisted",
+  "files": {
+    "wide_1080p_mp4": "primes_one_ring_qhd.mp4",
+    "thumbnail_16x9_png": "primes_one_ring_thumb.png"
+  },
+  "uploads": {
+    "wide_1080p": {
+      "version": 1,
+      "video_id": "nBIxBum77qI",
+      "url": "https://youtu.be/nBIxBum77qI",
+      "studio_url": "https://studio.youtube.com/video/nBIxBum77qI/edit",
+      "caption_id": null,
+      "playlist_id": null,
+      "playlist_item_id": null,
+      "privacyStatus": "unlisted",
+      "uploaded_at": "2026-12-27T19:36:11.397063+00:00",
+      "thumbnail_set": true,
+      "updated_at": "2026-12-27T19:36:15.611599+00:00"
+    }
+  },
+  "history": {
+    "wide_1080p": []
+  }
 }
