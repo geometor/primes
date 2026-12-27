@@ -1190,6 +1190,30 @@
         ]
       }
     },
+    "log/26.361-124500/index": {
+      "id": "log/26.361-124500/index",
+      "docname": "log/26.361-124500/index",
+      "type": "log",
+      "title": "PRIMER 00 · THE ONE RING: Watchmaker-Paced Film & Public Primes Playlist",
+      "url": "https://geometor.github.io/primes/log/26.361-124500/",
+      "kicker": "GEOMETOR • primes",
+      "description": "PRIMER 00 · THE ONE RING — Prime Ripples, Silence & Ford Circles is now public on YouTube alongside a new public Primes playlist on @geometor.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "PRIMER 00 · THE ONE RING: Watchmaker-Paced Film & Public Primes Playlist",
+      "facets": {
+        "date": "2026-12-27",
+        "tags": [
+          "primer",
+          "one-ring",
+          "ford-circles",
+          "video",
+          "youtube",
+          "baconai",
+          "sonification"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -1479,7 +1503,7 @@
       "url": "https://geometor.github.io/primes/studies/one_ring/",
       "kicker": "GEOMETOR • primes",
       "hero_kicker": "Mac Baconai · Circular Pool & Euler Phase Ring",
-      "description": "Unbounded interactive ripple and quadrance instrument (t = 250, 1,299,709+), six archival plates, four Explorer SVGs, and 12-page Development Log PDF.",
+      "description": "PRIMER 00 film, unbounded interactive ripple and quadrance instrument (t = 250, 1,299,709+), six archival plates, four Explorer SVGs, and 12-page Development Log PDF.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/plate_02_beat12_vs_beat13.png",
