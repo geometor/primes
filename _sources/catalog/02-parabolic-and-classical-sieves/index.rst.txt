@@ -9,9 +9,9 @@ Family 02 · Parabolic & Classical Sieves
 
 *Sieve of Eratosthenes and Matiyasevich–Stechkin parabolic chord sieve*
 
-Classical and projective sieves strip away composite numbers without performing explicit division. Here :person:`Eratosthenes <eratosthenes>`’s iterative grid (**P.4**) sits beside :person:`Yuri Matiyasevich <yuri-matiyasevich>` and :person:`Boris Stechkin <boris-stechkin>`’s parabola nomogram (**P.5**), where straight chords across :math:`x = y^2` cancel every composite product :math:`i \cdot j` on the real axis.
+Classical and projective sieves strip away composite numbers without performing explicit division. Here :person:`Eratosthenes <eratosthenes>`’s iterative grid (**P.4**) sits beside :person:`Yuri Matiyasevich <yuri-matiyasevich>` and :person:`Boris Stechkin <boris-stechkin>`’s parabola nomogram (**P.5**), and the concentric **Primorial Wheel Sieve** (**P.20**, :math:`6, 30, 210, 2310`).
 
-Cataloged Models (2)
+Cataloged Models (3)
 --------------------
 
 .. collection::

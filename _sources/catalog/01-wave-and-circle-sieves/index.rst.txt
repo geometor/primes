@@ -9,9 +9,9 @@ Family 01 · Wave, Phase & Circle Sieves
 
 *One Ring circular pool, Euler unit-circle quadrances, and Ford–Farey tangent circles*
 
-Circle geometry encodes divisibility directly through return times, chord quadrances, and mutual tangencies. This family gathers :person:`Mac Baconai <mac-baconai>`’s circular-pool wave thought experiment (**P.1**), its dual Euler phase ring (**P.2**), and :person:`Lester R. Ford Sr. <lester-r-ford>`’s tangent circle packing of reduced rationals (**P.3**).
+Circle geometry encodes divisibility directly through return times, chord quadrances, mutual tangencies, hyperbolic horocycles, and modular multiplication caustics. This family gathers :person:`Mac Baconai <mac-baconai>`’s circular-pool wave thought experiment (**P.1**), its dual Euler phase ring (**P.2**), :person:`Lester R. Ford Sr. <lester-r-ford>`’s tangent circle packing (**P.3**), the **Stern–Brocot & Poincaré Disk** (**P.15**), and **Modular Cardioids & Primitive-Root Webs** (**P.19**).
 
-Cataloged Models (4)
+Cataloged Models (5)
 --------------------
 
 .. collection::

@@ -93,3 +93,9 @@ Canonical terms and invariants across ``geometor.primes`` (synchronized with ``r
 
    Vogel Golden Spiral
       :math:`r = \sqrt{n},\; \theta = 2\pi n(2 - \varphi)` (*Vogel, 1979*). Phyllotaxis sunflower embedding using the golden angle (:math:`\approx 137.508^\circ`); primes survive on :math:`\varphi(F_k)` of the :math:`F_k` Fibonacci parastichy arms.
+
+   Modular Cardioid
+      :math:`k \mapsto m\cdot k \pmod N` on :math:`S^1`. Times-table chord envelope on the unit circle; prime moduli yield clean bijections and crisp :math:`(m - 1)`-cusp caustics (cardioid at :math:`m = 2`, nephroid at :math:`m = 3`), while primitive roots trace single-orbit webs.
+
+   Primorial Wheel
+      :math:`P_k\# = p_1 p_2 \cdots p_k` (``6, 30, 210, 2310``). Concentric modular sieve isolating the :math:`\varphi(P_k\#)` coprime spokes capable of carrying primes :math:`> p_k`; survival decays as :math:`e^{-\gamma}/\ln p_k` by Mertens’s third theorem (1874).

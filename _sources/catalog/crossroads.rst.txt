@@ -1,13 +1,13 @@
-:kicker: Unified Observatory · P.1–P.18 · Nine Structural Bridges
-:description: Explore a single integer simultaneously across all 18 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses (Prime Comb, Water Drops, Winged Shtuka, Balance M(Q), Poincaré Mandala, Spiral Galaxy), river-teeth Web Audio, and nine dark archival plates.
+:kicker: Unified Observatory · P.1–P.20 · Ten Structural Bridges
+:description: Explore a single integer simultaneously across all 20 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses, river-teeth Web Audio, and ten dark archival bridges.
 :card_image: catalog/crossroads/bridge_04_ford_rosetta.png
 
-Crossroads: How All 18 Prime Models Intersect
+Crossroads: How All 20 Prime Models Intersect
 =============================================
 
-*We learn when we dwell.* Across five geometric families (**P.1–P.18**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an unbroken **Ford Prime Comb** on :math:`[0, 1]`, a horocycle in the **Poincaré disk**, a prime-bearing arm in the **Polar Prime Galaxy** and **Vogel Golden-Angle Sunflower**, an untouched abscissa on Matiyasevich–Stechkin’s parabola, a **volume plateau** :math:`J(p) = 0` in HPIM-ATG-3D, a resonance of Harper’s potential inside Hofstadter’s butterfly, a balanced step in the **Mertens–Ford center of mass** :math:`M(Q)`, and a constructive spike in Riemann’s zeta-zero harmonics.
+*We learn when we dwell.* Across five geometric families (**P.1–P.20**), the same arithmetic events reappear in different clothes: a silent beat in Mac Baconai’s circular pool is an unbroken **Ford Prime Comb** on :math:`[0, 1]`, a horocycle in the **Poincaré disk**, a prime-bearing arm in the **Polar Prime Galaxy** and **Vogel Golden-Angle Sunflower**, a coprime rail on the **Primorial Wheel**, a crisp bijection in **Modular Cardioids**, an untouched abscissa on Matiyasevich–Stechkin’s parabola, a **volume plateau** :math:`J(p) = 0` in HPIM-ATG-3D, a resonance of Harper’s potential inside Hofstadter’s butterfly, a balanced step in the **Mertens–Ford center of mass** :math:`M(Q)`, and a constructive spike in Riemann’s zeta-zero harmonics.
 
-1. Interactive Observatory: One Integer Across All 18 Worlds
+1. Interactive Observatory: One Integer Across All 20 Worlds
 ------------------------------------------------------------
 
 Choose a milestone preset (**12**, **13**, **113**, **121**, **127**, **523**, **529**, or Mac’s river-stone frame **6,251**), type any integer :math:`n \ge 4`, step odd beats or jump between primes, and toggle **River Audio** to hear returning teeth ripple across the stone versus crystalline silence at every prime.
@@ -1015,7 +1015,26 @@ The exact same **continued-fraction convergents** that organize Ford circles (:d
 
    Launch the dedicated :doc:`Interactive Spiral Galaxy Observatory <03-spirals-and-quadratics/observatory>` to sweep continuously between :math:`\varphi`, :math:`1/(2\pi)`, :math:`\sqrt{2}`, :math:`7/44`, and :math:`113/710`.
 
-11. Executable Python Bridge (``geometor.primes``)
+11. Bridge 10 · Primorial Wheels & Modular Caustics (``P.1–P.2 ↔ P.17–P.20``)
+------------------------------------------------------------------------------
+
+The exact same modular residue sieving that carves dark **ghost corridors** into Polar Prime Galaxies (**P.17**) and Fibonacci sunflowers (**P.18**) appears stripped bare on **concentric Primorial Wheels** (:doc:`P.20 <02-parabolic-and-classical-sieves/03-primorial-wheel/index>`), while adding multiplication chords :math:`k \mapsto m\cdot k \pmod N` across Mac Baconai’s unit circle :math:`S^1` turns primality into crisp **caustic symmetry** (:doc:`P.19 <01-wave-and-circle-sieves/05-modular-cardioids/index>`).
+
+.. image:: 02-parabolic-and-classical-sieves/03-primorial-wheel/primorial_wheel_plate.png
+   :alt: Bridge 10a — Concentric Primorial Wheels (6, 30, 210) paired with Mertens third theorem decay
+   :width: 100%
+
+.. image:: 01-wave-and-circle-sieves/05-modular-cardioids/modular_cardioids_plate.png
+   :alt: Bridge 10b — Modular cardioid, nephroid, and composite 114 fracture
+   :width: 100%
+
+Exact Symbolic :math:`P_2\# = 6` Hexagon
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. picture:: 02-parabolic-and-classical-sieves/03-primorial-wheel/primorial_wheel_6.svg
+   :alt: Exact zero-float Explorer SVG of the P_2# = 6 Primorial Wheel
+
+12. Executable Python Bridge (``geometor.primes``)
 --------------------------------------------------
 
 .. code-block:: python

@@ -139,6 +139,41 @@
         "p.15"
       ]
     },
+    "catalog/01-wave-and-circle-sieves/05-modular-cardioids/index": {
+      "id": "catalog/01-wave-and-circle-sieves/05-modular-cardioids/index",
+      "docname": "catalog/01-wave-and-circle-sieves/05-modular-cardioids/index",
+      "type": "construction",
+      "title": "P.19 · Modular Multiplication Cardioids & Primitive-Root Webs",
+      "url": "https://geometor.github.io/primes/catalog/01-wave-and-circle-sieves/05-modular-cardioids/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: modular_cardioids | Lineage: One Ring S^1 × Modular Arithmetic | Domain: k \\mapsto m\\cdot k \\pmod N on S^1 | Module: geometor.primes.modular",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/modular_cardioids_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/modular_cardioids_plate_thumb_ee17b053bb.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 189,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/modular_cardioids_plate_hero_27a06cf542.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 378,
+      "image_alt": "P.19 — Modular cardioid (N=113, m=2), nephroid (N=113, m=3), and composite fracture (N=114, m=3)",
+      "facets": {
+        "tags": [
+          "modular-arithmetic",
+          "cardioids",
+          "nephroid",
+          "primitive-roots",
+          "one-ring"
+        ],
+        "categories": [
+          "01-wave-and-circle-sieves"
+        ]
+      },
+      "labels": [
+        "modular_cardioids",
+        "p.19"
+      ]
+    },
     "catalog/01-wave-and-circle-sieves/index": {
       "id": "catalog/01-wave-and-circle-sieves/index",
       "docname": "catalog/01-wave-and-circle-sieves/index",
@@ -217,6 +252,35 @@
       "labels": [
         "parabola_sieve",
         "p.5"
+      ]
+    },
+    "catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/index": {
+      "id": "catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/index",
+      "docname": "catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/index",
+      "type": "construction",
+      "title": "P.20 · Concentric Primorial Wheel Sieves",
+      "url": "https://geometor.github.io/primes/catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Canonical: primorial_wheel | Originator: Eratosthenes · Franz Mertens | Date: 1874 | Domain: \\mathbb{Z} / P_k\\#\\mathbb{Z} | Module: geometor.primes.modular",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/primorial_wheel_6.svg",
+      "image_alt": "Exact zero-float Explorer SVG of the P_2# = 6 Primorial Wheel in Q(sqrt(3))",
+      "facets": {
+        "tags": [
+          "primorial",
+          "wheel-sieve",
+          "eratosthenes",
+          "mertens",
+          "totient"
+        ],
+        "categories": [
+          "02-parabolic-and-classical-sieves"
+        ]
+      },
+      "labels": [
+        "primorial_wheel",
+        "p.20"
       ]
     },
     "catalog/02-parabolic-and-classical-sieves/index": {
@@ -713,23 +777,23 @@
       "id": "catalog/comparative_table",
       "docname": "catalog/comparative_table",
       "type": "article",
-      "title": "Comparative Table of All 18 Prime Models",
+      "title": "Comparative Table of All 20 Prime Models",
       "url": "https://geometor.github.io/primes/catalog/comparative_table.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.18.",
+      "description": "Side-by-side comparison of geometric families, domains, exact algebraic number fields, symbolic model availability, and governing geometor.primes modules for P.1 through P.20.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
-      "image_alt": "Comparative Table of All 18 Prime Models"
+      "image_alt": "Comparative Table of All 20 Prime Models"
     },
     "catalog/crossroads": {
       "id": "catalog/crossroads",
       "docname": "catalog/crossroads",
       "type": "article",
-      "title": "Crossroads: How All 18 Prime Models Intersect",
+      "title": "Crossroads: How All 20 Prime Models Intersect",
       "url": "https://geometor.github.io/primes/catalog/crossroads.html",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Unified Observatory · P.1–P.18 · Nine Structural Bridges",
-      "description": "Explore a single integer simultaneously across all 18 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses (Prime Comb, Water Drops, Winged Shtuka, Balance M(Q), Poincaré…",
+      "hero_kicker": "Unified Observatory · P.1–P.20 · Ten Structural Bridges",
+      "description": "Explore a single integer simultaneously across all 20 geometric prime models, with the Master Time Engine, Presentation Stage Mode, QHD frame export, six live Rosetta lenses, river-teeth Web Audio, and ten dark archival bridges.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/bridge_04_ford_rosetta.png",
@@ -749,8 +813,8 @@
       "url": "https://geometor.github.io/primes/catalog/",
       "subtitle": "Five Families in Exact Symbolic Algebra & Visual Number Theory",
       "kicker": "GEOMETOR • primes",
-      "hero_kicker": "Primes Index · P.1–P.18 · 5 Geometric Families",
-      "description": "Eighteen geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool, Ford circles, and Stern–Brocot/Poincaré Disk to parabola sieves, spirals, Polar Prime Galaxies, Vogel golden-angle sunflowers…",
+      "hero_kicker": "Primes Index · P.1–P.20 · 5 Geometric Families",
+      "description": "Twenty geometric models of prime numbers organized across five families—from Mac Baconai’s One Ring pool, Ford circles, Stern–Brocot/Poincaré Disk, and modular cardioids to primorial wheels, parabola sieves, Polar Prime Galaxies, Vogel…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/parabola_sieve_plate.png",
@@ -1015,6 +1079,29 @@
         ]
       }
     },
+    "log/26.359-170000/index": {
+      "id": "log/26.359-170000/index",
+      "docname": "log/26.359-170000/index",
+      "type": "log",
+      "title": "Release geometor.primes v0.8.0: Modular Cardioids (P.19), Primorial Wheels (P.20) & The Prime Mechanism Film",
+      "url": "https://geometor.github.io/primes/log/26.359-170000/",
+      "kicker": "GEOMETOR • primes",
+      "description": "December 26, 2026 — Rounds out the Catalog of Geometric Prime Models to 20 models & 10 structural bridges with Modular Multiplication Cardioids & Primitive-Root Webs (P.19), Concentric Primorial Wheel Sieves (P.20), and the inaugural…",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release geometor.primes v0.8.0: Modular Cardioids (P.19), Primorial Wheels (P.20) & The Prime Mechanism Film",
+      "facets": {
+        "date": "2026-12-26",
+        "tags": [
+          "release",
+          "modular",
+          "cardioids",
+          "primorial-wheel",
+          "film",
+          "studio"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -1146,6 +1233,18 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.mertens"
+    },
+    "modules/api/src/geometor/primes/modular/index": {
+      "id": "modules/api/src/geometor/primes/modular/index",
+      "docname": "modules/api/src/geometor/primes/modular/index",
+      "type": "article",
+      "title": "src.geometor.primes.modular",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/modular/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Modular multiplication cardioids, primitive roots, and primorial wheels.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.modular"
     },
     "modules/api/src/geometor/primes/one_ring/index": {
       "id": "modules/api/src/geometor/primes/one_ring/index",
@@ -1317,10 +1416,14 @@
     "p.3": "catalog/01-wave-and-circle-sieves/03-ford-circles/index",
     "stern_brocot_poincare": "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index",
     "p.15": "catalog/01-wave-and-circle-sieves/04-stern-brocot-poincare/index",
+    "modular_cardioids": "catalog/01-wave-and-circle-sieves/05-modular-cardioids/index",
+    "p.19": "catalog/01-wave-and-circle-sieves/05-modular-cardioids/index",
     "sieve_of_eratosthenes": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
     "p.4": "catalog/02-parabolic-and-classical-sieves/01-eratosthenes-sieve/index",
     "parabola_sieve": "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index",
     "p.5": "catalog/02-parabolic-and-classical-sieves/02-parabola-sieve/index",
+    "primorial_wheel": "catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/index",
+    "p.20": "catalog/02-parabolic-and-classical-sieves/03-primorial-wheel/index",
     "klauber_triangle": "catalog/03-spirals-and-quadratics/01-klauber-triangle/index",
     "p.6": "catalog/03-spirals-and-quadratics/01-klauber-triangle/index",
     "ulam_spiral": "catalog/03-spirals-and-quadratics/02-ulam-spiral/index",
