@@ -19,13 +19,28 @@
     "geometor"
   ],
   "categoryId": "27",
-  "privacyStatus": "unlisted",
+  "privacyStatus": "public",
   "files": {
     "wide_1080p_mp4": "primes_ford_butterfly_qhd.mp4",
     "thumbnail_16x9_png": "primes_ford_butterfly_thumb.png"
   },
-  "uploads": {},
+  "uploads": {
+    "wide_1080p": {
+      "version": 1,
+      "video_id": "HJDht7farJg",
+      "url": "https://youtu.be/HJDht7farJg",
+      "studio_url": "https://studio.youtube.com/video/HJDht7farJg/edit",
+      "caption_id": null,
+      "playlist_id": "PLdd0AmPJMULk",
+      "playlist_item_id": "UExkZDBBbVBKTVVMay4yODlGNEE0NkRGMEEzMEQy",
+      "privacyStatus": "public",
+      "uploaded_at": "2026-12-28T18:48:29.558613+00:00",
+      "thumbnail_set": true,
+      "updated_at": "2026-12-28T18:48:33.721500+00:00"
+    }
+  },
   "history": {
     "wide_1080p": []
-  }
+  },
+  "playlist_title": "Primes"
 }
