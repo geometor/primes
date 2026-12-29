@@ -1,0 +1,31 @@
+{
+  "channel": "@geometor",
+  "short_code": "PRIMER-02",
+  "version": 1,
+  "title": "PRIMER 02 \u00b7 THE ELLIPTIC POOL \u2014 From Point Silence to Edges, Caustics & Primes",
+  "title_1080p": "PRIMER 02 \u00b7 THE ELLIPTIC POOL \u2014 From Point Silence to Edges, Caustics & Primes",
+  "description": "Inspired by Mac Baconai's three-source elliptic pool experiment, this watchmaker-paced primer splits the One Ring's center into two foci, tests nested prime-safe wave laws (1/k, 1/k\u00b2 pronic returns, 1/k\u00b3), reveals confocal hyperbolic butterfly caustics from the center billiard, sweeps eccentricity to confirm the 0.40\u20130.60 peak (vesica 1/2 & 3-4-5 ellipse), and bridges 0D prime vertices to 1D twin edges across R(t\u2081)\u00b7R(t\u2082).\n\n00:00 Splitting the Center \u2014 Circle \u2299 to optical ellipse (F\u2081, F\u2082, path 2a)\n00:32 Nested Prime-Safe Laws \u2014 1/k, 1/k\u00b2 pronic returns, 1/k\u00b3 & vesica lens\n01:12 Hyperbolic Caustics \u2014 Center billiard & confocal butterfly wings\n01:41 The Optimum Ellipse \u2014 Eccentricity sweep peaking at 0.50\u20130.60\n02:14 Point \u2192 Edge \u2014 R(t\u2081)\u00b7R(t\u2082) silence map & (11, 13) twin-focus bridge\n02:46 Flatland Synthesis \u2014 0D \u2192 1D \u2192 2D \u2192 3D+ & return to the circumpunct\n\nSeries & Interactive Archive:\n\u2022 Watch PRIMER 00 \u00b7 THE ONE RING: https://youtu.be/nBIxBum77qI\n\u2022 Watch PRIMER 01 \u00b7 FORD & BUTTERFLY: https://youtu.be/HJDht7farJg\n\u2022 GEOMETOR Primes Playlist: https://www.youtube.com/playlist?list=PLdd0AmPJMULk\n\u2022 GEOMETOR Primes Observatory: https://geometor.github.io/primes/\n\u2022 GitHub: https://github.com/geometor/primes\n\nIn collaboration with Mac Baconai (@Macbaconai).",
+  "tags": [
+    "primes",
+    "elliptic billiard",
+    "ellipse",
+    "one ring",
+    "mac baconai",
+    "caustics",
+    "twin primes",
+    "pronic numbers",
+    "number theory",
+    "geometry",
+    "geometor"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "unlisted",
+  "files": {
+    "wide_1080p_mp4": "primes_elliptic_pool_qhd.mp4",
+    "thumbnail_16x9_png": "primes_elliptic_pool_thumb.png"
+  },
+  "uploads": {},
+  "history": {
+    "wide_1080p": []
+  }
+}

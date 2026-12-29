@@ -1,0 +1,14 @@
+{
+  "prefix": "primes_elliptic_pool",
+  "mode": "motion",
+  "html": "primer.html",
+  "duration_sec": 188.22,
+  "fps": 30,
+  "warmup_frames": 3,
+  "scale_factor": 1.0,
+  "audio_wav": "primes_elliptic_pool.wav",
+  "wide_mp4": "primes_elliptic_pool_qhd.mp4",
+  "wide_thumb": "primes_elliptic_pool_thumb.png",
+  "thumb_sec": 157.79,
+  "render_short": false
+}
