@@ -28,6 +28,16 @@ P.14 · Hofstadter’s Butterfly & Ford Circles
    :alt: P.14 — Hofstadter's Butterfly aligned vertically over Ford Circle packing F12
    :width: 100%
 
+PRIMER 01 · FORD CIRCLES & HOFSTADTER’S BUTTERFLY (Film)
+--------------------------------------------------------
+
+.. youtube:: HJDht7farJg
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+Watch the live :math:`F_{36}` butterfly lock over the Euclidean Ford skyline, fold through the Cayley transform into the Poincaré disk, and resolve into Riemann GUE level repulsion. :doc:`Release Log <../../../log/26.362-184800/index>`.
+
 Quantum–Rational Certificate
 ----------------------------
 

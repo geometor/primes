@@ -1,0 +1,116 @@
+src.geometor.primes.elliptic_pool
+=================================
+
+.. py:module:: src.geometor.primes.elliptic_pool
+
+.. autoapi-nested-parse::
+
+   Exact symbolic modeling for the Elliptic Pool & Birth-Axis Stone.
+
+   Covers Mac Baconai's December 29 five-prototype series:
+
+   - Nested prime-safe time laws ``1/k``, ``1/k^2`` (pronic first returns ``k(k+1)``),
+     and ``1/k^3`` across the optical ellipse ``(F1, F2, C)``.
+   - The finite even-zeta energy reservoir
+     ``E_0 = (1/2) * ((zeta(2) - 1) + (zeta(4) - 1) + (zeta(6) - 1))``.
+   - Relative prime-gap contact reach ``R_max = (p_next - p) / p``.
+   - Bivariate twin-focus silence ``R(t_1) * R(t_2)``.
+   - Zero-float ``geometor.model`` construction of the 3-4-5 optical ellipse.
+
+
+
+Functions
+---------
+
+.. autoapisummary::
+
+   src.geometor.primes.elliptic_pool.elliptic_wave_returns
+   src.geometor.primes.elliptic_pool.pronic_first_return
+   src.geometor.primes.elliptic_pool.even_zeta_energy_bank_exact
+   src.geometor.primes.elliptic_pool.clock_energy_release_exact
+   src.geometor.primes.elliptic_pool.relative_prime_gap_reach_exact
+   src.geometor.primes.elliptic_pool.twin_focus_silence_exact
+   src.geometor.primes.elliptic_pool.build_elliptic_pool_model
+
+
+Module Contents
+---------------
+
+.. py:function:: elliptic_wave_returns(t: int, power: int = 1) -> list[int]
+
+   Return all emitters ``k`` in ``[2, t - 1]`` returning under speed ``1 / k^power``.
+
+   An emitter ``k`` returns to its source at beat ``t`` precisely when
+   ``k**power`` divides ``t - k``. For any prime ``t`` and any ``power >= 1``,
+   this list is always empty because ``k | (t - k)`` implies ``k | t``.
+
+   :param t: Observation beat (``t >= 2``).
+   :param power: Positive integer exponent of the wave speed law ``1 / k^power``.
+
+   :returns: Sorted list of returning emitter integers ``k``.
+
+
+.. py:function:: pronic_first_return(k: int) -> int
+
+   Return ``k * (k + 1)``, the exact first return time of the ``1 / k^2`` clock.
+
+   :param k: Emission beat (``k >= 2``).
+
+   :returns: The pronic integer ``k * (k + 1)``.
+
+
+.. py:function:: even_zeta_energy_bank_exact() -> sympy.Expr
+
+   Return the exact finite even-zeta energy reservoir ``E_0``.
+
+   Computes ``(1/2) * ((zeta(2) - 1) + (zeta(4) - 1) + (zeta(6) - 1))``
+   using exact closed forms in terms of ``pi``.
+
+   :returns: Exact symbolic expression for ``E_0``.
+
+
+.. py:function:: clock_energy_release_exact(k: int) -> sympy.Rational
+
+   Return the exact energy quantum released by integer ``k >= 2``.
+
+   :param k: Integer tick (``k >= 2``).
+
+   :returns: Exact rational ``(1/2) * (k^-2 + k^-4 + k^-6)``.
+
+
+.. py:function:: relative_prime_gap_reach_exact(p: int, p_next: int) -> sympy.Rational
+
+   Return the exact relative prime-gap contact radius ``(p_next - p) / p``.
+
+   :param p: Current prime birth time (``p >= 2``).
+   :param p_next: Subsequent prime birth time (``p_next > p``).
+
+   :returns: Exact :class:`sympy.Rational` maximum contact-ball radius.
+
+
+.. py:function:: twin_focus_silence_exact(t1: int, t2: int) -> sympy.Expr
+
+   Return the exact bivariate silence product ``R(t1) * R(t2)``.
+
+   Non-zero strictly when both ``t1`` and ``t2`` are prime, defining the
+   ``Point -> Edge`` transition across twin or paired focal clocks.
+
+   :param t1: First integer beat (``t1 >= 2``).
+   :param t2: Second integer beat (``t2 >= 2``).
+
+   :returns: Exact symbolic product ``R(t1) * R(t2)`` (``0`` if either is composite).
+
+
+.. py:function:: build_elliptic_pool_model(a: sympy.Rational = sp.Rational(1, 2), b: sympy.Rational = sp.Rational(2, 5)) -> geometor.model.Model
+
+   Construct the exact symbolic optical-ellipse :class:`geometor.model.Model`.
+
+   Defaults to the 3-4-5 optical ellipse (``a = 1/2``, ``b = 2/5``) with exact
+   focal distance ``c = 3/10`` and eccentricity ``e = c/a = 3/5``.
+
+   :param a: Exact semi-major axis (``a > b > 0``).
+   :param b: Exact semi-minor axis (``0 < b < a``).
+
+   :returns: Exact symbolic ``Model`` with ``auto_intersect=False`` and zero floats.
+
+

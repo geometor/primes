@@ -29,19 +29,48 @@ Catalog, Studies & References
    :layout: hero
    :highlights: Live 3D Solid & Tilted-Ruler Simulator <studies/jagged_surface/index>, River-Stone Poetry & 29-Page PDF <studies/jagged_surface/index>
 
+.. card:: studies/elliptic_pool/index
+   :layout: hero
+   :highlights: PRIMER 02 Film <studies/elliptic_pool/index>, 5 Interactive Prototypes <studies/elliptic_pool/index>, Birth-Axis Stone & Even-Zeta Bank <studies/elliptic_pool/index>
+
 .. card:: references/index
    :layout: hero
    :highlights: Andrica & Square-Root Gap Bounds <references/index>, Ulam, Klauber & Sacks Spirals <references/index>
 
-Featured Film: PRIMER 00 · THE ONE RING
----------------------------------------
+Primer Film Series (PRIMER 00 · 01 · 02)
+----------------------------------------
+
+All three watchmaker-paced ``2560×1440`` films live together in the public `GEOMETOR Primes Playlist <https://www.youtube.com/playlist?list=PLdd0AmPJMULk>`_ on YouTube.
+
+PRIMER 00 · THE ONE RING
+~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. youtube:: nBIxBum77qI
    :aspect: 16:9
    :width: 100%
    :align: center
 
-A slow, watchmaker-paced introduction to Mac Baconai’s One Ring — ripples, ``1760/k`` composite chords, prime silence, and slicing the ring open into exact Euclidean Ford circles. Part of the `GEOMETOR Primes Playlist <https://www.youtube.com/playlist?list=PLdd0AmPJMULk>`_ · :doc:`Interactive Study <studies/one_ring/index>` · :doc:`Release Log <log/26.361-124500/index>`.
+Ripples, ``1760/k`` composite chords, prime silence, and slicing the ring open into exact Euclidean Ford circles. :doc:`Interactive Study <studies/one_ring/index>` · :doc:`Release Log <log/26.361-124500/index>`.
+
+PRIMER 01 · FORD CIRCLES & HOFSTADTER’S BUTTERFLY
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. youtube:: HJDht7farJg
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+Farey mediants, the prime comb vs. eclipse, Harper’s ``4sin²`` wave, Hofstadter’s butterfly (``F₃₆``), the Cayley fold into the Poincaré disk, and Riemann GUE level repulsion. :doc:`P.3 Ford Circles <catalog/01-wave-and-circle-sieves/03-ford-circles/index>` · :doc:`P.14 Butterfly <catalog/05-complex-lattices-and-spectral/03-hofstadter-butterfly/index>` · :doc:`Release Log <log/26.362-184800/index>`.
+
+PRIMER 02 · THE ELLIPTIC POOL
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. youtube:: 23jrY7PsOBk
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+Splitting the center into two foci, nested prime-safe time laws (``1/k``, ``1/k²`` pronic returns, ``1/k³``), confocal hyperbolic caustics, the ``0.50–0.60`` eccentricity peak, and the ``(11, 13)`` Point → Edge silence map. :doc:`Interactive Study <studies/elliptic_pool/index>` · :doc:`Release Log <log/26.363-212400/index>`.
 
 Key Features
 ------------
@@ -86,7 +115,7 @@ Reference & Project
 
       * :doc:`About This Project <about/index>` — Scope, symbolic methodology, and links across the GEOMETOR ecosystem
       * :doc:`Usage & Quick Start <usage/index>` — Python 3.13 symbolic API examples, CLI usage, and local verification gates
-      * :doc:`Modules <modules/index>` — Complete API reference for ``one_ring``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, ``spectral``, ``bridges``, and ``app``
+      * :doc:`Modules <modules/index>` — Complete API reference for ``one_ring``, ``elliptic_pool``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, ``spectral``, ``bridges``, and ``app``
       * :doc:`Log <log/index>` — Chronological development chronicle and release history
 
 .. toctree::

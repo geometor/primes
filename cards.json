@@ -902,7 +902,7 @@
       "title": "changelog",
       "url": "https://geometor.github.io/primes/changelog.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Initialize geometor.primes (code archetype): Geometric and symbolic explorations of prime numbers in GEOMETOR.",
+      "description": "Embed PRIMER 01 · FORD CIRCLES & HOFSTADTER'S BUTTERFLY (HJDht7farJg) and PRIMER 02 · THE ELLIPTIC POOL (23jrY7PsOBk) alongside PRIMER 00 on the homepage, catalog pages (P.3, P.14), and dedicated release logs.",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "changelog"
@@ -1214,6 +1214,54 @@
         ]
       }
     },
+    "log/26.362-184800/index": {
+      "id": "log/26.362-184800/index",
+      "docname": "log/26.362-184800/index",
+      "type": "log",
+      "title": "PRIMER 01 · FORD CIRCLES & HOFSTADTER’S BUTTERFLY: Watchmaker Film",
+      "url": "https://geometor.github.io/primes/log/26.362-184800/",
+      "kicker": "GEOMETOR • primes",
+      "description": "PRIMER 01 · FORD CIRCLES & HOFSTADTER’S BUTTERFLY — From Farey Mediants to Quantum Repulsion is public on YouTube inside the Primes playlist on @geometor.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "PRIMER 01 · FORD CIRCLES & HOFSTADTER’S BUTTERFLY: Watchmaker Film",
+      "facets": {
+        "date": "2026-12-28",
+        "tags": [
+          "primer",
+          "ford-circles",
+          "farey",
+          "hofstadter-butterfly",
+          "video",
+          "youtube",
+          "gue"
+        ]
+      }
+    },
+    "log/26.363-212400/index": {
+      "id": "log/26.363-212400/index",
+      "docname": "log/26.363-212400/index",
+      "type": "log",
+      "title": "PRIMER 02 · THE ELLIPTIC POOL & Five-Prototype Birth-Axis Stone Series",
+      "url": "https://geometor.github.io/primes/log/26.363-212400/",
+      "kicker": "GEOMETOR • primes",
+      "description": "PRIMER 02 · THE ELLIPTIC POOL — From Point Silence to Edges, Caustics & Primes is public on YouTube alongside Study #3, archiving all five December 29 interactive HTML prototypes by Mac Baconai.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "PRIMER 02 · THE ELLIPTIC POOL & Five-Prototype Birth-Axis Stone Series",
+      "facets": {
+        "date": "2026-12-29",
+        "tags": [
+          "primer",
+          "elliptic-pool",
+          "birth-axis-stone",
+          "video",
+          "youtube",
+          "baconai",
+          "zeta"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -1273,6 +1321,18 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes.bridges"
+    },
+    "modules/api/src/geometor/primes/elliptic_pool/index": {
+      "id": "modules/api/src/geometor/primes/elliptic_pool/index",
+      "docname": "modules/api/src/geometor/primes/elliptic_pool/index",
+      "type": "article",
+      "title": "src.geometor.primes.elliptic_pool",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/elliptic_pool/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Exact symbolic modeling for the Elliptic Pool & Birth-Axis Stone.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.elliptic_pool"
     },
     "modules/api/src/geometor/primes/ford/index": {
       "id": "modules/api/src/geometor/primes/ford/index",
@@ -1454,6 +1514,26 @@
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "Scholarly References & Source Catalog"
+    },
+    "studies/elliptic_pool/index": {
+      "id": "studies/elliptic_pool/index",
+      "docname": "studies/elliptic_pool/index",
+      "type": "article",
+      "title": "The Elliptic Pool & The Birth-Axis Stone",
+      "url": "https://geometor.github.io/primes/studies/elliptic_pool/",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "Mac Baconai · Optical Ellipse, Even-Zeta Energy & Self-Rounding Crystal",
+      "description": "PRIMER 02 film, Mac Baconai’s five December 29 interactive prototypes from Three Sources and Bounded Spherical Envelope through Birth-Axis Stone, diagnostic plates, and exact symbolic verification.",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/elliptic_caustics_e060.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/elliptic_caustics_e060_thumb_06ca2d2b60.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 296,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/elliptic_caustics_e060_hero_f9c9ef938e.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 593,
+      "image_alt": "The Elliptic Pool & The Birth-Axis Stone"
     },
     "studies/index": {
       "id": "studies/index",
