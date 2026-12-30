@@ -902,7 +902,7 @@
       "title": "changelog",
       "url": "https://geometor.github.io/primes/changelog.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Add Study #4 (studies/gap_triangles/index) with interactive Triangle-Aura Explorer (HTML5 canvas + Web Audio), 100k-prime census plates, and verified theorems: unique equable (6, 8, 10) (1,206 hits, first at 677..701), 31.97% vs 25%…",
+      "description": "Extend Study #4 (studies/gap_triangles/index) with Painted Triad Chains, 4-gap Brahmagupta cyclic quads (62.55% vs 50.0% Cramér · 1,944 integer-area), and 6-gap 3D Cayley–Menger prime-gap tetrahedra (2.87% vs 1.29% Cramér · 2.22× surplus…",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "changelog"
@@ -1310,6 +1310,30 @@
         ]
       }
     },
+    "log/26.364-124500/index": {
+      "id": "log/26.364-124500/index",
+      "docname": "log/26.364-124500/index",
+      "type": "log",
+      "title": "Release v0.12.0 — Painted Triad Ribbons & 3D Prime-Gap Tetrahedra",
+      "url": "https://geometor.github.io/primes/log/26.364-124500/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Extended Study #4 (../../studies/gap_triangles/index) from single 3-gap triangles to stitched painted triad ribbons, 4-gap Brahmagupta cyclic quadrilaterals, and 6-gap 3D Cayley–Menger tetrahedra across p \\le 1{,}299{,}989:",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release v0.12.0 — Painted Triad Ribbons & 3D Prime-Gap Tetrahedra",
+      "facets": {
+        "date": "2026-12-30",
+        "tags": [
+          "study",
+          "gap-triangles",
+          "simplices",
+          "tetrahedra",
+          "brahmagupta",
+          "cayley-menger",
+          "rational-trigonometry"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -1603,7 +1627,7 @@
       "url": "https://geometor.github.io/primes/studies/gap_triangles/",
       "kicker": "GEOMETOR • primes",
       "hero_kicker": "Rational Trigonometry · 100k-Prime Census & Spectral Auras",
-      "description": "Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér’s 25% law, and painting each circumcircle with its composite…",
+      "description": "Study #4 explores consecutive prime-gap simplices — proving (6,8,10) is the unique equable prime-gap triangle (and discovering a quadruple 3-4-5 crystal at p=316,753), 2D cyclic quads, 3D Cayley–Menger tetrahedra with exact integer…",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/gap_triangles_gallery.png",

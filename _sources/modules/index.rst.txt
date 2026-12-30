@@ -11,7 +11,7 @@ Complete Python 3.13 API reference for ``geometor.primes``:
 * :mod:`geometor.primes` — Public package interface exporting ``__version__``, core builders, predicates, and verifiers.
 * :mod:`geometor.primes.one_ring` — Exact rational circular pool & Euler phase-ring ``geometor.model`` constructors, quadrances, and underflow-free ``silence_product_log``.
 * :mod:`geometor.primes.elliptic_pool` — Nested prime-safe time laws (``1/k``, ``1/k²`` pronic returns, ``1/k³``), finite even-zeta energy reservoir ``E_0``, relative prime-gap contact reach ``g_n / p_n``, bivariate ``twin_focus_silence_exact``, and zero-float 3-4-5 optical ellipse ``geometor.model`` builder.
-* :mod:`geometor.primes.gap_triangles` — Exact Rational Trigonometry invariants, composite ``1760/k`` aura spectrum, census scanner, and zero-float circumcircle/incircle ``geometor.model`` builder for 3-gap prime triangles.
+* :mod:`geometor.primes.gap_triangles` — Exact Rational Trigonometry invariants, composite ``1760/k`` aura spectrum, painted triad chains, 4-gap Brahmagupta cyclic quads, 6-gap 3D Cayley–Menger tetrahedra, census scanners, and zero-float circumcircle/incircle ``geometor.model`` builder.
 * :mod:`geometor.primes.ford` — Exact symbolic **Farey sequences**, **Ford circles**, tangency predicate, and zero-float ``geometor.model`` builder.
 * :mod:`geometor.primes.sieves` — Sieve of Eratosthenes and exact symbolic **Matiyasevich–Stechkin parabola sieve** (:math:`x = y^2`).
 * :mod:`geometor.primes.spirals` — **Ulam** square spiral, **Klauber** triangle, exact polar **Sacks** spiral, **Gaussian** / **Eisenstein** prime predicates, and **Gaussian moat** BFS solver.

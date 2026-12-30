@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://geometor.github.io/primes/changelog.html" />
-  <meta name="description" content="Add Study #4 (studies/gap_triangles/index) with interactive Triangle-Aura Explorer (HTML5 canvas + Web Audio), 100k-prime census plates, and verified theorems: unique equable (6, 8, 10) (1,206…" />
+  <meta name="description" content="Extend Study #4 (studies/gap_triangles/index) with Painted Triad Chains, 4-gap Brahmagupta cyclic quads (62.55% vs 50.0% Cramér · 1,944 integer-area), and 6-gap 3D Cayley–Menger prime-gap…" />
   <meta property="og:site_name" content="GEOMETOR" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="changelog — Primes • GEOMETOR" />
-  <meta property="og:description" content="Add Study #4 (studies/gap_triangles/index) with interactive Triangle-Aura Explorer (HTML5 canvas + Web Audio), 100k-prime census plates, and verified theorems: unique equable (6, 8, 10) (1,206…" />
+  <meta property="og:description" content="Extend Study #4 (studies/gap_triangles/index) with Painted Triad Chains, 4-gap Brahmagupta cyclic quads (62.55% vs 50.0% Cramér · 1,944 integer-area), and 6-gap 3D Cayley–Menger prime-gap…" />
   <meta property="og:url" content="https://geometor.github.io/primes/changelog.html" />
   <meta property="og:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Primes — GEOMETOR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="changelog — Primes • GEOMETOR" />
-  <meta name="twitter:description" content="Add Study #4 (studies/gap_triangles/index) with interactive Triangle-Aura Explorer (HTML5 canvas + Web Audio), 100k-prime census plates, and verified theorems: unique equable (6, 8, 10) (1,206…" />
+  <meta name="twitter:description" content="Extend Study #4 (studies/gap_triangles/index) with Painted Triad Chains, 4-gap Brahmagupta cyclic quads (62.55% vs 50.0% Cramér · 1,944 integer-area), and 6-gap 3D Cayley–Menger prime-gap…" />
   <meta name="twitter:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Primes — GEOMETOR" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -104,22 +104,31 @@
         <section class="level-1" id="changelog">
         <h1>changelog<a class="headerlink" href="#changelog" title="Link to this heading">¶</a></h1>
         <section class="level-2" id="id1">
-        <h2>0.11.0 (2026-12-30)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <h2>0.12.0 (2026-12-30)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+        <ul class="simple">
+        <li><p>Extend Study #4 (<code class="docutils literal notranslate"><span class="pre">studies/gap_triangles/index</span></code>) with <strong>Painted Triad Chains</strong>, <strong>4-gap Brahmagupta cyclic quads</strong> (<code class="docutils literal notranslate"><span class="pre">62.55%</span></code> vs <code class="docutils literal notranslate"><span class="pre">50.0%</span></code> Cramér · <code class="docutils literal notranslate"><span class="pre">1,944</span></code> integer-area), and <strong>6-gap 3D Cayley–Menger prime-gap tetrahedra</strong> (<code class="docutils literal notranslate"><span class="pre">2.87%</span></code> vs <code class="docutils literal notranslate"><span class="pre">1.29%</span></code> Cramér · <strong>``2.22×``</strong> surplus · <code class="docutils literal notranslate"><span class="pre">4</span></code> exact integer-volume hits <code class="docutils literal notranslate"><span class="pre">V</span> <span class="pre">=</span> <span class="pre">48,</span> <span class="pre">192,</span> <span class="pre">48,</span> <span class="pre">384</span></code>).</p></li>
+        <li><p>Discover the <strong>Quadruple Equable 3-4-5 Crystal</strong> at <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">316,753</span></code> (<code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">10,</span> <span class="pre">8,</span> <span class="pre">6,</span> <span class="pre">10,</span> <span class="pre">8)</span></code> inside a 5-triangle ribbon) and the <strong>16-triangle marathon ribbon</strong> at <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">1,024,721</span></code>, plus the primorial obstruction ladder (<code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">|</span> <span class="pre">g</span> <span class="pre">→</span> <span class="pre">30</span> <span class="pre">|</span> <span class="pre">g</span> <span class="pre">→</span> <span class="pre">210</span> <span class="pre">|</span> <span class="pre">g</span></code>).</p></li>
+        <li><p>Add interactive <strong>Prime Triad Painter &amp; 3D Gap Tetrahedron Studio</strong> (<code class="docutils literal notranslate"><span class="pre">prime_triad_painter.html</span></code>) and 220 DPI archival plate <code class="docutils literal notranslate"><span class="pre">gap_simplices_plate.png</span></code>.</p></li>
+        <li><p>Export <code class="docutils literal notranslate"><span class="pre">cyclic_quad_invariants</span></code>, <code class="docutils literal notranslate"><span class="pre">gap_tetrahedron_invariants</span></code>, and <code class="docutils literal notranslate"><span class="pre">scan_prime_simplices</span></code> from <code class="docutils literal notranslate"><span class="pre">geometor.primes.gap_triangles</span></code> (cross-checked against SymPy’s exact 5×5 Cayley–Menger determinant).</p></li>
+        </ul>
+        </section>
+        <section class="level-2" id="id2">
+        <h2>0.11.0 (2026-12-30)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
         <ul class="simple">
         <li><p>Add Study #4 (<code class="docutils literal notranslate"><span class="pre">studies/gap_triangles/index</span></code>) with interactive Triangle-Aura Explorer (HTML5 canvas + Web Audio), 100k-prime census plates, and verified theorems: unique equable <code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">8,</span> <span class="pre">10)</span></code> (<code class="docutils literal notranslate"><span class="pre">1,206</span></code> hits, first at <code class="docutils literal notranslate"><span class="pre">677..701</span></code>), <code class="docutils literal notranslate"><span class="pre">31.97%</span></code> vs <code class="docutils literal notranslate"><span class="pre">25%</span></code> Cramér closure surplus, mod-6 equilateral theorem, and <code class="docutils literal notranslate"><span class="pre">r</span> <span class="pre">=</span> <span class="pre">0.962</span> <span class="pre">/</span> <span class="pre">0.860</span></code> composite aura correlations.</p></li>
         <li><p>Add exact zero-float symbolic module <code class="docutils literal notranslate"><span class="pre">geometor.primes.gap_triangles</span></code> exporting <code class="docutils literal notranslate"><span class="pre">gap_triangle_invariants</span></code>, <code class="docutils literal notranslate"><span class="pre">combined_gap_aura</span></code>, <code class="docutils literal notranslate"><span class="pre">scan_gap_triangles</span></code>, and <code class="docutils literal notranslate"><span class="pre">build_gap_triangle_model</span></code>.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id2">
-        <h2>0.10.0 (2026-12-30)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id3">
+        <h2>0.10.0 (2026-12-30)<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
         <ul class="simple">
         <li><p>Embed <code class="docutils literal notranslate"><span class="pre">PRIMER</span> <span class="pre">01</span> <span class="pre">·</span> <span class="pre">FORD</span> <span class="pre">CIRCLES</span> <span class="pre">&amp;</span> <span class="pre">HOFSTADTER'S</span> <span class="pre">BUTTERFLY</span></code> (<code class="docutils literal notranslate"><span class="pre">HJDht7farJg</span></code>) and <code class="docutils literal notranslate"><span class="pre">PRIMER</span> <span class="pre">02</span> <span class="pre">·</span> <span class="pre">THE</span> <span class="pre">ELLIPTIC</span> <span class="pre">POOL</span></code> (<code class="docutils literal notranslate"><span class="pre">23jrY7PsOBk</span></code>) alongside <code class="docutils literal notranslate"><span class="pre">PRIMER</span> <span class="pre">00</span></code> on the homepage, catalog pages (<code class="docutils literal notranslate"><span class="pre">P.3</span></code>, <code class="docutils literal notranslate"><span class="pre">P.14</span></code>), and dedicated release logs.</p></li>
         <li><p>Add Study #3 (<code class="docutils literal notranslate"><span class="pre">studies/elliptic_pool/index</span></code>) archiving all five of Mac Baconai’s December 29 interactive HTML prototypes offline, diagnostic plates (including a fresh 2×2 <code class="docutils literal notranslate"><span class="pre">Birth-Axis</span> <span class="pre">Stone</span></code> stage sheet), and verified physics/even-zeta findings.</p></li>
         <li><p>Add exact zero-float symbolic module <code class="docutils literal notranslate"><span class="pre">geometor.primes.elliptic_pool</span></code> with nested prime-safe return laws, pronic first returns, exact even-zeta energy bank <code class="docutils literal notranslate"><span class="pre">E_0</span></code>, relative prime-gap contact reach, bivariate twin-focus silence, and 3-4-5 optical ellipse <code class="docutils literal notranslate"><span class="pre">geometor.model</span></code> constructor.</p></li>
         </ul>
         </section>
-        <section class="level-2" id="id3">
-        <h2>0.1.0 (2026-12-22)<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+        <section class="level-2" id="id4">
+        <h2>0.1.0 (2026-12-22)<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
         <ul class="simple">
         <li><p>Initialize <code class="docutils literal notranslate"><span class="pre">geometor.primes</span></code> (code archetype): Geometric and symbolic explorations of prime numbers in GEOMETOR.</p></li>
         </ul>
@@ -182,10 +191,12 @@
         <li><a href="tags/aura.html">aura</a></li>
         <li><a href="tags/baconai.html">baconai</a></li>
         <li><a href="tags/birth-axis-stone.html">birth-axis-stone</a></li>
+        <li><a href="tags/brahmagupta.html">brahmagupta</a></li>
         <li><a href="tags/bridges.html">bridges</a></li>
         <li><a href="tags/brocard.html">brocard</a></li>
         <li><a href="tags/cardioids.html">cardioids</a></li>
         <li><a href="tags/catalog.html">catalog</a></li>
+        <li><a href="tags/cayley-menger.html">cayley-menger</a></li>
         <li><a href="tags/classical-sieve.html">classical-sieve</a></li>
         <li><a href="tags/continued-fractions.html">continued-fractions</a></li>
         <li><a href="tags/cramer.html">cramer</a></li>
@@ -249,6 +260,7 @@
         <li><a href="tags/riemann.html">riemann</a></li>
         <li><a href="tags/riemann-hypothesis.html">riemann-hypothesis</a></li>
         <li><a href="tags/sacks.html">sacks</a></li>
+        <li><a href="tags/simplices.html">simplices</a></li>
         <li><a href="tags/sonification.html">sonification</a></li>
         <li><a href="tags/spectral.html">spectral</a></li>
         <li><a href="tags/spectral-dual.html">spectral-dual</a></li>
@@ -259,6 +271,7 @@
         <li><a href="tags/stone-water.html">stone-water</a></li>
         <li><a href="tags/studio.html">studio</a></li>
         <li><a href="tags/study.html">study</a></li>
+        <li><a href="tags/tetrahedra.html">tetrahedra</a></li>
         <li><a href="tags/time-engine.html">time-engine</a></li>
         <li><a href="tags/totient.html">totient</a></li>
         <li><a href="tags/ui.html">ui</a></li>
@@ -316,7 +329,7 @@
 
   <script src="_static/jquery.js?v=5d32c60e"></script>
   <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="_static/documentation_options.js?v=61ccb1f1"></script>
   <script src="_static/doctools.js?v=fd6eb6e6"></script>
   <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="_static/js/collection_controls.js?v=aec22690"></script>

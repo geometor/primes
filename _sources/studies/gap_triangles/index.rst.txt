@@ -1,5 +1,5 @@
 :kicker: Rational Trigonometry · 100k-Prime Census & Spectral Auras
-:description: Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér's 25% law, and painting each circumcircle with its composite 1760/k divisor aura.
+:description: Study #4 explores consecutive prime-gap simplices — proving (6,8,10) is the unique equable prime-gap triangle (and discovering a quadruple 3-4-5 crystal at p=316,753), 2D cyclic quads, 3D Cayley–Menger tetrahedra with exact integer volumes, and a live Painted Triad Ribbon & 3D Tetrahedron Studio.
 :card_image: studies/gap_triangles/gap_triangles_gallery.png
 
 Prime-Gap Triangles & Combined Auras: The Equable 3-4-5 Theorem
@@ -381,7 +381,95 @@ Key Verified Results
      - ``10 × (3, 4, 5)``
      - ``600 / 120``
 
-3. Exact Symbolic Verification (:mod:`geometor.primes.gap_triangles`)
+3. Painting with Prime Triads & 3D Prime-Gap Tetrahedra
+-------------------------------------------------------
+
+Hinging consecutive closed 3-gap triangles edge-to-edge along their shared middle gap :math:`g_{i+1}` turns prime-gap chains into **painted spectral ribbons**, while stepping up to 4-gap cyclic quadrilaterals (Brahmagupta) and 6-gap 3D tetrahedra (Cayley–Menger) uncovers an accelerating **dimensional closure surplus** over Cramér’s random model.
+
+.. raw:: html
+
+   <div id="sim-triad-painter" class="sim-applet-wrap">
+     <div class="sim-applet-bar">
+       <span class="sim-applet-title">Prime Triad Painter &amp; 3D Gap Tetrahedron Studio</span>
+       <div class="sim-applet-actions">
+         <button type="button" class="sim-btn" data-fs-target="sim-triad-painter">⛶ Fullscreen</button>
+         <a href="../../_static/simulations/prime_triad_painter.html" target="_blank" rel="noopener" class="sim-btn sim-btn--accent">Open in New Tab &#8599;</a>
+       </div>
+     </div>
+     <iframe src="../../_static/simulations/prime_triad_painter.html"
+             title="Prime Triad Painter and 3D Gap Tetrahedron Studio"
+             class="sim-applet-frame"
+             allow="fullscreen"
+             allowfullscreen
+             loading="lazy">
+     </iframe>
+   </div>
+   <script>
+     (() => {
+       document.querySelectorAll('[data-fs-target]').forEach((btn) => {
+         if (btn.dataset.fsBound) return;
+         btn.dataset.fsBound = '1';
+         btn.addEventListener('click', () => {
+           const target = document.getElementById(btn.dataset.fsTarget);
+           if (!target) return;
+           if (!document.fullscreenElement) {
+             target.requestFullscreen && target.requestFullscreen();
+           } else {
+             document.exitFullscreen && document.exitFullscreen();
+           }
+         });
+       });
+     })();
+   </script>
+
+.. figure:: gap_simplices_plate.png
+   :alt: 2x2 archival plate of dimensional closure surplus, painted prime-triad ribbons, 3D Cayley-Menger prime-gap tetrahedra, and primorial regularity obstructions
+   :width: 98%
+
+   *Left to right, top to bottom: (A) Real-prime closure surplus across 2D triangles, 2D cyclic quads, and 3D tetrahedra; (B) Quadruple equable 3-4-5 crystal (``p = 316,753``) and 16-triangle marathon ribbon (``p = 1,024,721``); (C) Exact 3D Cayley–Menger projections of the first valid tetrahedron (``p = 349``) and first exact integer-volume tetrahedron (``p = 28,429, V = 48``); (D) Primorial regularity obstruction ladder.*
+
+Dimensional Closure Surplus Ladder (:math:`p \le 1{,}299{,}989`)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. list-table:: Real Primes vs. Cramér Random :math:`\mathrm{Exp}(1)` Gaps
+   :widths: 26 18 18 14 24
+   :header-rows: 1
+
+   * - Simplex Family
+     - Real Primes
+     - Cramér Random
+     - Surplus
+     - Landmark / Exact Hits
+   * - 2D Triangles (3 gaps)
+     - ``31.97%``
+     - ``25.00%``
+     - **``1.28×``**
+     - Quadruple ``3-4-5`` at ``316,753``
+   * - 2D Cyclic Quads (4 gaps)
+     - ``62.55%``
+     - ``50.00%``
+     - **``1.25×``**
+     - ``1,944`` Brahmagupta int-area
+   * - 3D Tetrahedra (6 gaps)
+     - ``2.87%``
+     - ``1.29%``
+     - **``2.22×``**
+     - ``2,874`` valid · ``4`` int-volume
+
+Key Higher-Simplex Findings
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- **Quadruple Equable 3-4-5 Crystal (``p = 316,753``):** The consecutive 6-gap run ``(6, 10, 8, 6, 10, 8)`` forms **four back-to-back equable ``(6, 8, 10)`` right triangles** (actually kicking off a **5-triangle** closed ribbon ending with ``(10, 8, 16)`` at ``p = 316,817``). The longest closed triad chain up to ``1.3M`` spans **16 consecutive triangles** starting at ``p = 1,024,721``.
+- **Four Exact Integer-Volume 3D Prime-Gap Tetrahedra (``p ≤ 1,299,989``):**
+
+  - ``p = 28,429`` · gaps ``(4, 6, 8, 16, 14, 16)`` · **``V = 48``** (``288V² = 663,552``)
+  - ``p = 67,807`` · gaps ``(12, 10, 14, 10, 14, 16)`` · **``V = 192``**
+  - ``p = 413,143`` · gaps ``(16, 8, 16, 14, 4, 6)`` · **``V = 48``**
+  - ``p = 1,077,127`` · gaps ``(16, 18, 18, 12, 12, 18)`` · **``V = 384``**
+
+- **Primorial Regularity Obstruction Ladder:** Any equal-gap prime simplex forces a primorial divisor on ``g``: equilateral 3-gap triangles require :math:`6 \mid g` (``289`` hits, first ``251``), equal-gap squares/rhombi require :math:`30 \mid g` (CPAP-5, ``0`` hits up to ``1.3M``; the unique all-even equable cyclic quad ``(4, 4, 4, 4)`` is **forbidden mod 3**), and regular 6-gap tetrahedra require :math:`210 \mid g` (CPAP-7, ``0`` hits up to ``1.3M``).
+
+4. Exact Symbolic Verification (:mod:`geometor.primes.gap_triangles`)
 ---------------------------------------------------------------------
 
 .. code-block:: python
@@ -390,8 +478,11 @@ Key Verified Results
    from geometor.primes import (
        build_gap_triangle_model,
        combined_gap_aura,
+       cyclic_quad_invariants,
+       gap_tetrahedron_invariants,
        gap_triangle_invariants,
        scan_gap_triangles,
+       scan_prime_simplices,
    )
 
    inv = gap_triangle_invariants(677, 683, 691, 701)
@@ -400,6 +491,14 @@ Key Verified Results
    assert inv["area_sq"] == 576 and inv["circumradius_sq"] == 25 and inv["inradius_sq"] == 4
    assert inv["spreads"] == (sp.Rational(9, 25), sp.Rational(16, 25), sp.Integer(1))
 
+   t28429 = gap_tetrahedron_invariants(28429, 28433, 28439, 28447, 28463, 28477, 28493)
+   assert t28429["is_integer_volume"] and t28429["volume_int"] == 48
+
+   q_sq = cyclic_quad_invariants(101, 105, 109, 113, 117)
+   assert q_sq["is_brahmagupta_integer"] and q_sq["is_equable"]
+
    aura = combined_gap_aura(677, 683, 691, 701)
    census = scan_gap_triangles(1000)
+   simplices = scan_prime_simplices(1000)
+   assert simplices["first_tets"][0]["p0"] == 349
    model = build_gap_triangle_model(6, 8, 10)  # Exact integer O=(4,3), I=(6,2)

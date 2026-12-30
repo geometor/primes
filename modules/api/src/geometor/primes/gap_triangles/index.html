@@ -118,6 +118,15 @@
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.gap_triangles.build_gap_triangle_model" title="src.geometor.primes.gap_triangles.build_gap_triangle_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_gap_triangle_model</span></code></a>([a, b, c]) → geometor.model.Model</p></td>
         <td><p>Construct an exact symbolic <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> for a closed gap triangle.</p></td>
         </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.gap_triangles.cyclic_quad_invariants" title="src.geometor.primes.gap_triangles.cyclic_quad_invariants"><code class="xref py py-obj docutils literal notranslate"><span class="pre">cyclic_quad_invariants</span></code></a>(p0, p1, p2, p3, p4) → dict[str, Any]</p></td>
+        <td><p>Compute exact Brahmagupta invariants for a 4-gap cyclic quadrilateral.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.gap_triangles.gap_tetrahedron_invariants" title="src.geometor.primes.gap_triangles.gap_tetrahedron_invariants"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gap_tetrahedron_invariants</span></code></a>(p0, p1, p2, p3, p4, p5, p6) → dict[str, Any]</p></td>
+        <td><p>Compute exact 3D Cayley–Menger invariants for a 6-gap prime tetrahedron.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.gap_triangles.scan_prime_simplices" title="src.geometor.primes.gap_triangles.scan_prime_simplices"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scan_prime_simplices</span></code></a>(limit) → dict[str, Any]</p></td>
+        <td><p>Scan triad chains, 4-gap cyclic quads, and 6-gap 3D tetrahedra up to <code class="docutils literal notranslate"><span class="pre">limit</span></code>.</p></td>
+        </tr>
         </tbody>
         </table>
         </section>
@@ -199,6 +208,72 @@
         </dl>
         </dd></dl>
 
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.gap_triangles.cyclic_quad_invariants">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.gap_triangles.</span></span><span class="sig-name descname"><span class="pre">cyclic_quad_invariants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.gap_triangles.cyclic_quad_invariants" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute exact Brahmagupta invariants for a 4-gap cyclic quadrilateral.</p>
+        <p>Models five consecutive primes <code class="docutils literal notranslate"><span class="pre">(p0,</span> <span class="pre">p1,</span> <span class="pre">p2,</span> <span class="pre">p3,</span> <span class="pre">p4)</span></code> as four consecutive
+        prime-gap edges <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c,</span> <span class="pre">d)</span></code>. For odd primes, the semiperimeter
+        <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">(p4</span> <span class="pre">-</span> <span class="pre">p0)</span> <span class="pre">/</span> <span class="pre">2</span></code> is always an exact integer, so <code class="docutils literal notranslate"><span class="pre">area_sq</span></code> is an exact
+        integer whenever the quadrilateral closes.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>p0</strong> – First prime in the 5-prime window.</p></li>
+        <li><p><strong>p1</strong> – Second prime (<code class="docutils literal notranslate"><span class="pre">p1</span> <span class="pre">&gt;</span> <span class="pre">p0</span></code>).</p></li>
+        <li><p><strong>p2</strong> – Third prime (<code class="docutils literal notranslate"><span class="pre">p2</span> <span class="pre">&gt;</span> <span class="pre">p1</span></code>).</p></li>
+        <li><p><strong>p3</strong> – Fourth prime (<code class="docutils literal notranslate"><span class="pre">p3</span> <span class="pre">&gt;</span> <span class="pre">p2</span></code>).</p></li>
+        <li><p><strong>p4</strong> – Fifth prime (<code class="docutils literal notranslate"><span class="pre">p4</span> <span class="pre">&gt;</span> <span class="pre">p3</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary with exact side lengths, perimeter, semiperimeter, closure
+        status, Brahmagupta <code class="docutils literal notranslate"><span class="pre">area_sq</span></code>, integer-area flag, and equable flag.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.gap_triangles.gap_tetrahedron_invariants">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.gap_triangles.</span></span><span class="sig-name descname"><span class="pre">gap_tetrahedron_invariants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p4</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p5</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p6</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.gap_triangles.gap_tetrahedron_invariants" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute exact 3D Cayley–Menger invariants for a 6-gap prime tetrahedron.</p>
+        <p>Maps six consecutive prime gaps <code class="docutils literal notranslate"><span class="pre">(g0,</span> <span class="pre">g1,</span> <span class="pre">g2,</span> <span class="pre">g3,</span> <span class="pre">g4,</span> <span class="pre">g5)</span></code> onto the six
+        edges of simplex <code class="docutils literal notranslate"><span class="pre">0–1–2–3</span></code>: base triangle <code class="docutils literal notranslate"><span class="pre">(d01=g0,</span> <span class="pre">d12=g1,</span> <span class="pre">d02=g2)</span></code>
+        and apex edges <code class="docutils literal notranslate"><span class="pre">(d03=g3,</span> <span class="pre">d13=g4,</span> <span class="pre">d23=g5)</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>p0</strong> – First prime in the 7-prime window.</p></li>
+        <li><p><strong>p1</strong> – Second prime (<code class="docutils literal notranslate"><span class="pre">p1</span> <span class="pre">&gt;</span> <span class="pre">p0</span></code>).</p></li>
+        <li><p><strong>p2</strong> – Third prime (<code class="docutils literal notranslate"><span class="pre">p2</span> <span class="pre">&gt;</span> <span class="pre">p1</span></code>).</p></li>
+        <li><p><strong>p3</strong> – Fourth prime (<code class="docutils literal notranslate"><span class="pre">p3</span> <span class="pre">&gt;</span> <span class="pre">p2</span></code>).</p></li>
+        <li><p><strong>p4</strong> – Fifth prime (<code class="docutils literal notranslate"><span class="pre">p4</span> <span class="pre">&gt;</span> <span class="pre">p3</span></code>).</p></li>
+        <li><p><strong>p5</strong> – Sixth prime (<code class="docutils literal notranslate"><span class="pre">p5</span> <span class="pre">&gt;</span> <span class="pre">p4</span></code>).</p></li>
+        <li><p><strong>p6</strong> – Seventh prime (<code class="docutils literal notranslate"><span class="pre">p6</span> <span class="pre">&gt;</span> <span class="pre">p5</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary with exact Cayley–Menger <code class="docutils literal notranslate"><span class="pre">cm_288v2</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_sq</span></code>,
+        face validity/areas, regularity flag, and exact integer volume if any.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.gap_triangles.scan_prime_simplices">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.gap_triangles.</span></span><span class="sig-name descname"><span class="pre">scan_prime_simplices</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.gap_triangles.scan_prime_simplices" title="Link to this definition">¶</a></dt>
+        <dd><p>Scan triad chains, 4-gap cyclic quads, and 6-gap 3D tetrahedra up to <code class="docutils literal notranslate"><span class="pre">limit</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>limit</strong> – Upper bound for primes scanned (must be <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">23</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Summary dictionary with longest closed/Pythagorean chains, cyclic quad
+        counts, and 3D Cayley–Menger tetrahedron counts and landmarks.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
         </section>
         </section>
 
@@ -256,10 +331,12 @@
         <li><a href="../../../../../../tags/aura.html">aura</a></li>
         <li><a href="../../../../../../tags/baconai.html">baconai</a></li>
         <li><a href="../../../../../../tags/birth-axis-stone.html">birth-axis-stone</a></li>
+        <li><a href="../../../../../../tags/brahmagupta.html">brahmagupta</a></li>
         <li><a href="../../../../../../tags/bridges.html">bridges</a></li>
         <li><a href="../../../../../../tags/brocard.html">brocard</a></li>
         <li><a href="../../../../../../tags/cardioids.html">cardioids</a></li>
         <li><a href="../../../../../../tags/catalog.html">catalog</a></li>
+        <li><a href="../../../../../../tags/cayley-menger.html">cayley-menger</a></li>
         <li><a href="../../../../../../tags/classical-sieve.html">classical-sieve</a></li>
         <li><a href="../../../../../../tags/continued-fractions.html">continued-fractions</a></li>
         <li><a href="../../../../../../tags/cramer.html">cramer</a></li>
@@ -323,6 +400,7 @@
         <li><a href="../../../../../../tags/riemann.html">riemann</a></li>
         <li><a href="../../../../../../tags/riemann-hypothesis.html">riemann-hypothesis</a></li>
         <li><a href="../../../../../../tags/sacks.html">sacks</a></li>
+        <li><a href="../../../../../../tags/simplices.html">simplices</a></li>
         <li><a href="../../../../../../tags/sonification.html">sonification</a></li>
         <li><a href="../../../../../../tags/spectral.html">spectral</a></li>
         <li><a href="../../../../../../tags/spectral-dual.html">spectral-dual</a></li>
@@ -333,6 +411,7 @@
         <li><a href="../../../../../../tags/stone-water.html">stone-water</a></li>
         <li><a href="../../../../../../tags/studio.html">studio</a></li>
         <li><a href="../../../../../../tags/study.html">study</a></li>
+        <li><a href="../../../../../../tags/tetrahedra.html">tetrahedra</a></li>
         <li><a href="../../../../../../tags/time-engine.html">time-engine</a></li>
         <li><a href="../../../../../../tags/totient.html">totient</a></li>
         <li><a href="../../../../../../tags/ui.html">ui</a></li>
@@ -390,7 +469,7 @@
 
   <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../../_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=61ccb1f1"></script>
   <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>

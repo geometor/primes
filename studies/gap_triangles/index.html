@@ -11,11 +11,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <link rel="canonical" href="https://geometor.github.io/primes/studies/gap_triangles/" />
-  <meta name="description" content="Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér’s 25% law, and…" />
+  <meta name="description" content="Study #4 explores consecutive prime-gap simplices — proving (6,8,10) is the unique equable prime-gap triangle (and discovering a quadruple 3-4-5 crystal at p=316,753), 2D cyclic quads, 3D…" />
   <meta property="og:site_name" content="GEOMETOR" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Prime-Gap Triangles &amp; Combined Auras: The Equable 3-4-5 Theorem — Primes • GEOMETOR" />
-  <meta property="og:description" content="Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér’s 25% law, and…" />
+  <meta property="og:description" content="Study #4 explores consecutive prime-gap simplices — proving (6,8,10) is the unique equable prime-gap triangle (and discovering a quadruple 3-4-5 crystal at p=316,753), 2D cyclic quads, 3D…" />
   <meta property="og:url" content="https://geometor.github.io/primes/studies/gap_triangles/" />
   <meta property="og:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
   <meta property="og:image:type" content="image/png" />
@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Primes — GEOMETOR" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Prime-Gap Triangles &amp; Combined Auras: The Equable 3-4-5 Theorem — Primes • GEOMETOR" />
-  <meta name="twitter:description" content="Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér’s 25% law, and…" />
+  <meta name="twitter:description" content="Study #4 explores consecutive prime-gap simplices — proving (6,8,10) is the unique equable prime-gap triangle (and discovering a quadruple 3-4-5 crystal at p=316,753), 2D cyclic quads, 3D…" />
   <meta name="twitter:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
   <meta name="twitter:image:alt" content="Primes — GEOMETOR" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -493,14 +493,118 @@
         </div>
         </section>
         </section>
+        <section class="level-2" id="painting-with-prime-triads-3d-prime-gap-tetrahedra">
+        <h2>3. Painting with Prime Triads &amp; 3D Prime-Gap Tetrahedra<a class="headerlink" href="#painting-with-prime-triads-3d-prime-gap-tetrahedra" title="Link to this heading">¶</a></h2>
+        <p>Hinging consecutive closed 3-gap triangles edge-to-edge along their shared middle gap <span class="math notranslate nohighlight">\(g_{i+1}\)</span> turns prime-gap chains into <strong>painted spectral ribbons</strong>, while stepping up to 4-gap cyclic quadrilaterals (Brahmagupta) and 6-gap 3D tetrahedra (Cayley–Menger) uncovers an accelerating <strong>dimensional closure surplus</strong> over Cramér’s random model.</p>
+        <div id="sim-triad-painter" class="sim-applet-wrap">
+          <div class="sim-applet-bar">
+            <span class="sim-applet-title">Prime Triad Painter &amp; 3D Gap Tetrahedron Studio</span>
+            <div class="sim-applet-actions">
+              <button type="button" class="sim-btn" data-fs-target="sim-triad-painter">⛶ Fullscreen</button>
+              <a href="../../_static/simulations/prime_triad_painter.html" target="_blank" rel="noopener" class="sim-btn sim-btn--accent">Open in New Tab &#8599;</a>
+            </div>
+          </div>
+          <iframe src="../../_static/simulations/prime_triad_painter.html"
+                  title="Prime Triad Painter and 3D Gap Tetrahedron Studio"
+                  class="sim-applet-frame"
+                  allow="fullscreen"
+                  allowfullscreen
+                  loading="lazy">
+          </iframe>
+        </div>
+        <script>
+          (() => {
+            document.querySelectorAll('[data-fs-target]').forEach((btn) => {
+              if (btn.dataset.fsBound) return;
+              btn.dataset.fsBound = '1';
+              btn.addEventListener('click', () => {
+                const target = document.getElementById(btn.dataset.fsTarget);
+                if (!target) return;
+                if (!document.fullscreenElement) {
+                  target.requestFullscreen && target.requestFullscreen();
+                } else {
+                  document.exitFullscreen && document.exitFullscreen();
+                }
+              });
+            });
+          })();
+        </script><figure class="align-default" id="id4">
+        <a class="reference internal image-reference" href="../../_images/gap_simplices_plate.png"><img alt="2x2 archival plate of dimensional closure surplus, painted prime-triad ribbons, 3D Cayley-Menger prime-gap tetrahedra, and primorial regularity obstructions" src="../../_images/gap_simplices_plate.png" style="width: 98%;" />
+        </a>
+        <figcaption>
+        <p><span class="caption-text"><em>Left to right, top to bottom: (A) Real-prime closure surplus across 2D triangles, 2D cyclic quads, and 3D tetrahedra; (B) Quadruple equable 3-4-5 crystal (``p = 316,753``) and 16-triangle marathon ribbon (``p = 1,024,721``); (C) Exact 3D Cayley–Menger projections of the first valid tetrahedron (``p = 349``) and first exact integer-volume tetrahedron (``p = 28,429, V = 48``); (D) Primorial regularity obstruction ladder.</em></span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+        </figcaption>
+        </figure>
+        <section class="level-3" id="dimensional-closure-surplus-ladder-p-le-1-299-989">
+        <h3>Dimensional Closure Surplus Ladder (<span class="math notranslate nohighlight">\(p \le 1{,}299{,}989\)</span>)<a class="headerlink" href="#dimensional-closure-surplus-ladder-p-le-1-299-989" title="Link to this heading">¶</a></h3>
+        <div class="table-wrap docutils container">
+        <table class="docutils align-default" id="id5">
+        <caption><span class="caption-text">Real Primes vs. Cramér Random <span class="math notranslate nohighlight">\(\mathrm{Exp}(1)\)</span> Gaps</span><a class="headerlink" href="#id5" title="Link to this table">¶</a></caption>
+        <colgroup>
+        <col style="width: 26.0%" />
+        <col style="width: 18.0%" />
+        <col style="width: 18.0%" />
+        <col style="width: 14.0%" />
+        <col style="width: 24.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Simplex Family</p></th>
+        <th class="head"><p>Real Primes</p></th>
+        <th class="head"><p>Cramér Random</p></th>
+        <th class="head"><p>Surplus</p></th>
+        <th class="head"><p>Landmark / Exact Hits</p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p>2D Triangles (3 gaps)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">31.97%</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">25.00%</span></code></p></td>
+        <td><p><strong>``1.28×``</strong></p></td>
+        <td><p>Quadruple <code class="docutils literal notranslate"><span class="pre">3-4-5</span></code> at <code class="docutils literal notranslate"><span class="pre">316,753</span></code></p></td>
+        </tr>
+        <tr class="row-odd"><td><p>2D Cyclic Quads (4 gaps)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">62.55%</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">50.00%</span></code></p></td>
+        <td><p><strong>``1.25×``</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">1,944</span></code> Brahmagupta int-area</p></td>
+        </tr>
+        <tr class="row-even"><td><p>3D Tetrahedra (6 gaps)</p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">2.87%</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">1.29%</span></code></p></td>
+        <td><p><strong>``2.22×``</strong></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">2,874</span></code> valid · <code class="docutils literal notranslate"><span class="pre">4</span></code> int-volume</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </div>
+        </section>
+        <section class="level-3" id="key-higher-simplex-findings">
+        <h3>Key Higher-Simplex Findings<a class="headerlink" href="#key-higher-simplex-findings" title="Link to this heading">¶</a></h3>
+        <ul class="simple">
+        <li><p><strong>Quadruple Equable 3-4-5 Crystal (``p = 316,753``):</strong> The consecutive 6-gap run <code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">10,</span> <span class="pre">8,</span> <span class="pre">6,</span> <span class="pre">10,</span> <span class="pre">8)</span></code> forms <strong>four back-to-back equable ``(6, 8, 10)`` right triangles</strong> (actually kicking off a <strong>5-triangle</strong> closed ribbon ending with <code class="docutils literal notranslate"><span class="pre">(10,</span> <span class="pre">8,</span> <span class="pre">16)</span></code> at <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">316,817</span></code>). The longest closed triad chain up to <code class="docutils literal notranslate"><span class="pre">1.3M</span></code> spans <strong>16 consecutive triangles</strong> starting at <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">1,024,721</span></code>.</p></li>
+        <li><p><strong>Four Exact Integer-Volume 3D Prime-Gap Tetrahedra (``p ≤ 1,299,989``):</strong></p>
+        <ul>
+        <li><p><code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">28,429</span></code> · gaps <code class="docutils literal notranslate"><span class="pre">(4,</span> <span class="pre">6,</span> <span class="pre">8,</span> <span class="pre">16,</span> <span class="pre">14,</span> <span class="pre">16)</span></code> · <strong>``V = 48``</strong> (<code class="docutils literal notranslate"><span class="pre">288V²</span> <span class="pre">=</span> <span class="pre">663,552</span></code>)</p></li>
+        <li><p><code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">67,807</span></code> · gaps <code class="docutils literal notranslate"><span class="pre">(12,</span> <span class="pre">10,</span> <span class="pre">14,</span> <span class="pre">10,</span> <span class="pre">14,</span> <span class="pre">16)</span></code> · <strong>``V = 192``</strong></p></li>
+        <li><p><code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">413,143</span></code> · gaps <code class="docutils literal notranslate"><span class="pre">(16,</span> <span class="pre">8,</span> <span class="pre">16,</span> <span class="pre">14,</span> <span class="pre">4,</span> <span class="pre">6)</span></code> · <strong>``V = 48``</strong></p></li>
+        <li><p><code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">=</span> <span class="pre">1,077,127</span></code> · gaps <code class="docutils literal notranslate"><span class="pre">(16,</span> <span class="pre">18,</span> <span class="pre">18,</span> <span class="pre">12,</span> <span class="pre">12,</span> <span class="pre">18)</span></code> · <strong>``V = 384``</strong></p></li>
+        </ul>
+        </li>
+        <li><p><strong>Primorial Regularity Obstruction Ladder:</strong> Any equal-gap prime simplex forces a primorial divisor on <code class="docutils literal notranslate"><span class="pre">g</span></code>: equilateral 3-gap triangles require <span class="math notranslate nohighlight">\(6 \mid g\)</span> (<code class="docutils literal notranslate"><span class="pre">289</span></code> hits, first <code class="docutils literal notranslate"><span class="pre">251</span></code>), equal-gap squares/rhombi require <span class="math notranslate nohighlight">\(30 \mid g\)</span> (CPAP-5, <code class="docutils literal notranslate"><span class="pre">0</span></code> hits up to <code class="docutils literal notranslate"><span class="pre">1.3M</span></code>; the unique all-even equable cyclic quad <code class="docutils literal notranslate"><span class="pre">(4,</span> <span class="pre">4,</span> <span class="pre">4,</span> <span class="pre">4)</span></code> is <strong>forbidden mod 3</strong>), and regular 6-gap tetrahedra require <span class="math notranslate nohighlight">\(210 \mid g\)</span> (CPAP-7, <code class="docutils literal notranslate"><span class="pre">0</span></code> hits up to <code class="docutils literal notranslate"><span class="pre">1.3M</span></code>).</p></li>
+        </ul>
+        </section>
+        </section>
         <section class="level-2" id="exact-symbolic-verification-geometor-primes-gap-triangles">
-        <h2>3. Exact Symbolic Verification (<code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.gap_triangles</span></code>)<a class="headerlink" href="#exact-symbolic-verification-geometor-primes-gap-triangles" title="Link to this heading">¶</a></h2>
+        <h2>4. Exact Symbolic Verification (<code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.gap_triangles</span></code>)<a class="headerlink" href="#exact-symbolic-verification-geometor-primes-gap-triangles" title="Link to this heading">¶</a></h2>
         <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">geometor.primes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
             <span class="n">build_gap_triangle_model</span><span class="p">,</span>
             <span class="n">combined_gap_aura</span><span class="p">,</span>
+            <span class="n">cyclic_quad_invariants</span><span class="p">,</span>
+            <span class="n">gap_tetrahedron_invariants</span><span class="p">,</span>
             <span class="n">gap_triangle_invariants</span><span class="p">,</span>
             <span class="n">scan_gap_triangles</span><span class="p">,</span>
+            <span class="n">scan_prime_simplices</span><span class="p">,</span>
         <span class="p">)</span>
 
         <span class="n">inv</span> <span class="o">=</span> <span class="n">gap_triangle_invariants</span><span class="p">(</span><span class="mi">677</span><span class="p">,</span> <span class="mi">683</span><span class="p">,</span> <span class="mi">691</span><span class="p">,</span> <span class="mi">701</span><span class="p">)</span>
@@ -509,8 +613,16 @@
         <span class="k">assert</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"area_sq"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">576</span> <span class="ow">and</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"circumradius_sq"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">25</span> <span class="ow">and</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"inradius_sq"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span>
         <span class="k">assert</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"spreads"</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 
+        <span class="n">t28429</span> <span class="o">=</span> <span class="n">gap_tetrahedron_invariants</span><span class="p">(</span><span class="mi">28429</span><span class="p">,</span> <span class="mi">28433</span><span class="p">,</span> <span class="mi">28439</span><span class="p">,</span> <span class="mi">28447</span><span class="p">,</span> <span class="mi">28463</span><span class="p">,</span> <span class="mi">28477</span><span class="p">,</span> <span class="mi">28493</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">t28429</span><span class="p">[</span><span class="s2">"is_integer_volume"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">t28429</span><span class="p">[</span><span class="s2">"volume_int"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">48</span>
+
+        <span class="n">q_sq</span> <span class="o">=</span> <span class="n">cyclic_quad_invariants</span><span class="p">(</span><span class="mi">101</span><span class="p">,</span> <span class="mi">105</span><span class="p">,</span> <span class="mi">109</span><span class="p">,</span> <span class="mi">113</span><span class="p">,</span> <span class="mi">117</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">q_sq</span><span class="p">[</span><span class="s2">"is_brahmagupta_integer"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">q_sq</span><span class="p">[</span><span class="s2">"is_equable"</span><span class="p">]</span>
+
         <span class="n">aura</span> <span class="o">=</span> <span class="n">combined_gap_aura</span><span class="p">(</span><span class="mi">677</span><span class="p">,</span> <span class="mi">683</span><span class="p">,</span> <span class="mi">691</span><span class="p">,</span> <span class="mi">701</span><span class="p">)</span>
         <span class="n">census</span> <span class="o">=</span> <span class="n">scan_gap_triangles</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+        <span class="n">simplices</span> <span class="o">=</span> <span class="n">scan_prime_simplices</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">simplices</span><span class="p">[</span><span class="s2">"first_tets"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"p0"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">349</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">build_gap_triangle_model</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># Exact integer O=(4,3), I=(6,2)</span>
         </pre></div>
         </div>
@@ -573,10 +685,12 @@
         <li><a href="../../tags/aura.html">aura</a></li>
         <li><a href="../../tags/baconai.html">baconai</a></li>
         <li><a href="../../tags/birth-axis-stone.html">birth-axis-stone</a></li>
+        <li><a href="../../tags/brahmagupta.html">brahmagupta</a></li>
         <li><a href="../../tags/bridges.html">bridges</a></li>
         <li><a href="../../tags/brocard.html">brocard</a></li>
         <li><a href="../../tags/cardioids.html">cardioids</a></li>
         <li><a href="../../tags/catalog.html">catalog</a></li>
+        <li><a href="../../tags/cayley-menger.html">cayley-menger</a></li>
         <li><a href="../../tags/classical-sieve.html">classical-sieve</a></li>
         <li><a href="../../tags/continued-fractions.html">continued-fractions</a></li>
         <li><a href="../../tags/cramer.html">cramer</a></li>
@@ -640,6 +754,7 @@
         <li><a href="../../tags/riemann.html">riemann</a></li>
         <li><a href="../../tags/riemann-hypothesis.html">riemann-hypothesis</a></li>
         <li><a href="../../tags/sacks.html">sacks</a></li>
+        <li><a href="../../tags/simplices.html">simplices</a></li>
         <li><a href="../../tags/sonification.html">sonification</a></li>
         <li><a href="../../tags/spectral.html">spectral</a></li>
         <li><a href="../../tags/spectral-dual.html">spectral-dual</a></li>
@@ -650,6 +765,7 @@
         <li><a href="../../tags/stone-water.html">stone-water</a></li>
         <li><a href="../../tags/studio.html">studio</a></li>
         <li><a href="../../tags/study.html">study</a></li>
+        <li><a href="../../tags/tetrahedra.html">tetrahedra</a></li>
         <li><a href="../../tags/time-engine.html">time-engine</a></li>
         <li><a href="../../tags/totient.html">totient</a></li>
         <li><a href="../../tags/ui.html">ui</a></li>
@@ -707,7 +823,7 @@
 
   <script src="../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="../../_static/documentation_options.js?v=61ccb1f1"></script>
   <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../_static/js/collection_controls.js?v=aec22690"></script>
