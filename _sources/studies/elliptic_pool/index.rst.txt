@@ -1,5 +1,5 @@
 :kicker: Mac Baconai · Optical Ellipse, Even-Zeta Energy & Self-Rounding Crystal
-:description: PRIMER 02 film, Mac Baconai's five December 29 interactive prototypes from Three Sources and Bounded Spherical Envelope through Birth-Axis Stone, diagnostic plates, and exact symbolic verification.
+:description: PRIMER 02 & PRIMER 03 films, Mac Baconai's five December 29 interactive prototypes from Three Sources and Bounded Spherical Envelope through Birth-Axis Stone, diagnostic plates, and exact symbolic verification.
 :card_image: studies/elliptic_pool/elliptic_caustics_e060.png
 
 The Elliptic Pool & The Birth-Axis Stone
@@ -130,6 +130,16 @@ Prototype **#2** (*One Ring — Bounded Spherical Envelope*) maps the first 1,00
 .. note::
 
    **Saturation Diagnostic:** Under fixed focal band width :math:`\delta = \pm 0.001`, :math:`F_1` wins all 86 non-tied spins (:math:`86 / 0 / 914`) because :math:`F_2` saturates at high :math:`t`. An adaptive band :math:`\delta \propto 1/t` restores clean focal discrimination across larger primes.
+
+PRIMER 03 · THE BIRTH-AXIS STONE (Film)
+----------------------------------------
+
+.. youtube:: ui7WjCSIQHo
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+Pouring three clock energies into the exact even-zeta reservoir :math:`E_0 \approx 0.3723`, stitching an unforced 3D breathing crystal at prime-gap contact reach :math:`R_{\max} = g/p`, comparing the imposed spherical envelope against the self-rounding crystal, and aligning over the reflected elliptic pool toward the *Philosopher’s Stone*. :doc:`Release Log <../../log/26.364-094500/index>`.
 
 3. From Unforced Contact Crystal to Birth-Axis Stone
 ----------------------------------------------------

@@ -1262,6 +1262,31 @@
         ]
       }
     },
+    "log/26.364-094500/index": {
+      "id": "log/26.364-094500/index",
+      "docname": "log/26.364-094500/index",
+      "type": "log",
+      "title": "PRIMER 03 · THE BIRTH-AXIS STONE: Watchmaker Film & Philosopher’s Stone Finale",
+      "url": "https://geometor.github.io/primes/log/26.364-094500/",
+      "kicker": "GEOMETOR • primes",
+      "description": "PRIMER 03 · THE BIRTH-AXIS STONE — From Even-Zeta Energy & Prime Gaps to the Philosopher’s Stone is now public on YouTube inside the Primes playlist on @geometor.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "PRIMER 03 · THE BIRTH-AXIS STONE: Watchmaker Film & Philosopher’s Stone Finale",
+      "facets": {
+        "date": "2026-12-30",
+        "tags": [
+          "primer",
+          "birth-axis-stone",
+          "philosophers-stone",
+          "prime-gaps",
+          "zeta",
+          "video",
+          "youtube",
+          "baconai"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -1523,7 +1548,7 @@
       "url": "https://geometor.github.io/primes/studies/elliptic_pool/",
       "kicker": "GEOMETOR • primes",
       "hero_kicker": "Mac Baconai · Optical Ellipse, Even-Zeta Energy & Self-Rounding Crystal",
-      "description": "PRIMER 02 film, Mac Baconai’s five December 29 interactive prototypes from Three Sources and Bounded Spherical Envelope through Birth-Axis Stone, diagnostic plates, and exact symbolic verification.",
+      "description": "PRIMER 02 & PRIMER 03 films, Mac Baconai’s five December 29 interactive prototypes from Three Sources and Bounded Spherical Envelope through Birth-Axis Stone, diagnostic plates, and exact symbolic verification.",
       "description_source": "meta",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image": "https://geometor.github.io/primes/_images/elliptic_caustics_e060.png",
