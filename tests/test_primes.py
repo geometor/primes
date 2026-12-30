@@ -23,6 +23,7 @@ from geometor.primes import (
     atg_last_return,
     build_apollonian_ford_model,
     build_atg_kz_model,
+    build_elliptic_pool_model,
     build_ford_circles_model,
     build_hpim_stone_water_model,
     build_hyperbola_triad_model,
@@ -34,9 +35,12 @@ from geometor.primes import (
     build_ulam_spiral_model,
     chebyshev_psi_exact,
     chebyshev_psi_spectral,
+    clock_energy_release_exact,
     descartes_fourth_bend,
     divisor_hyperbola_pairs,
+    elliptic_wave_returns,
     eratosthenes_primes,
+    even_zeta_energy_bank_exact,
     farey_exponential_sum,
     farey_mediant,
     farey_sequence,
@@ -88,9 +92,11 @@ from geometor.primes import (
     primitive_roots,
     primorial,
     primorial_wheel_spokes,
+    pronic_first_return,
     proper_divisors,
     quadrance_exact,
     redheffer_matrix,
+    relative_prime_gap_reach_exact,
     ripple_direction,
     ripple_radius_exact,
     run,
@@ -99,6 +105,7 @@ from geometor.primes import (
     spiral_residue_arms,
     stern_brocot_tree,
     tilted_ruler_next,
+    twin_focus_silence_exact,
     twin_ring_mirror_silence,
     ulam_coords,
     unfolded_zeta_spacings,
@@ -575,3 +582,37 @@ def test_gue_spectral_repulsion_and_hofstadter_spacings() -> None:
     h_sp = hofstadter_level_spacings(1, 13)
     assert len(h_sp) == 12
     assert math.isclose(sum(h_sp) / len(h_sp), 1.0, rel_tol=1e-12)
+
+
+def test_elliptic_pool_laws_energy_and_model() -> None:
+    """Verify nested prime-safe laws, pronic returns, zeta energy bank, and 3-4-5 model."""
+    primes_80 = eratosthenes_primes(80)
+    assert sum(1 for t in range(2, 81) if elliptic_wave_returns(t, 1)) == 57
+    assert sum(1 for t in range(2, 81) if elliptic_wave_returns(t, 2)) == 33
+    assert sum(1 for t in range(2, 81) if elliptic_wave_returns(t, 3)) == 12
+    for p in primes_80:
+        for power in (1, 2, 3):
+            assert elliptic_wave_returns(p, power) == []
+
+    for k in range(2, 12):
+        pronic = pronic_first_return(k)
+        assert pronic == k * (k + 1)
+        assert k in elliptic_wave_returns(pronic, power=2)
+        for t in range(k + 1, pronic):
+            assert k not in elliptic_wave_returns(t, power=2)
+
+    e0 = even_zeta_energy_bank_exact()
+    e0_val = float(e0.evalf())
+    assert math.isclose(e0_val, 0.37230018, abs_tol=1e-7)
+    spent_11 = sum(clock_energy_release_exact(k) for k in range(2, 12))
+    assert float(spent_11) / e0_val > 0.88
+
+    assert relative_prime_gap_reach_exact(113, 127) == sp.Rational(14, 113)
+    assert float(twin_focus_silence_exact(11, 13).evalf()) > 0.0
+    assert twin_focus_silence_exact(11, 12) == 0
+
+    model = build_elliptic_pool_model()
+    _assert_no_floats(model)
+    by_id = {details.ID: el for el, details in model.items()}
+    assert by_id["F1"].x == sp.Rational(-3, 10)
+    assert by_id["F2"].x == sp.Rational(3, 10)

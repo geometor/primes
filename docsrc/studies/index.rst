@@ -20,9 +20,14 @@ Exact symbolic studies, interactive visual instruments, and archival plates expl
    :layout: hero
    :highlights: Live 3D Solid & Tilted-Ruler Simulator <jagged_surface/index>, Continuous Water Surface Simulator <jagged_surface/index>, River-Stone Poetry & 29-Page PDF <jagged_surface/index>
 
+.. card:: elliptic_pool/index
+   :layout: hero
+   :highlights: PRIMER 02 Film <elliptic_pool/index>, Three Sources & Spherical Envelope <elliptic_pool/index>, Birth-Axis Stone & Even-Zeta Bank <elliptic_pool/index>
+
 .. toctree::
    :maxdepth: 2
    :hidden:
 
    one_ring/index
    jagged_surface/index
+   elliptic_pool/index

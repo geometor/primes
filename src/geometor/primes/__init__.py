@@ -16,6 +16,15 @@ from .bridges import (
     franel_discrepancy,
     inspect_integer_across_worlds,
 )
+from .elliptic_pool import (
+    build_elliptic_pool_model,
+    clock_energy_release_exact,
+    elliptic_wave_returns,
+    even_zeta_energy_bank_exact,
+    pronic_first_return,
+    relative_prime_gap_reach_exact,
+    twin_focus_silence_exact,
+)
 from .ford import (
     are_ford_tangent,
     build_ford_circles_model,
@@ -134,7 +143,7 @@ from .spirals import (
     vogel_polar_exact,
 )
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"
 
 __all__ = [
     "EULER_GAMMA",
@@ -156,6 +165,7 @@ __all__ = [
     "atg_last_return",
     "build_apollonian_ford_model",
     "build_atg_kz_model",
+    "build_elliptic_pool_model",
     "build_ford_circles_model",
     "build_hpim_stone_water_model",
     "build_hyperbola_triad_model",
@@ -167,9 +177,12 @@ __all__ = [
     "build_ulam_spiral_model",
     "chebyshev_psi_exact",
     "chebyshev_psi_spectral",
+    "clock_energy_release_exact",
     "descartes_fourth_bend",
     "divisor_hyperbola_pairs",
+    "elliptic_wave_returns",
     "eratosthenes_primes",
+    "even_zeta_energy_bank_exact",
     "farey_exponential_sum",
     "farey_mediant",
     "farey_sequence",
@@ -222,9 +235,11 @@ __all__ = [
     "primitive_roots",
     "primorial",
     "primorial_wheel_spokes",
+    "pronic_first_return",
     "proper_divisors",
     "quadrance_exact",
     "redheffer_matrix",
+    "relative_prime_gap_reach_exact",
     "ripple_direction",
     "ripple_radius_exact",
     "run",
@@ -233,6 +248,7 @@ __all__ = [
     "spiral_residue_arms",
     "stern_brocot_tree",
     "tilted_ruler_next",
+    "twin_focus_silence_exact",
     "twin_ring_mirror_silence",
     "ulam_coords",
     "unfolded_zeta_spacings",

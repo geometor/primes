@@ -28,6 +28,16 @@ Exact Symbolic Explorer Plate (:math:`F_6`)
 .. picture:: ford_circles_q6.svg
    :alt: P.3 — Interactive Explorer SVG of exact rational Ford circles F6
 
+PRIMER 01 · FORD CIRCLES & HOFSTADTER’S BUTTERFLY (Film)
+--------------------------------------------------------
+
+.. youtube:: HJDht7farJg
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+Picking up directly from ``PRIMER 00``’s unrolled ring, this film constructs exact Euclidean Ford circles via Farey mediants (``|ps − qr| = 1``), animates the prime comb versus composite eclipse, and connects directly to Hofstadter’s butterfly and the Poincaré disk. :doc:`Release Log <../../../log/26.362-184800/index>`.
+
 Exact Symbolic Certificate
 --------------------------
 

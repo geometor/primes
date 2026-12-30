@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>One Ring — Three Sources, Four Time Laws</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--paper:#fff;--fg:#142133;--muted:#637083;--border:#d7dfe8;--f1:#2568c4;--f2:#008892;--center:#9652bf;--green:#278c55;--orange:#c77119;--red:#d7394e;--primary:#172f52;--on-primary:#fff;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101722;--paper:#161f2d;--fg:#e9eef7;--muted:#a3aec1;--border:#384354;--f1:#73b5fb;--f2:#55d9d1;--center:#c69af8;--green:#63c88c;--orange:#f1b45d;--red:#ff6477;--primary:#9bc5ff;--on-primary:#102441}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);line-height:1.45}
+main{max-width:1440px;margin:auto;padding:clamp(16px,3vw,44px)}header{margin-bottom:24px}h1{font-size:clamp(25px,4vw,42px);letter-spacing:-.045em;line-height:1.12;margin:0 0 8px;font-weight:650}header p{color:var(--muted);margin:0;font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(245px,295px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0}
+.controls{display:grid;gap:16px}.controls h2,.measurements h2,.sequence h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;font-weight:650;color:var(--muted);margin:0}
+.field{display:grid;gap:6px;min-width:0}.field-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.field label,.field>span{font-weight:550;font-size:14px}.value{font-variant-numeric:tabular-nums}
+select,button,input{font:inherit;color:inherit}select{width:100%;background:var(--paper);border:1px solid var(--border);border-radius:7px;padding:9px 10px}button{background:var(--paper);border:1px solid var(--border);border-radius:7px;padding:9px 12px;cursor:pointer;font-weight:550}button:hover:not(:disabled){filter:brightness(.96)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--f1);outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--primary);border-color:var(--primary);color:var(--on-primary);min-width:92px}input[type=range]{width:100%;margin:0;accent-color:var(--f1)}input[type=checkbox]{accent-color:var(--f1);width:18px;height:18px;margin:0;flex-shrink:0}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}.hint{font-size:12px;color:var(--muted)}
+.separator{height:1px;background:var(--border)}.actions{display:flex;gap:6px;flex-wrap:wrap}.visual{display:grid;gap:10px}.visual-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.now{font-size:24px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.status{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}.status.prime{color:var(--green);font-weight:650}canvas{display:block;width:100%}
+.legend{display:flex;gap:9px 16px;flex-wrap:wrap;font-size:12px;color:var(--fg)}.legend span,.source{display:inline-flex;align-items:center;gap:6px}
+.line{display:inline-block;width:16px;height:3px;background:var(--f1);flex:none}.line.f2{background:var(--f2)}.line.c{background:var(--center)}.line.over{height:0;border-top:2px dashed var(--fg);background:none}.line.q{height:9px;background:color-mix(in srgb,var(--green) 42%,transparent)}.line.pair{height:9px;background:color-mix(in srgb,var(--orange) 75%,transparent)}.line.triple{height:9px;background:var(--red)}.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:none}
+.bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}.measurements,.sequence{display:grid;gap:12px}.results{margin:0;display:grid;gap:8px}.results>div{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--border)}dt{font-size:13px;color:var(--muted)}dd{margin:0;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(31px,1fr));gap:4px}.timeline button{min-height:32px;padding:2px;font-size:12px;font-variant-numeric:tabular-nums;border-color:transparent;color:var(--muted);position:relative;background:transparent}.timeline button.prime{font-weight:650;color:var(--fg);border:1px solid var(--border)}.timeline button.silent{background:color-mix(in srgb,var(--green) 22%,transparent);color:var(--fg)}.timeline button.active{outline:2px solid var(--fg);outline-offset:-1px}.timeline button:disabled{opacity:.22}
+.timeline-key{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.key-box{display:inline-block;width:10px;height:10px;border:1px solid var(--border);vertical-align:middle;margin-right:4px}.key-box.green{background:color-mix(in srgb,var(--green) 42%,transparent);border:0}.notes{font-size:12px;color:var(--muted);margin:18px 2px 0;max-width:1050px}.notes strong{color:var(--fg)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.controls h2,.separator{grid-column:1/-1}.controls .actions{grid-column:1/-1}.bottom{grid-template-columns:1fr}}
+@media(max-width:480px){main{padding:12px}.panel{padding:12px}.controls{grid-template-columns:1fr 1fr;gap:10px}.field label,.field>span{font-size:12px}.controls .wide{grid-column:1/-1}.legend{gap:8px 10px;font-size:11px}.now{font-size:20px}.timeline button{min-height:36px}}
+</style>
+</head>
+<body>
+<main id="one-ring">
+<header>
+  <h1>One Ring</h1>
+  <p>Three wave sources · Four time laws · Elliptic reflection and shared silence</p>
+</header>
+<div class="layout">
+  <aside class="panel controls" aria-label="Simulation controls">
+    <h2>Source velocities</h2>
+    <div class="field"><label for="law1" class="source"><i class="line"></i>F₁ · Left focus</label><select id="law1"><option value="0">1 — constant</option><option value="1" selected>1/k</option><option value="2">1/k²</option><option value="3">1/k³</option></select></div>
+    <div class="field"><label for="law2" class="source"><i class="line f2"></i>F₂ · Right focus</label><select id="law2"><option value="0">1 — constant</option><option value="1">1/k</option><option value="2" selected>1/k²</option><option value="3">1/k³</option></select></div>
+    <div class="field"><label for="law3" class="source"><i class="line c"></i>C · Center source</label><select id="law3"><option value="off">Off (two sources)</option><option value="0">1 — constant</option><option value="1">1/k</option><option value="2">1/k²</option><option value="3" selected>1/k³</option></select></div>
+    <div class="separator"></div>
+    <h2>Time and geometry</h2>
+    <div class="field wide">
+      <label class="check" for="primeOnly"><input id="primeOnly" type="checkbox">Prime moments only</label>
+      <span class="hint" id="modeHint">All times, including fractional times.</span>
+    </div>
+    <div class="field wide"><div class="field-head"><label for="time">Time</label><span class="value" id="tv">13</span></div><input id="time" type="range" min="2" max="80" value="13" step="0.025"></div>
+    <div class="actions"><button id="play" class="primary" type="button">Play</button><button id="prev" type="button" aria-label="Previous integer time">−1</button><button id="next" type="button" aria-label="Next integer time">+1</button></div>
+    <div class="field"><div class="field-head"><label for="ecc">Eccentricity</label><span id="ev" class="value">0.60</span></div><input id="ecc" type="range" min="0" max="0.95" value="0.60" step="0.01"></div>
+    <div class="field"><div class="field-head"><label for="band">Wave band (±a units)</label><span id="bv" class="value">0.010</span></div><input id="band" type="range" min="0.002" max="0.04" value="0.01" step="0.002"></div>
+    <div class="field wide"><label for="view">View</label><select id="view"><option value="all">Waves + intersections + silence</option><option value="cross">Shared intersections</option><option value="quiet">Shared silence</option><option value="center">Center waves only</option></select></div>
+  </aside>
+  <section class="panel visual" aria-label="Elliptic wave field">
+    <div class="visual-head"><div class="now" id="now">t = 13</div><div class="status prime" id="prime">13 · Prime</div></div>
+    <canvas id="canvas" role="img" aria-label="Reflected wavefronts from F1, F2 and C, intersections, finite wave-band overlaps, and the silence of the major axis."></canvas>
+    <div class="legend">
+      <span><i class="line"></i>F₁ waves</span><span><i class="line f2"></i>F₂ waves</span><span><i class="line c"></i>C waves</span>
+      <span><i class="dot"></i>F₁–F₂ intersection</span><span><i class="line over"></i>F₁–F₂ shared arc</span>
+      <span><i class="line q"></i>Shared silence</span><span><i class="line pair"></i>Two-source band</span><span><i class="line triple"></i>Three-source band</span>
+    </div>
+  </section>
+</div>
+<div class="bottom">
+  <section class="panel measurements">
+    <h2>Measurements</h2>
+    <dl class="results">
+      <div><dt>Old-wave focal returns (F₁ / F₂)</dt><dd id="ret"></dd></div>
+      <div><dt>F₁–F₂ shared points / shared arcs</dt><dd id="count"></dd></div>
+      <div><dt>F₁–F₂ common axis contacts</dt><dd id="axiscount"></dd></div>
+      <div><dt>Wave-band contacts at C (F₁ / F₂ / C)</dt><dd id="central"></dd></div>
+      <div><dt>Triple-source band area (approx.)</dt><dd id="triple"></dd></div>
+      <div><dt>Common silence along major axis (approx.)</dt><dd id="quiet"></dd></div>
+    </dl>
+  </section>
+  <section class="panel sequence">
+    <h2>Integer-time sequence · 2–80</h2>
+    <div class="timeline-key"><span><i class="key-box green"></i>Focal-return silence</span><span><i class="key-box"></i>Prime (independent check)</span></div>
+    <div class="timeline" id="timeline" aria-label="Select a time. Green indicates absence of old-wave focal returns from F1 and F2."></div>
+    <div class="hint">Prime-only mode filters displayed times; it does not remove waves born at composite times.</div>
+  </section>
+</div>
+<p class="notes"><strong>Model:</strong> Waves are born at integer times k ≥ 2, and the wave born at the current moment is excluded. The major axis has length 2a, which is one normalized travel unit. Focal wavefronts are calculated from the exact focus-to-focus reflection geometry. Center-source reflections use 720 angular rays; unresolved long folds are not joined. Band overlaps and silence are numerical estimates, not a model of destructive acoustic interference. The timeline's green state refers to focal returns from F₁ and F₂ only, independent of C. Primality is checked separately and used solely for labels and the prime-only time filter.</p>
+<span class="sr-only" id="live" aria-live="polite"></span>
+</main>
+<script>
+(()=>{
+'use strict';
+const root=document.getElementById('one-ring'),get=id=>root.querySelector('#'+id),cv=get('canvas'),ctx=cv.getContext('2d');
+const bandCanvas=document.createElement('canvas'),bc=bandCanvas.getContext('2d',{willReadFrequently:true}),fieldCanvas=document.createElement('canvas'),fc=fieldCanvas.getContext('2d');
+if(!ctx||!bc||!fc)return;
+const time=get('time'),ecc=get('ecc'),bs=get('band'),lawsEls=[get('law1'),get('law2'),get('law3')],view=get('view'),play=get('play'),primeOnly=get('primeOnly');
+const E=1e-8,TAU=2*Math.PI,MAX=80,RAYS=720,GRID=360;
+let t=13,e=.6,delta=.01,playing=false,raf=0,last=0,hold=0,lastDraw=0,cacheKey='',data=null,themeKey='',timelineKey='';
+let rayKey='',trajectories=[];
+const fmt=(n,d=2)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const ftime=n=>Number.isInteger(n)?String(n):n.toLocaleString('en-US',{maximumFractionDigits:3});
+const uniq=a=>[...new Set(a)].sort((x,y)=>x-y);
+const period=(k,law)=>k**Number(law);
+function wave(t,k,law){let u=(t-k)/period(k,law),m=Math.round(u);if(Math.abs(u-m)<E)return{p:0,turn:m};let turn=Math.floor(u);return{p:u-turn,turn}}
+function isPrime(n){if(n<2||!Number.isInteger(n))return false;for(let k=2;k*k<=n;k++)if(n%k===0)return false;return true}
+const primes=Array.from({length:MAX-1},(_,i)=>i+2).filter(isPrime);
+function nearestPrime(x){return primes.reduce((a,b)=>Math.abs(b-x)<Math.abs(a-x)?b:a,primes[0])}
+function noReturns(n,law){for(let k=2;k<n-E;k++)if(wave(n,k,law).p===0)return false;return true}
+function focalGeom(t,e,laws){
+  const b=Math.sqrt(1-e*e),groups=new Map(),points=new Map(),axis=new Map(),returns=[[],[]],key=x=>Math.round(x/E);
+  function add(c,r,f,k){if(Math.abs(c)<E)c=0;if(r>1+Math.abs(c)+E)return;const code=key(c)+'/'+key(r);let g=groups.get(code);if(!g){g={c,r,mask:0,ks:[[],[]]};groups.set(code,g)}g.mask|=1<<f;g.ks[f].push(k)}
+  for(let k=2;k<t-E;k++)for(let f=0;f<2;f++){const {p,turn}=wave(t,k,laws[f]),origin=f===0?-e:e,c=turn%2===0?origin:-origin;if(p===0){returns[f].push(k);add(c,0,f,k)}else{add(c,2*p,f,k);add(-c,2*(1-p),f,k)}}
+  const all=[...groups.values()],shared=all.filter(g=>g.mask===3&&g.r>E&&(e<E||g.r<1+e-E));
+  const inside=(x,y)=>x*x+y*y/(b*b)<=1+E;
+  function point(x,y){if(!inside(x,y))return;if(Math.abs(y)<E)y=0;if(Math.abs(x)<E)x=0;points.set(key(x)+'/'+key(y),{x,y});if(y===0)axis.set(key(x),x)}
+  for(const g of all)if(g.mask===3){if(g.r<E)point(g.c,0);else if(e>E&&Math.abs(g.r-1-e)<E)point(g.c<0?1:-1,0);else for(const x of [g.c-g.r,g.c+g.r])if(inside(x,0))axis.set(key(x),x)}
+  if(e>E){const L=all.filter(g=>g.c<0),R=all.filter(g=>g.c>0);for(const l of L)for(const r of R){if(!(((l.mask&1)&&(r.mask&2))||((l.mask&2)&&(r.mask&1))))continue;if(l.r+r.r<2*e-E||Math.abs(l.r-r.r)>2*e+E)continue;const x=(l.r*l.r-r.r*r.r)/(4*e),h2=l.r*l.r-(x+e)*(x+e);if(h2<-E)continue;const tang=Math.abs(l.r+r.r-2*e)<E||Math.abs(Math.abs(l.r-r.r)-2*e)<E;if(tang||h2<E*E)point(x,0);else{const y=Math.sqrt(Math.max(0,h2));point(x,y);point(x,-y)}}}
+  const centers=e<E?[0]:[-e,e],radials=[0,1].map(f=>centers.map(c=>({c,radii:all.filter(g=>Math.abs(g.c-c)<E&&(g.mask&(1<<f))).map(g=>g.r).sort((x,y)=>x-y)})));
+  function hits(x,y,d){const z=[[],[]];for(const g of all)if(Math.abs(Math.hypot(x-g.c,y)-g.r)<=d+E){z[0].push(...g.ks[0]);z[1].push(...g.ks[1])}return z.map(uniq)}
+  return {b,all,shared,points:[...points.values()],axis:[...axis.values()].sort((a,b)=>a-b),returns,radials,hits}
+}
+// Trace actual specular reflections using the normal of x²+y²/b²=1.
+function buildRay(theta,b,Lmax){
+  const b2=b*b;let x=0,y=0,dx=Math.cos(theta),dy=Math.sin(theta),len=0,path=[{x,y,s:0}];
+  for(let bounce=0;len<Lmax+E&&bounce<4000;bounce++){
+    const A=dx*dx+dy*dy/b2,B=2*(x*dx+y*dy/b2),C=x*x+y*y/b2-1,disc=Math.max(0,B*B-4*A*C),step=(-B+Math.sqrt(disc))/(2*A);
+    if(!(step>1e-10))break;
+    if(len+step>=Lmax){const d=Lmax-len;path.push({x:x+d*dx,y:y+d*dy,s:Lmax});break}
+    x+=step*dx;y+=step*dy;len+=step;
+    const norm=Math.sqrt(x*x+y*y/b2);x/=norm;y/=norm;path.push({x,y,s:len});
+    let nx=x,ny=y/b2,N=Math.hypot(nx,ny);nx/=N;ny/=N;const dot=dx*nx+dy*ny;dx-=2*dot*nx;dy-=2*dot*ny;const v=Math.hypot(dx,dy);dx/=v;dy/=v;
+  }return path
+}
+function getRays(e,b){if(rayKey!==String(e)){trajectories=Array.from({length:RAYS},(_,i)=>buildRay(TAU*i/RAYS,b,2*MAX+2));rayKey=String(e)}return trajectories}
+function rayAt(path,L){let lo=0,hi=path.length-1;while(lo+1<hi){const m=(lo+hi)>>1;if(path[m].s<L)lo=m;else hi=m}const a=path[lo],b=path[hi],f=b.s>a.s?Math.max(0,Math.min(1,(L-a.s)/(b.s-a.s))):0;return {x:a.x+f*(b.x-a.x),y:a.y+f*(b.y-a.y)}}
+function segmentDist(x,y,p,q){const dx=q.x-p.x,dy=q.y-p.y,d=dx*dx+dy*dy,h=d?Math.max(0,Math.min(1,((x-p.x)*dx+(y-p.y)*dy)/d)):0;return Math.hypot(x-p.x-h*dx,y-p.y-h*dy)}
+function centerGeom(t,e,b,law){
+  if(law==='off')return [];const waves=[];let rays=null;
+  for(let k=2;k<t-E;k++){
+    const L=2*(t-k)/period(k,law);
+    if(L<=b+E){waves.push({k,L,exact:true,r:L});continue}
+    if(!rays)rays=getRays(e,b);const pts=rays.map(p=>rayAt(p,L)),segments=[];
+    for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];if(Math.hypot(p.x-q.x,p.y-q.y)<=.045)segments.push([p,q])}
+    waves.push({k,L,exact:false,pts,segments});
+  }return waves
+}
+function centerHits(waves,x,y,band){const z=[];for(const w of waves){if(w.exact?Math.abs(Math.hypot(x,y)-w.r)<=band+E:w.pts.some(p=>Math.hypot(x-p.x,y-p.y)<=band)||w.segments.some(([p,q])=>segmentDist(x,y,p,q)<=band))z.push(w.k)}return z}
+function nearest(a,x){let l=0,h=a.length;while(l<h){const m=(l+h)>>1;if(a[m]<x)l=m+1;else h=m}return Math.min(l<a.length?Math.abs(a[l]-x):Infinity,l>0?Math.abs(a[l-1]-x):Infinity)}
+function focalMask(d,x,y,band){let mask=0;for(let f=0;f<2;f++)if(d.radials[f].some(g=>nearest(g.radii,Math.hypot(x-g.c,y))<=band))mask|=1<<f;return mask}
+function css(n){return getComputedStyle(root).getPropertyValue(n).trim()}
+function palette(){return {fg:css('--fg'),muted:css('--muted'),border:css('--border'),l:css('--f1'),r:css('--f2'),c:css('--center'),green:css('--green'),red:css('--red'),orange:css('--orange')}}
+let C=palette();
+for(let n=2;n<=MAX;n++){
+  const el=document.createElement('button');el.type='button';el.dataset.n=n;el.textContent=n;el.className='time'+(isPrime(n)?' prime':'');el.addEventListener('click',()=>seek(n));get('timeline').appendChild(el)
+}
+function paintCenter(c,waves,X,Y,scale,thickness,drawPoints){
+  c.lineWidth=thickness;c.lineCap='round';c.lineJoin='round';
+  for(const w of waves){
+    if(w.exact){c.beginPath();c.arc(X(0),Y(0),w.r*scale,0,TAU);c.stroke();continue}
+    c.beginPath();for(const [p,q] of w.segments){c.moveTo(X(p.x),Y(p.y));c.lineTo(X(q.x),Y(q.y))}c.stroke();
+    if(drawPoints){const r=Math.max(.6,thickness/2);c.beginPath();for(const p of w.pts){const x=X(p.x),y=Y(p.y);c.moveTo(x+r,y);c.arc(x,y,r,0,TAU)}c.fill()}
+  }
+}
+function makeField(d,waves,band,centerOn){
+  const mw=GRID,mh=Math.max(50,Math.round(mw*d.b));bandCanvas.width=mw;bandCanvas.height=mh;const scale=mw/2,ys=mh/(2*d.b),X=x=>(x+1)*scale,Y=y=>(d.b-y)*ys;
+  bc.strokeStyle='#fff';bc.fillStyle='#fff';bc.clearRect(0,0,mw,mh);
+  if(centerOn)paintCenter(bc,waves,X,Y,scale,Math.max(1,2*band*scale),true);
+  const image=bc.getImageData(0,0,mw,mh).data,masks=new Uint8Array(mw*mh),inside=new Uint8Array(mw*mh),axis=new Uint8Array(mw);
+  let total=0,triple=0,silent=0;
+  for(let j=0;j<mh;j++){const y=d.b*(1-2*(j+.5)/mh);for(let i=0;i<mw;i++){
+    const x=-1+2*(i+.5)/mw,index=j*mw+i;if(x*x+y*y/(d.b*d.b)>1)continue;inside[index]=1;total++;
+    let mask=focalMask(d,x,y,band);if(centerOn&&image[4*index+3]>64)mask|=4;masks[index]=mask;if(mask===7)triple++;if(mask===0)silent++;
+  }}
+  const row=Math.min(mh-1,Math.floor(mh/2));let quiet=0;
+  for(let i=0;i<mw;i++){const x=-1+2*(i+.5)/mw;let m=focalMask(d,x,0,band);if(centerOn&&image[4*(row*mw+i)+3]>64)m|=4;axis[i]=m;if(m===0)quiet++}
+  return {mw,mh,masks,inside,axis,triple:total?triple/total:0,quiet:quiet/mw,silent:total?silent/total:0}
+}
+function showField(field,showQ,showI){
+  fieldCanvas.width=field.mw;fieldCanvas.height=field.mh;const {mw,mh,masks,inside}=field;
+  for(let j=0;j<mh;j++){let start=0,prev=-1;for(let i=0;i<=mw;i++){
+    const k=j*mw+i,m=i===mw||!inside[k]?-1:masks[k],cat=m===0&&showQ?0:m===7&&showI?3:showI&&(m===3||m===5||m===6)?2:-1;
+    if(cat!==prev||i===mw){if(prev>=0&&i>start){fc.fillStyle=prev===0?C.green:prev===3?C.red:C.orange;fc.globalAlpha=prev===0?.23:prev===3?.95:.45;fc.fillRect(start,j,i-start,1)}start=i;prev=cat}
+  }}fc.globalAlpha=1
+}
+function list(a){return a.length?a.length>7?'k = '+a.slice(0,5).join(', ')+'… ('+a.length+')':'k = '+a.join(', '):'None'}
+function draw(){
+  const {width:w,height:h}=cv.getBoundingClientRect();if(w<=0||h<=0)return;
+  const tk=css('--fg')+'|'+css('--center');if(tk!==themeKey){C=palette();themeKey=tk}
+  const laws=lawsEls.map(el=>el.value),centerOn=laws[2]!=='off',key=[t,e,delta,...laws].join('|');
+  if(key!==cacheKey){const d=focalGeom(t,e,laws),waves=centerGeom(t,e,d.b,laws[2]);data={d,waves,field:makeField(d,waves,delta,centerOn),central:[...d.hits(0,0,delta),centerHits(waves,0,0,delta)]};cacheKey=key}
+  const {d,waves,field,central}=data,v=view.value,showW=v==='all',showI=v==='all'||v==='cross',showQ=v==='all'||v==='quiet',onlyC=v==='center';
+  const a=Math.min((w-30)/2,(h-93)/(2*d.b)),b=a*d.b,cx=w/2,cy=(h-84)/2+4,X=x=>cx+a*x,Y=y=>cy-a*y;
+  ctx.clearRect(0,0,w,h);ctx.save();ctx.beginPath();ctx.ellipse(cx,cy,a,b,0,0,TAU);ctx.clip();
+  if(showQ||showI){showField(field,showQ,showI);ctx.globalAlpha=1;ctx.imageSmoothingEnabled=false;ctx.drawImage(fieldCanvas,cx-a,cy-b,2*a,2*b);ctx.imageSmoothingEnabled=true}
+  function circle(g,col,alpha,width,dash=[]){ctx.globalAlpha=alpha;ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.arc(X(g.c),cy,g.r<E?3:g.r*a,0,TAU);g.r<E?ctx.fill():ctx.stroke();ctx.setLineDash([])}
+  if(showW)for(const g of d.all){let al=d.all.length>100?.24:d.all.length>40?.4:.72;if(g.mask&1)circle(g,C.l,al,1.2);if(g.mask&2)circle(g,C.r,al,1.2)}
+  if((showW||onlyC)&&centerOn){ctx.strokeStyle=C.c;ctx.fillStyle=C.c;ctx.globalAlpha=onlyC?.92:waves.length>40?.36:.68;paintCenter(ctx,waves,X,Y,a,1.15,true)}
+  if(showI)for(const g of d.shared)circle(g,C.fg,.86,1.6,[5,4]);
+  ctx.restore();ctx.globalAlpha=1;ctx.strokeStyle=C.fg;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(cx,cy,a,b,0,0,TAU);ctx.stroke();
+  ctx.strokeStyle=C.muted;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(-1),cy);ctx.lineTo(X(1),cy);ctx.stroke();
+  if(showI){ctx.fillStyle=C.orange;ctx.globalAlpha=d.points.length>500?.60:.92;for(const p of d.points){if(Math.abs(p.y)<E)continue;ctx.beginPath();ctx.arc(X(p.x),Y(p.y),d.points.length>250?1.25:2.1,0,TAU);ctx.fill()}ctx.globalAlpha=1;ctx.fillStyle=C.orange;for(const x of d.axis){ctx.beginPath();ctx.arc(X(x),cy,3.1,0,TAU);ctx.fill()}}
+  const marks=e<E?[[0,'F₁=C=F₂',C.c]]:[[-e,'F₁',C.l],[0,'C',C.c],[e,'F₂',C.r]];
+  for(const [x,label,col] of marks){ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(x),cy,7,0,TAU);ctx.stroke();ctx.fillStyle=col;ctx.beginPath();ctx.arc(X(x),cy,2.5,0,TAU);ctx.fill()}
+  ctx.font='13px system-ui';ctx.textAlign='center';ctx.fillStyle=C.fg;
+  if(e<E)ctx.fillText('F₁ = C = F₂',cx,cy-14);
+  else if(e*a>28){ctx.fillText('F₁',X(-e),cy-14);ctx.fillText('C',cx,cy+20);ctx.fillText('F₂',X(e),cy-14)}
+  else ctx.fillText('C',cx,cy+20);
+  const ay=h-35;ctx.fillStyle=C.muted;ctx.textAlign='left';ctx.fillText('Major axis · x/a',X(-1),ay-16);
+  ctx.strokeStyle=C.border;ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(X(-1),ay);ctx.lineTo(X(1),ay);ctx.stroke();
+  for(let i=0;i<field.mw;i++){const m=field.axis[i],col=m===0?C.green:m===7?C.red:(m===3||m===5||m===6)?C.orange:m===4?C.c:m===1?C.l:C.r;ctx.fillStyle=col;ctx.globalAlpha=m===0||m===7?1:.68;ctx.fillRect(X(-1+2*i/field.mw),ay-4,2*a/field.mw+.3,8)}
+  ctx.globalAlpha=1;ctx.textAlign='center';ctx.fillStyle=C.muted;ctx.fillText('−1',X(-1),ay+22);ctx.fillText('0',cx,ay+22);ctx.fillText('+1',X(1),ay+22);
+  get('now').textContent='t = '+ftime(t);get('tv').textContent=ftime(t);get('ev').textContent=fmt(e);get('bv').textContent=fmt(delta,3);
+  get('ret').textContent=list(d.returns[0])+' / '+list(d.returns[1]);get('count').textContent=d.points.length+' / '+d.shared.length;get('axiscount').textContent=String(d.axis.length);
+  get('central').textContent=central.map((q,i)=>i===2&&!centerOn?'Off':q.length).join(' / ');
+  get('triple').textContent=centerOn?fmt(100*field.triple,2)+'%':'C off';get('quiet').textContent=fmt(100*field.quiet,1)+'%';
+  const n=Math.round(t),integer=Math.abs(t-n)<E,p=integer&&isPrime(n);get('prime').textContent=integer?n+' · '+(p?'Prime':'Composite'):'Fractional time';get('prime').classList.toggle('prime',p);
+  const tlk=laws.slice(0,2).join('|');for(const el of get('timeline').children){const j=+el.dataset.n;if(tlk!==timelineKey){const silent=laws.slice(0,2).every(l=>noReturns(j,l));el.classList.toggle('silent',silent);el.setAttribute('aria-label',j+(isPrime(j)?', prime':', composite')+(silent?', focal-return silence':', focal return present'))}el.disabled=primeOnly.checked&&!isPrime(j);el.classList.toggle('active',integer&&j===n);el.setAttribute('aria-current',integer&&j===n?'true':'false')}timelineKey=tlk;
+  get('prev').disabled=t<=2+E;get('next').disabled=t>=(primeOnly.checked?primes.at(-1):MAX)-E;
+  if(!playing)get('live').textContent='Time '+ftime(t)+'. Shared axis silence '+fmt(100*field.quiet,1)+' percent.';
+}
+function resize(){const w=Math.max(240,cv.getBoundingClientRect().width),h=Math.max(280,Math.min(620,w*.68+44)),dpr=Math.min(2,window.devicePixelRatio||1);cv.style.height=h+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+function syncTime(){time.value=primeOnly.checked?primes.indexOf(t):t;time.setAttribute('aria-valuetext',ftime(t))}
+function stop(){playing=false;play.textContent='Play';if(raf)cancelAnimationFrame(raf);raf=0;last=0;hold=0;lastDraw=0}
+function seek(n){stop();t=primeOnly.checked?nearestPrime(n):Math.max(2,Math.min(MAX,n));syncTime();draw()}
+function configureMode(){
+  stop();const p=primeOnly.checked;
+  if(p){t=nearestPrime(t);time.min=0;time.max=primes.length-1;time.step=1;get('modeHint').textContent='Only prime snapshots; all waves remain in the model.'}
+  else{time.min=2;time.max=MAX;time.step=.025;get('modeHint').textContent='All times, including fractional times.'}
+  get('prev').textContent=p?'Previous prime':'−1';get('next').textContent=p?'Next prime':'+1';
+  get('prev').setAttribute('aria-label',p?'Previous prime time':'Previous integer time');get('next').setAttribute('aria-label',p?'Next prime time':'Next integer time');
+  syncTime();draw()
+}
+function frame(ms){
+  if(!playing)return;if(!last)last=ms;
+  if(primeOnly.checked){
+    if(ms-last>=650){last=ms;const i=primes.indexOf(t);if(i>=primes.length-1){stop();draw();return}t=primes[i+1];syncTime();draw()}
+  }else{
+    const dt=Math.min(.12,(ms-last)/1000);last=ms;if(hold>0)hold-=dt;else{const next=Math.floor(t+E)+1,v=t+dt*1.2;if(v>=next){t=next;hold=.35}else t=v}
+    if(t>=MAX){t=MAX;syncTime();stop();draw();return}if(ms-lastDraw>=100){lastDraw=ms;syncTime();draw()}
+  }
+  raf=requestAnimationFrame(frame)
+}
+play.addEventListener('click',()=>{if(playing){stop();draw();return}if(t>=(primeOnly.checked?primes.at(-1):MAX))t=2;playing=true;last=0;hold=.12;play.textContent='Pause';syncTime();draw();raf=requestAnimationFrame(frame)});
+get('prev').addEventListener('click',()=>{if(primeOnly.checked)seek(primes[Math.max(0,primes.indexOf(t)-1)]);else seek(Math.ceil(t-E)-1)});
+get('next').addEventListener('click',()=>{if(primeOnly.checked)seek(primes[Math.min(primes.length-1,primes.indexOf(t)+1)]);else seek(Math.floor(t+E)+1)});
+primeOnly.addEventListener('change',configureMode);
+time.addEventListener('input',()=>seek(primeOnly.checked?primes[Number(time.value)]:Number(time.value)));
+ecc.addEventListener('input',()=>{e=Number(ecc.value);draw()});bs.addEventListener('input',()=>{delta=Number(bs.value);draw()});
+for(const el of lawsEls)el.addEventListener('change',draw);view.addEventListener('change',draw);
+if(window.matchMedia)window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new ResizeObserver(resize).observe(cv.parentElement);resize();
+})();
+</script>
+</body>
+</html>
