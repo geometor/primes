@@ -1,0 +1,42 @@
+# GEOMETOR · PRIMER 04 — PRIME-GAP TRIANGLES & 3D SIMPLICES
+# Pure voice track for Argon III-C. All 1760/k composite aura chords and cues
+# are stamped in build_soundscape.py directly from narration.json timestamps.
+
+=== 01_point_to_triangle ===
+[style:resonant]
+say: Lift four consecutive odd primes off the number line — seven, eleven, thirteen, seventeen. Their three gaps measure four, two, and four.
+say: Hinge those three gaps together, and prime spacing closes into its very first triangle.
+say: Nearby, one hundred seven through one twenty-seven stretches two, four, and fourteen — broken wide open, unable to meet. While three, five, seven, eleven collapses flat.
+say: Random gaps close only twenty-five percent of the time. Real primes close nearly thirty-two percent.
+
+=== 02_equable_345 ===
+[style:resonant]
+say: Now jump to six seventy-seven, six eighty-three, six ninety-one, seven zero one. Their gaps are six, eight, and ten — a double three, four, five right triangle.
+say: Its circumcenter lands squarely at four, three with radius five. Its incenter lands at six, two with radius two. Every center sits on an exact integer lattice.
+say: In all of mathematics, only five integer triangles have area equal to perimeter. Because every odd prime gap is even, six, eight, ten is the only equable consecutive prime-gap triangle that can ever exist — twenty-four equals twenty-four.
+say: And it strikes one thousand two hundred six times across the first hundred thousand primes.
+
+=== 03_spectral_aura ===
+[style:resonant]
+say: Each gap is not empty space — it holds composite numbers echoing with proper divisors.
+say: Fold every divisor onto the One Ring tuning, seventeen sixty divided by k, and paint its arc around the circumcircle.
+say: Across the first thirty thousand integers, divisor echo count tracks perimeter at point nine six correlation — and tracks triangle area at point eight six.
+say: Every prime-gap triangle wears a unique colored chord.
+
+=== 04_painted_ribbons ===
+[style:resonant]
+say: Now hinge consecutive closed triangles edge to edge along their shared middle gap.
+say: At three hundred sixteen thousand, seven hundred fifty-three, six consecutive gaps — six, ten, eight, six, ten, eight — unfold into four golden equable three, four, five crystals in a row, crowned by a fifth blue wing.
+say: Farther along at one million, twenty-four thousand, seven hundred twenty-one, sixteen consecutive prime-gap triangles stitch together into an unbroken painted ribbon.
+
+=== 05_3d_simplices ===
+[style:resonant]
+say: Step off the plane into three dimensions. Take six consecutive prime gaps as the six edges of a tetrahedron.
+say: The very first valid prime-gap tetrahedron appears at three forty-nine. And at twenty-eight thousand, four hundred twenty-nine, gaps four, six, eight, sixteen, fourteen, sixteen lock into an exact integer volume of forty-eight.
+say: Watch the surplus over random gaps climb with dimension: one point two eight times for triangles, one point two five times for cyclic quads, and more than double — two point two two times — for three-dimensional tetrahedra.
+
+=== 06_primorial_ladder ===
+[style:resonant]
+say: Why do perfectly regular prime crystals grow so rare?
+say: Equal-gap triangles require multiples of six — first arriving at two fifty-one. Equal-gap squares demand multiples of thirty, which forbids the equable four, four, four, four square modulo three. And a regular tetrahedron demands multiples of two hundred ten.
+say: Collapse the crystal back through the golden three, four, five, and every prime gap returns home to the circumpunct. <long pause>

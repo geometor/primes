@@ -9,6 +9,16 @@ Prime-Gap Triangles & Combined Auras: The Equable 3-4-5 Theorem
 
 Running a census across the **first 100,000 odd primes** (``100,017`` consecutive 4-prime windows up to :math:`p = 1{,}299{,}989`) struck absolute gold: Mac’s scaled 3-4-5 triangle ``(6, 8, 10)`` is not rare—it is the **#2 most common closed prime-gap triangle overall** (``1,206`` hits), and it is the **only equable consecutive prime-gap triangle in all of mathematics** (:math:`\Delta = 24 = P`).
 
+PRIMER 04 · PRIME-GAP TRIANGLES & 3D SIMPLICES (Film)
+-----------------------------------------------------
+
+.. youtube:: lJ0BmPSnBUM
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+A watchmaker-paced ``2560×1440`` journey from ``(7, 11, 13, 17)`` and the unique equable ``(6, 8, 10)`` 3-4-5 through painted ``1760/k`` spectral divisor auras, the quadruple 3-4-5 crystal (``p = 316,753``), the 16-triangle marathon ribbon (``p = 1,024,721``), exact integer-volume 3D Cayley–Menger tetrahedra (``2.22×`` closure surplus), and the primorial obstruction ladder. Part of the public `GEOMETOR Primes Playlist <https://www.youtube.com/playlist?list=PLdd0AmPJMULk>`_ · :doc:`Release Log <../../log/26.364-133000/index>`.
+
 1. Interactive Prime-Gap Triangle & Spectral Aura Explorer
 ----------------------------------------------------------
 

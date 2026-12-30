@@ -1,0 +1,48 @@
+{
+  "channel": "@geometor",
+  "short_code": "PRIMER-04",
+  "version": 1,
+  "title": "PRIMER 04 \u00b7 PRIME-GAP TRIANGLES & 3D SIMPLICES \u2014 The Unique Equable 3-4-5 & Painted Ribbons",
+  "title_1080p": "PRIMER 04 \u00b7 PRIME-GAP TRIANGLES & 3D SIMPLICES \u2014 The Unique Equable 3-4-5 & Painted Ribbons",
+  "description": "Inspired by Mac Baconai's \"4 primes, 3 edges as one triangle and circle with a combined aura\" and \"Pisagor 3-4-5\" spark (and phi ARCHITECT's \"we paint with it\"), this watchmaker-paced primer lifts consecutive prime gaps into exact Rational Trigonometry triangles, spectral 1760/k divisor auras, stitched painted triad ribbons, and 3D Cayley\u2013Menger tetrahedra across the first 100,000 odd primes (p \u2264 1,299,989).\n\n00:00 Point to Triangle \u2014 First closed (4, 2, 4) vs. broken (2, 4, 14) & 31.97% vs. 25% closure\n00:41 The Unique Equable 3-4-5 \u2014 (6, 8, 10) at 677..701, exact O(4,3), I(6,2), Area = 24 = Perimeter, 1,206 hits\n01:36 The Spectral Divisor Aura \u2014 Composite 1760/k arcs (r = 0.96 perimeter, r = 0.86 area)\n02:10 Painted Triad Ribbons \u2014 Quadruple equable 3-4-5 crystal (316,753) & 16-triangle marathon ribbon (1,024,721)\n02:49 3D Prime-Gap Tetrahedra \u2014 Exact integer volume V = 48 (28,429) & 2.22\u00d7 closure surplus over random gaps\n03:31 Primorial Obstruction Ladder \u2014 Why 6|g, 30|g, and 210|g govern regular prime crystals\n\nSeries & Interactive Archive:\n\u2022 Watch PRIMER 00 \u00b7 THE ONE RING: https://youtu.be/nBIxBum77qI\n\u2022 Watch PRIMER 01 \u00b7 FORD & BUTTERFLY: https://youtu.be/HJDht7farJg\n\u2022 Watch PRIMER 02 \u00b7 THE ELLIPTIC POOL: https://youtu.be/23jrY7PsOBk\n\u2022 Watch PRIMER 03 \u00b7 THE BIRTH-AXIS STONE: https://youtu.be/ui7WjCSIQHo\n\u2022 GEOMETOR Primes Playlist: https://www.youtube.com/playlist?list=PLdd0AmPJMULk\n\u2022 Interactive Study #4 (Explorer + 3D Studio): https://geometor.github.io/primes/studies/gap_triangles/\n\u2022 GitHub: https://github.com/geometor/primes\n\nIn collaboration with Mac Baconai (@Macbaconai).",
+  "tags": [
+    "primes",
+    "prime gaps",
+    "pythagorean triangle",
+    "3-4-5",
+    "rational trigonometry",
+    "tetrahedron",
+    "cayley menger",
+    "number theory",
+    "geometry",
+    "one ring",
+    "mac baconai",
+    "geometor"
+  ],
+  "categoryId": "27",
+  "privacyStatus": "public",
+  "playlist_title": "Primes",
+  "files": {
+    "wide_1080p_mp4": "primes_gap_triangles_qhd.mp4",
+    "thumbnail_16x9_png": "primes_gap_triangles_thumb.png"
+  },
+  "uploads": {
+    "wide_1080p": {
+      "version": 1,
+      "video_id": "lJ0BmPSnBUM",
+      "url": "https://youtu.be/lJ0BmPSnBUM",
+      "studio_url": "https://studio.youtube.com/video/lJ0BmPSnBUM/edit",
+      "caption_id": null,
+      "playlist_id": "PLdd0AmPJMULk",
+      "playlist_item_id": "UExkZDBBbVBKTVVMay4wOTA3OTZBNzVEMTUzOTMy",
+      "privacyStatus": "public",
+      "published_at": "2026-12-30T21:21:50.404277+00:00",
+      "uploaded_at": "2026-12-30T21:21:50.404277+00:00",
+      "thumbnail_set": true,
+      "updated_at": "2026-12-30T21:21:58.405503+00:00"
+    }
+  },
+  "history": {
+    "wide_1080p": []
+  }
+}
