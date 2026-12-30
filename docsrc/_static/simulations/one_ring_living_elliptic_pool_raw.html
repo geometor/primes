@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050a11;color:#dbe8f5;font:13px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:16px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:24px;font-weight:450;letter-spacing:-.8px;margin:5px 0}.eyebrow{font:10px monospace;letter-spacing:3px;color:#829dbb}small{color:#839bb6}.stage{margin-top:16px;border:1px solid #203449;border-radius:17px;background:radial-gradient(ellipse,#102638,#050a11 74%);overflow:hidden;position:relative}canvas{display:block;width:100%;height:auto}.stamp{position:absolute;top:15px;left:17px;font:10px monospace;color:#8da7c1;letter-spacing:1px}.stamp b{display:block;color:#e7f4ff;font:23px monospace;margin-top:4px}.right{left:auto;right:17px;text-align:right}.right b{font-size:14px}.box{margin-top:12px;padding:15px;background:#0b1522;border:1px solid #1e3147;border-radius:14px}.legend,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.legend{justify-content:center;padding:12px;font-size:12px}label{display:flex;align-items:center;gap:5px;cursor:pointer}.cyan{color:#53ddff}.gold{color:#ffcc71}.purple{color:#bd9aff}.green{color:#7cf0bb}input{accent-color:#80dff6}input[type=range]{width:100%;margin:13px 0}button,select{font:inherit;color:#dceaf8;background:#142338;border:1px solid #2a405a;border-radius:8px;padding:9px 13px;cursor:pointer}button:hover{background:#233e59}.primary{color:#071f28;background:#ace9f6;font-weight:650}.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}.card{background:#0c1826;padding:14px;border:1px solid #1e3247;border-radius:13px}.card b{font:29px monospace;display:block;margin:6px 0}.sep{height:1px;background:#223449;margin:14px 0}.title{font-size:14px;font-weight:550}output{color:#9ee5ff;font:14px monospace}.timeline{display:flex;gap:5px;overflow-x:auto;margin-top:14px;padding:3px 1px 8px}.beat{flex:1;min-width:35px;text-align:center;padding:11px 4px;border-radius:8px;background:#142235;color:#71869e;font:13px monospace;cursor:pointer;border:1px solid transparent}.beat small{display:block;font-size:9px;margin-top:7px}.beat.prime{color:#80e6ba;background:#103329}.beat.now{color:#78e3ff;border-color:#5dd9f5;background:#10384a}.beat.future{color:#ffdc87;border-color:#dcb761;background:#382d19}.beat:hover{border-color:#eee}.rail{height:4px;background:#1b2f43;border-radius:6px;overflow:hidden;margin:12px 0}.fill{height:100%;background:linear-gradient(90deg,#4cd6fa,#81edbf,#ffd174);width:0%}.info{font-size:12px;color:#9ab0c9;line-height:1.75}.history{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.chip{font:12px monospace;padding:6px 9px;background:#14273a;border-radius:6px;color:#a7c9e5}.chip.hot{background:#164434;color:#93f5c9}.foot{color:#7e94ac;font-size:11px;line-height:1.65;margin-top:14px}.live{display:inline-flex;align-items:center;gap:6px;color:#84e9c0;font-size:11px;letter-spacing:1px}.led{height:7px;width:7px;border-radius:50%;background:#74efba;box-shadow:0 0 10px #74efba}@media(max-width:530px){main{padding:9px}.card{padding:10px}.card b{font-size:22px}.stamp{top:10px;left:10px;font-size:8px}.stamp b{font-size:17px}.right{left:auto;right:10px}.right b{font-size:11px}.legend{gap:8px;font-size:11px}button,select{padding:8px}.controls{gap:6px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="eyebrow">ONE RING · 01</div><h1>Living Elliptic Pool</h1><small>Present time & future silence</small></div>
+<div class="controls"><span class="live"><span class="led" id="led"></span><span id="live">LIVE</span></span><button id="full">⛶</button></div>
+</header>
+<div class="stage" id="stage">
+<div class="stamp">CONTINUOUS TIME<b id="clock">7.00</b></div>
+<div class="stamp right">F₁ CLOCK<b id="status">PRIME</b></div>
+<canvas id="pool" width="1100" height="860"></canvas>
+<div class="legend">
+<label class="cyan"><input type="checkbox" id="a" checked>F₁ · 1/k</label>
+<label class="gold"><input type="checkbox" id="b" checked>F₂ · 1/k²</label>
+<label class="purple"><input type="checkbox" id="center" checked>C · 1/k³</label>
+<label style="color:#ffe98d"><input type="checkbox" id="cross" checked>Intersections</label>
+<label class="green"><input type="checkbox" id="bridge" checked>Silence bridge</label>
+</div>
+</div>
+<div class="cards">
+<div class="card"><small>F₁ · Real count</small><b class="cyan" id="current">7</b><small id="currentState"></small></div>
+<div class="card"><small>Time remaining</small><b class="green" id="remaining">4.00</b><small>Until next silence</small></div>
+<div class="card"><small>F₂ · Future prime</small><b class="gold" id="future">11</b><small>First open phase</small></div>
+</div>
+<div class="box">
+<div class="controls">
+<button class="primary" id="play">Ⅱ Pause</button>
+<button id="back">−1</button><button id="forward">+1</button>
+<button id="reset">↺ Reset</button>
+<button id="skip">Next silence →</button>
+<select id="speed"><option value=".15">0.15×</option><option value=".35">0.35×</option><option value=".65" selected>0.65×</option><option value="1">1×</option><option value="2">2×</option><option value="5">5×</option></select>
+</div>
+<input id="time" type="range" min="2" max="547" step=".01" value="7">
+<div class="row"><small>t = 2</small><label><input id="hold" type="checkbox">Pause at prime beats</label><small>t = 547</small></div>
+<div class="sep"></div>
+<div class="row"><span>Ellipse eccentricity</span><output id="ev">0.60</output></div>
+<input type="range" id="ecc" min=".05" max=".94" step=".01" value=".60">
+<div class="row"><small id="axes"></small><button id="standard">3–4–5 ellipse</button></div>
+</div>
+<div class="box">
+<div class="row"><span class="title">Present → Future</span><output id="relation"></output></div>
+<div class="rail"><div id="fill" class="fill"></div></div>
+<div class="timeline" id="timeline"></div>
+<div class="info" id="detail"></div>
+</div>
+<div class="box">
+<div class="row"><span class="title">Wave returns at F₁ clock beat</span><small id="beatTime"></small></div>
+<div class="sep"></div>
+<div class="row"><span class="cyan">1/k</span><output id="r1"></output></div><br>
+<div class="row"><span class="gold">1/k²</span><output id="r2"></output></div><br>
+<div class="row"><span class="purple">1/k³</span><output id="r3"></output></div>
+<div class="sep"></div>
+<div class="row"><span class="title">Recent prime beats</span><small>Display only</small></div>
+<div id="history" class="history"></div>
+</div>
+<div class="foot">The wave field evolves continuously. F₁ displays the current integer beat. F₂ displays the first future silence computed from the active return phases. F₂ is a phase-based prediction readout, not a demonstrated physical prime detector. Wave layers are visual controls. Dense fronts are sampled for rendering.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id),g=$('pool').getContext('2d'),PI=Math.PI;
+const cyan='#53ddff',gold='#ffca69',green='#7af1bf',purple='#b89aff';
+let t=7,e=.6,running=true,last=performance.now(),old=-1,q=11,prev=7,beat=7;
+function returns(n,m){
+let a=[];
+for(let k=2;k+k**m<=n;k++)if((n-k)%(k**m)===0)a.push(k);
+return a
+}
+function silent(n){return n>=2&&returns(n,1).length===0}
+function future(n){
+let mask=0n;
+for(let k=2;k<=n;k++){
+let d=k-n%k;
+if(d>=n)continue;
+let count=Math.ceil((n-d)/k);
+let repeated=((1n<<BigInt(k*count))-1n)/((1n<<BigInt(k))-1n);
+mask|=repeated<<BigInt(d-1)
+}
+let open=(~mask)&((1n<<BigInt(n-1))-1n);
+return n+(open&-open).toString(2).length
+}
+function point(x,y,r,col){
+g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,PI*2);g.fill()
+}
+function circle(x,y,r,col,alpha=1,w=1.4){
+if(r<.15)return;
+g.globalAlpha=alpha;g.beginPath();g.arc(x,y,r,0,PI*2);g.strokeStyle=col;g.lineWidth=w;g.stroke();g.globalAlpha=1
+}
+function line(x,y,u,v,col,w=1){
+g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=col;g.lineWidth=w;g.stroke()
+}
+function central(L,A,B){
+if(L<B){circle(0,0,L,purple,.53,1.5);return}
+let samples=L>8*A?220:440;
+g.beginPath();let ox,oy;
+for(let j=0;j<=samples;j++){
+let a=j*PI*2/samples,x=0,y=0,vx=Math.cos(a),vy=Math.sin(a),left=L;
+for(let i=0;i<500&&left>1e-7;i++){
+let aa=vx*vx/A**2+vy*vy/B**2,bb=x*vx/A**2+y*vy/B**2,cc=x*x/A**2+y*y/B**2-1;
+let h=(-bb+Math.sqrt(Math.max(0,bb*bb-aa*cc)))/aa;
+if(h>=left){x+=vx*left;y+=vy*left;break}
+x+=vx*h;y+=vy*h;left-=h;
+let nx=x/A**2,ny=y/B**2,d=2*(vx*nx+vy*ny)/(nx*nx+ny*ny);
+vx-=d*nx;vy-=d*ny
+}
+if(j&&Math.hypot(x-ox,y-oy)<35)g.lineTo(x,y);else g.moveTo(x,y);ox=x;oy=y
+}
+g.strokeStyle='#ba9cff91';g.lineWidth=1.4;g.stroke()
+}
+function render(){
+let A=465,B=A*Math.sqrt(1-e*e),D=A*e,S=2*A,h=Math.min(1,368/B);
+g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,1100,860);g.setTransform(h,0,0,h,550,430);
+g.save();g.beginPath();g.ellipse(0,0,A,B,0,0,2*PI);g.clip();
+for(let x=-480;x<=480;x+=32)for(let y=-480;y<=480;y+=32)point(x,y,.9,'#23394c');
+g.setLineDash([5,8]);line(-A,0,A,0,'#30485e');line(0,-B,0,B,'#30485e');g.setLineDash([]);
+let waves=[[],[]];
+for(let m=1;m<=2;m++){
+if(!$(m===1?'a':'b').checked)continue;
+let stride=Math.max(1,Math.ceil((t-2)/70));
+for(let k=2;k<t;k+=stride){
+let L=(t-k)/k**m,f=L-Math.floor(L);
+let x=(m===1?-D:D)*(Math.floor(L)%2?-1:1);
+for(let [u,r] of [[x,S*f],[-x,S*(1-f)]]){
+if(r<.25||r>A+D)continue;
+waves[m-1].push({x:u,r});
+circle(u,0,r,m===1?cyan:gold,Math.max(.17,Math.min(.69,3.1/Math.sqrt(t))),1.5)
+}
+}}
+if($('center').checked){
+for(let k=2;k<t;k++){
+let L=(t-k)*S/k**3;
+if(L<.4)continue;
+central(L,A,B)
+}}
+if($('cross').checked){
+let seen=new Set();
+for(let a of waves[0])for(let b of waves[1]){
+let d=b.x-a.x;if(Math.abs(d)<1e-7)continue;
+let u=(a.r*a.r-b.r*b.r+d*d)/(2*d),v=a.r*a.r-u*u;
+if(v<0)continue;
+let x=a.x+u,y=Math.sqrt(v);
+if(x*x/A**2+y*y/B**2>1.000001)continue;
+let key=Math.round(x/4)+','+Math.round(y/4);if(seen.has(key))continue;seen.add(key);
+g.globalAlpha=.86;point(x,y,2.6,'#ffe783');point(x,-y,2.6,'#ffe783');g.globalAlpha=1
+}}
+g.restore();
+let isSilent=silent(beat),fraction=t-beat,pulse=isSilent?Math.exp(-4*fraction):0;
+g.beginPath();g.ellipse(0,0,A,B,0,0,PI*2);g.strokeStyle=pulse>.3?'#80d6b5':'#7b9fba';g.lineWidth=2.1;g.stroke();
+for(let j=0;j<120;j++){
+let a=j*PI/60;point(A*Math.cos(a),B*Math.sin(a),j%5?1:2.2,'#a8c6de')
+}
+if($('bridge').checked){
+g.globalAlpha=.22;line(-D,0,D,0,'#7ca0ba',1.5);g.globalAlpha=1;
+if(isSilent){
+g.globalAlpha=.45+.55*pulse;g.shadowBlur=12;g.shadowColor=green;line(-D,0,D,0,green,3);g.shadowBlur=0;g.globalAlpha=1;
+}
+let progress=(t-prev)/(q-prev);
+let X=-D+2*D*Math.min(1,Math.max(0,progress));
+point(X,0,4.5,'#e6ffef');
+}
+point(0,0,5,purple);circle(0,0,10,purple,.6,1);
+g.font='16px monospace';g.textAlign='center';g.fillStyle=purple;g.fillText('C',0,31);
+if(isSilent){
+circle(-D,0,16+fraction*54,green,(1-fraction)*.8,2);
+circle(D,0,16+fraction*54,gold,(1-fraction)*.65,2)
+}
+for(let [x,col,name,val,sub] of [[-D,cyan,'F₁',beat,isSilent?'PRIME':'COUNT'],[D,gold,'F₂',q,'FUTURE']]){
+g.shadowColor=col;g.shadowBlur=18;point(x,0,7,col);g.shadowBlur=0;circle(x,0,13,col,.9,1.8);
+let tx=Math.sign(x)*Math.max(D,91),ty=-60;
+if(Math.abs(tx-x)>1)line(x,0,tx,ty+26,col,1);
+g.fillStyle='#07121eee';g.beginPath();g.roundRect(tx-61,ty-55,122,88,12);g.fill();
+g.strokeStyle=col+'65';g.lineWidth=1;g.stroke();
+g.fillStyle=col;g.textAlign='center';g.font='15px monospace';g.fillText(name+' · '+sub,tx,ty-33);
+g.font='bold 40px monospace';g.fillText(val,tx,ty+13);
+}
+}
+function updateBeat(){
+beat=Math.floor(t+1e-9);
+if(old===beat)return;
+old=beat;q=future(beat);prev=beat;while(prev>2&&!silent(prev))prev--;
+let s=silent(beat);
+$('current').textContent=beat;$('future').textContent=q;
+$('currentState').textContent=s?'Prime silence':'Composite beat';
+$('currentState').style.color=s?green:'#cd96a2';
+$('status').textContent=s?'PRIME SILENCE':'COUNTING';
+$('status').style.color=s?green:'#9bb1c9';
+$('beatTime').textContent='t = '+beat;
+$('relation').textContent=prev+' → '+q;
+for(let m=1;m<=3;m++){
+let a=returns(beat,m);
+$('r'+m).textContent=a.length?'k = '+a.join(', '):'Silent'
+}
+let start=Math.max(2,beat-4),end=Math.max(start+13,q+2),html='';
+for(let j=start;j<=end;j++){
+let cls=j===beat?'now':j===q?'future':silent(j)?'prime':'';
+html+=`<div class="beat ${cls}" onclick="jump(${j})">${j}<small>${j===beat?'F₁':j===q?'F₂':silent(j)?'●':'×'}</small></div>`
+}
+$('timeline').innerHTML=html;
+$('detail').innerHTML=s?`<span class="green">Prime event at ${beat}.</span> F₂ now projects ${q}.`:`F₁ is counting through ${beat}. F₂ remains at <span class="gold">${q}</span> until the next prime event.`;
+let a=[];
+for(let n=beat;n>=2&&a.length<10;n--)if(silent(n))a.unshift(n);
+$('history').innerHTML=a.map(n=>`<span class="chip ${n===beat?'hot':''}" onclick="jump(${n})">${n}</span>`).join('');
+}
+function refresh(){
+updateBeat();
+$('clock').textContent=t.toFixed(2);$('time').value=t;
+$('remaining').textContent=Math.max(0,q-t).toFixed(2);
+$('fill').style.width=Math.min(100,100*(t-prev)/(q-prev))+'%';
+$('ev').textContent=e.toFixed(2);
+$('axes').textContent='a = 0.500 · b = '+(.5*Math.sqrt(1-e*e)).toFixed(3)+' · 2a = 1';
+render()
+}
+function setPlay(v){
+running=v;last=performance.now();$('play').textContent=v?'Ⅱ Pause':'▶ Play';
+$('live').textContent=v?'LIVE':'PAUSED';$('led').style.background=v?green:'#8a9db0';
+}
+function jump(n){setPlay(false);t=Math.max(2,Math.min(547,n));refresh()}
+$('play').onclick=()=>{if(t>=547)t=2;setPlay(!running);refresh()};
+$('back').onclick=()=>jump(Math.ceil(t)-1);
+$('forward').onclick=()=>jump(Math.floor(t)+1);
+$('reset').onclick=()=>{t=2;setPlay(true);refresh()};
+$('skip').onclick=()=>jump(q);
+$('time').oninput=()=>jump(+$('time').value);
+$('ecc').oninput=()=>{e=+$('ecc').value;refresh()};
+$('standard').onclick=()=>{e=.60;$('ecc').value=e;refresh()};
+for(let id of ['a','b','center','cross','bridge'])$(id).onchange=refresh;
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('stage').scrollIntoView()}};
+let frame=0;
+function loop(now){
+if(running&&now-frame>=30){
+let dt=Math.min(.12,(now-last)/1000);last=now;frame=now;
+let next=t+dt*+$('speed').value;
+if($('hold').checked&&next>=q){t=q;setPlay(false)}
+else t=next;
+if(t>=547){t=547;setPlay(false)}
+refresh()
+}
+requestAnimationFrame(loop)
+}
+refresh();requestAnimationFrame(loop)
+</script>
+</body>
+</html>

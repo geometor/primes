@@ -1,5 +1,5 @@
 :kicker: Mac Baconai · Optical Ellipse, Even-Zeta Energy & Self-Rounding Crystal
-:description: PRIMER 02 & PRIMER 03 films, Mac Baconai's five December 29 interactive prototypes from Three Sources and Bounded Spherical Envelope through Birth-Axis Stone, diagnostic plates, and exact symbolic verification.
+:description: PRIMER 02 & PRIMER 03 films, Mac Baconai's December 29–30 interactive prototypes from Three Sources and Birth-Axis Stone through the Two-Hand Future Rotor, diagnostic plates, and exact symbolic verification.
 :card_image: studies/elliptic_pool/elliptic_caustics_e060.png
 
 The Elliptic Pool & The Birth-Axis Stone
@@ -7,7 +7,7 @@ The Elliptic Pool & The Birth-Axis Stone
 
 *December 29, 2026* — Splitting the center of **Mac Baconai’s** circular *One Ring* pool into two foci :math:`F_1, F_2` turns prime silence into an **optical ellipse**, nested prime-safe time laws (:math:`1/k,\, 1/k^2,\, 1/k^3`), confocal hyperbolic caustics, and an energy-budgeted 3D breathing crystal whose lifetime mechanical energy is literally the finite even-zeta reservoir.
 
-This study archives all **five December 29 interactive prototypes** created by :person:`Mac Baconai <mac-baconai>`—bundled verbatim offline with Dark Observatory fullscreen controls—alongside our exact Python 3.13 symbolic verification in :mod:`geometor.primes.elliptic_pool`.
+This study archives **Mac Baconai’s December 29–30 interactive prototypes**—bundled verbatim offline with Dark Observatory fullscreen controls—alongside our 60 fps *Two-Hand Future Rotor* engineering build and exact Python 3.13 symbolic verification in :mod:`geometor.primes.elliptic_pool`.
 
 PRIMER 02 · THE ELLIPTIC POOL (Film)
 ------------------------------------
@@ -205,7 +205,39 @@ Verified Physics & Even-Zeta Energy Bank
 - **Relative Prime-Gap Contact Reach:** Each prime emits a contact ball at speed :math:`1/p_n` for ``24`` ticks per integer unit up to :math:`p_{n+1}`, so its maximum bond radius is literally the relative prime gap :math:`R_{\max}(p_n) = g_n / p_n` (e.g., ``14/113 ≈ 0.124`` across the :math:`113 \to 127` record gap).
 - **Genuine Self-Rounding (No Sphere Imposed):** From :math:`V = 10` (:math:`p = 29`) to :math:`V = 80` (:math:`p = 409`), the 96-axis **width CV drops from ``0.562`` to ``0.237–0.273``** while Wadell **sphericity rises from ``0.037`` to ``0.737``** (Euler :math:`\chi = 2`, ``25/80`` outer vertices) under an emergent ~45% kinetic / ~55% bond virial energy split.
 
-4. Exact Symbolic Verification (:mod:`geometor.primes.elliptic_pool`)
+4. Two-Hand Future Clock & Rotation Loop
+----------------------------------------
+
+*December 30, 2026* — In ``preview_(2).html`` (*ONE RING · 01 — Living Elliptic Pool: Present time & future silence*), :person:`Mac Baconai <mac-baconai>` introduced a remarkably clean wave-phase predictor ``future(n)``: a ``BigInt`` geometric-series bitmask projecting every active wave :math:`k \in [2, n]` forward over :math:`(n, 2n)` from its exact current phase offset :math:`d = k - (n \bmod k)`. By **Bertrand’s Postulate**, at least one slot remains open, so the lowest open bit ``open & -open`` lands on the exact next prime :math:`q` with zero separate primality test.
+
+Three targeted upgrades turn Mac’s draft into a smooth, coupled **Two-Hand Future Rotor**:
+
+- **Coupled :math:`F_2` Future Clock:** Decouples :math:`F_2` from present time :math:`t` with selectable modes—*Lookahead Lock* (:math:`t_2 = q`), *Racing Hand* (:math:`t \to q`), and *Present Sync* (:math:`t_2 = t`)—plus a law toggle (:math:`1/k^2` nested vs. :math:`1/k` exact mirror).
+- **Green Thales Rotation Loop & Radius :math:`R`:** Replaces the static horizontal focal chord with the actual rotation circle centered at :math:`C` of radius :math:`R = D`, sweeping alternating semicircles (:math:`\theta = \pi(1-p)` then :math:`-\pi p`) with an inscribed right triangle :math:`F_1 P F_2` so every two consecutive prime gaps complete a continuous :math:`2\pi` loop.
+- **Cached & Strided Center Billiard:** Caches ray-traced :math:`1/k^3` wavefronts keyed by path length and strides the emitter loop up to ``28`` fronts, dropping high-:math:`t` frame times (:math:`t = 113.5`) under ``1 ms`` warm up through :math:`t = 547`.
+
+Archive copy of Mac’s original draft: `Open #6a Raw Draft in New Tab ↗ <../../_static/simulations/one_ring_living_elliptic_pool_raw.html>`_.
+
+.. raw:: html
+
+   <div id="sim-two-hand-rotor" class="sim-applet-wrap">
+     <div class="sim-applet-bar">
+       <span class="sim-applet-title">#6b · One Ring — Two-Hand Future Rotor (60 fps Fixed Build)</span>
+       <div class="sim-applet-actions">
+         <button type="button" class="sim-btn" data-fs-target="sim-two-hand-rotor">⛶ Fullscreen</button>
+         <a href="../../_static/simulations/one_ring_two_hand_rotor.html" target="_blank" rel="noopener" class="sim-btn sim-btn--accent">Open in New Tab &#8599;</a>
+       </div>
+     </div>
+     <iframe src="../../_static/simulations/one_ring_two_hand_rotor.html"
+             title="One Ring — Two-Hand Future Rotor Interactive Simulation"
+             class="sim-applet-frame"
+             allow="fullscreen"
+             allowfullscreen
+             loading="lazy">
+     </iframe>
+   </div>
+
+5. Exact Symbolic Verification (:mod:`geometor.primes.elliptic_pool`)
 ---------------------------------------------------------------------
 
 .. code-block:: python
