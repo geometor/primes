@@ -22,7 +22,11 @@ Exact symbolic studies, interactive visual instruments, and archival plates expl
 
 .. card:: elliptic_pool/index
    :layout: hero
-   :highlights: PRIMER 02 Film <elliptic_pool/index>, Three Sources & Spherical Envelope <elliptic_pool/index>, Birth-Axis Stone & Even-Zeta Bank <elliptic_pool/index>
+   :highlights: PRIMER 02 & 03 Films <elliptic_pool/index>, Three Sources & Spherical Envelope <elliptic_pool/index>, Birth-Axis Stone & Even-Zeta Bank <elliptic_pool/index>
+
+.. card:: gap_triangles/index
+   :layout: hero
+   :highlights: Interactive Triangle-Aura Explorer <gap_triangles/index>, Unique Equable (6,8,10) Theorem <gap_triangles/index>, 100k-Prime Census Plates <gap_triangles/index>
 
 .. toctree::
    :maxdepth: 2
@@ -31,3 +35,4 @@ Exact symbolic studies, interactive visual instruments, and archival plates expl
    one_ring/index
    jagged_surface/index
    elliptic_pool/index
+   gap_triangles/index

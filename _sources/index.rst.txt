@@ -31,7 +31,11 @@ Catalog, Studies & References
 
 .. card:: studies/elliptic_pool/index
    :layout: hero
-   :highlights: PRIMER 02 Film <studies/elliptic_pool/index>, 5 Interactive Prototypes <studies/elliptic_pool/index>, Birth-Axis Stone & Even-Zeta Bank <studies/elliptic_pool/index>
+   :highlights: PRIMER 02 & 03 Films <studies/elliptic_pool/index>, 5 Interactive Prototypes <studies/elliptic_pool/index>, Birth-Axis Stone & Even-Zeta Bank <studies/elliptic_pool/index>
+
+.. card:: studies/gap_triangles/index
+   :layout: hero
+   :highlights: Interactive Triangle-Aura Explorer <studies/gap_triangles/index>, Unique Equable (6,8,10) 3-4-5 <studies/gap_triangles/index>, 100k-Prime Census <studies/gap_triangles/index>
 
 .. card:: references/index
    :layout: hero
@@ -125,7 +129,7 @@ Reference & Project
 
       * :doc:`About This Project <about/index>` — Scope, symbolic methodology, and links across the GEOMETOR ecosystem
       * :doc:`Usage & Quick Start <usage/index>` — Python 3.13 symbolic API examples, CLI usage, and local verification gates
-      * :doc:`Modules <modules/index>` — Complete API reference for ``one_ring``, ``elliptic_pool``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, ``spectral``, ``bridges``, and ``app``
+      * :doc:`Modules <modules/index>` — Complete API reference for ``one_ring``, ``elliptic_pool``, ``gap_triangles``, ``ford``, ``sieves``, ``spirals``, ``gaps``, ``jagged_surface``, ``spectral``, ``bridges``, and ``app``
       * :doc:`Log <log/index>` — Chronological development chronicle and release history
 
 .. toctree::

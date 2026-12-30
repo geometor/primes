@@ -1,0 +1,725 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Prime-Gap Triangles &amp; Combined Auras: The Equable 3-4-5 Theorem — Primes • GEOMETOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://geometor.github.io/primes/studies/gap_triangles/" />
+  <meta name="description" content="Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér’s 25% law, and…" />
+  <meta property="og:site_name" content="GEOMETOR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Prime-Gap Triangles &amp; Combined Auras: The Equable 3-4-5 Theorem — Primes • GEOMETOR" />
+  <meta property="og:description" content="Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér’s 25% law, and…" />
+  <meta property="og:url" content="https://geometor.github.io/primes/studies/gap_triangles/" />
+  <meta property="og:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Primes — GEOMETOR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prime-Gap Triangles &amp; Combined Auras: The Equable 3-4-5 Theorem — Primes • GEOMETOR" />
+  <meta name="twitter:description" content="Study #4 explores consecutive 4-prime windows as 3-gap triangles — proving (6,8,10) is the unique equable prime-gap triangle in mathematics, verifying 31.97% closure vs Cramér’s 25% law, and…" />
+  <meta name="twitter:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Primes — GEOMETOR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/styles.css?v=13d04dd5" />
+  <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/geometor-svg.css?v=59938cd4" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=cb864a53" />
+  <link rel="stylesheet" type="text/css" href="../../_static/css/observatory-ui.css?v=5e352f51" />
+  <link rel="stylesheet" href="../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../_static/favicon.ico" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../index.html" title="Home">
+        <img src="../../_static/logo.png" class="logo" alt="GEOMETOR primes"/>
+        <div class="org-repo">
+          <span class="org">GEOMETOR</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">primes</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../catalog/index.html"  >Catalog</a>
+        </li>
+        <li>
+          <a href="../index.html" class="is-active" aria-selected="true" >Studies</a>
+        </li>
+        <li>
+          <a href="../../references/index.html"  >References</a>
+        </li>
+        <li>
+          <a href="../../glossary.html"  >Glossary</a>
+        </li>
+        <li>
+          <a href="../../about/index.html"  >About</a>
+        </li>
+        <li>
+          <a href="../../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../../modules/index.html"  >Modules</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../index.html">Studies</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">Prime-Gap Triangles & Combined Auras</span>
+          </nav>
+        </div>
+        <div class="book-header-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../elliptic_pool/index.html" title="The Elliptic Pool &amp; The Birth-Axis Stone">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../../references/index.html" title="Scholarly References &amp; Source Catalog"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="prime-gap-triangles-combined-auras-the-equable-3-4-5-theorem">
+        <h1>Prime-Gap Triangles &amp; Combined Auras: The Equable 3-4-5 Theorem<a class="headerlink" href="#prime-gap-triangles-combined-auras-the-equable-3-4-5-theorem" title="Link to this heading">¶</a></h1>
+        <p><em>December 30, 2026</em> — Following <a class="reference internal" href="../elliptic_pool/index.html"><span class="doc">The Elliptic Pool &amp; The Birth-Axis Stone</span></a>, <strong>Mac Baconai</strong> turned the <strong>Point → Edge</strong> lens into a remarkable geometric question: <em>treat every prime gap as an edge with its own interior aura, then take 4 consecutive primes and 3 edges as a triangle and circle.</em> <strong>phi ARCHITECT</strong> answered: <em>“we paint with it.”</em> And Mac added one playful hunch: <em>“try some Pisagor 3-4-5 triangles made of gaps/edges.”</em></p>
+        <p>Running a census across the <strong>first 100,000 odd primes</strong> (<code class="docutils literal notranslate"><span class="pre">100,017</span></code> consecutive 4-prime windows up to <span class="math notranslate nohighlight">\(p = 1{,}299{,}989\)</span>) struck absolute gold: Mac’s scaled 3-4-5 triangle <code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">8,</span> <span class="pre">10)</span></code> is not rare—it is the <strong>#2 most common closed prime-gap triangle overall</strong> (<code class="docutils literal notranslate"><span class="pre">1,206</span></code> hits), and it is the <strong>only equable consecutive prime-gap triangle in all of mathematics</strong> (<span class="math notranslate nohighlight">\(\Delta = 24 = P\)</span>).</p>
+        <section class="level-2" id="interactive-prime-gap-triangle-spectral-aura-explorer">
+        <h2>1. Interactive Prime-Gap Triangle &amp; Spectral Aura Explorer<a class="headerlink" href="#interactive-prime-gap-triangle-spectral-aura-explorer" title="Link to this heading">¶</a></h2>
+        <p>Pick any preset milestone below—or type any odd prime <span class="math notranslate nohighlight">\(p_0 \ge 3\)</span>—to inspect its three consecutive gap edges <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code>, circumcircle <span class="math notranslate nohighlight">\((O, R)\)</span>, incircle <span class="math notranslate nohighlight">\((I, r)\)</span>, exact integer <span class="math notranslate nohighlight">\(\Delta^2\)</span>, Wildberger spreads, and <strong>painted</strong> <code class="docutils literal notranslate"><span class="pre">1760/k</span></code> composite aura arcs around the circumcircle. Toggle <strong>Play Aura Chord</strong> to hear the combined subharmonic bell chord sounding inside the triangle’s three gap edges.</p>
+        <div id="gap-tri-app" class="or-app">
+          <style>
+            #gap-tri-app {
+              --gt-bg: #0e1217;
+              --gt-panel: #141a22;
+              --gt-ink: #ece7dc;
+              --gt-muted: #9aa8bc;
+              --gt-border: #2c3646;
+              --gt-teal: #38bdf8;
+              --gt-gold: #f0be59;
+              --gt-emerald: #4ade80;
+              --gt-violet: #c084fc;
+              --gt-rose: #fb7185;
+              background: var(--gt-panel);
+              border: 1px solid var(--gt-border);
+              border-radius: 10px;
+              padding: 12px;
+              color: var(--gt-ink);
+              font-family: system-ui, -apple-system, sans-serif;
+              font-size: 13px;
+            }
+            #gap-tri-app:fullscreen, #gap-tri-app:-webkit-full-screen {
+              width: 100vw; height: 100vh; max-width: none !important;
+              margin: 0 !important; border-radius: 0; overflow: auto; padding: 18px 26px;
+            }
+            #gap-tri-app .gt-row {
+              display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+              padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid var(--gt-border);
+            }
+            #gap-tri-app button, #gap-tri-app input[type="number"] {
+              background: var(--gt-bg); color: var(--gt-ink); border: 1px solid var(--gt-border);
+              border-radius: 6px; padding: 4px 9px; font-size: 12px; cursor: pointer; font-family: inherit;
+            }
+            #gap-tri-app button:hover { border-color: var(--gt-gold); }
+            #gap-tri-app button.active { border-color: var(--gt-gold); background: rgba(240,190,89,0.18); font-weight: 600; }
+            #gap-tri-app input[type="number"] { width: 92px; cursor: text; font-family: ui-monospace, monospace; }
+            #gap-tri-app canvas {
+              width: 100%; height: 420px; display: block; border-radius: 6px; background: var(--gt-bg);
+            }
+            #gap-tri-app .gt-grid {
+              display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+              gap: 8px; margin-top: 10px;
+            }
+            #gap-tri-app .gt-stat {
+              background: var(--gt-bg); border: 1px solid var(--gt-border); border-radius: 6px; padding: 7px 10px;
+            }
+            #gap-tri-app .gt-lbl { font-size: 10.5px; color: var(--gt-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+            #gap-tri-app .gt-val { font-family: ui-monospace, monospace; font-size: 13.5px; color: var(--gt-gold); margin-top: 2px; font-weight: 600; }
+          </style>
+
+          <div class="gt-row">
+            <span style="color:var(--gt-muted);font-size:11.5px;">Milestones:</span>
+            <button data-gt-p="7" type="button">7 (4-2-4)</button>
+            <button data-gt-p="107" type="button">107 (Broken)</button>
+            <button data-gt-p="251" type="button">251 (6-6-6)</button>
+            <button data-gt-p="677" type="button" class="active">677 (3-4-5!)</button>
+            <button data-gt-p="709" type="button">709 (10-8-6)</button>
+            <button data-gt-p="69557" type="button">69,557 (Δ=432)</button>
+            <button id="gt-fs" type="button" style="margin-left:auto;">⛶ Fullscreen</button>
+          </div>
+
+          <div class="gt-row">
+            <button id="gt-prev" type="button">← Prev Closed</button>
+            <button id="gt-next" type="button">Next Closed →</button>
+            <button id="gt-pyth" type="button">Next Pythagorean →</button>
+            <button id="gt-audio" type="button">🔊 Play Aura Chord</button>
+            <label style="display:flex;align-items:center;gap:5px;color:var(--gt-muted);font-size:12px;margin-left:auto;">
+              p₀:
+              <input id="gt-input" type="number" min="3" step="2" value="677" />
+            </label>
+            <button id="gt-go" type="button">Go</button>
+          </div>
+
+          <canvas id="gt-canvas"></canvas>
+
+          <div class="gt-grid" id="gt-stats"></div>
+
+          <script>
+            (() => {
+              const root = document.getElementById("gap-tri-app");
+              const cv = document.getElementById("gt-canvas");
+              const ctx = cv.getContext("2d");
+              const statsEl = document.getElementById("gt-stats");
+              const inputEl = document.getElementById("gt-input");
+              let currentP = 677;
+              let audioCtx = null;
+
+              const isPrime = (n) => {
+                if (n < 2) return false;
+                if (n % 2 === 0) return n === 2;
+                if (n % 3 === 0) return n === 3;
+                for (let i = 5; i * i <= n; i += 6) {
+                  if (n % i === 0 || n % (i + 2) === 0) return false;
+                }
+                return true;
+              };
+              const nextPrime = (n) => { let x = Math.max(3, Math.floor(n) + 1); while (!isPrime(x)) x++; return x; };
+              const prevPrime = (n) => { let x = Math.floor(n) - 1; while (x > 3 && !isPrime(x)) x--; return Math.max(3, x); };
+              const windowFrom = (p0) => {
+                if (!isPrime(p0) || p0 < 3) p0 = nextPrime(Math.max(2, p0));
+                const p1 = nextPrime(p0), p2 = nextPrime(p1), p3 = nextPrime(p2);
+                return [p0, p1, p2, p3];
+              };
+              const properDivs = (m) => {
+                const out = [];
+                for (let d = 2; d * d <= m; d++) {
+                  if (m % d === 0) { out.push(d); if (d !== m / d) out.push(m / d); }
+                }
+                return out;
+              };
+              const foldFreq = (k) => {
+                let f = 1760 / Math.max(1, k);
+                while (f < 110) f *= 2;
+                while (f > 880) f /= 2;
+                return f;
+              };
+              const auraInfo = (ps) => {
+                const edges = [[ps[0], ps[1]], [ps[1], ps[2]], [ps[2], ps[3]]];
+                const emitters = new Set();
+                const edgeHits = [];
+                const allHits = [];
+                for (const [lo, hi] of edges) {
+                  let h = 0;
+                  for (let m = lo + 1; m < hi; m++) {
+                    const ds = properDivs(m);
+                    h += ds.length;
+                    for (const d of ds) { emitters.add(d); allHits.push(d); }
+                  }
+                  edgeHits.push(h);
+                }
+                return { edgeHits, total: edgeHits[0] + edgeHits[1] + edgeHits[2], emitters: [...emitters].sort((a, b) => a - b), allHits };
+              };
+              const playChord = (emitters) => {
+                if (!emitters.length) return;
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+                const now = audioCtx.currentTime;
+                const list = emitters.slice(0, 10);
+                const gainScale = 0.16 / Math.sqrt(list.length);
+                list.forEach((k, idx) => {
+                  const osc = audioCtx.createOscillator();
+                  const g = audioCtx.createGain();
+                  osc.type = idx % 2 === 0 ? "sine" : "triangle";
+                  osc.frequency.value = foldFreq(k);
+                  g.gain.setValueAtTime(0.0001, now);
+                  g.gain.linearRampToValueAtTime(gainScale, now + 0.015);
+                  g.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+                  osc.connect(g); g.connect(audioCtx.destination);
+                  osc.start(now); osc.stop(now + 1.2);
+                });
+              };
+              const draw = (p0) => {
+                currentP = p0;
+                inputEl.value = p0;
+                const ps = windowFrom(p0);
+                const a = ps[1] - ps[0], b = ps[2] - ps[1], c = ps[3] - ps[2];
+                const sorted = [a, b, c].sort((x, y) => x - y);
+                const status = sorted[0] + sorted[1] > sorted[2] ? "closed" : (sorted[0] + sorted[1] === sorted[2] ? "flat" : "broken");
+                const P = a + b + c, s = P / 2;
+                const areaSq = status === "closed" ? s * (s - a) * (s - b) * (s - c) : 0;
+                const area = Math.sqrt(Math.max(0, areaSq));
+                const R = status === "closed" ? (a * b * c) / (4 * area) : 0;
+                const r = status === "closed" ? area / s : 0;
+                const isRight = sorted[0] * sorted[0] + sorted[1] * sorted[1] === sorted[2] * sorted[2];
+                const isEquable = status === "closed" && areaSq === P * P;
+                const aura = auraInfo(ps);
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const rect = cv.getBoundingClientRect();
+                const W = Math.max(320, Math.round(rect.width)), H = Math.max(320, Math.round(rect.height));
+                cv.width = W * dpr; cv.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                ctx.fillStyle = "#0e1217"; ctx.fillRect(0, 0, W, H);
+
+                const palette = ["#38bdf8", "#5ce1e6", "#f0be59", "#4ade80", "#c084fc", "#fb7185"];
+                ctx.textAlign = "left";
+                ctx.font = "600 13px ui-monospace, monospace";
+                ctx.fillStyle = "#f0be59";
+                ctx.fillText(`(${ps.join(", ")})  →  edges (${a}, ${b}, ${c})`, 18, 26);
+
+                if (status === "closed") {
+                  const bx = (b * b + c * c - a * a) / (2 * b);
+                  const by = 2 * area / b;
+                  const ox = b / 2, oy = (bx * bx + by * by - b * bx) / (2 * by);
+                  const ix = (b * bx + c * b) / P, iy = (b * by) / P;
+                  const sc = (Math.min(W, H) * 0.34) / Math.max(1, R);
+                  const cx = W * 0.5, cy = H * 0.53;
+                  const tx = (x) => cx + (x - ox) * sc;
+                  const ty = (y) => cy - (y - oy) * sc;
+
+                  // Painted spectral aura ring
+                  const segs = Math.max(6, Math.min(36, aura.emitters.length));
+                  const ringR = R * sc * 1.13;
+                  for (let k = 0; k < segs; k++) {
+                    const a0 = (k / segs) * Math.PI * 2;
+                    const a1 = a0 + (Math.PI * 2 / segs) * 0.78;
+                    const em = aura.emitters[k % aura.emitters.length] || 2;
+                    ctx.strokeStyle = palette[em % palette.length];
+                    ctx.lineWidth = 4.2;
+                    ctx.globalAlpha = 0.65;
+                    ctx.beginPath(); ctx.arc(tx(ox), ty(oy), ringR, a0, a1); ctx.stroke();
+                  }
+                  ctx.globalAlpha = 1;
+
+                  ctx.strokeStyle = isEquable ? "#f0be59" : "#38bdf8";
+                  ctx.lineWidth = 2;
+                  ctx.beginPath(); ctx.arc(tx(ox), ty(oy), R * sc, 0, Math.PI * 2); ctx.stroke();
+
+                  ctx.strokeStyle = "#4ade80";
+                  ctx.lineWidth = 1.8;
+                  ctx.beginPath(); ctx.arc(tx(ix), ty(iy), r * sc, 0, Math.PI * 2); ctx.stroke();
+
+                  ctx.fillStyle = isEquable ? "rgba(240,190,89,0.18)" : "rgba(56,189,248,0.15)";
+                  ctx.strokeStyle = isEquable ? "#f0be59" : "#ece7dc";
+                  ctx.lineWidth = 2.6;
+                  ctx.beginPath();
+                  ctx.moveTo(tx(0), ty(0)); ctx.lineTo(tx(b), ty(0)); ctx.lineTo(tx(bx), ty(by)); ctx.closePath();
+                  ctx.fill(); ctx.stroke();
+
+                  ctx.setLineDash([5, 4]); ctx.strokeStyle = "#c084fc"; ctx.lineWidth = 1.5;
+                  ctx.beginPath(); ctx.moveTo(tx(ox), ty(oy)); ctx.lineTo(tx(ix), ty(iy)); ctx.stroke();
+                  ctx.setLineDash([]);
+
+                  for (const [px, py, lbl] of [[0, 0, ps[1]], [b, 0, ps[2]], [bx, by, ps[3]]]) {
+                    ctx.beginPath(); ctx.arc(tx(px), ty(py), 5, 0, Math.PI * 2);
+                    ctx.fillStyle = "#f0be59"; ctx.fill();
+                  }
+                  if (isEquable) {
+                    ctx.textAlign = "right"; ctx.fillStyle = "#f0be59";
+                    ctx.fillText("★ UNIQUE EQUABLE 3-4-5: Δ = 24 = P", W - 18, 26);
+                  } else if (isRight) {
+                    ctx.textAlign = "right"; ctx.fillStyle = "#4ade80";
+                    ctx.fillText("PYTHAGOREAN RIGHT TRIANGLE", W - 18, 26);
+                  }
+                } else {
+                  // Open / flat chain rendering
+                  const sc = (W * 0.72) / Math.max(1, P);
+                  const x0 = (W - P * sc) / 2, y0 = H * 0.56;
+                  const segColors = ["#38bdf8", "#f0be59", "#c084fc"];
+                  let curX = x0;
+                  [a, b, c].forEach((len, idx) => {
+                    const nx = curX + len * sc;
+                    ctx.strokeStyle = segColors[idx];
+                    ctx.lineWidth = 5;
+                    ctx.beginPath(); ctx.moveTo(curX, y0); ctx.lineTo(nx, y0); ctx.stroke();
+                    ctx.fillStyle = "#ece7dc"; ctx.font = "600 13px ui-monospace, monospace"; ctx.textAlign = "center";
+                    ctx.fillText(`g=${len}`, (curX + nx) / 2, y0 - 16);
+                    curX = nx;
+                  });
+                  ctx.fillStyle = "#fb7185"; ctx.textAlign = "center"; ctx.font = "700 16px system-ui, sans-serif";
+                  ctx.fillText(status === "flat" ? "FLAT (x + y = z) — Zero Area" : "BROKEN (x + y < z) — Cannot Close Triangle", W / 2, y0 + 48);
+                }
+
+                const sq = Math.round(areaSq);
+                const isHeron = status === "closed" && Number.isInteger(Math.sqrt(sq));
+                statsEl.innerHTML = [
+                  ["Status", status.toUpperCase() + (isEquable ? " · EQUABLE" : (isRight ? " · RIGHT" : (isHeron ? " · HERONIAN" : "")))],
+                  ["Perimeter P", P],
+                  ["Exact Δ² / Area", status === "closed" ? `${sq.toLocaleString()} (${area.toFixed(2)})` : "0"],
+                  ["R / r (min = 2.0)", status === "closed" ? `${R.toFixed(2)} / ${r.toFixed(2)} (${(R / r).toFixed(2)})` : "—"],
+                  ["Edge Hits", aura.edgeHits.join(" · ")],
+                  ["Total Aura Hits", `${aura.total} (${aura.emitters.length} emitters)`],
+                ].map(([k, v]) => `<div class="gt-stat"><div class="gt-lbl">${k}</div><div class="gt-val">${v}</div></div>`).join("");
+
+                root.querySelectorAll("[data-gt-p]").forEach((btn) => {
+                  btn.classList.toggle("active", Number(btn.dataset.gtP) === ps[0]);
+                });
+              };
+
+              root.querySelectorAll("[data-gt-p]").forEach((btn) => {
+                btn.addEventListener("click", () => draw(Number(btn.dataset.gtP)));
+              });
+              document.getElementById("gt-go").addEventListener("click", () => draw(Number(inputEl.value) || 677));
+              document.getElementById("gt-next").addEventListener("click", () => {
+                let p = nextPrime(currentP);
+                for (let i = 0; i < 400; i++, p = nextPrime(p)) {
+                  const ps = windowFrom(p), s = [ps[1]-ps[0], ps[2]-ps[1], ps[3]-ps[2]].sort((x,y)=>x-y);
+                  if (s[0] + s[1] > s[2]) { draw(p); return; }
+                }
+              });
+              document.getElementById("gt-prev").addEventListener("click", () => {
+                let p = prevPrime(currentP);
+                for (let i = 0; i < 400 && p > 3; i++, p = prevPrime(p)) {
+                  const ps = windowFrom(p), s = [ps[1]-ps[0], ps[2]-ps[1], ps[3]-ps[2]].sort((x,y)=>x-y);
+                  if (s[0] + s[1] > s[2]) { draw(p); return; }
+                }
+              });
+              document.getElementById("gt-pyth").addEventListener("click", () => {
+                let p = nextPrime(currentP);
+                for (let i = 0; i < 2000; i++, p = nextPrime(p)) {
+                  const ps = windowFrom(p), s = [ps[1]-ps[0], ps[2]-ps[1], ps[3]-ps[2]].sort((x,y)=>x-y);
+                  if (s[0] + s[1] > s[2] && s[0]*s[0] + s[1]*s[1] === s[2]*s[2]) { draw(p); return; }
+                }
+              });
+              document.getElementById("gt-audio").addEventListener("click", () => playChord(auraInfo(windowFrom(currentP)).emitters));
+              document.getElementById("gt-fs").addEventListener("click", () => {
+                if (!document.fullscreenElement) root.requestFullscreen && root.requestFullscreen();
+                else document.exitFullscreen && document.exitFullscreen();
+              });
+              draw(677);
+            })();
+          </script>
+        </div></section>
+        <section class="level-2" id="prime-census-exact-theorems">
+        <h2>2. 100,000-Prime Census &amp; Exact Theorems<a class="headerlink" href="#prime-census-exact-theorems" title="Link to this heading">¶</a></h2>
+        <p>Across all <strong>100,017</strong> consecutive 4-odd-prime windows up to <span class="math notranslate nohighlight">\(p = 1{,}299{,}989\)</span>:</p>
+        <figure class="align-default" id="id1">
+        <a class="reference internal image-reference" href="../../_images/gap_triangles_taxonomy.png"><img alt="2x2 census plate of 3-gap prime triangles across 100,000 odd primes" src="../../_images/gap_triangles_taxonomy.png" style="width: 98%;" />
+        </a>
+        <figcaption>
+        <p><span class="caption-text"><em>Left to right, top to bottom: (A) Real-prime closure surplus vs. Cramér’s 25% law, (B) Top 10 closed triangle shapes with ``(6, 8, 10)`` #2 overall, (C) Exact ``(677, 683, 691, 701)`` Pythagorean equable model, and (D) Combined composite aura correlations.</em></span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+        </figcaption>
+        </figure>
+        <figure class="align-default" id="id2">
+        <a class="reference internal image-reference" href="../../_images/gap_triangles_gallery.png"><img alt="1x4 landmark gallery of prime-gap triangles with circumcircles, incircles, and spectral auras" src="../../_images/gap_triangles_gallery.png" style="width: 98%;" />
+        </a>
+        <figcaption>
+        <p><span class="caption-text"><em>Four landmark prime-gap triangles framed with circumcircles, incircles, Euler ``OI`` segments, and painted ``1760/k`` spectral aura rings.</em></span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+        </figcaption>
+        </figure>
+        <section class="level-3" id="key-verified-results">
+        <h3>Key Verified Results<a class="headerlink" href="#key-verified-results" title="Link to this heading">¶</a></h3>
+        <ul class="simple">
+        <li><p><strong>The Unique Equable Prime-Gap Triangle Theorem:</strong> Only <strong>five</strong> integer triangles in all of mathematics satisfy <span class="math notranslate nohighlight">\(\Delta = P\)</span> (<code class="docutils literal notranslate"><span class="pre">(5,12,13),</span> <span class="pre">(6,8,10),</span> <span class="pre">(6,25,29),</span> <span class="pre">(7,15,20),</span> <span class="pre">(9,10,17)</span></code>). Because every odd-prime gap is even, <strong>``(6, 8, 10)``</strong> (<span class="math notranslate nohighlight">\(\Delta = 24 = P,\, R = 5,\, r = 2\)</span>) is the <strong>only equable consecutive prime-gap triangle that can ever exist</strong>—and it appears <strong>1,206 times</strong> in the first 100,000 primes, first at <code class="docutils literal notranslate"><span class="pre">(677,</span> <span class="pre">683,</span> <span class="pre">691,</span> <span class="pre">701)</span></code>.</p></li>
+        <li><p><strong>Real-Prime Closure Surplus (`31.97%` vs. `25.0%`):</strong> Three independent exponential gaps close a triangle only <code class="docutils literal notranslate"><span class="pre">25%</span></code> of the time, yet real primes close <strong>``31.97%``</strong> (<code class="docutils literal notranslate"><span class="pre">31,977</span></code> closed · <code class="docutils literal notranslate"><span class="pre">9.29%</span></code> flat · <code class="docutils literal notranslate"><span class="pre">58.74%</span></code> broken), holding steady at <code class="docutils literal notranslate"><span class="pre">31.88%</span></code> in <code class="docutils literal notranslate"><span class="pre">[100k,</span> <span class="pre">1.3M]</span></code>.</p></li>
+        <li><p><strong>Pure Rational Trigonometry:</strong> Because odd-prime gaps are even, the semiperimeter <span class="math notranslate nohighlight">\(s = (p_3 - p_0)/2\)</span> is always an integer, <span class="math notranslate nohighlight">\(\Delta^2 = s(s-a)(s-b)(s-c)\)</span> is <strong>always an exact integer</strong>, and <span class="math notranslate nohighlight">\(R^2, r^2\)</span>, and all three Wildberger spreads lie strictly in <span class="math notranslate nohighlight">\(\mathbb{Q}\)</span>.</p></li>
+        <li><p><strong>Mod-6 Equilateral Theorem:</strong> Any equilateral prime-gap triangle <code class="docutils literal notranslate"><span class="pre">(g,</span> <span class="pre">g,</span> <span class="pre">g)</span></code> with <span class="math notranslate nohighlight">\(p_0 &gt; 3\)</span> <strong>must satisfy</strong> <span class="math notranslate nohighlight">\(6 \mid g\)</span> (else one of <span class="math notranslate nohighlight">\(p_0, p_0+g, p_0+2g\)</span> is divisible by 3). Observed up to <code class="docutils literal notranslate"><span class="pre">1.3M</span></code> (<code class="docutils literal notranslate"><span class="pre">289</span></code> total): <code class="docutils literal notranslate"><span class="pre">g</span> <span class="pre">=</span> <span class="pre">6</span></code> (<code class="docutils literal notranslate"><span class="pre">234</span></code>), <code class="docutils literal notranslate"><span class="pre">12</span></code> (<code class="docutils literal notranslate"><span class="pre">38</span></code>), <code class="docutils literal notranslate"><span class="pre">18</span></code> (<code class="docutils literal notranslate"><span class="pre">15</span></code>), <code class="docutils literal notranslate"><span class="pre">30</span></code> (<code class="docutils literal notranslate"><span class="pre">2</span></code>).</p></li>
+        <li><p><strong>Combined Aura Correlations (``p &lt; 30,000``, ``1,131`` closed triangles):</strong> Total composite proper-divisor hits <span class="math notranslate nohighlight">\(\sum(\tau(m)-2)\)</span> inside <code class="docutils literal notranslate"><span class="pre">(p₀,</span> <span class="pre">p₃)</span></code> correlate at <strong>``r = 0.962``</strong> with Perimeter and <strong>``r = 0.860``</strong> with Area.</p></li>
+        </ul>
+        <div class="table-wrap docutils container">
+        <table class="docutils align-default" id="id3">
+        <caption><span class="caption-text">All 6 Pythagorean Prime-Gap Families up to <span class="math notranslate nohighlight">\(1{,}299{,}989\)</span> (<code class="docutils literal notranslate"><span class="pre">1,420</span></code> Total)</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+        <colgroup>
+        <col style="width: 28.0%" />
+        <col style="width: 20.0%" />
+        <col style="width: 26.0%" />
+        <col style="width: 26.0%" />
+        </colgroup>
+        <thead>
+        <tr class="row-odd"><th class="head"><p>Sorted Sides</p></th>
+        <th class="head"><p>Count</p></th>
+        <th class="head"><p>Primitive Family</p></th>
+        <th class="head"><p>Area <span class="math notranslate nohighlight">\(\Delta\)</span> / Perimeter <span class="math notranslate nohighlight">\(P\)</span></p></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">8,</span> <span class="pre">10)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">1,206</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">×</span> <span class="pre">(3,</span> <span class="pre">4,</span> <span class="pre">5)</span></code></p></td>
+        <td><p><strong>``24 / 24`` (Equable!)</strong></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(12,</span> <span class="pre">16,</span> <span class="pre">20)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">122</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">×</span> <span class="pre">(3,</span> <span class="pre">4,</span> <span class="pre">5)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">96</span> <span class="pre">/</span> <span class="pre">48</span></code></p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(10,</span> <span class="pre">24,</span> <span class="pre">26)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">64</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">2</span> <span class="pre">×</span> <span class="pre">(5,</span> <span class="pre">12,</span> <span class="pre">13)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">120</span> <span class="pre">/</span> <span class="pre">60</span></code></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(18,</span> <span class="pre">24,</span> <span class="pre">30)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">26</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">6</span> <span class="pre">×</span> <span class="pre">(3,</span> <span class="pre">4,</span> <span class="pre">5)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">216</span> <span class="pre">/</span> <span class="pre">72</span></code></p></td>
+        </tr>
+        <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(24,</span> <span class="pre">32,</span> <span class="pre">40)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">8</span> <span class="pre">×</span> <span class="pre">(3,</span> <span class="pre">4,</span> <span class="pre">5)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">384</span> <span class="pre">/</span> <span class="pre">96</span></code></p></td>
+        </tr>
+        <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(30,</span> <span class="pre">40,</span> <span class="pre">50)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">1</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">×</span> <span class="pre">(3,</span> <span class="pre">4,</span> <span class="pre">5)</span></code></p></td>
+        <td><p><code class="docutils literal notranslate"><span class="pre">600</span> <span class="pre">/</span> <span class="pre">120</span></code></p></td>
+        </tr>
+        </tbody>
+        </table>
+        </div>
+        </section>
+        </section>
+        <section class="level-2" id="exact-symbolic-verification-geometor-primes-gap-triangles">
+        <h2>3. Exact Symbolic Verification (<code class="xref py py-mod docutils literal notranslate"><span class="pre">geometor.primes.gap_triangles</span></code>)<a class="headerlink" href="#exact-symbolic-verification-geometor-primes-gap-triangles" title="Link to this heading">¶</a></h2>
+        <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sympy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sp</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">geometor.primes</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+            <span class="n">build_gap_triangle_model</span><span class="p">,</span>
+            <span class="n">combined_gap_aura</span><span class="p">,</span>
+            <span class="n">gap_triangle_invariants</span><span class="p">,</span>
+            <span class="n">scan_gap_triangles</span><span class="p">,</span>
+        <span class="p">)</span>
+
+        <span class="n">inv</span> <span class="o">=</span> <span class="n">gap_triangle_invariants</span><span class="p">(</span><span class="mi">677</span><span class="p">,</span> <span class="mi">683</span><span class="p">,</span> <span class="mi">691</span><span class="p">,</span> <span class="mi">701</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"sides"</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+        <span class="k">assert</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"is_pythagorean"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"is_heronian"</span><span class="p">]</span> <span class="ow">and</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"is_equable"</span><span class="p">]</span>
+        <span class="k">assert</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"area_sq"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">576</span> <span class="ow">and</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"circumradius_sq"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">25</span> <span class="ow">and</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"inradius_sq"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">4</span>
+        <span class="k">assert</span> <span class="n">inv</span><span class="p">[</span><span class="s2">"spreads"</span><span class="p">]</span> <span class="o">==</span> <span class="p">(</span><span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">Rational</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">sp</span><span class="o">.</span><span class="n">Integer</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+
+        <span class="n">aura</span> <span class="o">=</span> <span class="n">combined_gap_aura</span><span class="p">(</span><span class="mi">677</span><span class="p">,</span> <span class="mi">683</span><span class="p">,</span> <span class="mi">691</span><span class="p">,</span> <span class="mi">701</span><span class="p">)</span>
+        <span class="n">census</span> <span class="o">=</span> <span class="n">scan_gap_triangles</span><span class="p">(</span><span class="mi">1000</span><span class="p">)</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">build_gap_triangle_model</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># Exact integer O=(4,3), I=(6,2)</span>
+        </pre></div>
+        </div>
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+            <a class="book-nav-btn" href="../elliptic_pool/index.html" title="The Elliptic Pool &amp; The Birth-Axis Stone">&larr; <span class="nav-label">Prev</span></a>
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../index.html">Studies</a>
+          </div>
+          <div class="book-nav-next">
+            <a class="book-nav-btn" href="../../references/index.html" title="Scholarly References &amp; Source Catalog"><span class="nav-label">Next</span> &rarr;</a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../../log/26.358-134500/index.html">Release geometor.primes v0.6.0: Time Engine, Mertens & Poincaré Disk</a></li>
+        <li><a href="../../log/26.358-080600/index.html">Release geometor.primes v0.5.0: Dark Observatory & Fullscreen Applets</a></li>
+        <li><a href="../../log/26.358-060500/index.html">Release geometor.primes v0.4.0: Ford Circle Rosetta Stone</a></li>
+        <li><a href="../../log/26.357-045000/index.html">Release geometor.primes v0.3.0: Crossroads & Unified Bridges</a></li>
+        <li><a href="../../log/26.356-180500/index.html">Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../tags/andrica.html">andrica</a></li>
+        <li><a href="../../tags/apollonian.html">apollonian</a></li>
+        <li><a href="../../tags/archimedean-spiral.html">archimedean-spiral</a></li>
+        <li><a href="../../tags/atg-solid.html">atg-solid</a></li>
+        <li><a href="../../tags/aura.html">aura</a></li>
+        <li><a href="../../tags/baconai.html">baconai</a></li>
+        <li><a href="../../tags/birth-axis-stone.html">birth-axis-stone</a></li>
+        <li><a href="../../tags/bridges.html">bridges</a></li>
+        <li><a href="../../tags/brocard.html">brocard</a></li>
+        <li><a href="../../tags/cardioids.html">cardioids</a></li>
+        <li><a href="../../tags/catalog.html">catalog</a></li>
+        <li><a href="../../tags/classical-sieve.html">classical-sieve</a></li>
+        <li><a href="../../tags/continued-fractions.html">continued-fractions</a></li>
+        <li><a href="../../tags/cramer.html">cramer</a></li>
+        <li><a href="../../tags/crossroads.html">crossroads</a></li>
+        <li><a href="../../tags/dark-mode.html">dark-mode</a></li>
+        <li><a href="../../tags/dirichlet.html">dirichlet</a></li>
+        <li><a href="../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
+        <li><a href="../../tags/elliptic-pool.html">elliptic-pool</a></li>
+        <li><a href="../../tags/eratosthenes.html">eratosthenes</a></li>
+        <li><a href="../../tags/euler.html">euler</a></li>
+        <li><a href="../../tags/exact-model.html">exact-model</a></li>
+        <li><a href="../../tags/farey.html">farey</a></li>
+        <li><a href="../../tags/fibonacci.html">fibonacci</a></li>
+        <li><a href="../../tags/film.html">film</a></li>
+        <li><a href="../../tags/firoozbakht.html">firoozbakht</a></li>
+        <li><a href="../../tags/ford.html">ford</a></li>
+        <li><a href="../../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../../tags/fullscreen.html">fullscreen</a></li>
+        <li><a href="../../tags/gap-triangles.html">gap-triangles</a></li>
+        <li><a href="../../tags/gaussian-primes.html">gaussian-primes</a></li>
+        <li><a href="../../tags/goldbach.html">goldbach</a></li>
+        <li><a href="../../tags/golden-angle.html">golden-angle</a></li>
+        <li><a href="../../tags/gue.html">gue</a></li>
+        <li><a href="../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
+        <li><a href="../../tags/hofstadter.html">hofstadter</a></li>
+        <li><a href="../../tags/hofstadter-butterfly.html">hofstadter-butterfly</a></li>
+        <li><a href="../../tags/hpim.html">hpim</a></li>
+        <li><a href="../../tags/init.html">init</a></li>
+        <li><a href="../../tags/jagged-surface.html">jagged-surface</a></li>
+        <li><a href="../../tags/klauber.html">klauber</a></li>
+        <li><a href="../../tags/legendre.html">legendre</a></li>
+        <li><a href="../../tags/matiyasevich.html">matiyasevich</a></li>
+        <li><a href="../../tags/mertens.html">mertens</a></li>
+        <li><a href="../../tags/moat-problem.html">moat-problem</a></li>
+        <li><a href="../../tags/modular.html">modular</a></li>
+        <li><a href="../../tags/modular-arithmetic.html">modular-arithmetic</a></li>
+        <li><a href="../../tags/nephroid.html">nephroid</a></li>
+        <li><a href="../../tags/nicomachus.html">nicomachus</a></li>
+        <li><a href="../../tags/observatory.html">observatory</a></li>
+        <li><a href="../../tags/one-ring.html">one-ring</a></li>
+        <li><a href="../../tags/oppermann.html">oppermann</a></li>
+        <li><a href="../../tags/parabola-sieve.html">parabola-sieve</a></li>
+        <li><a href="../../tags/phase-ring.html">phase-ring</a></li>
+        <li><a href="../../tags/philosophers-stone.html">philosophers-stone</a></li>
+        <li><a href="../../tags/phyllotaxis.html">phyllotaxis</a></li>
+        <li><a href="../../tags/poincare-disk.html">poincare-disk</a></li>
+        <li><a href="../../tags/polar-galaxy.html">polar-galaxy</a></li>
+        <li><a href="../../tags/prime-gaps.html">prime-gaps</a></li>
+        <li><a href="../../tags/primer.html">primer</a></li>
+        <li><a href="../../tags/primitive-roots.html">primitive-roots</a></li>
+        <li><a href="../../tags/primorial.html">primorial</a></li>
+        <li><a href="../../tags/primorial-wheel.html">primorial-wheel</a></li>
+        <li><a href="../../tags/pythagorean.html">pythagorean</a></li>
+        <li><a href="../../tags/quadrance.html">quadrance</a></li>
+        <li><a href="../../tags/quadratics.html">quadratics</a></li>
+        <li><a href="../../tags/rational-model.html">rational-model</a></li>
+        <li><a href="../../tags/rational-trigonometry.html">rational-trigonometry</a></li>
+        <li><a href="../../tags/redheffer.html">redheffer</a></li>
+        <li><a href="../../tags/references.html">references</a></li>
+        <li><a href="../../tags/release.html">release</a></li>
+        <li><a href="../../tags/riemann.html">riemann</a></li>
+        <li><a href="../../tags/riemann-hypothesis.html">riemann-hypothesis</a></li>
+        <li><a href="../../tags/sacks.html">sacks</a></li>
+        <li><a href="../../tags/sonification.html">sonification</a></li>
+        <li><a href="../../tags/spectral.html">spectral</a></li>
+        <li><a href="../../tags/spectral-dual.html">spectral-dual</a></li>
+        <li><a href="../../tags/spirals.html">spirals</a></li>
+        <li><a href="../../tags/stage-mode.html">stage-mode</a></li>
+        <li><a href="../../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../../tags/stern-brocot.html">stern-brocot</a></li>
+        <li><a href="../../tags/stone-water.html">stone-water</a></li>
+        <li><a href="../../tags/studio.html">studio</a></li>
+        <li><a href="../../tags/study.html">study</a></li>
+        <li><a href="../../tags/time-engine.html">time-engine</a></li>
+        <li><a href="../../tags/totient.html">totient</a></li>
+        <li><a href="../../tags/ui.html">ui</a></li>
+        <li><a href="../../tags/ulam.html">ulam</a></li>
+        <li><a href="../../tags/video.html">video</a></li>
+        <li><a href="../../tags/vogel.html">vogel</a></li>
+        <li><a href="../../tags/wave-sieve.html">wave-sieve</a></li>
+        <li><a href="../../tags/wheel-sieve.html">wheel-sieve</a></li>
+        <li><a href="../../tags/wildberger.html">wildberger</a></li>
+        <li><a href="../../tags/youtube.html">youtube</a></li>
+        <li><a href="../../tags/zeta.html">zeta</a></li>
+        <li><a href="../../tags/zeta-zeros.html">zeta-zeros</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../categories/01-wave-and-circle-sieves.html">01-wave-and-circle-sieves</a></li>
+        <li><a href="../../categories/02-parabolic-and-classical-sieves.html">02-parabolic-and-classical-sieves</a></li>
+        <li><a href="../../categories/03-spirals-and-quadratics.html">03-spirals-and-quadratics</a></li>
+        <li><a href="../../categories/04-square-root-gap-bounds.html">04-square-root-gap-bounds</a></li>
+        <li><a href="../../categories/05-complex-lattices-and-spectral.html">05-complex-lattices-and-spectral</a></li>
+        <li><a href="../../categories/release.html">release</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../types/book.html">book</a></li>
+        <li><a href="../../types/construction.html">construction</a></li>
+        <li><a href="../../types/family.html">family</a></li>
+        <li><a href="../../types/log.html">log</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../usage/index.html"  >Usage</a></li>
+        <li><a href="../../changelog.html"  >Changelog</a></li>
+        <li><a href="../../demos/index.html"  >Demos</a></li>
+        <li><a href="../../connect.html"  >Connect</a></li>
+        <li><a href="../../todos/index.html"  >Todos</a></li>
+        <li><a href="https://github.com/geometor/primes" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/geometor/primes/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026 · GEOMETOR.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../_static/documentation_options.js?v=f3b36f1a"></script>
+  <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../_static/js/book_outline.js?v=d1e92592"></script>
+  <script>window.MathJax = {"options": {"ignoreHtmlClass": ".*|etc-lazy-math", "processHtmlClass": "math|arithmatex", "enableComplexity": true, "makeCollapsible": true, "menuOptions": {"settings": {"zoom": "Click", "zscale": "200%", "collapsible": true, "enrich": true, "speech": false, "braille": false, "assistiveMml": false}}}, "output": {"displayOverflow": "linebreak", "linebreaks": {"inline": true}}}</script>
+  <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+  <script src="../../_static/js/geometor-time.js?v=d7671eb1"></script>
+  <script src="../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

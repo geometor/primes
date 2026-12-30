@@ -106,6 +106,7 @@
         <li class="toctree-l1"><a class="reference internal" href="bridges/index.html">src.geometor.primes.bridges</a></li>
         <li class="toctree-l1"><a class="reference internal" href="elliptic_pool/index.html">src.geometor.primes.elliptic_pool</a></li>
         <li class="toctree-l1"><a class="reference internal" href="ford/index.html">src.geometor.primes.ford</a></li>
+        <li class="toctree-l1"><a class="reference internal" href="gap_triangles/index.html">src.geometor.primes.gap_triangles</a></li>
         <li class="toctree-l1"><a class="reference internal" href="gaps/index.html">src.geometor.primes.gaps</a></li>
         <li class="toctree-l1"><a class="reference internal" href="goldbach/index.html">src.geometor.primes.goldbach</a></li>
         <li class="toctree-l1"><a class="reference internal" href="hofstadter/index.html">src.geometor.primes.hofstadter</a></li>
@@ -223,6 +224,18 @@
         </tr>
         <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.ford_water_drops" title="src.geometor.primes.ford_water_drops"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ford_water_drops</span></code></a>(n) → list[dict[str, object]]</p></td>
         <td><p>Map every HPIM shortfall / One Ring phase <code class="docutils literal notranslate"><span class="pre">delta_k(n)</span></code> onto its Ford circle.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.build_gap_triangle_model" title="src.geometor.primes.build_gap_triangle_model"><code class="xref py py-obj docutils literal notranslate"><span class="pre">build_gap_triangle_model</span></code></a>([a, b, c]) → geometor.model.Model</p></td>
+        <td><p>Construct an exact symbolic <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> for a closed gap triangle.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.combined_gap_aura" title="src.geometor.primes.combined_gap_aura"><code class="xref py py-obj docutils literal notranslate"><span class="pre">combined_gap_aura</span></code></a>(p0, p1, p2, p3) → dict[str, Any]</p></td>
+        <td><p>Compute the composite divisor-return aura inside each of the three prime gaps.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.gap_triangle_invariants" title="src.geometor.primes.gap_triangle_invariants"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gap_triangle_invariants</span></code></a>(p0, p1, p2, p3) → dict[str, Any]</p></td>
+        <td><p>Compute exact rational triangle invariants for four consecutive primes.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.scan_gap_triangles" title="src.geometor.primes.scan_gap_triangles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">scan_gap_triangles</span></code></a>(limit) → dict[str, Any]</p></td>
+        <td><p>Scan all consecutive 4-odd-prime windows with <code class="docutils literal notranslate"><span class="pre">p3</span> <span class="pre">&lt;=</span> <span class="pre">limit</span></code>.</p></td>
         </tr>
         <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.andrica_diff_exact" title="src.geometor.primes.andrica_diff_exact"><code class="xref py py-obj docutils literal notranslate"><span class="pre">andrica_diff_exact</span></code></a>(n) → sympy.Expr</p></td>
         <td><p>Return exact symbolic Andrica difference <code class="docutils literal notranslate"><span class="pre">sqrt(p_{n+1})</span> <span class="pre">-</span> <span class="pre">sqrt(p_n)</span></code>.</p></td>
@@ -768,6 +781,82 @@
         collapses onto <code class="docutils literal notranslate"><span class="pre">C(0/1)</span></code> (a composite return), and records the One Ring
         quadrance <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">sin^2(pi</span> <span class="pre">*</span> <span class="pre">n</span> <span class="pre">/</span> <span class="pre">k)</span></code>. Zero entries hit <code class="docutils literal notranslate"><span class="pre">C(0/1)</span></code> if and
         only if <code class="docutils literal notranslate"><span class="pre">n</span></code> is prime.</p>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.build_gap_triangle_model">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">build_gap_triangle_model</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">6</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">8</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">c</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">geometor.model.Model</span></span></span><a class="headerlink" href="#src.geometor.primes.build_gap_triangle_model" title="Link to this definition">¶</a></dt>
+        <dd><p>Construct an exact symbolic <code class="xref py py-class docutils literal notranslate"><span class="pre">geometor.model.Model</span></code> for a closed gap triangle.</p>
+        <p>Places side <code class="docutils literal notranslate"><span class="pre">b</span></code> along the x-axis from <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">(0,</span> <span class="pre">0)</span></code> to <code class="docutils literal notranslate"><span class="pre">C</span> <span class="pre">=</span> <span class="pre">(b,</span> <span class="pre">0)</span></code>,
+        with <code class="docutils literal notranslate"><span class="pre">BC</span> <span class="pre">=</span> <span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">AB</span> <span class="pre">=</span> <span class="pre">c</span></code>. Defaults to the unique equable consecutive
+        prime-gap triangle <code class="docutils literal notranslate"><span class="pre">(6,</span> <span class="pre">8,</span> <span class="pre">10)</span></code> from <code class="docutils literal notranslate"><span class="pre">(677,</span> <span class="pre">683,</span> <span class="pre">691,</span> <span class="pre">701)</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>a</strong> – Side length opposite vertex <code class="docutils literal notranslate"><span class="pre">A</span></code> (<code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>).</p></li>
+        <li><p><strong>b</strong> – Base side length <code class="docutils literal notranslate"><span class="pre">AC</span></code> (<code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>).</p></li>
+        <li><p><strong>c</strong> – Side length opposite vertex <code class="docutils literal notranslate"><span class="pre">C</span></code> (<code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Exact symbolic <code class="docutils literal notranslate"><span class="pre">Model</span></code> with circumcircle, incircle, and Euler <code class="docutils literal notranslate"><span class="pre">OI</span></code> segment.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.combined_gap_aura">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">combined_gap_aura</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.combined_gap_aura" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute the composite divisor-return aura inside each of the three prime gaps.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>p0</strong> – First prime in the 4-prime window.</p></li>
+        <li><p><strong>p1</strong> – Second prime (<code class="docutils literal notranslate"><span class="pre">p1</span> <span class="pre">&gt;</span> <span class="pre">p0</span></code>).</p></li>
+        <li><p><strong>p2</strong> – Third prime (<code class="docutils literal notranslate"><span class="pre">p2</span> <span class="pre">&gt;</span> <span class="pre">p1</span></code>).</p></li>
+        <li><p><strong>p3</strong> – Fourth prime (<code class="docutils literal notranslate"><span class="pre">p3</span> <span class="pre">&gt;</span> <span class="pre">p2</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary with per-edge hit counts, total proper-divisor return hits,
+        distinct emitter divisors, and folded <code class="docutils literal notranslate"><span class="pre">1760/k</span></code> Hz frequencies.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.gap_triangle_invariants">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">gap_triangle_invariants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p0</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p1</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p3</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.gap_triangle_invariants" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute exact rational triangle invariants for four consecutive primes.</p>
+        <p>Because every odd prime gap is even, <code class="docutils literal notranslate"><span class="pre">area_sq</span> <span class="pre">=</span> <span class="pre">A</span> <span class="pre">/</span> <span class="pre">16</span></code> is always an exact
+        integer for odd-prime tuples <code class="docutils literal notranslate"><span class="pre">(p0,</span> <span class="pre">p1,</span> <span class="pre">p2,</span> <span class="pre">p3)</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>p0</strong> – First prime in the 4-prime window.</p></li>
+        <li><p><strong>p1</strong> – Second prime (<code class="docutils literal notranslate"><span class="pre">p1</span> <span class="pre">&gt;</span> <span class="pre">p0</span></code>).</p></li>
+        <li><p><strong>p2</strong> – Third prime (<code class="docutils literal notranslate"><span class="pre">p2</span> <span class="pre">&gt;</span> <span class="pre">p1</span></code>).</p></li>
+        <li><p><strong>p3</strong> – Fourth prime (<code class="docutils literal notranslate"><span class="pre">p3</span> <span class="pre">&gt;</span> <span class="pre">p2</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary of exact symbolic invariants, shape/angle classification, and flags.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.scan_gap_triangles">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">scan_gap_triangles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">limit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.scan_gap_triangles" title="Link to this definition">¶</a></dt>
+        <dd><p>Scan all consecutive 4-odd-prime windows with <code class="docutils literal notranslate"><span class="pre">p3</span> <span class="pre">&lt;=</span> <span class="pre">limit</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>limit</strong> – Upper bound for <code class="docutils literal notranslate"><span class="pre">p3</span></code> (must be <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">11</span></code>).</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Census summary dictionary with counts, shape distributions, and first occurrences.</p>
+        </dd>
+        </dl>
         </dd></dl>
 
         <dl class="py function">
@@ -1807,7 +1896,7 @@
 
         <dl class="py data">
         <dt class="sig sig-object py" id="src.geometor.primes.__version__">
-        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.10.0'</span></span><a class="headerlink" href="#src.geometor.primes.__version__" title="Link to this definition">¶</a></dt>
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.</span></span><span class="sig-name descname"><span class="pre">__version__</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'0.11.0'</span></span><a class="headerlink" href="#src.geometor.primes.__version__" title="Link to this definition">¶</a></dt>
         <dd></dd></dl>
 
         </section>
@@ -1864,6 +1953,7 @@
         <li><a href="../../../../../tags/apollonian.html">apollonian</a></li>
         <li><a href="../../../../../tags/archimedean-spiral.html">archimedean-spiral</a></li>
         <li><a href="../../../../../tags/atg-solid.html">atg-solid</a></li>
+        <li><a href="../../../../../tags/aura.html">aura</a></li>
         <li><a href="../../../../../tags/baconai.html">baconai</a></li>
         <li><a href="../../../../../tags/birth-axis-stone.html">birth-axis-stone</a></li>
         <li><a href="../../../../../tags/bridges.html">bridges</a></li>
@@ -1888,6 +1978,7 @@
         <li><a href="../../../../../tags/ford.html">ford</a></li>
         <li><a href="../../../../../tags/ford-circles.html">ford-circles</a></li>
         <li><a href="../../../../../tags/fullscreen.html">fullscreen</a></li>
+        <li><a href="../../../../../tags/gap-triangles.html">gap-triangles</a></li>
         <li><a href="../../../../../tags/gaussian-primes.html">gaussian-primes</a></li>
         <li><a href="../../../../../tags/goldbach.html">goldbach</a></li>
         <li><a href="../../../../../tags/golden-angle.html">golden-angle</a></li>
@@ -1921,9 +2012,11 @@
         <li><a href="../../../../../tags/primitive-roots.html">primitive-roots</a></li>
         <li><a href="../../../../../tags/primorial.html">primorial</a></li>
         <li><a href="../../../../../tags/primorial-wheel.html">primorial-wheel</a></li>
+        <li><a href="../../../../../tags/pythagorean.html">pythagorean</a></li>
         <li><a href="../../../../../tags/quadrance.html">quadrance</a></li>
         <li><a href="../../../../../tags/quadratics.html">quadratics</a></li>
         <li><a href="../../../../../tags/rational-model.html">rational-model</a></li>
+        <li><a href="../../../../../tags/rational-trigonometry.html">rational-trigonometry</a></li>
         <li><a href="../../../../../tags/redheffer.html">redheffer</a></li>
         <li><a href="../../../../../tags/references.html">references</a></li>
         <li><a href="../../../../../tags/release.html">release</a></li>
@@ -1939,6 +2032,7 @@
         <li><a href="../../../../../tags/stern-brocot.html">stern-brocot</a></li>
         <li><a href="../../../../../tags/stone-water.html">stone-water</a></li>
         <li><a href="../../../../../tags/studio.html">studio</a></li>
+        <li><a href="../../../../../tags/study.html">study</a></li>
         <li><a href="../../../../../tags/time-engine.html">time-engine</a></li>
         <li><a href="../../../../../tags/totient.html">totient</a></li>
         <li><a href="../../../../../tags/ui.html">ui</a></li>
@@ -1996,7 +2090,7 @@
 
   <script src="../../../../../_static/jquery.js?v=5d32c60e"></script>
   <script src="../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-  <script src="../../../../../_static/documentation_options.js?v=82662543"></script>
+  <script src="../../../../../_static/documentation_options.js?v=f3b36f1a"></script>
   <script src="../../../../../_static/doctools.js?v=fd6eb6e6"></script>
   <script src="../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
   <script src="../../../../../_static/js/collection_controls.js?v=aec22690"></script>
