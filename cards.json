@@ -1334,6 +1334,30 @@
         ]
       }
     },
+    "log/26.364-133000/index": {
+      "id": "log/26.364-133000/index",
+      "docname": "log/26.364-133000/index",
+      "type": "log",
+      "title": "PRIMER 04 · Prime-Gap Triangles & 3D Simplices (Public Release)",
+      "url": "https://geometor.github.io/primes/log/26.364-133000/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Published the fifth watchmaker-paced 2560×1440 film in the public GEOMETOR Primes Playlist on @geometor:",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "PRIMER 04 · Prime-Gap Triangles & 3D Simplices (Public Release)",
+      "facets": {
+        "date": "2026-12-30",
+        "tags": [
+          "video",
+          "primer",
+          "gap-triangles",
+          "pythagorean",
+          "tetrahedra",
+          "youtube",
+          "baconai"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
