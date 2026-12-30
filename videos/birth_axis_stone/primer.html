@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GEOMETOR · Primer 03 — The Birth-Axis Stone</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #070a0f; overflow: hidden;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  canvas#gl { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<script src="stone_data.js"></script>
+<script src="timeline.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const params = new URLSearchParams(window.location.search);
+  const DATA = window.STONE_DATA;
+  const TL = window.GEOMETOR_TIMELINE || null;
+  const DURATION = TL ? TL.duration : 180.0;
+  const MOVS = TL ? TL.movements : [
+    { start: 0, end: 30 }, { start: 30, end: 60 }, { start: 60, end: 90 },
+    { start: 90, end: 120 }, { start: 120, end: 150 }, { start: 150, end: 180 },
+  ];
+  const W = parseInt(params.get("w") || params.get("__studio_w") || "2560", 10);
+  const H = parseInt(params.get("h") || params.get("__studio_h") || "1440", 10);
+  const TAU = Math.PI * 2;
+  const S = W / 2560;
+  const FADE = 0.72;
+
+  const C = {
+    bg: "#070a0f",
+    bgInner: "#0b121c",
+    panel: "rgba(12, 18, 28, 0.78)",
+    grid: "rgba(44, 54, 70, 0.20)",
+    border: "#283446",
+    borderLit: "#3d506b",
+    ink: "#ece7dc",
+    muted: "#9aa8bc",
+    dim: "#526278",
+    teal: "#38bdf8",
+    cyan: "#5ce1e6",
+    blue: "#60a5fa",
+    violet: "#c084fc",
+    gold: "#f0be59",
+    emerald: "#4ade80",
+    rose: "#fb7185",
+  };
+  const MONO = '"DejaVu Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace';
+  const SANS = '"DejaVu Sans", system-ui, -apple-system, sans-serif';
+
+  // Offscreen 2D canvas uploaded cleanly to WebGL for crisp lossless readPixels
+  const glCanvas = document.getElementById("gl");
+  glCanvas.width = W;
+  glCanvas.height = H;
+  const gl = glCanvas.getContext("webgl", { alpha: false, preserveDrawingBuffer: true, antialias: false });
+  const srcCanvas = document.createElement("canvas");
+  srcCanvas.width = W;
+  srcCanvas.height = H;
+  const ctx = srcCanvas.getContext("2d");
+
+  const vs = gl.createShader(gl.VERTEX_SHADER);
+  gl.shaderSource(vs, "attribute vec2 p; varying vec2 v; void main(){ v=p*0.5+0.5; gl_Position=vec4(p,0.0,1.0); }");
+  gl.compileShader(vs);
+  const fs = gl.createShader(gl.FRAGMENT_SHADER);
+  gl.shaderSource(fs, "precision mediump float; varying vec2 v; uniform sampler2D t; void main(){ gl_FragColor=texture2D(t, v); }");
+  gl.compileShader(fs);
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "p");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const tex = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+  function uploadFrame() {
+    gl.viewport(0, 0, W, H);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, srcCanvas);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  // Easing helpers
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const norm3 = (a) => Math.hypot(a[0], a[1], a[2]);
+
+  function backdrop(title, subtitle, stepIdx) {
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.42, 80 * S, W * 0.5, H * 0.44, W * 0.65);
+    g.addColorStop(0, C.bgInner);
+    g.addColorStop(1, C.bg);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle watchmaker grid
+    ctx.strokeStyle = C.grid;
+    ctx.lineWidth = 1 * S;
+    const step = 120 * S;
+    ctx.beginPath();
+    for (let x = step; x < W; x += step) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
+    for (let y = step; y < H; y += step) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
+    ctx.stroke();
+
+    // Minimal top bar — leaves >= 22% bottom CC safe zone (y <= 1120px)
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.font = `600 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.gold;
+    ctx.fillText(`PRIMER 03  ·  0${stepIdx + 1} / 06`, 96 * S, 76 * S);
+
+    ctx.font = `700 ${54 * S}px ${SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText(title, 96 * S, 140 * S);
+
+    ctx.font = `400 ${26 * S}px ${SANS}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText(subtitle, 96 * S, 182 * S);
+
+    // Hairline rule under header
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 1.5 * S;
+    ctx.beginPath();
+    ctx.moveTo(96 * S, 206 * S);
+    ctx.lineTo(W - 96 * S, 206 * S);
+    ctx.stroke();
+
+    // Tiny chapter pips at top-right
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.arc(W - 96 * S - (5 - i) * 32 * S, 68 * S, (i === stepIdx ? 7.5 : 4.5) * S, 0, TAU);
+      ctx.fillStyle = i === stepIdx ? C.gold : (i < stepIdx ? C.teal : C.borderLit);
+      ctx.fill();
+    }
+  }
+
+  function makeProjector(cx, cy, scale, yaw, pitch, center = [0, 0, 0]) {
+    const cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return (q) => {
+      const px = q[0] - center[0], py = q[1] - center[1], pz = q[2] - center[2];
+      const rx = px * cyaw - py * syaw;
+      const ry = px * syaw + py * cyaw;
+      const depth = ry * cp + pz * sp;
+      const sy = ry * sp - pz * cp;
+      const persp = 1.0 / (1.0 - depth * 0.22);
+      return [cx + rx * scale * persp, cy + sy * scale * persp, depth];
+    };
+  }
+
+  function birthAxisPose(q, origin, center) {
+    const v = sub3(center, origin);
+    const r = norm3(v);
+    const p = sub3(q, origin);
+    if (r < 1e-12) return p;
+    const u = [v[0] / r, v[1] / r, v[2] / r];
+    const c = u[2];
+    const a = [u[1], -u[0], 0];
+    if (c < -1 + 1e-12) return [p[0], -p[1], -p[2]];
+    const k = cross3(a, p);
+    const kk = cross3(a, k);
+    return [p[0] + k[0] + kk[0] / (1 + c), p[1] + k[1] + kk[1] / (1 + c), p[2] + k[2] + kk[2] / (1 + c)];
+  }
+
+  function drawEllipsePlane(proj, color, alpha = 0.65, lw = 2.0) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = lw * S;
+    ctx.beginPath();
+    for (let i = 0; i <= 120; i++) {
+      const a = (i / 120) * TAU;
+      const pt = proj([0.5 * Math.cos(a), 0.4 * Math.sin(a), 0]);
+      if (i === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+    }
+    ctx.stroke();
+
+    // F1, F2, C markers
+    const markers = [[-0.3, C.teal, "F₁"], [0, "#ffffff", "C"], [0.3, C.gold, "F₂"]];
+    for (const [mx, col, lbl] of markers) {
+      const p = proj([mx, 0, 0]);
+      ctx.beginPath(); ctx.arc(p[0], p[1], 5.5 * S, 0, TAU);
+      ctx.fillStyle = col; ctx.fill();
+      ctx.font = `600 ${20 * S}px ${MONO}`;
+      ctx.textAlign = "center";
+      ctx.fillText(lbl, p[0], p[1] + 28 * S);
+    }
+    ctx.restore();
+  }
+
+  function drawCrystal(snap, proj, opts = {}) {
+    const {
+      align = false,
+      faceFill = "rgba(56, 189, 248, 0.16)",
+      faceStroke = "rgba(92, 225, 230, 0.58)",
+      bondColor = "rgba(240, 190, 89, 0.32)",
+      showBonds = true,
+      showFaces = true,
+      nodeOuter = C.gold,
+      nodeInner = C.cyan,
+      faceLW = 1.3,
+      bondLW = 1.1,
+      scaleVert = 1.0,
+    } = opts;
+    const origin = snap.pts[snap.pts.length - 1] || [0, 0, 0];
+    const center = snap.centroid || [0, 0, 0];
+    const pts = snap.pts.map((q) => {
+      const pq = align ? birthAxisPose(q, origin, center) : q;
+      return [pq[0] * scaleVert, pq[1] * scaleVert, pq[2] * scaleVert];
+    });
+    const projPts = pts.map(proj);
+
+    // Outer vertex set for color distinction
+    const outerSet = new Set();
+    for (const f of snap.hullFaces) { outerSet.add(f[0]); outerSet.add(f[1]); outerSet.add(f[2]); }
+
+    if (showBonds) {
+      ctx.save();
+      ctx.strokeStyle = bondColor;
+      ctx.lineWidth = bondLW * S;
+      ctx.beginPath();
+      for (const [a, b] of snap.bonds) {
+        ctx.moveTo(projPts[a][0], projPts[a][1]);
+        ctx.lineTo(projPts[b][0], projPts[b][1]);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (showFaces && snap.hullFaces.length) {
+      const sorted = snap.hullFaces.map((f) => ({
+        f,
+        z: (projPts[f[0]][2] + projPts[f[1]][2] + projPts[f[2]][2]) / 3,
+      })).sort((a, b) => a.z - b.z);
+      ctx.save();
+      ctx.lineWidth = faceLW * S;
+      ctx.strokeStyle = faceStroke;
+      ctx.fillStyle = faceFill;
+      for (const { f } of sorted) {
+        ctx.beginPath();
+        ctx.moveTo(projPts[f[0]][0], projPts[f[0]][1]);
+        ctx.lineTo(projPts[f[1]][0], projPts[f[1]][1]);
+        ctx.lineTo(projPts[f[2]][0], projPts[f[2]][1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Nodes sorted by depth
+    const order = pts.map((_, i) => i).sort((a, b) => projPts[a][2] - projPts[b][2]);
+    for (const i of order) {
+      const isOut = outerSet.has(i);
+      const p = projPts[i];
+      ctx.beginPath();
+      ctx.arc(p[0], p[1], (isOut ? 5.2 : 3.4) * S, 0, TAU);
+      ctx.fillStyle = isOut ? nodeOuter : nodeInner;
+      ctx.fill();
+    }
+  }
+
+  function drawSphereMold(sp, proj, opts = {}) {
+    const {
+      showMemory = true,
+      fillAlpha = 0.22,
+      strokeCol = "rgba(92, 225, 230, 0.70)",
+      memCol = "rgba(240, 190, 89, 0.34)",
+      glow = true,
+    } = opts;
+    const pp = sp.pts.map(proj);
+
+    if (glow) {
+      const cp = proj([0, 0, 0]);
+      const radPx = Math.hypot(pp[0][0] - cp[0], pp[0][1] - cp[1]) || 240 * S;
+      const g = ctx.createRadialGradient(cp[0], cp[1], radPx * 0.1, cp[0], cp[1], radPx * 1.35);
+      g.addColorStop(0, "rgba(240, 190, 89, 0.10)");
+      g.addColorStop(0.7, "rgba(56, 189, 248, 0.08)");
+      g.addColorStop(1, "rgba(7, 10, 15, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cp[0], cp[1], radPx * 1.35, 0, TAU); ctx.fill();
+    }
+
+    if (showMemory) {
+      ctx.save();
+      ctx.strokeStyle = memCol;
+      ctx.lineWidth = 1.0 * S;
+      ctx.beginPath();
+      for (const [a, b] of sp.memory) {
+        if (a < pp.length && b < pp.length) {
+          ctx.moveTo(pp[a][0], pp[a][1]);
+          ctx.lineTo(pp[b][0], pp[b][1]);
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    const sorted = sp.faces.map((f) => ({
+      f,
+      z: (pp[f[0]][2] + pp[f[1]][2] + pp[f[2]][2]) / 3,
+    })).sort((a, b) => a.z - b.z);
+    ctx.save();
+    ctx.lineWidth = 1.15 * S;
+    ctx.strokeStyle = strokeCol;
+    for (const { f, z } of sorted) {
+      const shade = clamp(0.45 + z * 1.1, 0.12, 1.0);
+      ctx.fillStyle = `rgba(56, 189, 248, ${fillAlpha * shade})`;
+      ctx.beginPath();
+      ctx.moveTo(pp[f[0]][0], pp[f[0]][1]);
+      ctx.lineTo(pp[f[1]][0], pp[f[1]][1]);
+      ctx.lineTo(pp[f[2]][0], pp[f[2]][1]);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Movement 1: Finite Even-Zeta Energy Bank
+  function drawAct1(u) {
+    backdrop(
+      "The Finite Even-Zeta Bank",
+      "Three clock energies sum to an exact ceiling — 88.3% fires in the first five primes",
+      0
+    );
+
+    const progFill = smooth(u / 0.85);
+    // Left: optical 3-4-5 ellipse radiating the 3 clock laws
+    const ecx = 740 * S, ecy = 650 * S, erx = 460 * S, ery = 368 * S;
+    ctx.save();
+    ctx.strokeStyle = C.borderLit;
+    ctx.lineWidth = 2.6 * S;
+    ctx.beginPath(); ctx.ellipse(ecx, ecy, erx, ery, 0, 0, TAU); ctx.stroke();
+
+    // Animated nested clock ripples
+    const clocks = [
+      { x: ecx - 276 * S, col: C.teal, lbl: "F₁  ·  1/k²", speed: 1.0 },
+      { x: ecx + 276 * S, col: C.gold, lbl: "F₂  ·  1/k⁴", speed: 0.62 },
+      { x: ecx, col: C.violet, lbl: "C  ·  1/k⁶", speed: 0.36 },
+    ];
+    for (const cl of clocks) {
+      for (let i = 0; i < 4; i++) {
+        const ph = (u * cl.speed * 3.0 + i * 0.25) % 1;
+        const r = (24 + ph * 220) * S;
+        ctx.save();
+        ctx.beginPath(); ctx.ellipse(ecx, ecy, erx, ery, 0, 0, TAU); ctx.clip();
+        ctx.strokeStyle = cl.col;
+        ctx.globalAlpha = (1 - ph) * 0.52;
+        ctx.lineWidth = 2.6 * S;
+        ctx.beginPath(); ctx.arc(cl.x, ecy, r, 0, TAU); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.beginPath(); ctx.arc(cl.x, ecy, 11 * S, 0, TAU);
+      ctx.fillStyle = cl.col; ctx.fill();
+      ctx.font = `700 ${22 * S}px ${MONO}`;
+      const lw = ctx.measureText(cl.lbl).width + 18 * S;
+      ctx.fillStyle = "rgba(7, 10, 15, 0.84)";
+      ctx.beginPath(); ctx.roundRect(cl.x - lw / 2, ecy + 28 * S, lw, 30 * S, 6 * S); ctx.fill();
+      ctx.fillStyle = cl.col;
+      ctx.textAlign = "center";
+      ctx.fillText(cl.lbl, cl.x, ecy + 50 * S);
+    }
+    ctx.restore();
+
+    // Right: luminous stacked Energy Reservoir
+    const rx = 1480 * S, ry = 310 * S, rw = 340 * S, rh = 680 * S;
+    ctx.fillStyle = C.panel;
+    ctx.strokeStyle = C.borderLit;
+    ctx.lineWidth = 2.4 * S;
+    ctx.beginPath(); ctx.roundRect(rx, ry, rw, rh, 14 * S); ctx.fill(); ctx.stroke();
+
+    // Ceiling line E0
+    ctx.setLineDash([10 * S, 8 * S]);
+    ctx.strokeStyle = C.gold;
+    ctx.lineWidth = 2.2 * S;
+    ctx.beginPath(); ctx.moveTo(rx - 28 * S, ry); ctx.lineTo(rx + rw + 28 * S, ry); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const ledger = DATA.zetaLedger;
+    const maxK = Math.max(2, Math.floor(lerp(2, 32, progFill)));
+    let yCursor = ry + rh;
+    let totalShown = 0;
+    const palette = [C.teal, C.gold, C.violet, C.emerald, C.cyan, C.blue];
+    for (const row of ledger) {
+      if (row.k > maxK) break;
+      const sliceH = (row.eps / DATA.E0) * rh;
+      ctx.fillStyle = row.prime ? palette[row.k % 4] : "rgba(100,120,150,0.45)";
+      ctx.globalAlpha = row.prime ? 0.92 : 0.48;
+      ctx.fillRect(rx + 6 * S, yCursor - sliceH, rw - 12 * S, Math.max(1.5 * S, sliceH - 1.5 * S));
+      if (sliceH > 26 * S) {
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = row.prime ? "#070a0f" : "#dce5f2";
+        ctx.font = `700 ${20 * S}px ${MONO}`;
+        ctx.textAlign = "center";
+        ctx.fillText(`k = ${row.k}`, rx + rw / 2, yCursor - sliceH / 2 + 7 * S);
+      }
+      yCursor -= sliceH;
+      totalShown = row.cum;
+    }
+    ctx.globalAlpha = 1;
+
+    // Right callout telemetry
+    const tx = 1900 * S;
+    ctx.textAlign = "left";
+    ctx.font = `600 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.gold;
+    ctx.fillText("EXACT CEILING  E₀", tx, 340 * S);
+    ctx.font = `700 ${66 * S}px ${MONO}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText("0.37230", tx, 418 * S);
+
+    ctx.font = `400 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText("½[(ζ(2)−1) + (ζ(4)−1) + (ζ(6)−1)]", tx, 468 * S);
+
+    const pct = (totalShown / DATA.E0) * 100;
+    ctx.font = `600 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.teal;
+    ctx.fillText(`SPENT THROUGH k = ${maxK}`, tx, 590 * S);
+    ctx.font = `700 ${72 * S}px ${MONO}`;
+    ctx.fillStyle = C.emerald;
+    ctx.fillText(`${pct.toFixed(1)}%`, tx, 672 * S);
+
+    ctx.font = `500 ${26 * S}px ${SANS}`;
+    ctx.fillStyle = C.ink;
+    ctx.fillText("88.3% spent by p = 11", tx, 780 * S);
+    ctx.fillStyle = C.muted;
+    ctx.fillText("99.3% spent by p = 197", tx, 824 * S);
+    ctx.fillText("Zero external energy injected.", tx, 892 * S);
+  }
+
+  // Movement 2: Born at C, Stitched by Prime Gaps
+  function drawAct2(u) {
+    backdrop(
+      "Born at C, Stitched by Prime Gaps",
+      "Each prime sweeps an expanding contact sphere to exact radius R_max = g / p",
+      1
+    );
+
+    const snapIdx = Math.min(DATA.birthAxis.length - 1, Math.floor(lerp(6, 36, smooth(u / 0.92))));
+    const snap = DATA.birthAxis[snapIdx];
+    const yaw = 0.55 + u * 1.1;
+    const pitch = 0.52;
+    const proj = makeProjector(820 * S, 670 * S, 1320 * S, yaw, pitch, [0, 0, 0.08]);
+
+    drawEllipsePlane(proj, C.borderLit, 0.72, 2.2);
+
+    // Expanding contact sphere centered at birth point C=(0,0,0)
+    const cp = proj([0, 0, 0]);
+    const pulse = (u * 3.5) % 1;
+    const radWorld = Math.max(0.06, snap.rMax * 2.1);
+    const rp = proj([radWorld, 0, 0]);
+    const radPx = Math.max(46 * S, Math.hypot(rp[0] - cp[0], rp[1] - cp[1]) * (0.45 + 0.75 * pulse));
+    const rg = ctx.createRadialGradient(cp[0], cp[1], radPx * 0.15, cp[0], cp[1], radPx);
+    rg.addColorStop(0, "rgba(56, 189, 248, 0.02)");
+    rg.addColorStop(0.85, "rgba(56, 189, 248, 0.16)");
+    rg.addColorStop(1, "rgba(240, 190, 89, 0.55)");
+    ctx.fillStyle = rg;
+    ctx.beginPath(); ctx.arc(cp[0], cp[1], radPx, 0, TAU); ctx.fill();
+    ctx.strokeStyle = C.gold;
+    ctx.lineWidth = 2.4 * S;
+    ctx.beginPath(); ctx.arc(cp[0], cp[1], radPx, 0, TAU); ctx.stroke();
+
+    drawCrystal(snap, proj, {
+      faceFill: "rgba(56, 189, 248, 0.14)",
+      faceStroke: "rgba(92, 225, 230, 0.65)",
+      bondColor: "rgba(240, 190, 89, 0.52)",
+      faceLW: 1.5,
+      bondLW: 1.5,
+    });
+
+    // Right panel: relative prime-gap contact reach bars
+    const bx = 1520 * S, by = 320 * S, bw = 880 * S, bh = 580 * S;
+    ctx.fillStyle = C.panel;
+    ctx.strokeStyle = C.border;
+    ctx.lineWidth = 2 * S;
+    ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14 * S); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.font = `600 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.gold;
+    ctx.fillText("RELATIVE PRIME-GAP REACH   R_max = g / p", bx + 36 * S, by + 50 * S);
+
+    const bars = [
+      { lbl: "p = 3 → 5   (g = 2)", r: 2 / 3, col: C.teal },
+      { lbl: "p = 7 → 11  (g = 4)", r: 4 / 7, col: C.gold },
+      { lbl: "p = 11 → 13 (twin)", r: 2 / 11, col: C.cyan },
+      { lbl: "p = 29 → 31 (twin)", r: 2 / 29, col: C.cyan },
+      { lbl: "p = 89 → 97 (g = 8)", r: 8 / 89, col: C.gold },
+      { lbl: "p = 113 → 127 (record)", r: 14 / 113, col: C.emerald },
+    ];
+    bars.forEach((b, i) => {
+      const y = by + 115 * S + i * 72 * S;
+      const barMaxW = 390 * S;
+      ctx.font = `500 ${22 * S}px ${MONO}`;
+      ctx.fillStyle = C.ink;
+      ctx.textAlign = "left";
+      ctx.fillText(b.lbl, bx + 36 * S, y + 26 * S);
+      ctx.fillStyle = "rgba(44,54,70,0.45)";
+      ctx.fillRect(bx + 360 * S, y + 6 * S, barMaxW, 28 * S);
+      ctx.fillStyle = b.col;
+      ctx.fillRect(bx + 360 * S, y + 6 * S, barMaxW * Math.min(1, b.r / 0.72), 28 * S);
+      ctx.textAlign = "right";
+      ctx.fillStyle = b.col;
+      ctx.fillText(b.r.toFixed(3), bx + bw - 32 * S, y + 26 * S);
+    });
+
+    ctx.textAlign = "left";
+    ctx.font = `600 ${26 * S}px ${MONO}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText(`LIVE: V = ${snap.v}   ·   p = ${snap.p}   ·   BONDS = ${snap.bonds.length}`, bx, 976 * S);
+    ctx.fillStyle = C.teal;
+    ctx.fillText(`current R_max = ${snap.gap}/${snap.p} = ${snap.rMax.toFixed(4)}`, bx, 1020 * S);
+  }
+
+  // Movement 3: Split screen — The Mold vs The Living Crystal
+  function drawAct3(u) {
+    backdrop(
+      "The Mold vs. The Living Crystal",
+      "Imposed bounded sphere on the left — unforced Hookean breathing crystal on the right",
+      2
+    );
+
+    const divX = W * 0.5;
+    // Two dark framing cards
+    const cardW = 1140 * S, cardH = 780 * S, cardY = 258 * S;
+    for (const [cx, accent, heading, sub] of [
+      [104 * S, C.teal, "THE MOLD  ·  Bounded Spherical Envelope", "Sphere imposed  ·  Gold edge memory  ·  Ψ = 98.7%"],
+      [divX + 36 * S, C.gold, "THE LIVING CRYSTAL  ·  Birth-Axis Stone", "Zero sphere imposed  ·  Free above & below z = 0"],
+    ]) {
+      ctx.fillStyle = C.panel;
+      ctx.strokeStyle = C.borderLit;
+      ctx.lineWidth = 2 * S;
+      ctx.beginPath(); ctx.roundRect(cx, cardY, cardW, cardH, 16 * S); ctx.fill(); ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.font = `700 ${26 * S}px ${SANS}`;
+      ctx.fillStyle = accent;
+      ctx.fillText(heading, cx + 34 * S, cardY + 48 * S);
+      ctx.font = `400 ${21 * S}px ${MONO}`;
+      ctx.fillStyle = C.muted;
+      ctx.fillText(sub, cx + 34 * S, cardY + 80 * S);
+    }
+
+    const yaw = 0.5 + u * 1.35;
+    // Left: Sphere Mold (V=140, p=809)
+    const sp = DATA.sphere[DATA.sphere.length - 1];
+    const projL = makeProjector(104 * S + cardW / 2, cardY + 440 * S, 640 * S, yaw, 0.42, [0, 0, 0]);
+    drawSphereMold(sp, projL, { fillAlpha: 0.24, showMemory: true });
+
+    // Right: Unforced Birth-Axis Stone (V=85, p=439) clipped cleanly inside card
+    const snap = DATA.birthAxis[DATA.birthAxis.length - 1];
+    ctx.save();
+    ctx.beginPath();
+    ctx.roundRect(divX + 36 * S, cardY + 96 * S, cardW, cardH - 168 * S, 12 * S);
+    ctx.clip();
+    const projR = makeProjector(divX + 36 * S + cardW / 2, cardY + 455 * S, 880 * S, -yaw * 0.9, 0.50, [0, 0, 0.06]);
+    drawEllipsePlane(projR, C.borderLit, 0.65, 1.8);
+    drawCrystal(snap, projR, {
+      faceFill: "rgba(74, 222, 128, 0.18)",
+      faceStroke: "rgba(92, 225, 230, 0.72)",
+      bondColor: "rgba(240, 190, 89, 0.40)",
+      faceLW: 1.5,
+      bondLW: 1.2,
+    });
+    ctx.restore();
+
+    // Bottom numeric tags inside cards (still well above CC safe zone!)
+    ctx.textAlign = "center";
+    ctx.font = `700 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.teal;
+    ctx.fillText(`V = ${sp.v}  ·  p = ${sp.p}  ·  ${sp.faces.length} faces`, 104 * S + cardW / 2, cardY + cardH - 34 * S);
+    ctx.fillStyle = C.gold;
+    ctx.fillText(`V = ${snap.v}  ·  p = ${snap.p}  ·  Ψ = ${(snap.psi * 100).toFixed(1)}%  ·  χ = ${snap.euler}`, divX + 36 * S + cardW / 2, cardY + cardH - 34 * S);
+  }
+
+  // Movement 4: Self-Rounding Without a Mold
+  function drawAct4(u) {
+    backdrop(
+      "Self-Rounding Without a Mold",
+      "96-axis width variation falls from 0.56 → 0.24 while Wadell sphericity climbs to 0.79",
+      3
+    );
+
+    const maxIdx = DATA.birthAxis.length - 1;
+    const snapIdx = Math.min(maxIdx, Math.max(9, Math.round(lerp(9, maxIdx, smooth(u / 0.88)))));
+    const snap = DATA.birthAxis[snapIdx];
+    const yaw = 0.4 + u * 2.1;
+    const proj = makeProjector(780 * S, 680 * S, 1950 * S, yaw, 0.46, snap.centroid);
+
+    drawCrystal(snap, proj, {
+      faceFill: "rgba(74, 222, 128, 0.19)",
+      faceStroke: "rgba(240, 190, 89, 0.76)",
+      bondColor: "rgba(56, 189, 248, 0.34)",
+      faceLW: 1.6,
+      bondLW: 1.2,
+    });
+
+    ctx.textAlign = "center";
+    ctx.font = `700 ${32 * S}px ${MONO}`;
+    ctx.fillStyle = C.gold;
+    ctx.fillText(`V = ${snap.v}   ·   p = ${snap.p}   ·   χ = ${snap.euler}`, 780 * S, 1020 * S);
+
+    // Right: Dual metric curves (Width CV & Sphericity)
+    const gx = 1480 * S, gy = 278 * S, gw = 950 * S, gh = 450 * S;
+    ctx.fillStyle = C.panel;
+    ctx.strokeStyle = C.borderLit;
+    ctx.lineWidth = 2 * S;
+    ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 14 * S); ctx.fill(); ctx.stroke();
+
+    const px0 = gx + 80 * S, pw = gw - 120 * S, py0 = gy + 70 * S, ph = gh - 125 * S;
+    // Grid lines
+    ctx.strokeStyle = "rgba(70,85,105,0.35)";
+    ctx.lineWidth = 1 * S;
+    for (let i = 0; i <= 4; i++) {
+      const yy = py0 + (i / 4) * ph;
+      ctx.beginPath(); ctx.moveTo(px0, yy); ctx.lineTo(px0 + pw, yy); ctx.stroke();
+    }
+
+    // Plot curves up to snapIdx
+    const drawCurve = (getter, col) => {
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 4.2 * S;
+      ctx.beginPath();
+      for (let i = 4; i <= snapIdx; i++) {
+        const x = px0 + (i / maxIdx) * pw;
+        const y = py0 + (1 - clamp(getter(DATA.birthAxis[i]), 0, 1)) * ph;
+        if (i === 4) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      const lx = px0 + (snapIdx / maxIdx) * pw;
+      const ly = py0 + (1 - clamp(getter(snap), 0, 1)) * ph;
+      ctx.beginPath(); ctx.arc(lx, ly, 8 * S, 0, TAU); ctx.fillStyle = col; ctx.fill();
+    };
+    drawCurve((s) => s.cv, C.teal);
+    drawCurve((s) => s.psi, C.emerald);
+
+    ctx.textAlign = "left";
+    ctx.font = `700 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.emerald;
+    ctx.fillText(`SPHERICITY Ψ = ${snap.psi.toFixed(3)}`, px0, gy + 44 * S);
+    ctx.textAlign = "right";
+    ctx.fillStyle = C.teal;
+    ctx.fillText(`WIDTH CV = ${snap.cv.toFixed(3)}`, px0 + pw, gy + 44 * S);
+
+    // Virial Heartbeat Bar
+    const vx = 1480 * S, vy = 776 * S, vw = 950 * S, vh = 190 * S;
+    ctx.fillStyle = C.panel;
+    ctx.strokeStyle = C.borderLit;
+    ctx.lineWidth = 2 * S;
+    ctx.beginPath(); ctx.roundRect(vx, vy, vw, vh, 14 * S); ctx.fill(); ctx.stroke();
+
+    const totalE = Math.max(1e-6, snap.kin + snap.pot);
+    const kFrac = snap.kin / totalE;
+    const pFrac = snap.pot / totalE;
+    ctx.textAlign = "left";
+    ctx.font = `600 ${22 * S}px ${MONO}`;
+    ctx.fillStyle = C.gold;
+    ctx.fillText("VIRIAL ENERGY HEARTBEAT", vx + 34 * S, vy + 46 * S);
+
+    const barX = vx + 34 * S, barY = vy + 74 * S, barW = vw - 68 * S, barH = 44 * S;
+    ctx.fillStyle = C.teal;
+    ctx.fillRect(barX, barY, barW * kFrac, barH);
+    ctx.fillStyle = C.gold;
+    ctx.fillRect(barX + barW * kFrac, barY, barW * pFrac, barH);
+
+    ctx.font = `600 ${22 * S}px ${MONO}`;
+    ctx.fillStyle = C.teal;
+    ctx.fillText(`KINETIC ${(kFrac * 100).toFixed(1)}%`, barX, barY + 78 * S);
+    ctx.textAlign = "right";
+    ctx.fillStyle = C.gold;
+    ctx.fillText(`BOND POTENTIAL ${(pFrac * 100).toFixed(1)}%`, barX + barW, barY + 78 * S);
+  }
+
+  // Movement 5: Support Planes & Interior Memory
+  function drawAct5(u) {
+    backdrop(
+      "Support Planes & Interior Memory",
+      "A quiet outer convex skin emerging from dozens of pulsing inner prime-gap vertices",
+      4
+    );
+
+    const snap = DATA.birthAxis[79]; // V=80, p=409
+    const yaw = 0.72 + u * 1.45;
+    const pitch = 0.44 + 0.1 * Math.sin(u * TAU);
+    const proj = makeProjector(1060 * S, 640 * S, 2450 * S, yaw, pitch, snap.centroid);
+
+    // Delicate Fibonacci caliper axes radiating out from centroid
+    ctx.save();
+    ctx.strokeStyle = "rgba(240, 190, 89, 0.24)";
+    ctx.setLineDash([7 * S, 9 * S]);
+    ctx.lineWidth = 1.6 * S;
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * TAU;
+      const z = (i % 2 === 0 ? 0.55 : -0.55);
+      const r = Math.sqrt(1 - z * z);
+      const tip = [snap.centroid[0] + r * Math.cos(a) * 0.21, snap.centroid[1] + r * Math.sin(a) * 0.21, snap.centroid[2] + z * 0.18];
+      const p0 = proj(snap.centroid), p1 = proj(tip);
+      ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(p1[0], p1[1], 4 * S, 0, TAU); ctx.fillStyle = C.gold; ctx.fill();
+      ctx.setLineDash([7 * S, 9 * S]);
+    }
+    ctx.restore();
+
+    drawCrystal(snap, proj, {
+      faceFill: "rgba(56, 189, 248, 0.08)",
+      faceStroke: "rgba(240, 190, 89, 0.72)",
+      bondColor: "rgba(192, 132, 252, 0.45)",
+      nodeOuter: C.gold,
+      nodeInner: C.violet,
+      faceLW: 1.5,
+      bondLW: 1.3,
+    });
+
+    // Right legend card
+    const lx = 1790 * S, ly = 350 * S, lw = 640 * S, lh = 520 * S;
+    ctx.fillStyle = C.panel;
+    ctx.strokeStyle = C.borderLit;
+    ctx.lineWidth = 2 * S;
+    ctx.beginPath(); ctx.roundRect(lx, ly, lw, lh, 14 * S); ctx.fill(); ctx.stroke();
+
+    ctx.textAlign = "left";
+    ctx.font = `700 ${26 * S}px ${MONO}`;
+    ctx.fillStyle = C.gold;
+    ctx.fillText(`OUTER SKIN  ·  ${snap.outer} VERTICES`, lx + 40 * S, ly + 90 * S);
+    ctx.font = `400 ${24 * S}px ${SANS}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText("Kissing the convex support hull", lx + 40 * S, ly + 132 * S);
+
+    ctx.font = `700 ${26 * S}px ${MONO}`;
+    ctx.fillStyle = C.violet;
+    ctx.fillText(`INTERIOR  ·  ${snap.v - snap.outer} VERTICES`, lx + 40 * S, ly + 238 * S);
+    ctx.font = `400 ${24 * S}px ${SANS}`;
+    ctx.fillStyle = C.muted;
+    ctx.fillText("Hidden inside, trading spring energy", lx + 40 * S, ly + 280 * S);
+
+    ctx.strokeStyle = C.border;
+    ctx.beginPath(); ctx.moveTo(lx + 40 * S, ly + 336 * S); ctx.lineTo(lx + lw - 40 * S, ly + 336 * S); ctx.stroke();
+
+    ctx.font = `600 ${24 * S}px ${MONO}`;
+    ctx.fillStyle = C.emerald;
+    ctx.fillText(`h(u) + h(−u)   ·   χ = ${snap.euler}`, lx + 40 * S, ly + 404 * S);
+    ctx.fillStyle = C.ink;
+    ctx.font = `400 ${23 * S}px ${SANS}`;
+    ctx.fillText("Quiet surface. Living interior.", lx + 40 * S, ly + 452 * S);
+  }
+
+  // Movement 6: Birth-Axis Alignment -> Philosopher's Stone -> Circumpunct
+  function drawAct6(u) {
+    const collapse = smooth((u - 0.78) / 0.20);
+    const morph = smooth((u - 0.22) / 0.42);
+    backdrop(
+      morph > 0.55 ? "The Philosopher's Stone" : "As Above, So Below",
+      "Birth-to-centroid axis aligned on C — reflected elliptic waves below, serene stone above",
+      5
+    );
+
+    const cx = W * 0.5, cy = 620 * S;
+    const yaw = 0.55 + u * 1.45;
+    const pitch = 0.50;
+
+    if (collapse < 0.99) {
+      ctx.save();
+      ctx.globalAlpha = 1 - collapse;
+
+      // Reflected 3-source elliptic waves on waterline plane
+      const projPlane = makeProjector(cx, cy + 160 * S, 1080 * S, yaw, pitch, [0, 0, 0]);
+      drawEllipsePlane(projPlane, C.teal, 0.72, 2.2);
+      for (const [fx, col] of [[-0.3, C.teal], [0.3, C.gold], [0, C.violet]]) {
+        for (let i = 0; i < 3; i++) {
+          const r = 0.04 + ((u * 2.2 + i * 0.33) % 1) * 0.36;
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = (1 - collapse) * 0.30 * (1 - r / 0.42);
+          ctx.lineWidth = 2 * S;
+          ctx.beginPath();
+          for (let j = 0; j <= 48; j++) {
+            const a = (j / 48) * TAU;
+            const px = fx + r * Math.cos(a), py = r * Math.sin(a);
+            if ((px * px) / 0.25 + (py * py) / 0.16 > 1.0) continue;
+            const pt = projPlane([px, py, 0]);
+            if (j === 0) ctx.moveTo(pt[0], pt[1]); else ctx.lineTo(pt[0], pt[1]);
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 1 - collapse;
+
+      // Vertical C birth axis
+      const axisBot = projPlane([0, 0, -0.05]);
+      const axisTop = projPlane([0, 0, 0.44]);
+      ctx.strokeStyle = C.gold;
+      ctx.lineWidth = 2.6 * S;
+      ctx.setLineDash([8 * S, 6 * S]);
+      ctx.beginPath(); ctx.moveTo(axisBot[0], axisBot[1]); ctx.lineTo(axisTop[0], axisTop[1]); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Crossfade: Unforced Birth-Axis Stone -> Philosopher's Stone
+      if (morph < 1) {
+        ctx.save();
+        ctx.globalAlpha = (1 - collapse) * (1 - morph * 0.92);
+        const snap = DATA.birthAxis[DATA.birthAxis.length - 1];
+        const projC = makeProjector(cx, cy + 160 * S, 1850 * S, yaw, pitch, [0, 0, 0.08]);
+        drawCrystal(snap, projC, {
+          align: true,
+          faceFill: "rgba(74, 222, 128, 0.18)",
+          faceStroke: "rgba(240, 190, 89, 0.78)",
+          bondColor: "rgba(56, 189, 248, 0.36)",
+        });
+        ctx.restore();
+      }
+      if (morph > 0) {
+        ctx.save();
+        ctx.globalAlpha = (1 - collapse) * morph;
+        const sp = DATA.sphere[DATA.sphere.length - 1];
+        const projS = makeProjector(cx, cy - 10 * S, 610 * S, yaw * 0.9, 0.44, [0, 0, 0]);
+        drawSphereMold(sp, projS, { fillAlpha: 0.28, showMemory: true, strokeCol: "rgba(240, 190, 89, 0.76)" });
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // Final golden circumpunct return
+    if (collapse > 0.05) {
+      ctx.save();
+      ctx.globalAlpha = collapse;
+      const g = ctx.createRadialGradient(cx, cy - 30 * S, 8 * S, cx, cy - 30 * S, 240 * S);
+      g.addColorStop(0, "rgba(240, 190, 89, 0.40)");
+      g.addColorStop(0.5, "rgba(56, 189, 248, 0.14)");
+      g.addColorStop(1, "rgba(7, 10, 15, 0)");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(cx, cy - 30 * S, 240 * S, 0, TAU); ctx.fill();
+
+      ctx.strokeStyle = C.gold;
+      ctx.lineWidth = 5 * S;
+      ctx.beginPath(); ctx.arc(cx, cy - 30 * S, 130 * S, 0, TAU); ctx.stroke();
+      ctx.fillStyle = C.gold;
+      ctx.beginPath(); ctx.arc(cx, cy - 30 * S, 18 * S, 0, TAU); ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.font = `600 ${28 * S}px ${MONO}`;
+      ctx.fillStyle = C.ink;
+      ctx.fillText("⊙   PRIME SILENCE  ·  GEOMETOR", cx, cy + 165 * S);
+      ctx.restore();
+    }
+  }
+
+  const DRAWERS = [drawAct1, drawAct2, drawAct3, drawAct4, drawAct5, drawAct6];
+
+  function renderAt(tSec) {
+    const t = clamp(tSec, 0, DURATION);
+    let idx = 0;
+    for (let i = 0; i < MOVS.length; i++) {
+      if (t >= MOVS[i].start) idx = i;
+    }
+    const mov = MOVS[idx];
+    const span = Math.max(0.01, mov.end - mov.start);
+    const u = clamp((t - mov.start) / span);
+    DRAWERS[idx](u);
+
+    // Smooth black fade in/out between movements
+    const edgeIn = clamp((t - mov.start) / FADE);
+    const edgeOut = clamp((mov.end - t) / FADE);
+    const alpha = 1 - Math.min(edgeIn, edgeOut);
+    if (alpha > 0.004) {
+      ctx.fillStyle = `rgba(7, 10, 15, ${alpha * (idx === 0 && t < FADE ? 1 : 0.85)})`;
+      ctx.fillRect(0, 0, W, H);
+    }
+    uploadFrame();
+  }
+
+  window.__studioStep = async (_idx, tSec) => {
+    renderAt(tSec);
+  };
+
+  renderAt(parseFloat(params.get("t") || "20.0"));
+})();
+</script>
+</body>
+</html>

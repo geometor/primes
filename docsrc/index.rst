@@ -37,10 +37,10 @@ Catalog, Studies & References
    :layout: hero
    :highlights: Andrica & Square-Root Gap Bounds <references/index>, Ulam, Klauber & Sacks Spirals <references/index>
 
-Primer Film Series (PRIMER 00 · 01 · 02)
-----------------------------------------
+Primer Film Series (PRIMER 00 · 01 · 02 · 03)
+---------------------------------------------
 
-All three watchmaker-paced ``2560×1440`` films live together in the public `GEOMETOR Primes Playlist <https://www.youtube.com/playlist?list=PLdd0AmPJMULk>`_ on YouTube.
+All four watchmaker-paced ``2560×1440`` films live together in the public `GEOMETOR Primes Playlist <https://www.youtube.com/playlist?list=PLdd0AmPJMULk>`_ on YouTube.
 
 PRIMER 00 · THE ONE RING
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -71,6 +71,16 @@ PRIMER 02 · THE ELLIPTIC POOL
    :align: center
 
 Splitting the center into two foci, nested prime-safe time laws (``1/k``, ``1/k²`` pronic returns, ``1/k³``), confocal hyperbolic caustics, the ``0.50–0.60`` eccentricity peak, and the ``(11, 13)`` Point → Edge silence map. :doc:`Interactive Study <studies/elliptic_pool/index>` · :doc:`Release Log <log/26.363-212400/index>`.
+
+PRIMER 03 · THE BIRTH-AXIS STONE
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. youtube:: ui7WjCSIQHo
+   :aspect: 16:9
+   :width: 100%
+   :align: center
+
+Pouring three clock energies into the exact even-zeta reservoir ``E₀ ≈ 0.3723`` (``88.3%`` spent by ``p = 11``), stitching an unforced 3D breathing crystal at prime-gap contact radius ``g/p``, self-rounding without a mold (``Ψ → 0.79``), and aligning over the reflected elliptic pool toward the *Philosopher’s Stone*. :doc:`Interactive Study <studies/elliptic_pool/index>` · :doc:`Release Log <log/26.364-094500/index>`.
 
 Key Features
 ------------
