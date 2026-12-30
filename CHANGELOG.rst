@@ -2,6 +2,12 @@
 changelog
 =========
 
+0.11.0 (2026-12-30)
+-------------------
+
+- Add Study #4 (``studies/gap_triangles/index``) with interactive Triangle-Aura Explorer (HTML5 canvas + Web Audio), 100k-prime census plates, and verified theorems: unique equable ``(6, 8, 10)`` (``1,206`` hits, first at ``677..701``), ``31.97%`` vs ``25%`` Cramér closure surplus, mod-6 equilateral theorem, and ``r = 0.962 / 0.860`` composite aura correlations.
+- Add exact zero-float symbolic module ``geometor.primes.gap_triangles`` exporting ``gap_triangle_invariants``, ``combined_gap_aura``, ``scan_gap_triangles``, and ``build_gap_triangle_model``.
+
 0.10.0 (2026-12-30)
 -------------------
 

@@ -33,6 +33,12 @@ from .ford import (
     ford_prime_comb,
     ford_water_drops,
 )
+from .gap_triangles import (
+    build_gap_triangle_model,
+    combined_gap_aura,
+    gap_triangle_invariants,
+    scan_gap_triangles,
+)
 from .gaps import (
     andrica_diff_exact,
     andrica_gap_bound,
@@ -143,7 +149,7 @@ from .spirals import (
     vogel_polar_exact,
 )
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = [
     "EULER_GAMMA",
@@ -167,6 +173,7 @@ __all__ = [
     "build_atg_kz_model",
     "build_elliptic_pool_model",
     "build_ford_circles_model",
+    "build_gap_triangle_model",
     "build_hpim_stone_water_model",
     "build_hyperbola_triad_model",
     "build_parabola_sieve_model",
@@ -178,6 +185,7 @@ __all__ = [
     "chebyshev_psi_exact",
     "chebyshev_psi_spectral",
     "clock_energy_release_exact",
+    "combined_gap_aura",
     "descartes_fourth_bend",
     "divisor_hyperbola_pairs",
     "elliptic_wave_returns",
@@ -191,6 +199,7 @@ __all__ = [
     "ford_prime_comb",
     "ford_water_drops",
     "franel_discrepancy",
+    "gap_triangle_invariants",
     "gaussian_ford_spheres",
     "gaussian_moat_component",
     "goldbach_comet_series",
@@ -244,6 +253,7 @@ __all__ = [
     "ripple_radius_exact",
     "run",
     "sacks_polar_exact",
+    "scan_gap_triangles",
     "silence_product_log",
     "spiral_residue_arms",
     "stern_brocot_tree",

@@ -25,6 +25,7 @@ from geometor.primes import (
     build_atg_kz_model,
     build_elliptic_pool_model,
     build_ford_circles_model,
+    build_gap_triangle_model,
     build_hpim_stone_water_model,
     build_hyperbola_triad_model,
     build_parabola_sieve_model,
@@ -36,6 +37,7 @@ from geometor.primes import (
     chebyshev_psi_exact,
     chebyshev_psi_spectral,
     clock_energy_release_exact,
+    combined_gap_aura,
     descartes_fourth_bend,
     divisor_hyperbola_pairs,
     elliptic_wave_returns,
@@ -49,6 +51,7 @@ from geometor.primes import (
     ford_prime_comb,
     ford_water_drops,
     franel_discrepancy,
+    gap_triangle_invariants,
     gaussian_ford_spheres,
     gaussian_moat_component,
     goldbach_comet_series,
@@ -101,6 +104,7 @@ from geometor.primes import (
     ripple_radius_exact,
     run,
     sacks_polar_exact,
+    scan_gap_triangles,
     silence_product_log,
     spiral_residue_arms,
     stern_brocot_tree,
@@ -616,3 +620,52 @@ def test_elliptic_pool_laws_energy_and_model() -> None:
     by_id = {details.ID: el for el, details in model.items()}
     assert by_id["F1"].x == sp.Rational(-3, 10)
     assert by_id["F2"].x == sp.Rational(3, 10)
+
+
+def test_gap_triangles_invariants_aura_and_model() -> None:
+    """Verify exact 3-gap prime triangle Rational Trigonometry, aura, census, and model."""
+    inv_first = gap_triangle_invariants(7, 11, 13, 17)
+    assert inv_first["sides"] == (4, 2, 4)
+    assert inv_first["status"] == "closed"
+    assert inv_first["angle_class"] == "acute"
+    assert inv_first["shape_class"] == "isosceles"
+    assert inv_first["area_sq"] == 15
+
+    assert gap_triangle_invariants(3, 5, 7, 11)["status"] == "flat"
+    assert gap_triangle_invariants(107, 109, 113, 127)["status"] == "broken"
+
+    inv_eq = gap_triangle_invariants(251, 257, 263, 269)
+    assert inv_eq["shape_class"] == "equilateral"
+    assert sp.simplify(inv_eq["circumradius_sq"] / inv_eq["inradius_sq"]) == 4
+    assert inv_eq["spreads"] == (sp.Rational(3, 4), sp.Rational(3, 4), sp.Rational(3, 4))
+
+    inv_pyth = gap_triangle_invariants(677, 683, 691, 701)
+    assert inv_pyth["sides"] == (6, 8, 10)
+    assert inv_pyth["is_pythagorean"] is True
+    assert inv_pyth["is_heronian"] is True
+    assert inv_pyth["is_equable"] is True
+    assert inv_pyth["area_sq"] == 576
+    assert inv_pyth["circumradius_sq"] == 25
+    assert inv_pyth["inradius_sq"] == 4
+    assert inv_pyth["spreads"] == (sp.Rational(9, 25), sp.Rational(16, 25), sp.Integer(1))
+
+    inv_hr = gap_triangle_invariants(69557, 69593, 69623, 69653)
+    assert inv_hr["sides"] == (36, 30, 30)
+    assert inv_hr["is_pythagorean"] is False
+    assert inv_hr["is_heronian"] is True
+    assert inv_hr["area_sq"] == 432**2
+
+    aura = combined_gap_aura(677, 683, 691, 701)
+    assert all(h > 0 for h in aura["edge_hits"])
+    assert aura["total_hits"] == sum(aura["edge_hits"])
+
+    census = scan_gap_triangles(1000)
+    assert census["first_closed"] == (7, 11, 13, 17)
+    assert census["first_equilateral"] == (251, 257, 263, 269)
+    assert census["first_pythagorean"] == (677, 683, 691, 701)
+
+    model = build_gap_triangle_model(6, 8, 10)
+    _assert_no_floats(model)
+    by_id = {details.ID: el for el, details in model.items()}
+    assert (by_id["O"].x, by_id["O"].y) == (sp.Integer(4), sp.Integer(3))
+    assert (by_id["I"].x, by_id["I"].y) == (sp.Integer(6), sp.Integer(2))
