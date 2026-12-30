@@ -36,8 +36,11 @@ from .ford import (
 from .gap_triangles import (
     build_gap_triangle_model,
     combined_gap_aura,
+    cyclic_quad_invariants,
+    gap_tetrahedron_invariants,
     gap_triangle_invariants,
     scan_gap_triangles,
+    scan_prime_simplices,
 )
 from .gaps import (
     andrica_diff_exact,
@@ -149,7 +152,7 @@ from .spirals import (
     vogel_polar_exact,
 )
 
-__version__ = "0.11.0"
+__version__ = "0.12.0"
 
 __all__ = [
     "EULER_GAMMA",
@@ -186,6 +189,7 @@ __all__ = [
     "chebyshev_psi_spectral",
     "clock_energy_release_exact",
     "combined_gap_aura",
+    "cyclic_quad_invariants",
     "descartes_fourth_bend",
     "divisor_hyperbola_pairs",
     "elliptic_wave_returns",
@@ -199,6 +203,7 @@ __all__ = [
     "ford_prime_comb",
     "ford_water_drops",
     "franel_discrepancy",
+    "gap_tetrahedron_invariants",
     "gap_triangle_invariants",
     "gaussian_ford_spheres",
     "gaussian_moat_component",
@@ -254,6 +259,7 @@ __all__ = [
     "run",
     "sacks_polar_exact",
     "scan_gap_triangles",
+    "scan_prime_simplices",
     "silence_product_log",
     "spiral_residue_arms",
     "stern_brocot_tree",

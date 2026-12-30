@@ -38,6 +38,7 @@ from geometor.primes import (
     chebyshev_psi_spectral,
     clock_energy_release_exact,
     combined_gap_aura,
+    cyclic_quad_invariants,
     descartes_fourth_bend,
     divisor_hyperbola_pairs,
     elliptic_wave_returns,
@@ -51,6 +52,7 @@ from geometor.primes import (
     ford_prime_comb,
     ford_water_drops,
     franel_discrepancy,
+    gap_tetrahedron_invariants,
     gap_triangle_invariants,
     gaussian_ford_spheres,
     gaussian_moat_component,
@@ -105,6 +107,7 @@ from geometor.primes import (
     run,
     sacks_polar_exact,
     scan_gap_triangles,
+    scan_prime_simplices,
     silence_product_log,
     spiral_residue_arms,
     stern_brocot_tree,
@@ -669,3 +672,59 @@ def test_gap_triangles_invariants_aura_and_model() -> None:
     by_id = {details.ID: el for el, details in model.items()}
     assert (by_id["O"].x, by_id["O"].y) == (sp.Integer(4), sp.Integer(3))
     assert (by_id["I"].x, by_id["I"].y) == (sp.Integer(6), sp.Integer(2))
+
+
+def test_prime_simplices_quads_chains_and_tetrahedra() -> None:
+    """Verify cyclic quads, quadruple 3-4-5 chain, and exact Cayley-Menger tetrahedra."""
+    # Quadruple consecutive (6, 8, 10) Pythagorean chain starting at p = 316,753
+    quad_chain = (316753, 316759, 316769, 316777, 316783, 316793, 316801)
+    assert tuple(quad_chain[i + 1] - quad_chain[i] for i in range(6)) == (6, 10, 8, 6, 10, 8)
+    for i in range(4):
+        inv = gap_triangle_invariants(*quad_chain[i : i + 4])
+        assert inv["sorted_sides"] == (6, 8, 10)
+        assert inv["is_pythagorean"] is True
+        assert inv["is_equable"] is True
+
+    # Brahmagupta integer-area cyclic quad: sides (4, 6, 6, 8) -> s=12, A^2=8*6*6*4=1152 (non-int)
+    # sides (2, 6, 6, 10) -> s=12, A^2=10*6*6*2=720; (4, 4, 4, 4) -> s=8, A=16 (int, equable!)
+    q_sq = cyclic_quad_invariants(101, 105, 109, 113, 117)
+    assert q_sq["status"] == "closed"
+    assert q_sq["area_sq"] == 256
+    assert q_sq["is_brahmagupta_integer"] is True
+    assert q_sq["is_equable"] is True
+
+    # Cross-check exact Euler quadratic form against SymPy 5x5 Cayley-Menger determinant
+    def _sympy_cm_det(gaps: tuple[int, int, int, int, int, int]) -> sp.Integer:
+        d01, d12, d02, d03, d13, d23 = gaps
+        mat = sp.Matrix(
+            [
+                [0, 1, 1, 1, 1],
+                [1, 0, d01**2, d02**2, d03**2],
+                [1, d01**2, 0, d12**2, d13**2],
+                [1, d02**2, d12**2, 0, d23**2],
+                [1, d03**2, d13**2, d23**2, 0],
+            ]
+        )
+        return mat.det()
+
+    t349 = gap_tetrahedron_invariants(349, 353, 359, 367, 373, 379, 383)
+    assert t349["is_valid"] is True
+    assert t349["cm_288v2"] == 15232
+    assert t349["cm_288v2"] == int(_sympy_cm_det(t349["gaps"]))
+    assert t349["is_integer_volume"] is False
+
+    t28429 = gap_tetrahedron_invariants(28429, 28433, 28439, 28447, 28463, 28477, 28493)
+    assert t28429["is_valid"] is True
+    assert t28429["is_integer_volume"] is True
+    assert t28429["volume_int"] == 48
+    assert t28429["cm_288v2"] == int(_sympy_cm_det(t28429["gaps"]))
+
+    t67807 = gap_tetrahedron_invariants(67807, 67819, 67829, 67843, 67853, 67867, 67883)
+    assert t67807["is_valid"] is True
+    assert t67807["is_integer_volume"] is True
+    assert t67807["volume_int"] == 192
+    assert t67807["cm_288v2"] == int(_sympy_cm_det(t67807["gaps"]))
+
+    scan = scan_prime_simplices(1000)
+    assert scan["first_tets"][0]["p0"] == 349
+    assert scan["tet_valid"] >= 1

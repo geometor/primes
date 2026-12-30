@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prime Triad Painter &amp; 3D Gap Tetrahedron Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d13;color:#ece7dc;font:13px system-ui,-apple-system,sans-serif}
+main{max-width:1060px;margin:auto;padding:14px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:21px;font-weight:500;letter-spacing:-.4px;margin:2px 0}
+.eyebrow{font:10px ui-monospace,monospace;letter-spacing:2.6px;color:#829dbb}
+.panel{margin-top:10px;background:#111720;border:1px solid #283344;border-radius:12px;padding:12px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+button,input{background:#0b1017;color:#ece7dc;border:1px solid #2d3a4e;border-radius:7px;padding:6px 10px;font:12px inherit;cursor:pointer}
+button:hover{border-color:#f0be59}
+button.active{background:rgba(240,190,89,.18);border-color:#f0be59;color:#ffe29d;font-weight:600}
+button.mode{padding:7px 13px;font-size:12.5px}
+button.mode.active{background:rgba(56,189,248,.18);border-color:#38bdf8;color:#b8e9ff}
+input[type=number]{width:104px;cursor:text;font-family:ui-monospace,monospace}
+.stage{margin-top:10px;border:1px solid #283344;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#121c29,#090d13 78%);position:relative}
+canvas{display:block;width:100%;height:480px;touch-action:none}
+.hud{position:absolute;top:12px;left:14px;pointer-events:none;font:11px ui-monospace,monospace;color:#9ab0c9}
+.hud b{display:block;color:#f0be59;font-size:15px;margin-bottom:2px}
+.hud.right{left:auto;right:14px;text-align:right}
+.hud.right b{color:#4ade80}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin-top:10px}
+.stat{background:#0b1017;border:1px solid #263141;border-radius:8px;padding:8px 10px}
+.stat small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8fa1b6}
+.stat b{display:block;font:14px ui-monospace,monospace;color:#f0be59;margin-top:3px}
+.hint{font-size:11.5px;color:#8fa1b6;margin-top:8px;line-height:1.5}
+.hidden{display:none !important}
+@media(max-width:600px){canvas{height:380px}main{padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="eyebrow">GEOMETOR · STUDY #4 · PRIME SIMPLICES</div>
+    <h1>Prime Triad Painter &amp; 3D Gap Tetrahedron</h1>
+  </div>
+  <div class="controls">
+    <button id="modeRibbon" class="mode active" type="button">🎨 Painted Triad Ribbon</button>
+    <button id="modeTet" class="mode" type="button">🔷 3D Gap Tetrahedron</button>
+    <button id="fs" type="button" title="Toggle fullscreen">⛶</button>
+  </div>
+</header>
+
+<div class="panel">
+  <div id="ribbonControls" class="controls">
+    <button data-rp="316753" class="active" type="button">316,753 (4× 3-4-5!)</button>
+    <button data-rp="1024721" type="button">1,024,721 (16-Tri Chain)</button>
+    <button data-rp="4339" type="button">4,339 (2× 3-4-5)</button>
+    <button data-rp="677" type="button">677 (Equable)</button>
+    <button data-rp="251" type="button">251 (6-6-6)</button>
+    <button id="findChain" type="button">Next Chain ≥ 4 →</button>
+    <button id="audioRibbon" type="button">🔊 Sweep Chord</button>
+    <label style="margin-left:auto;color:#9aa8bc;font-size:11.5px">p₀ <input id="pInputR" type="number" min="3" step="2" value="316753"></label>
+    <button id="goR" type="button">Go</button>
+  </div>
+  <div id="tetControls" class="controls hidden">
+    <button data-tp="349" class="active" type="button">349 (First 3D Tet)</button>
+    <button data-tp="353" type="button">353 (Twin)</button>
+    <button data-tp="28429" type="button">28,429 (V = 48!)</button>
+    <button data-tp="67807" type="button">67,807 (V = 192!)</button>
+    <button data-tp="413143" type="button">413,143 (V = 48!)</button>
+    <button data-tp="1077127" type="button">1,077,127 (V = 384!)</button>
+    <button id="nextTet" type="button">Next 3D Tet →</button>
+    <button id="toggleOrbit" type="button" class="active">↻ Auto-Orbit</button>
+    <button id="audioTet" type="button">🔊 6-Edge Chord</button>
+    <label style="margin-left:auto;color:#9aa8bc;font-size:11.5px">p₀ <input id="pInputT" type="number" min="3" step="2" value="349"></label>
+    <button id="goT" type="button">Go</button>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="hud"><b id="hudTitle">Quadruple 3-4-5 Crystal</b><span id="hudSub">p₀ = 316,753</span></div>
+  <div class="hud right"><b id="hudRight">4 closed triangles</b><span id="hudRightSub">Equable gold highlight</span></div>
+  <canvas id="cv"></canvas>
+</div>
+
+<div class="grid" id="stats"></div>
+<div class="hint" id="hint">
+  Consecutive closed 3-gap triangles hinge cleanly edge-to-edge on their shared middle gap <code>gᵢ₊₁</code> so every triangle preserves its exact prime-gap side lengths. Each face is painted with a radial spectral glow tuned to its dominant <code>1760/k</code> composite divisor aura; equable <code>(6, 8, 10)</code> triangles glow in bright gold.
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),ctx=cv.getContext('2d');
+let mode='ribbon',ribbonP=316753,tetP=349,yaw=0.58,pitch=0.38,autoOrbit=true;
+let dragging=false,lastX=0,lastY=0,audioCtx=null,rafId=null;
+
+function isPrime(n){
+  if(n<2)return false;
+  if(n%2===0)return n===2;
+  if(n%3===0)return n===3;
+  for(let i=5;i*i<=n;i+=6)if(n%i===0||n%(i+2)===0)return false;
+  return true;
+}
+function nextPrime(n){let x=Math.max(3,Math.floor(n)+1);while(!isPrime(x))x++;return x}
+function properDivs(m){
+  const out=[];
+  for(let d=2;d*d<=m;d++)if(m%d===0){out.push(d);if(d!==m/d)out.push(m/d)}
+  return out;
+}
+function foldFreq(k){
+  let f=1760/Math.max(1,k);
+  while(f<110)f*=2;
+  while(f>880)f/=2;
+  return f;
+}
+function freqHue(k){
+  const f=foldFreq(k);
+  return Math.round((Math.log2(f/110)/3)*290+185)%360;
+}
+function gapAura(lo,hi){
+  let hits=0;const emitters=[];
+  for(let m=lo+1;m<hi;m++){
+    const ds=properDivs(m);
+    hits+=ds.length;
+    for(const d of ds)emitters.push(d);
+  }
+  const uniq=[...new Set(emitters)].sort((a,b)=>a-b);
+  const dom=uniq.length?uniq[Math.min(uniq.length-1,Math.floor(uniq.length*0.35))]:2;
+  return {hits,emitters:uniq,hue:freqHue(dom)};
+}
+function playNotes(divisors,stagger=0.06){
+  const list=divisors.slice(0,12);
+  if(!list.length)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    const now=audioCtx.currentTime;
+    const gScale=0.14/Math.sqrt(list.length);
+    list.forEach((k,i)=>{
+      const osc=audioCtx.createOscillator(),gn=audioCtx.createGain();
+      osc.type='triangle';
+      const t0=now+i*stagger;
+      osc.frequency.setValueAtTime(foldFreq(k),t0);
+      gn.gain.setValueAtTime(0.0001,t0);
+      gn.gain.exponentialRampToValueAtTime(gScale,t0+0.02);
+      gn.gain.exponentialRampToValueAtTime(0.0001,t0+1.15);
+      osc.connect(gn);gn.connect(audioCtx.destination);
+      osc.start(t0);osc.stop(t0+1.2);
+    });
+  }catch{}
+}
+function primesFrom(p0,count){
+  let p=isPrime(p0)&&p0>=3?Math.floor(p0):nextPrime(Math.max(2,p0));
+  const out=[p];
+  while(out.length<count){p=nextPrime(p);out.push(p)}
+  return out;
+}
+function isTriClosed(a,b,c){const s=[a,b,c].sort((x,y)=>x-y);return s[0]+s[1]>s[2]}
+function isEquable(a,b,c){const s=[a,b,c].sort((x,y)=>x-y);return s[0]===6&&s[1]===8&&s[2]===10}
+
+function buildRibbon(p0){
+  const ps=primesFrom(p0,26);
+  const tris=[];
+  const gaps=[];
+  for(let i=0;i<ps.length-1;i++)gaps.push(ps[i+1]-ps[i]);
+  // Collect maximal consecutive closed run from p0
+  let runLen=0;
+  for(let i=0;i<gaps.length-2;i++){
+    if(isTriClosed(gaps[i],gaps[i+1],gaps[i+2]))runLen++;
+    else break;
+  }
+  if(runLen===0)return {ps:ps.slice(0,4),gaps:gaps.slice(0,3),tris:[]};
+  const g0=gaps[0],g1=gaps[1],g2=gaps[2];
+  const A={x:0,y:0},B={x:g1,y:0};
+  const cx=(g1*g1+g0*g0-g2*g2)/(2*g1);
+  const cy=Math.sqrt(Math.max(0,g0*g0-cx*cx));
+  const C={x:cx,y:cy};
+  tris.push({pts:[A,B,C],sides:[g0,g1,g2],primes:[ps[0],ps[1],ps[2],ps[3]],aura:gapAura(ps[0],ps[3]),equable:isEquable(g0,g1,g2)});
+  let hA=B,hB=C,prevOpp=A;
+  for(let i=1;i<runLen;i++){
+    const ga=gaps[i],gb=gaps[i+1],gc=gaps[i+2];
+    const abx=hB.x-hA.x,aby=hB.y-hA.y,d=Math.hypot(abx,aby);
+    const ux=abx/d,uy=aby/d;
+    let nx=-uy,ny=ux;
+    if((prevOpp.x-hA.x)*nx+(prevOpp.y-hA.y)*ny>0){nx=-nx;ny=-ny}
+    const t=(gb*gb+ga*ga-gc*gc)/(2*gb);
+    const h=Math.sqrt(Math.max(0,ga*ga-t*t));
+    const nC={x:hA.x+t*ux+h*nx,y:hA.y+t*uy+h*ny};
+    tris.push({pts:[hA,hB,nC],sides:[ga,gb,gc],primes:[ps[i],ps[i+1],ps[i+2],ps[i+3]],aura:gapAura(ps[i],ps[i+3]),equable:isEquable(ga,gb,gc)});
+    prevOpp=hA;hA=hB;hB=nC;
+  }
+  return {ps:ps.slice(0,runLen+3),gaps:gaps.slice(0,runLen+2),tris};
+}
+
+function resizeCanvas(){
+  const dpr=window.devicePixelRatio||1;
+  const rect=cv.getBoundingClientRect();
+  const w=Math.max(300,Math.round(rect.width*dpr));
+  const h=Math.max(260,Math.round(rect.height*dpr));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  return {W:rect.width,H:rect.height,dpr};
+}
+
+function renderRibbon(){
+  const {W,H,dpr}=resizeCanvas();
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const data=buildRibbon(ribbonP);
+  const {tris,gaps,ps}=data;
+  if(!tris.length){
+    ctx.fillStyle='#fb7185';ctx.font='600 16px system-ui';ctx.textAlign='center';
+    ctx.fillText(`p₀ = ${ps[0]} starts with a broken/flat window (${gaps.join(', ')})`,W/2,H/2);
+    $('hudTitle').textContent='No Closed Triad';
+    $('hudSub').textContent=`p₀ = ${ps[0]} · gaps ${gaps.join('-')}`;
+    $('hudRight').textContent='0 triangles';
+    $('hudRightSub').textContent='Try Next Chain ≥ 4 →';
+    $('stats').innerHTML='';
+    return;
+  }
+  let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
+  for(const tr of tris)for(const p of tr.pts){
+    if(p.x<minX)minX=p.x;if(p.x>maxX)maxX=p.x;
+    if(p.y<minY)minY=p.y;if(p.y>maxY)maxY=p.y;
+  }
+  const pad=54;
+  const spanX=Math.max(1e-6,maxX-minX),spanY=Math.max(1e-6,maxY-minY);
+  const sc=Math.min((W-2*pad)/spanX,(H-2*pad-28)/spanY);
+  const ox=W/2-0.5*(minX+maxX)*sc,oy=H/2+12-0.5*(minY+maxY)*sc;
+  const mapP=p=>({x:(p.x-0.5*(minX+maxX))*sc+W/2,y:-(p.y-0.5*(minY+maxY))*sc+H/2+10});
+
+  // Faint painted circumcircle ghosts behind each triangle
+  for(const tr of tris){
+    const [A,B,C]=tr.pts.map(mapP);
+    const D=2*(A.x*(B.y-C.y)+B.x*(C.y-A.y)+C.x*(A.y-B.y));
+    if(Math.abs(D)<1e-3)continue;
+    const ux=((A.x*A.x+A.y*A.y)*(B.y-C.y)+(B.x*B.x+B.y*B.y)*(C.y-A.y)+(C.x*C.x+C.y*C.y)*(A.y-B.y))/D;
+    const uy=((A.x*A.x+A.y*A.y)*(C.x-B.x)+(B.x*B.x+B.y*B.y)*(A.x-C.x)+(C.x*C.x+C.y*C.y)*(B.x-A.x))/D;
+    const R=Math.hypot(A.x-ux,A.y-uy);
+    ctx.beginPath();ctx.arc(ux,uy,R,0,Math.PI*2);
+    ctx.strokeStyle=tr.equable?'rgba(240,190,89,0.22)':`hsla(${tr.aura.hue},78%,64%,0.18)`;
+    ctx.lineWidth=1.1;ctx.stroke();
+  }
+
+  // Painted ribbon triangles
+  let eqCount=0,totalHits=0;
+  const allEmitters=new Set();
+  tris.forEach((tr,idx)=>{
+    const [A,B,C]=tr.pts.map(mapP);
+    const cent={x:(A.x+B.x+C.x)/3,y:(A.y+B.y+C.y)/3};
+    const col=tr.equable?'#f0be59':`hsl(${tr.aura.hue},82%,64%)`;
+    const grad=ctx.createRadialGradient(cent.x,cent.y,2,cent.x,cent.y,Math.max(24,Math.hypot(A.x-cent.x,A.y-cent.y)*1.2));
+    if(tr.equable){grad.addColorStop(0,'rgba(240,190,89,0.50)');grad.addColorStop(1,'rgba(240,190,89,0.14)');eqCount++}
+    else{grad.addColorStop(0,`hsla(${tr.aura.hue},88%,65%,0.42)`);grad.addColorStop(1,`hsla(${tr.aura.hue},75%,45%,0.10)`)}
+    ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.lineTo(C.x,C.y);ctx.closePath();
+    ctx.fillStyle=grad;ctx.fill();
+    ctx.strokeStyle=col;ctx.lineWidth=tr.equable?2.6:1.7;ctx.stroke();
+    ctx.fillStyle='#f4f0e8';ctx.font='700 10.5px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    if(tris.length<=8)ctx.fillText(`#${idx+1} (${tr.sides.join('-')})`,cent.x,cent.y);
+    else ctx.fillText(`#${idx+1}`,cent.x,cent.y);
+    totalHits+=tr.aura.hits;
+    tr.aura.emitters.forEach(e=>allEmitters.add(e));
+    [A,B,C].forEach(v=>{ctx.beginPath();ctx.arc(v.x,v.y,3.1,0,Math.PI*2);ctx.fillStyle=tr.equable?'#ffe8a6':'#bfefff';ctx.fill()});
+  });
+
+  $('hudTitle').textContent=eqCount===tris.length&&tris.length>=2?`Quadruple/Multi 3-4-5 Crystal`:`${tris.length}-Triangle Painted Ribbon`;
+  $('hudSub').textContent=`p₀ = ${ps[0].toLocaleString()} → ${ps[ps.length-1].toLocaleString()}`;
+  $('hudRight').textContent=`${tris.length} closed · ${eqCount} equable`;
+  $('hudRightSub').textContent=`${allEmitters.size} spectral emitters`;
+  $('stats').innerHTML=[
+    ['Start Prime p₀',ps[0].toLocaleString()],
+    ['Chain Length',`${tris.length} triangles`],
+    ['Equable (6,8,10)',`${eqCount}`],
+    ['Gap Sequence',gaps.slice(0,8).join(', ')+(gaps.length>8?'…':'')],
+    ['End Prime',ps[ps.length-1].toLocaleString()],
+    ['Summed Aura Hits',totalHits.toLocaleString()],
+  ].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');
+  window.__painterMetrics={mode,p0:ps[0],triCount:tris.length,eqCount};
+}
+
+function tetEuler288(g){
+  const [d01,d12,d02,d03,d13,d23]=g;
+  const U=d01*d01,V=d02*d02,W=d03*d03,u=d23*d23,v=d13*d13,w=d12*d12;
+  const v144=U*u*(V+v+W+w-U-u)+V*v*(U+u+W+w-V-v)+W*w*(U+u+V+v-W-w)-U*V*w-U*v*W-u*V*W-u*v*w;
+  return 2*v144;
+}
+function tetValid(g){
+  const [d01,d12,d02,d03,d13,d23]=g;
+  if(!isTriClosed(d01,d12,d02)||!isTriClosed(d01,d13,d03)||!isTriClosed(d02,d23,d03)||!isTriClosed(d12,d23,d13))return false;
+  return tetEuler288(g)>0;
+}
+function tetCoords(g){
+  const [d01,d12,d02,d03,d13,d23]=g;
+  const v0=[0,0,0],v1=[d01,0,0];
+  const x2=(d01*d01+d02*d02-d12*d12)/(2*d01);
+  const y2=Math.sqrt(Math.max(0,d02*d02-x2*x2));
+  const v2=[x2,y2,0];
+  const x3=(d01*d01+d03*d03-d13*d13)/(2*d01);
+  const y3=(d02*d02+d03*d03-d23*d23-2*x2*x3)/(2*y2);
+  const z3=Math.sqrt(Math.max(0,d03*d03-x3*x3-y3*y3));
+  const v3=[x3,y3,z3];
+  const pts=[v0,v1,v2,v3];
+  const m=[0,1,2].map(k=>(pts[0][k]+pts[1][k]+pts[2][k]+pts[3][k])/4);
+  return pts.map(p=>[p[0]-m[0],p[1]-m[1],p[2]-m[2]]);
+}
+function renderTet(){
+  const {W,H,dpr}=resizeCanvas();
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const ps=primesFrom(tetP,7);
+  const g=[0,1,2,3,4,5].map(i=>ps[i+1]-ps[i]);
+  const valid=tetValid(g);
+  const cm288=tetEuler288(g);
+  const vol=valid?Math.sqrt(cm288/288):0;
+  const isIntVol=valid&&Math.abs(vol-Math.round(vol))<1e-9;
+
+  if(!valid){
+    ctx.fillStyle='#fb7185';ctx.font='600 16px system-ui';ctx.textAlign='center';
+    ctx.fillText(`p₀ = ${ps[0]} fails Cayley–Menger 3D closure (gaps ${g.join(', ')})`,W/2,H/2);
+    $('hudTitle').textContent='Degenerate / Non-3D Simplex';
+    $('hudSub').textContent=`p₀ = ${ps[0]} · gaps ${g.join('-')}`;
+    $('hudRight').textContent='288V² ≤ 0';
+    $('hudRightSub').textContent='Try Next 3D Tet →';
+    $('stats').innerHTML='';
+    window.__painterMetrics={mode,p0:ps[0],valid:false};
+    return;
+  }
+
+  const pts3=tetCoords(g);
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const proj=pts3.map(([x,y,z])=>{
+    const rx=x*cy-y*sy,ry=x*sy+y*cy;
+    const py=ry*cp-z*sp,pz=ry*sp+z*cp;
+    return {x:rx,y:py,z:pz};
+  });
+  const maxR=Math.max(...pts3.map(p=>Math.hypot(p[0],p[1],p[2])));
+  const sc=Math.min(W,H)*0.40/Math.max(maxR,1e-6);
+  const screen=proj.map(p=>({x:W/2+p.x*sc,y:H/2+10-p.y*sc,z:p.z}));
+
+  // Subtle bounding sphere wireframe
+  ctx.beginPath();ctx.arc(W/2,H/2+10,maxR*sc*1.02,0,Math.PI*2);
+  ctx.setLineDash([4,6]);ctx.strokeStyle='rgba(122,241,191,0.18)';ctx.lineWidth=1.1;ctx.stroke();ctx.setLineDash([]);
+
+  const faceDefs=[[0,1,2],[0,1,3],[0,2,3],[1,2,3]];
+  const faceColors=isIntVol?['#f0be59','#ffd77a','#e5a838','#fff0b8']:['#38bdf8','#5ce1e6','#7c9eff','#4ade80'];
+  const sortedFaces=faceDefs.map((f,i)=>({f,i,z:(screen[f[0]].z+screen[f[1]].z+screen[f[2]].z)/3})).sort((a,b)=>a.z-b.z);
+  for(const {f,i} of sortedFaces){
+    const [a,b,c]=f.map(idx=>screen[idx]);
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.lineTo(c.x,c.y);ctx.closePath();
+    ctx.fillStyle=isIntVol?`rgba(240,190,89,${0.12+i*0.04})`:`rgba(56,189,248,${0.10+i*0.035})`;
+    ctx.fill();
+    ctx.strokeStyle=faceColors[i];ctx.lineWidth=1.5;ctx.stroke();
+  }
+
+  const edges=[[0,1],[1,2],[0,2],[0,3],[1,3],[2,3]];
+  edges.forEach(([u,v],ei)=>{
+    const a=screen[u],b=screen[v];
+    ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+    ctx.strokeStyle=isIntVol?'#ffe29d':'#90e4ff';ctx.lineWidth=2.0;ctx.stroke();
+    const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    ctx.fillStyle='#090d13dd';ctx.beginPath();ctx.arc(mx,my,11,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#ece7dc';ctx.font='700 10.5px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(String(g[ei]),mx,my+0.5);
+  });
+
+  screen.forEach((s,vi)=>{
+    ctx.shadowColor=isIntVol?'#f0be59':'#38bdf8';ctx.shadowBlur=12;
+    ctx.beginPath();ctx.arc(s.x,s.y,5.2,0,Math.PI*2);
+    ctx.fillStyle=isIntVol?'#ffeaab':'#c4f1ff';ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='#9ab0c9';ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';
+    ctx.fillText(`v${vi}`,s.x,s.y-12);
+  });
+
+  const aura=gapAura(ps[0],ps[6]);
+  $('hudTitle').textContent=isIntVol?`Exact Integer-Volume 3D Tet (V = ${Math.round(vol)})`:`3D Prime-Gap Tetrahedron`;
+  $('hudSub').textContent=`p₀ = ${ps[0].toLocaleString()} · gaps (${g.join(', ')})`;
+  $('hudRight').textContent=`V = ${isIntVol?Math.round(vol):vol.toFixed(2)}`;
+  $('hudRightSub').textContent=`288V² = ${cm288.toLocaleString()}`;
+  $('stats').innerHTML=[
+    ['Start Prime p₀',ps[0].toLocaleString()],
+    ['6 Gap Edges',`(${g.join(', ')})`],
+    ['Exact 288·V²',cm288.toLocaleString()],
+    ['Volume V',isIntVol?`${Math.round(vol)} (EXACT!)`:vol.toFixed(3)],
+    ['6-Edge Aura Hits',`${aura.hits}`],
+    ['Spectral Emitters',`${aura.emitters.length} divisors`],
+  ].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');
+  window.__painterMetrics={mode,p0:ps[0],valid:true,cm288,vol};
+}
+
+function setMode(m){
+  mode=m;
+  $('modeRibbon').classList.toggle('active',m==='ribbon');
+  $('modeTet').classList.toggle('active',m==='tet');
+  $('ribbonControls').classList.toggle('hidden',m!=='ribbon');
+  $('tetControls').classList.toggle('hidden',m!=='tet');
+  $('hint').innerHTML=m==='ribbon'
+    ?'Consecutive closed 3-gap triangles hinge cleanly edge-to-edge on their shared middle gap <code>gᵢ₊₁</code> so every triangle preserves its exact prime-gap side lengths. Each face is painted with a radial spectral glow tuned to its dominant <code>1760/k</code> composite divisor aura; equable <code>(6, 8, 10)</code> triangles glow in bright gold.'
+    :'Six consecutive prime gaps define simplex <code>0–1–2–3</code> with exact Cayley–Menger vertex coordinates. Drag to orbit freely; exact integer-volume tetrahedra (<code>V = 48, 192, 48, 384</code>) gleam in gold.';
+  draw();
+}
+function draw(){if(mode==='ribbon')renderRibbon();else renderTet()}
+function tick(){
+  if(mode==='tet'&&autoOrbit&&!dragging){yaw+=0.008;renderTet()}
+  rafId=requestAnimationFrame(tick);
+}
+
+// Controls
+$('modeRibbon').onclick=()=>setMode('ribbon');
+$('modeTet').onclick=()=>setMode('tet');
+document.querySelectorAll('[data-rp]').forEach(b=>b.onclick=()=>{
+  ribbonP=+b.dataset.rp;$('pInputR').value=ribbonP;
+  document.querySelectorAll('[data-rp]').forEach(x=>x.classList.toggle('active',x===b));
+  draw();
+});
+$('goR').onclick=()=>{ribbonP=+$('pInputR').value||316753;draw()};
+$('findChain').onclick=()=>{
+  let p=nextPrime(ribbonP);
+  for(let i=0;i<6000;i++,p=nextPrime(p)){
+    if(buildRibbon(p).tris.length>=4){ribbonP=p;$('pInputR').value=p;draw();return}
+  }
+};
+$('audioRibbon').onclick=()=>{
+  const d=buildRibbon(ribbonP);
+  const em=new Set();
+  d.tris.forEach(tr=>tr.aura.emitters.forEach(k=>em.add(k)));
+  playNotes([...em].sort((a,b)=>a-b),0.075);
+};
+document.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>{
+  tetP=+b.dataset.tp;$('pInputT').value=tetP;
+  document.querySelectorAll('[data-tp]').forEach(x=>x.classList.toggle('active',x===b));
+  draw();
+});
+$('goT').onclick=()=>{tetP=+$('pInputT').value||349;draw()};
+$('nextTet').onclick=()=>{
+  let p=nextPrime(tetP);
+  for(let i=0;i<15000;i++,p=nextPrime(p)){
+    const ps=primesFrom(p,7);
+    const g=[0,1,2,3,4,5].map(k=>ps[k+1]-ps[k]);
+    if(tetValid(g)){tetP=p;$('pInputT').value=p;draw();return}
+  }
+};
+$('toggleOrbit').onclick=()=>{autoOrbit=!autoOrbit;$('toggleOrbit').classList.toggle('active',autoOrbit)};
+$('audioTet').onclick=()=>{
+  const ps=primesFrom(tetP,7);
+  playNotes(gapAura(ps[0],ps[6]).emitters,0.06);
+};
+$('fs').onclick=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}
+};
+
+// Pointer orbit for 3D tetrahedron
+cv.addEventListener('pointerdown',e=>{if(mode==='tet'){dragging=true;lastX=e.clientX;lastY=e.clientY;cv.setPointerCapture(e.pointerId)}});
+cv.addEventListener('pointermove',e=>{
+  if(!dragging||mode!=='tet')return;
+  yaw+=(e.clientX-lastX)*0.012;
+  pitch=Math.max(-1.2,Math.min(1.2,pitch+(e.clientY-lastY)*0.012));
+  lastX=e.clientX;lastY=e.clientY;
+  renderTet();
+});
+cv.addEventListener('pointerup',()=>{dragging=false});
+window.addEventListener('resize',draw);
+
+// Query parameters (?mode=ribbon&p=316753 or ?mode=tet&p=28429&orbit=0)
+const params=new URLSearchParams(location.search);
+if(params.get('orbit')==='0'){autoOrbit=false;$('toggleOrbit').classList.remove('active')}
+if(params.get('mode')==='tet'){
+  if(params.has('p')){tetP=parseInt(params.get('p'),10)||349;$('pInputT').value=tetP}
+  document.querySelectorAll('[data-tp]').forEach(x=>x.classList.toggle('active',+x.dataset.tp===tetP));
+  setMode('tet');
+}else{
+  if(params.has('p')){ribbonP=parseInt(params.get('p'),10)||316753;$('pInputR').value=ribbonP}
+  document.querySelectorAll('[data-rp]').forEach(x=>x.classList.toggle('active',+x.dataset.rp===ribbonP));
+  setMode('ribbon');
+}
+tick();
+</script>
+</body>
+</html>

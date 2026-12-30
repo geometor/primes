@@ -258,11 +258,229 @@ def _build_gallery() -> None:
     print(f"Saved {out} ({out.stat().st_size / 1024:.1f} KB)")
 
 
+def _hinge_ribbon(gaps: list[int]) -> list[tuple[np.ndarray, tuple[int, int, int]]]:
+    """Hinge consecutive closed triangles (g_i, g_{i+1}, g_{i+2}) edge-to-edge."""
+    if len(gaps) < 3:
+        return []
+    tris: list[tuple[np.ndarray, tuple[int, int, int]]] = []
+    # Triangle 0: A=(0,0), B=(g1,0), C above with |AC|=g0, |BC|=g2
+    g0, g1, g2 = gaps[0], gaps[1], gaps[2]
+    A = np.array([0.0, 0.0])
+    B = np.array([float(g1), 0.0])
+    cx = (g1 * g1 + g0 * g0 - g2 * g2) / (2.0 * g1)
+    cy = math.sqrt(max(0.0, g0 * g0 - cx * cx))
+    C = np.array([cx, cy])
+    tris.append((np.array([A, B, C]), (g0, g1, g2)))
+    hinge_a, hinge_b, prev_opp = B, C, A
+    for i in range(1, len(gaps) - 2):
+        ga, gb, gc = gaps[i], gaps[i + 1], gaps[i + 2]
+        ab = hinge_b - hinge_a
+        d = float(np.linalg.norm(ab))
+        if d < 1e-9 or ga + gb <= gc or ga + gc <= gb or gb + gc <= ga:
+            break
+        ux, uy = ab[0] / d, ab[1] / d
+        # Choose normal pointing opposite to prev_opp
+        nx, ny = -uy, ux
+        if float((prev_opp - hinge_a) @ np.array([nx, ny])) > 0:
+            nx, ny = -nx, -ny
+        t = (gb * gb + ga * ga - gc * gc) / (2.0 * gb)
+        h = math.sqrt(max(0.0, ga * ga - t * t))
+        new_c = hinge_a + t * np.array([ux, uy]) + h * np.array([nx, ny])
+        tris.append((np.array([hinge_a, hinge_b, new_c]), (ga, gb, gc)))
+        prev_opp = hinge_a
+        hinge_a, hinge_b = hinge_b, new_c
+    return tris
+
+
+def _tet_coords(gaps: tuple[int, int, int, int, int, int]) -> np.ndarray:
+    """Compute exact 3D centroid-centered vertex coords from 6 consecutive gaps."""
+    d01, d12, d02, d03, d13, d23 = (float(g) for g in gaps)
+    v0 = np.array([0.0, 0.0, 0.0])
+    v1 = np.array([d01, 0.0, 0.0])
+    x2 = (d01 * d01 + d02 * d02 - d12 * d12) / (2.0 * d01)
+    y2 = math.sqrt(max(0.0, d02 * d02 - x2 * x2))
+    v2 = np.array([x2, y2, 0.0])
+    x3 = (d01 * d01 + d03 * d03 - d13 * d13) / (2.0 * d01)
+    y3 = (d02 * d02 + d03 * d03 - d23 * d23 - 2.0 * x2 * x3) / (2.0 * y2)
+    z3 = math.sqrt(max(0.0, d03 * d03 - x3 * x3 - y3 * y3))
+    v3 = np.array([x3, y3, z3])
+    pts = np.array([v0, v1, v2, v3])
+    return pts - pts.mean(axis=0)
+
+
+def _proj_3d(pts: np.ndarray, yaw: float = 0.62, pitch: float = 0.42) -> tuple[np.ndarray, np.ndarray]:
+    """Rotate 3D points by yaw/pitch and return 2D (x, y) and depth z."""
+    cy, sy = math.cos(yaw), math.sin(yaw)
+    cp, sp_ = math.cos(pitch), math.sin(pitch)
+    rx = pts[:, 0] * cy - pts[:, 1] * sy
+    ry = pts[:, 0] * sy + pts[:, 1] * cy
+    rz = pts[:, 2]
+    py = ry * cp - rz * sp_
+    pz = ry * sp_ + rz * cp
+    return np.column_stack([rx, py]), pz
+
+
+def _build_simplices_plate() -> None:
+    fig, axes = plt.subplots(2, 2, figsize=(14.4, 9.8), dpi=220, facecolor=BG)
+    fig.suptitle(
+        "Prime Simplices & Painted Triad Ribbons — 2D Chains, Cyclic Quads & 3D Tetrahedra",
+        color=INK,
+        fontsize=15.0,
+        fontweight="bold",
+        y=0.972,
+    )
+    plt.subplots_adjust(left=0.065, right=0.965, top=0.90, bottom=0.075, wspace=0.22, hspace=0.31)
+
+    # Panel A: Dimensional Closure Surplus Ladder
+    ax = axes[0, 0]
+    ax.set_facecolor(PANEL)
+    cats = ["2D Triangles\n(3 gaps)", "2D Cyclic Quads\n(4 gaps)", "3D Tetrahedra\n(6 gaps)"]
+    real_pct = [31.97, 62.55, 2.87]
+    cram_pct = [25.00, 50.00, 1.29]
+    ratios = ["1.28×", "1.25×", "2.22×"]
+    xs = np.arange(len(cats))
+    w = 0.34
+    b1 = ax.bar(xs - w / 2, real_pct, w, color=GOLD, alpha=0.92, label="Real Primes (p ≤ 1.3M)")
+    b2 = ax.bar(xs + w / 2, cram_pct, w, color=TEAL, alpha=0.68, label="Cramér Exp(1) Random")
+    for bar1, bar2, rp, cp_, rat in zip(b1, b2, real_pct, cram_pct, ratios, strict=True):
+        ax.text(bar1.get_x() + bar1.get_width() / 2, rp + 1.4, f"{rp:.2f}%", ha="center", va="bottom", color=GOLD, fontsize=8.3, fontweight="bold")
+        ax.text(bar2.get_x() + bar2.get_width() / 2, cp_ + 1.4, f"{cp_:.2f}%", ha="center", va="bottom", color=TEAL, fontsize=8.0)
+        ax.text((bar1.get_x() + bar2.get_x() + bar2.get_width()) / 2, max(rp, cp_) + 6.2, rat, ha="center", va="bottom", color=EMERALD, fontsize=9.0, fontweight="bold")
+    ax.set_xticks(xs)
+    ax.set_xticklabels(cats, color=INK, fontsize=9.2)
+    ax.set_ylim(0, 78)
+    ax.set_ylabel("Strict Closure Rate (%)", color=MUTED, fontsize=9.5)
+    ax.set_title("A · Dimensional Closure Surplus Ladder", color=GOLD, fontsize=11.5, fontweight="bold", pad=10)
+    ax.legend(loc="upper right", facecolor=BG, edgecolor=BORDER, labelcolor=INK, fontsize=8.2)
+    ax.tick_params(colors=MUTED)
+    for sp_ in ax.spines.values():
+        sp_.set_color(BORDER)
+
+    # Panel B: Painted Stitched Prime-Triad Ribbons (4× 3-4-5 top, 16-tri marathon bottom)
+    ax = axes[0, 1]
+    ax.set_facecolor(PANEL)
+    ribbon_cols = [GOLD, TEAL, EMERALD, VIOLET, CYAN, ROSE]
+    ax_bbox = ax.get_position()
+    ax_aspect = (ax_bbox.width * fig.get_figwidth()) / (ax_bbox.height * fig.get_figheight())
+
+    def _fit_ribbon(
+        tris: list[tuple[np.ndarray, tuple[int, int, int]]],
+        x_lo: float,
+        x_hi: float,
+        y_lo: float,
+        y_hi: float,
+    ) -> list[tuple[np.ndarray, tuple[int, int, int]]]:
+        all_pts = np.vstack([t[0] for t in tris])
+        mn, mx = all_pts.min(axis=0), all_pts.max(axis=0)
+        sx = max(float(mx[0] - mn[0]), 1e-6)
+        sy = max(float(mx[1] - mn[1]), 1e-6)
+        sc = min((x_hi - x_lo) * ax_aspect / sx, (y_hi - y_lo) / sy)
+        cx_m, cy_m = 0.5 * (mn[0] + mx[0]), 0.5 * (mn[1] + mx[1])
+        cx_b, cy_b = 0.5 * (x_lo + x_hi), 0.5 * (y_lo + y_hi)
+        return [
+            (
+                np.column_stack(
+                    [
+                        cx_b + (v[:, 0] - cx_m) * sc / ax_aspect,
+                        cy_b + (v[:, 1] - cy_m) * sc,
+                    ]
+                ),
+                sides,
+            )
+            for v, sides in tris
+        ]
+
+    tris_4 = _fit_ribbon(_hinge_ribbon([6, 10, 8, 6, 10, 8]), 0.14, 0.86, 0.53, 0.86)
+    for idx, (vv, sides) in enumerate(tris_4):
+        ax.add_patch(Polygon(vv, closed=True, facecolor=GOLD + "38", edgecolor=GOLD, lw=2.0))
+        c_ = vv.mean(axis=0)
+        ax.text(c_[0], c_[1], f"#{idx+1}\n{sides[0]}-{sides[1]}-{sides[2]}", ha="center", va="center", color=INK, fontsize=6.6, fontweight="bold")
+    ax.text(0.03, 0.96, "Quadruple Equable 3-4-5 Crystal  (p = 316,753 · [6,10,8,6,10,8])", color=GOLD, fontsize=8.0, fontweight="bold", va="top")
+
+    marathon = [8, 28, 26, 16, 24, 20, 10, 18, 12, 18, 8, 12, 10, 8, 4, 8, 6, 6]
+    tris_16 = _fit_ribbon(_hinge_ribbon(marathon), 0.12, 0.88, 0.04, 0.39)
+    for idx, (vv, _sides) in enumerate(tris_16):
+        col = ribbon_cols[idx % len(ribbon_cols)]
+        ax.add_patch(Polygon(vv, closed=True, facecolor=col + "44", edgecolor=col, lw=1.35))
+    ax.text(0.03, 0.46, "16-Triangle Marathon Chain  (p = 1,024,721 · 18 consecutive gaps)", color=TEAL, fontsize=8.0, fontweight="bold", va="top")
+    ax.plot([0.04, 0.96], [0.495, 0.495], color=BORDER, lw=1.0, ls="--")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title("B · Painted Stitched Prime-Triad Ribbons", color=GOLD, fontsize=11.5, fontweight="bold", pad=10)
+    for sp_ in ax.spines.values():
+        sp_.set_color(BORDER)
+
+    # Panel C: Exact 3D Prime-Gap Tetrahedra (p=349 and p=28,429 V=48)
+    ax = axes[1, 0]
+    ax.set_facecolor(PANEL)
+    tet_specs = [
+        ("First 3D Tet\np = 349", (4, 6, 8, 6, 6, 4), "288V² = 15,232\nV ≈ 7.27", TEAL, -0.52, 0.65),
+        ("First Integer-Vol Tet\np = 28,429", (4, 6, 8, 16, 14, 16), "288V² = 663,552\nV = 48 (EXACT!)", GOLD, 0.52, 0.36),
+    ]
+    faces = ((0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3))
+    edges = ((0, 1), (1, 2), (0, 2), (0, 3), (1, 3), (2, 3))
+    for lbl, gaps, cap, col, cx_off, yaw in tet_specs:
+        pts3 = _tet_coords(gaps)
+        p2, pz = _proj_3d(pts3, yaw=yaw, pitch=0.38)
+        rad = float(np.max(np.linalg.norm(p2, axis=1)))
+        sc = 0.36 / max(rad, 1e-6)
+        uv = p2 * sc + np.array([cx_off, 0.04])
+        face_order = sorted(faces, key=lambda f: float(pz[list(f)].mean()))
+        for fi, f in enumerate(face_order):
+            poly = uv[list(f)]
+            alpha_hex = ("1f", "2e", "3e", "50")[fi]
+            ax.add_patch(Polygon(poly, closed=True, facecolor=col + alpha_hex, edgecolor=col, lw=1.25))
+        for ei, (u, v) in enumerate(edges):
+            ax.plot([uv[u, 0], uv[v, 0]], [uv[u, 1], uv[v, 1]], color=col, lw=1.9, alpha=0.92)
+            mid = 0.5 * (uv[u] + uv[v])
+            ax.text(mid[0], mid[1], str(gaps[ei]), ha="center", va="center", color=INK, fontsize=7.2, fontweight="bold", bbox={"facecolor": BG, "edgecolor": "none", "pad": 0.9, "alpha": 0.82})
+        ax.scatter(uv[:, 0], uv[:, 1], color=GOLD if col == GOLD else CYAN, s=36, zorder=8)
+        ax.text(cx_off, 0.56, lbl, ha="center", va="top", color=col, fontsize=8.8, fontweight="bold")
+        ax.text(cx_off, -0.45, f"gaps {gaps}\n{cap}", ha="center", va="top", color=MUTED, fontsize=7.6, linespacing=1.35)
+    ax.plot([0.0, 0.0], [-0.55, 0.55], color=BORDER, lw=1.0, ls="--")
+    ax.set_xlim(-1.02, 1.02)
+    ax.set_ylim(-0.62, 0.62)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title("C · Exact 3D Cayley–Menger Prime-Gap Tetrahedra", color=GOLD, fontsize=11.5, fontweight="bold", pad=10)
+    for sp_ in ax.spines.values():
+        sp_.set_color(BORDER)
+
+    # Panel D: Primorial Regularity Obstruction Ladder
+    ax = axes[1, 1]
+    ax.set_facecolor(PANEL)
+    cards = [
+        (0.68, EMERALD, "3-GAP EQUILATERAL TRIANGLE  (CPAP-4)", "Requires 6 | g  (p₀ > 3)  ·  289 hits ≤ 1.3M\nFirst: p = 251  →  (6, 6, 6)  ·  g ∈ {6, 12, 18, 30}"),
+        (0.36, TEAL, "4-GAP SQUARE / RHOMBUS  (CPAP-5)", "Requires 30 | g  (p₀ > 5)  ·  0 hits ≤ 1.3M\nEquable (4, 4, 4, 4) forbidden mod 3 · 1,944 Brahmagupta quads"),
+        (0.04, VIOLET, "6-GAP REGULAR TETRAHEDRON  (CPAP-7)", "Requires 210 | g  (p₀ > 7)  ·  0 hits ≤ 1.3M\n2,874 irregular 3D tets · 4 exact integer-volume (V = 48, 192, 48, 384)"),
+    ]
+    for y0, col, heading, body in cards:
+        rect = Polygon([[0.04, y0], [0.96, y0], [0.96, y0 + 0.25], [0.04, y0 + 0.25]], closed=True, facecolor=BG, edgecolor=col, lw=1.7)
+        ax.add_patch(rect)
+        ax.text(0.08, y0 + 0.175, heading, color=col, fontsize=8.9, fontweight="bold", va="center")
+        ax.text(0.08, y0 + 0.085, body, color=INK, fontsize=8.0, va="center", linespacing=1.45)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_title("D · Primorial Regularity Obstruction Ladder (p# | g)", color=GOLD, fontsize=11.5, fontweight="bold", pad=10)
+    for sp_ in ax.spines.values():
+        sp_.set_color(BORDER)
+
+    out = OUT_DIR / "gap_simplices_plate.png"
+    fig.savefig(out, facecolor=BG)
+    plt.close(fig)
+    print(f"Saved {out} ({out.stat().st_size / 1024:.1f} KB)")
+
+
 def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     op = _sieve_odd_primes(1_300_000)
     _build_taxonomy(op)
     _build_gallery()
+    _build_simplices_plate()
 
 
 if __name__ == "__main__":

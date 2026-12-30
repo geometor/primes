@@ -2,6 +2,14 @@
 changelog
 =========
 
+0.12.0 (2026-12-30)
+-------------------
+
+- Extend Study #4 (``studies/gap_triangles/index``) with **Painted Triad Chains**, **4-gap Brahmagupta cyclic quads** (``62.55%`` vs ``50.0%`` Cramér · ``1,944`` integer-area), and **6-gap 3D Cayley–Menger prime-gap tetrahedra** (``2.87%`` vs ``1.29%`` Cramér · **``2.22×``** surplus · ``4`` exact integer-volume hits ``V = 48, 192, 48, 384``).
+- Discover the **Quadruple Equable 3-4-5 Crystal** at ``p = 316,753`` (``(6, 10, 8, 6, 10, 8)`` inside a 5-triangle ribbon) and the **16-triangle marathon ribbon** at ``p = 1,024,721``, plus the primorial obstruction ladder (``6 | g → 30 | g → 210 | g``).
+- Add interactive **Prime Triad Painter & 3D Gap Tetrahedron Studio** (``prime_triad_painter.html``) and 220 DPI archival plate ``gap_simplices_plate.png``.
+- Export ``cyclic_quad_invariants``, ``gap_tetrahedron_invariants``, and ``scan_prime_simplices`` from ``geometor.primes.gap_triangles`` (cross-checked against SymPy's exact 5×5 Cayley–Menger determinant).
+
 0.11.0 (2026-12-30)
 -------------------
 
