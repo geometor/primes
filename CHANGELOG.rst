@@ -2,6 +2,13 @@
 changelog
 =========
 
+0.13.0 (2027-01-02)
+-------------------
+
+- Add **Study #5 (`studies/optical_interference/index`) — Light, Caustics & Prime Interference**: contrasts geometric ray refraction (uniform cylinder, tapered cone, logarithmic horn) against coherent Riemann wave interference, prime-slit diffraction, the Dual Silence Observatory (``1/k ↔ ln n``), and conformal ``ζ(s)`` webs with critical-point saddles ``ζ'(s) = 0``.
+- Add unified 3-tab fullscreen simulator ``optical_interference_lab.html`` (verified across all 3 tabs in headless Chromium, 0 JS errors) and two 220 DPI archival plates (``optical_caustics_vs_interference.png``, ``zeta_conformal_saddles_plate.png``).
+- Add verified Python module ``geometor.primes.interference`` exporting ``zeta_euler_maclaurin``, ``riemann_siegel_theta``, ``hardy_Z_approx``, ``dirichlet_phasor_chain``, ``prime_slit_diffraction``, ``zero_slit_prime_spectrum``, ``trace_acrylic_caustic_rays``, ``find_zeta_saddles``, and ``dual_silence_comparison``.
+
 0.12.0 (2026-12-30)
 -------------------
 

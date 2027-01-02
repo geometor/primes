@@ -28,6 +28,10 @@ Exact symbolic studies, interactive visual instruments, and archival plates expl
    :layout: hero
    :highlights: Interactive Triangle-Aura Explorer <gap_triangles/index>, Unique Equable (6,8,10) Theorem <gap_triangles/index>, 100k-Prime Census Plates <gap_triangles/index>
 
+.. card:: optical_interference/index
+   :layout: hero
+   :highlights: Ray Caustics vs. Wave Interference <optical_interference/index>, Dual Silence (1/k ↔ ln n) <optical_interference/index>, Conformal ζ(s) Web & Saddles <optical_interference/index>
+
 .. toctree::
    :maxdepth: 2
    :hidden:
@@ -36,3 +40,4 @@ Exact symbolic studies, interactive visual instruments, and archival plates expl
    jagged_surface/index
    elliptic_pool/index
    gap_triangles/index
+   optical_interference/index

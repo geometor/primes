@@ -40,7 +40,9 @@ from geometor.primes import (
     combined_gap_aura,
     cyclic_quad_invariants,
     descartes_fourth_bend,
+    dirichlet_phasor_chain,
     divisor_hyperbola_pairs,
+    dual_silence_comparison,
     elliptic_wave_returns,
     eratosthenes_primes,
     even_zeta_energy_bank_exact,
@@ -48,6 +50,7 @@ from geometor.primes import (
     farey_mediant,
     farey_sequence,
     fibonacci_parastichy_survival,
+    find_zeta_saddles,
     ford_circle_params,
     ford_prime_comb,
     ford_water_drops,
@@ -61,6 +64,7 @@ from geometor.primes import (
     goldbach_hardy_littlewood_estimate,
     goldbach_pairs,
     gue_wigner_surmise,
+    hardy_Z_approx,
     harper_potential_quadrance_exact,
     hofstadter_bands,
     hofstadter_butterfly_points,
@@ -94,6 +98,7 @@ from geometor.primes import (
     poisson_spacing_density,
     polar_prime_coords,
     prime_factors,
+    prime_slit_diffraction,
     primitive_roots,
     primorial,
     primorial_wheel_spokes,
@@ -102,6 +107,7 @@ from geometor.primes import (
     quadrance_exact,
     redheffer_matrix,
     relative_prime_gap_reach_exact,
+    riemann_siegel_theta,
     ripple_direction,
     ripple_radius_exact,
     run,
@@ -112,6 +118,7 @@ from geometor.primes import (
     spiral_residue_arms,
     stern_brocot_tree,
     tilted_ruler_next,
+    trace_acrylic_caustic_rays,
     twin_focus_silence_exact,
     twin_ring_mirror_silence,
     ulam_coords,
@@ -122,6 +129,8 @@ from geometor.primes import (
     verify_oppermann,
     vogel_coords,
     vogel_polar_exact,
+    zero_slit_prime_spectrum,
+    zeta_euler_maclaurin,
 )
 
 
@@ -728,3 +737,67 @@ def test_prime_simplices_quads_chains_and_tetrahedra() -> None:
     scan = scan_prime_simplices(1000)
     assert scan["first_tets"][0]["p0"] == 349
     assert scan["tet_valid"] >= 1
+
+
+def test_optical_interference_caustics_and_saddles() -> None:
+    """Verify Euler-Maclaurin zeta, Hardy Z sign flips, slit duality, caustics, and saddles."""
+    z2 = zeta_euler_maclaurin(complex(2.0, 0.0), terms=24)
+    assert math.isclose(z2.real, math.pi**2 / 6.0, abs_tol=1e-9)
+    assert abs(z2.imag) < 1e-12
+
+    for gamma in RIEMANN_ZEROS_30[:3]:
+        assert abs(zeta_euler_maclaurin(complex(0.5, gamma), terms=24)) < 1e-9
+        assert hardy_Z_approx(gamma - 0.15) * hardy_Z_approx(gamma + 0.15) < 0.0
+
+    # Riemann-Siegel theta should grow monotonically past t = 14
+    assert riemann_siegel_theta(21.0) > riemann_siegel_theta(14.0)
+
+    # Phasor chain length and endpoint consistency
+    chain = dirichlet_phasor_chain(0.5, 14.134725, max_n=25)
+    assert len(chain) == 26
+    assert chain[0] == 0j
+    assert math.isclose(abs(chain[1]), 1.0, rel_tol=1e-12)
+
+    # Prime-slit diffraction peaks negatively on Riemann zeros vs off-zero
+    p_g1 = prime_slit_diffraction(RIEMANN_ZEROS_30[0], max_p=500)
+    p_g2 = prime_slit_diffraction(RIEMANN_ZEROS_30[1], max_p=500)
+    p_mid = prime_slit_diffraction(17.5, max_p=500)
+    assert p_g1.real < 0.0 and p_g2.real < 0.0
+    assert abs(p_g1) ** 2 > 15.0 * abs(p_mid) ** 2
+
+    # Zero-slit Fourier interference spikes constructively at primes over neighboring composites
+    for p, comp in ((7, 6), (11, 10), (13, 12)):
+        assert zero_slit_prime_spectrum(p, num_zeros=100) > zero_slit_prime_spectrum(
+            comp, num_zeros=100
+        )
+
+    # Acrylic ray-tracer profiles: uniform cylinder vs compressing log_horn
+    cyl = trace_acrylic_caustic_rays("cylinder", num_rays=24, bounces=4)
+    cone = trace_acrylic_caustic_rays("cone", num_rays=24, bounces=4)
+    horn = trace_acrylic_caustic_rays("log_horn", num_rays=24, bounces=4)
+    assert len(cyl["rays"]) == 24 and len(cone["rays"]) == 24 and len(horn["rays"]) == 24
+    # Single-ray bounce spacings: constant on cylinder, strictly decreasing on log_horn
+    # Use a ray with strong entrance angle so both cylinder and log_horn bounce >= 3 times
+    cyl_b = trace_acrylic_caustic_rays("cylinder", num_rays=25, bounces=6)
+    horn_b = trace_acrylic_caustic_rays("log_horn", num_rays=25, bounces=6)
+    c_ray_z = [pt[0] for pt in cyl_b["rays"][1][2:-1]]
+    h_ray_z = [pt[0] for pt in horn_b["rays"][1][2:-1]]
+    assert len(c_ray_z) >= 3 and len(h_ray_z) >= 3
+    c_gaps = [c_ray_z[i + 1] - c_ray_z[i] for i in range(len(c_ray_z) - 1)]
+    assert max(c_gaps) - min(c_gaps) < 0.12
+    h_gaps = [h_ray_z[i + 1] - h_ray_z[i] for i in range(len(h_ray_z) - 1)]
+    assert h_gaps[-1] < h_gaps[0]
+
+    # Critical-strip saddles zeta'(s) = 0
+    saddles = find_zeta_saddles(t_max=42.0)
+    assert len(saddles) == 3
+    eps = 1e-5
+    for sig, tt in saddles:
+        s = complex(sig, tt)
+        zp = (zeta_euler_maclaurin(s + eps) - zeta_euler_maclaurin(s - eps)) / (2.0 * eps)
+        assert abs(zp) < 1e-3
+
+    # Dual silence comparison
+    dual = dual_silence_comparison(n_max=30, t_max=35.0)
+    assert dual["prime_silences"] == [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]
+    assert len(dual["zeta_zeros"]) >= 4

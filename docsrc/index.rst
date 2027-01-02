@@ -37,6 +37,10 @@ Catalog, Studies & References
    :layout: hero
    :highlights: PRIMER 04 Film <studies/gap_triangles/index>, Painted Triad & 3D Tetrahedron Studio <studies/gap_triangles/index>, Unique Equable (6,8,10) 3-4-5 <studies/gap_triangles/index>
 
+.. card:: studies/optical_interference/index
+   :layout: hero
+   :highlights: Caustics vs. Coherent Interference Lab <studies/optical_interference/index>, Dual Silence (1/k ↔ ln n) <studies/optical_interference/index>, Conformal ζ(s) Web & Saddles <studies/optical_interference/index>
+
 .. card:: references/index
    :layout: hero
    :highlights: Andrica & Square-Root Gap Bounds <references/index>, Ulam, Klauber & Sacks Spirals <references/index>

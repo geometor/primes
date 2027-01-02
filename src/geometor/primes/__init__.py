@@ -75,6 +75,17 @@ from .hpim import (
     hpim_residual,
     hpim_tip_shortfall_exact,
 )
+from .interference import (
+    dirichlet_phasor_chain,
+    dual_silence_comparison,
+    find_zeta_saddles,
+    hardy_Z_approx,
+    prime_slit_diffraction,
+    riemann_siegel_theta,
+    trace_acrylic_caustic_rays,
+    zero_slit_prime_spectrum,
+    zeta_euler_maclaurin,
+)
 from .jagged_surface import (
     atg_birth,
     atg_completed_volume_exact,
@@ -152,7 +163,7 @@ from .spirals import (
     vogel_polar_exact,
 )
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 __all__ = [
     "EULER_GAMMA",
@@ -191,7 +202,9 @@ __all__ = [
     "combined_gap_aura",
     "cyclic_quad_invariants",
     "descartes_fourth_bend",
+    "dirichlet_phasor_chain",
     "divisor_hyperbola_pairs",
+    "dual_silence_comparison",
     "elliptic_wave_returns",
     "eratosthenes_primes",
     "even_zeta_energy_bank_exact",
@@ -199,6 +212,7 @@ __all__ = [
     "farey_mediant",
     "farey_sequence",
     "fibonacci_parastichy_survival",
+    "find_zeta_saddles",
     "ford_circle_params",
     "ford_prime_comb",
     "ford_water_drops",
@@ -212,6 +226,7 @@ __all__ = [
     "goldbach_hardy_littlewood_estimate",
     "goldbach_pairs",
     "gue_wigner_surmise",
+    "hardy_Z_approx",
     "harper_potential_quadrance_exact",
     "hofstadter_bands",
     "hofstadter_butterfly_points",
@@ -246,6 +261,7 @@ __all__ = [
     "poisson_spacing_density",
     "polar_prime_coords",
     "prime_factors",
+    "prime_slit_diffraction",
     "primitive_roots",
     "primorial",
     "primorial_wheel_spokes",
@@ -254,6 +270,7 @@ __all__ = [
     "quadrance_exact",
     "redheffer_matrix",
     "relative_prime_gap_reach_exact",
+    "riemann_siegel_theta",
     "ripple_direction",
     "ripple_radius_exact",
     "run",
@@ -264,6 +281,7 @@ __all__ = [
     "spiral_residue_arms",
     "stern_brocot_tree",
     "tilted_ruler_next",
+    "trace_acrylic_caustic_rays",
     "twin_focus_silence_exact",
     "twin_ring_mirror_silence",
     "ulam_coords",
@@ -274,4 +292,6 @@ __all__ = [
     "verify_oppermann",
     "vogel_coords",
     "vogel_polar_exact",
+    "zero_slit_prime_spectrum",
+    "zeta_euler_maclaurin",
 ]
