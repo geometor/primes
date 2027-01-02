@@ -1,0 +1,528 @@
+
+
+<!DOCTYPE html>
+<html lang="en" data-content_root="../../../../../../">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>src.geometor.primes.interference — Primes • GEOMETOR</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="canonical" href="https://geometor.github.io/primes/modules/api/src/geometor/primes/interference/" />
+  <meta name="description" content="Optical caustics, coherent Riemann wave interference, and conformal saddles." />
+  <meta property="og:site_name" content="GEOMETOR" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="src.geometor.primes.interference — Primes • GEOMETOR" />
+  <meta property="og:description" content="Optical caustics, coherent Riemann wave interference, and conformal saddles." />
+  <meta property="og:url" content="https://geometor.github.io/primes/modules/api/src/geometor/primes/interference/" />
+  <meta property="og:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta property="og:image:alt" content="Primes — GEOMETOR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="src.geometor.primes.interference — Primes • GEOMETOR" />
+  <meta name="twitter:description" content="Optical caustics, coherent Riemann wave interference, and conformal saddles." />
+  <meta name="twitter:image" content="https://geometor.github.io/primes/_static/social/banner.png" />
+  <meta name="twitter:image:alt" content="Primes — GEOMETOR" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Fira+Sans+Condensed:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/pygments.css?v=ea5fcf70" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/styles.css?v=13d04dd5" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/graphviz.css?v=4ae1632d" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/geometor-svg.css?v=59938cd4" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/custom.css?v=cb864a53" />
+  <link rel="stylesheet" type="text/css" href="../../../../../../_static/css/observatory-ui.css?v=5e352f51" />
+  <link rel="stylesheet" href="../../../../../../_static/css/print.css" type="text/css" media="print" />
+  <link rel="icon" href="../../../../../../_static/favicon.ico" />
+</head>
+
+<body class="book-theme-classical-serif">
+  <header>
+    <div class="logo">
+      <a href="../../../../../../index.html" title="Home">
+        <img src="../../../../../../_static/logo.png" class="logo" alt="GEOMETOR primes"/>
+        <div class="org-repo">
+          <span class="org">GEOMETOR</span>
+          <span class="sep" aria-hidden="true">&bull;</span>
+          <span class="repo">primes</span>
+        </div>
+      </a>
+    </div>
+    <nav aria-label="Header">
+      <input type="checkbox" id="nav-Header-toggle" >
+      <label for="nav-Header-toggle" >Header</label>
+      <ul>
+        <li>
+          <a href="../../../../../../catalog/index.html"  >Catalog</a>
+        </li>
+        <li>
+          <a href="../../../../../../studies/index.html"  >Studies</a>
+        </li>
+        <li>
+          <a href="../../../../../../references/index.html"  >References</a>
+        </li>
+        <li>
+          <a href="../../../../../../glossary.html"  >Glossary</a>
+        </li>
+        <li>
+          <a href="../../../../../../about/index.html"  >About</a>
+        </li>
+        <li>
+          <a href="../../../../../../log/index.html"  >Log</a>
+        </li>
+        <li>
+          <a href="../../../../../index.html" class="is-active" aria-selected="true" >Modules</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="motto"></div>
+  </header>
+  <main class="book-main">
+    <article class="book-layout book-reading-pane">
+      <header class="book-header">
+        <div class="book-header-bar">
+          <nav class="book-breadcrumbs" aria-label="Breadcrumb">
+            <a class="book-section-home-link" href="../../../../../index.html">Modules</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <a class="book-crumb-link" href="../index.html">src.geometor.primes</a>
+            <span class="book-crumb-sep" aria-hidden="true">/</span>
+            <span class="book-crumb-current" aria-current="page">src.geometor.primes.interference</span>
+          </nav>
+        </div>
+      </header>
+      <div class="content body book-content" role="main">
+        <section class="level-1" id="module-src.geometor.primes.interference">
+        <span id="src-geometor-primes-interference"></span><h1>src.geometor.primes.interference<a class="headerlink" href="#module-src.geometor.primes.interference" title="Link to this heading">¶</a></h1>
+        <p>Optical caustics, coherent Riemann wave interference, and conformal saddles.</p>
+        <p>Contrasts geometric ray refraction (acrylic uniform cylinder, linearly tapered
+        cone, and logarithmic horn <code class="docutils literal notranslate"><span class="pre">r(z)</span> <span class="pre">=</span> <span class="pre">exp(-beta</span> <span class="pre">*</span> <span class="pre">z)</span></code>) with coherent wave
+        interference:</p>
+        <ul class="simple">
+        <li><p><strong>Riemann zeros</strong> <code class="docutils literal notranslate"><span class="pre">rho_k</span> <span class="pre">=</span> <span class="pre">1/2</span> <span class="pre">+</span> <span class="pre">i</span> <span class="pre">*</span> <span class="pre">gamma_k</span></code> act as exact <strong>destructive
+        interference</strong> dark fringes (silence) of <code class="docutils literal notranslate"><span class="pre">zeta(s)</span></code> in logarithmic <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">n</span></code>
+        phase space.</p></li>
+        <li><p><strong>Primes at ``ln p``</strong> act as the dual <strong>diffraction slits</strong>, generating
+        constructive interference peaks at <code class="docutils literal notranslate"><span class="pre">gamma_k</span></code> under the explicit formula.</p></li>
+        <li><p><strong>One Ring ↔ Optical Zeta</strong> pairs linear <code class="docutils literal notranslate"><span class="pre">1/k</span></code> prime-silence beats
+        (<code class="docutils literal notranslate"><span class="pre">n</span></code>-space) directly with logarithmic <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">n</span></code> zero-silence fringes
+        (<code class="docutils literal notranslate"><span class="pre">t</span></code>-space).</p></li>
+        </ul>
+        <section class="level-2" id="functions">
+        <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+        <table class="autosummary longtable docutils align-default">
+        <tbody>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.interference.zeta_euler_maclaurin" title="src.geometor.primes.interference.zeta_euler_maclaurin"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zeta_euler_maclaurin</span></code></a>(s[, terms]) → complex</p></td>
+        <td><p>Evaluate the Riemann zeta function via 5-term Euler–Maclaurin continuation.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.interference.riemann_siegel_theta" title="src.geometor.primes.interference.riemann_siegel_theta"><code class="xref py py-obj docutils literal notranslate"><span class="pre">riemann_siegel_theta</span></code></a>(t) → float</p></td>
+        <td><p>Compute the Riemann–Siegel phase <code class="docutils literal notranslate"><span class="pre">theta(t)</span> <span class="pre">=</span> <span class="pre">Im</span> <span class="pre">ln</span> <span class="pre">Gamma(1/4</span> <span class="pre">+</span> <span class="pre">it/2)</span> <span class="pre">-</span> <span class="pre">(t/2)</span> <span class="pre">ln</span> <span class="pre">pi</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.interference.hardy_Z_approx" title="src.geometor.primes.interference.hardy_Z_approx"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hardy_Z_approx</span></code></a>(t[, terms]) → float</p></td>
+        <td><p>Evaluate the real-valued Hardy Z-function <code class="docutils literal notranslate"><span class="pre">Z(t)</span> <span class="pre">=</span> <span class="pre">Re(e^{i</span> <span class="pre">theta(t)}</span> <span class="pre">zeta(1/2</span> <span class="pre">+</span> <span class="pre">it))</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.interference.dirichlet_phasor_chain" title="src.geometor.primes.interference.dirichlet_phasor_chain"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dirichlet_phasor_chain</span></code></a>(sigma, t[, max_n]) → list[complex]</p></td>
+        <td><p>Return partial sums of <code class="docutils literal notranslate"><span class="pre">sum_{n=1}^k</span> <span class="pre">n^{-sigma}</span> <span class="pre">e^{-it</span> <span class="pre">ln</span> <span class="pre">n}</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.interference.prime_slit_diffraction" title="src.geometor.primes.interference.prime_slit_diffraction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">prime_slit_diffraction</span></code></a>(t[, max_p, sigma]) → complex</p></td>
+        <td><p>Compute coherent diffraction amplitude from prime slits positioned at <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span></code>.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.interference.zero_slit_prime_spectrum" title="src.geometor.primes.interference.zero_slit_prime_spectrum"><code class="xref py py-obj docutils literal notranslate"><span class="pre">zero_slit_prime_spectrum</span></code></a>(x[, num_zeros]) → float</p></td>
+        <td><p>Evaluate Lanczos-damped Fourier interference from the first <code class="docutils literal notranslate"><span class="pre">num_zeros</span></code> Riemann zeros.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.interference.trace_acrylic_caustic_rays" title="src.geometor.primes.interference.trace_acrylic_caustic_rays"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trace_acrylic_caustic_rays</span></code></a>([profile, num_rays, ior, ...]) → dict[str, Any]</p></td>
+        <td><p>Trace 2D meridional Snell-refracted rays inside an acrylic waveguide profile.</p></td>
+        </tr>
+        <tr class="row-even"><td><p><a class="reference internal" href="#src.geometor.primes.interference.find_zeta_saddles" title="src.geometor.primes.interference.find_zeta_saddles"><code class="xref py py-obj docutils literal notranslate"><span class="pre">find_zeta_saddles</span></code></a>([t_max]) → list[tuple[float, float]]</p></td>
+        <td><p>Locate and polish critical-strip saddle points where <code class="docutils literal notranslate"><span class="pre">zeta'(s)</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p></td>
+        </tr>
+        <tr class="row-odd"><td><p><a class="reference internal" href="#src.geometor.primes.interference.dual_silence_comparison" title="src.geometor.primes.interference.dual_silence_comparison"><code class="xref py py-obj docutils literal notranslate"><span class="pre">dual_silence_comparison</span></code></a>([n_max, t_max]) → dict[str, Any]</p></td>
+        <td><p>Pair linear <code class="docutils literal notranslate"><span class="pre">1/k</span></code> One Ring prime silence with logarithmic <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">n</span></code> zeta silence.</p></td>
+        </tr>
+        </tbody>
+        </table>
+        </section>
+        <section class="level-2" id="module-contents">
+        <h2>Module Contents<a class="headerlink" href="#module-contents" title="Link to this heading">¶</a></h2>
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.zeta_euler_maclaurin">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">zeta_euler_maclaurin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">complex</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">24</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="headerlink" href="#src.geometor.primes.interference.zeta_euler_maclaurin" title="Link to this definition">¶</a></dt>
+        <dd><p>Evaluate the Riemann zeta function via 5-term Euler–Maclaurin continuation.</p>
+        <p>Accurate to <code class="docutils literal notranslate"><span class="pre">~1e-12</span></code> near the first Riemann zero and <code class="docutils literal notranslate"><span class="pre">~1e-7</span></code> near
+        <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">50</span></code> with <code class="docutils literal notranslate"><span class="pre">terms</span> <span class="pre">=</span> <span class="pre">24</span></code> (pure stdlib complex arithmetic).</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>s</strong> – Complex evaluation point (must avoid the simple pole at <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">1</span></code>).</p></li>
+        <li><p><strong>terms</strong> – Direct partial-sum cutoff <code class="docutils literal notranslate"><span class="pre">N</span> <span class="pre">&gt;=</span> <span class="pre">4</span></code>.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Complex value <code class="docutils literal notranslate"><span class="pre">zeta(s)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.riemann_siegel_theta">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">riemann_siegel_theta</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.interference.riemann_siegel_theta" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute the Riemann–Siegel phase <code class="docutils literal notranslate"><span class="pre">theta(t)</span> <span class="pre">=</span> <span class="pre">Im</span> <span class="pre">ln</span> <span class="pre">Gamma(1/4</span> <span class="pre">+</span> <span class="pre">it/2)</span> <span class="pre">-</span> <span class="pre">(t/2)</span> <span class="pre">ln</span> <span class="pre">pi</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>t</strong> – Imaginary coordinate along the critical line.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Real phase angle <code class="docutils literal notranslate"><span class="pre">theta(t)</span></code> in radians.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.hardy_Z_approx">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">hardy_Z_approx</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terms</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">24</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.interference.hardy_Z_approx" title="Link to this definition">¶</a></dt>
+        <dd><p>Evaluate the real-valued Hardy Z-function <code class="docutils literal notranslate"><span class="pre">Z(t)</span> <span class="pre">=</span> <span class="pre">Re(e^{i</span> <span class="pre">theta(t)}</span> <span class="pre">zeta(1/2</span> <span class="pre">+</span> <span class="pre">it))</span></code>.</p>
+        <p>Changes sign cleanly at every simple nontrivial zero <code class="docutils literal notranslate"><span class="pre">gamma_k</span></code> on the
+        critical line.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>t</strong> – Height along the critical line <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">=</span> <span class="pre">1/2</span></code>.</p></li>
+        <li><p><strong>terms</strong> – Euler–Maclaurin cutoff passed to <a class="reference internal" href="#src.geometor.primes.interference.zeta_euler_maclaurin" title="src.geometor.primes.interference.zeta_euler_maclaurin"><code class="xref py py-func docutils literal notranslate"><span class="pre">zeta_euler_maclaurin()</span></code></a>.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Real scalar <code class="docutils literal notranslate"><span class="pre">Z(t)</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.dirichlet_phasor_chain">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">dirichlet_phasor_chain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_n</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">complex</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.interference.dirichlet_phasor_chain" title="Link to this definition">¶</a></dt>
+        <dd><p>Return partial sums of <code class="docutils literal notranslate"><span class="pre">sum_{n=1}^k</span> <span class="pre">n^{-sigma}</span> <span class="pre">e^{-it</span> <span class="pre">ln</span> <span class="pre">n}</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>sigma</strong> – Real part <code class="docutils literal notranslate"><span class="pre">Re(s)</span></code>.</p></li>
+        <li><p><strong>t</strong> – Imaginary part <code class="docutils literal notranslate"><span class="pre">Im(s)</span></code>.</p></li>
+        <li><p><strong>max_n</strong> – Number of phasor steps (must be <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">1</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>List of length <code class="docutils literal notranslate"><span class="pre">max_n</span> <span class="pre">+</span> <span class="pre">1</span></code> starting at <code class="docutils literal notranslate"><span class="pre">0+0j</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.prime_slit_diffraction">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">prime_slit_diffraction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_p</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">500</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sigma</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">complex</span></span></span><a class="headerlink" href="#src.geometor.primes.interference.prime_slit_diffraction" title="Link to this definition">¶</a></dt>
+        <dd><p>Compute coherent diffraction amplitude from prime slits positioned at <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">p</span></code>.</p>
+        <p>Evaluates <code class="docutils literal notranslate"><span class="pre">P(sigma</span> <span class="pre">+</span> <span class="pre">it)</span> <span class="pre">=</span> <span class="pre">sum_{p</span> <span class="pre">&lt;=</span> <span class="pre">max_p}</span> <span class="pre">(ln</span> <span class="pre">p)</span> <span class="pre">*</span> <span class="pre">p^{-sigma}</span> <span class="pre">*</span> <span class="pre">exp(-i</span> <span class="pre">t</span> <span class="pre">ln</span> <span class="pre">p)</span></code>,
+        whose negative real peaks align constructively with the Riemann zeros <code class="docutils literal notranslate"><span class="pre">gamma_k</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>t</strong> – Height along the imaginary axis.</p></li>
+        <li><p><strong>max_p</strong> – Upper bound for prime slits (must be <code class="docutils literal notranslate"><span class="pre">&gt;=</span> <span class="pre">2</span></code>).</p></li>
+        <li><p><strong>sigma</strong> – Real damping exponent (default <code class="docutils literal notranslate"><span class="pre">0.5</span></code> on the critical line).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Complex diffraction amplitude.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.zero_slit_prime_spectrum">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">zero_slit_prime_spectrum</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_zeros</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#src.geometor.primes.interference.zero_slit_prime_spectrum" title="Link to this definition">¶</a></dt>
+        <dd><p>Evaluate Lanczos-damped Fourier interference from the first <code class="docutils literal notranslate"><span class="pre">num_zeros</span></code> Riemann zeros.</p>
+        <p>Computes <code class="docutils literal notranslate"><span class="pre">-(2</span> <span class="pre">/</span> <span class="pre">sqrt(x))</span> <span class="pre">*</span> <span class="pre">sum_{k=1}^K</span> <span class="pre">sinc(k/(K+1))</span> <span class="pre">*</span> <span class="pre">cos(gamma_k</span> <span class="pre">*</span> <span class="pre">ln</span> <span class="pre">x)</span></code>,
+        which interferes constructively into sharp spikes at prime powers <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">=</span> <span class="pre">p^m</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>x</strong> – Positive real coordinate (<code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">1</span></code>).</p></li>
+        <li><p><strong>num_zeros</strong> – Number of Riemann zeros from <code class="docutils literal notranslate"><span class="pre">RIEMANN_ZEROS_100</span></code> (<code class="docutils literal notranslate"><span class="pre">1..100</span></code>).</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Real spectral amplitude (peaks positively at primes and prime powers).</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.trace_acrylic_caustic_rays">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">trace_acrylic_caustic_rays</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'cylinder'</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">num_rays</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">40</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ior</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1.49</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bounces</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">4</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.interference.trace_acrylic_caustic_rays" title="Link to this definition">¶</a></dt>
+        <dd><p>Trace 2D meridional Snell-refracted rays inside an acrylic waveguide profile.</p>
+        <p>Compares a uniform <code class="docutils literal notranslate"><span class="pre">cylinder</span></code> (constant reflection period), a linearly
+        tapered <code class="docutils literal notranslate"><span class="pre">cone</span></code>, and a logarithmic horn <code class="docutils literal notranslate"><span class="pre">r(z)</span> <span class="pre">=</span> <span class="pre">exp(-1.15</span> <span class="pre">z</span> <span class="pre">/</span> <span class="pre">L)</span></code> whose
+        width compresses geometrically across multiplicative scales <code class="docutils literal notranslate"><span class="pre">r(z_n)</span> <span class="pre">=</span> <span class="pre">1/n</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>profile</strong> – One of <code class="docutils literal notranslate"><span class="pre">&quot;cylinder&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cone&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;log_horn&quot;</span></code>.</p></li>
+        <li><p><strong>num_rays</strong> – Number of incident rays fanned across the entrance face.</p></li>
+        <li><p><strong>ior</strong> – Index of refraction (default <code class="docutils literal notranslate"><span class="pre">1.49</span></code> for optical acrylic / PMMA).</p></li>
+        <li><p><strong>bounces</strong> – Maximum internal wall reflections per ray.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary with <code class="docutils literal notranslate"><span class="pre">profile</span></code>, <code class="docutils literal notranslate"><span class="pre">ior</span></code>, <code class="docutils literal notranslate"><span class="pre">length</span></code>, <code class="docutils literal notranslate"><span class="pre">boundary</span></code>, <code class="docutils literal notranslate"><span class="pre">rays</span></code>,
+        and sorted <code class="docutils literal notranslate"><span class="pre">bounce_z</span></code> abscissae.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.find_zeta_saddles">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">find_zeta_saddles</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">42.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">float</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">float</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.interference.find_zeta_saddles" title="Link to this definition">¶</a></dt>
+        <dd><p>Locate and polish critical-strip saddle points where <code class="docutils literal notranslate"><span class="pre">zeta'(s)</span> <span class="pre">=</span> <span class="pre">0</span></code>.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><p><strong>t_max</strong> – Maximum imaginary height <code class="docutils literal notranslate"><span class="pre">t</span></code> to include.</p>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>List of <code class="docutils literal notranslate"><span class="pre">(sigma,</span> <span class="pre">t)</span></code> tuples sorted by <code class="docutils literal notranslate"><span class="pre">t</span></code> with <code class="docutils literal notranslate"><span class="pre">|zeta'(s)|</span> <span class="pre">&lt;</span> <span class="pre">1e-6</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        <dl class="py function">
+        <dt class="sig sig-object py" id="src.geometor.primes.interference.dual_silence_comparison">
+        <span class="sig-prename descclassname"><span class="pre">src.geometor.primes.interference.</span></span><span class="sig-name descname"><span class="pre">dual_silence_comparison</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">60</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t_max</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">50.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#src.geometor.primes.interference.dual_silence_comparison" title="Link to this definition">¶</a></dt>
+        <dd><p>Pair linear <code class="docutils literal notranslate"><span class="pre">1/k</span></code> One Ring prime silence with logarithmic <code class="docutils literal notranslate"><span class="pre">ln</span> <span class="pre">n</span></code> zeta silence.</p>
+        <dl class="field-list simple">
+        <dt class="field-odd">Parameters<span class="colon">:</span></dt>
+        <dd class="field-odd"><ul class="simple">
+        <li><p><strong>n_max</strong> – Maximum integer <code class="docutils literal notranslate"><span class="pre">n</span></code> for the One Ring return count series.</p></li>
+        <li><p><strong>t_max</strong> – Maximum imaginary height <code class="docutils literal notranslate"><span class="pre">t</span></code> for Hardy <code class="docutils literal notranslate"><span class="pre">Z(t)</span></code> sampling.</p></li>
+        </ul>
+        </dd>
+        <dt class="field-even">Returns<span class="colon">:</span></dt>
+        <dd class="field-even"><p>Dictionary containing <code class="docutils literal notranslate"><span class="pre">n_values</span></code>, <code class="docutils literal notranslate"><span class="pre">one_ring_returns</span></code>, <code class="docutils literal notranslate"><span class="pre">prime_silences</span></code>,
+        <code class="docutils literal notranslate"><span class="pre">t_values</span></code>, <code class="docutils literal notranslate"><span class="pre">hardy_z</span></code>, and <code class="docutils literal notranslate"><span class="pre">zeta_zeros</span></code>.</p>
+        </dd>
+        </dl>
+        </dd></dl>
+
+        </section>
+        </section>
+
+      </div>
+      <footer class="book-footer">
+        <div class="book-footer-ornament">&#10086;</div>
+        <div class="book-footer-nav">
+          <div class="book-nav-prev">
+          </div>
+          <div class="book-nav-center">
+            <a class="book-toc-link" href="../../../../../index.html">Modules</a>
+          </div>
+          <div class="book-nav-next">
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+  <div class="asides">
+    <aside class="aside-search">
+      <h3>Search</h3>
+      <div id="searchbox" role="search">
+        <form id="rtd-search-form" class="wy-form search-form" action="../../../../../../search.html" method="get">
+          <div class="search-field">
+            <input type="search" name="q" placeholder="Search docs..." aria-label="Search docs" autocomplete="off" />
+            <button type="submit" class="search-submit" aria-label="Search" title="Search">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </button>
+          </div>
+          <input type="hidden" name="check_keywords" value="yes" />
+          <input type="hidden" name="area" value="default" />
+        </form>
+      </div>
+    </aside>
+    <aside class="aside-recent-logs">
+      <h3>Recent Logs</h3>
+      <ul>
+        <li><a href="../../../../../../log/26.358-134500/index.html">Release geometor.primes v0.6.0: Time Engine, Mertens & Poincaré Disk</a></li>
+        <li><a href="../../../../../../log/26.358-080600/index.html">Release geometor.primes v0.5.0: Dark Observatory & Fullscreen Applets</a></li>
+        <li><a href="../../../../../../log/26.358-060500/index.html">Release geometor.primes v0.4.0: Ford Circle Rosetta Stone</a></li>
+        <li><a href="../../../../../../log/26.357-045000/index.html">Release geometor.primes v0.3.0: Crossroads & Unified Bridges</a></li>
+        <li><a href="../../../../../../log/26.356-180500/index.html">Release geometor.primes v0.2.0: 13-Entry Catalog & The Jagged Surface</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-tags">
+      <h3>Tags</h3>
+      <ul>
+        <li><a href="../../../../../../tags/andrica.html">andrica</a></li>
+        <li><a href="../../../../../../tags/apollonian.html">apollonian</a></li>
+        <li><a href="../../../../../../tags/archimedean-spiral.html">archimedean-spiral</a></li>
+        <li><a href="../../../../../../tags/atg-solid.html">atg-solid</a></li>
+        <li><a href="../../../../../../tags/aura.html">aura</a></li>
+        <li><a href="../../../../../../tags/baconai.html">baconai</a></li>
+        <li><a href="../../../../../../tags/birth-axis-stone.html">birth-axis-stone</a></li>
+        <li><a href="../../../../../../tags/brahmagupta.html">brahmagupta</a></li>
+        <li><a href="../../../../../../tags/bridges.html">bridges</a></li>
+        <li><a href="../../../../../../tags/brocard.html">brocard</a></li>
+        <li><a href="../../../../../../tags/cardioids.html">cardioids</a></li>
+        <li><a href="../../../../../../tags/catalog.html">catalog</a></li>
+        <li><a href="../../../../../../tags/caustics.html">caustics</a></li>
+        <li><a href="../../../../../../tags/cayley-menger.html">cayley-menger</a></li>
+        <li><a href="../../../../../../tags/classical-sieve.html">classical-sieve</a></li>
+        <li><a href="../../../../../../tags/conformal.html">conformal</a></li>
+        <li><a href="../../../../../../tags/continued-fractions.html">continued-fractions</a></li>
+        <li><a href="../../../../../../tags/cramer.html">cramer</a></li>
+        <li><a href="../../../../../../tags/crossroads.html">crossroads</a></li>
+        <li><a href="../../../../../../tags/dark-mode.html">dark-mode</a></li>
+        <li><a href="../../../../../../tags/dirichlet.html">dirichlet</a></li>
+        <li><a href="../../../../../../tags/eisenstein-primes.html">eisenstein-primes</a></li>
+        <li><a href="../../../../../../tags/elliptic-pool.html">elliptic-pool</a></li>
+        <li><a href="../../../../../../tags/eratosthenes.html">eratosthenes</a></li>
+        <li><a href="../../../../../../tags/euler.html">euler</a></li>
+        <li><a href="../../../../../../tags/exact-model.html">exact-model</a></li>
+        <li><a href="../../../../../../tags/farey.html">farey</a></li>
+        <li><a href="../../../../../../tags/fibonacci.html">fibonacci</a></li>
+        <li><a href="../../../../../../tags/film.html">film</a></li>
+        <li><a href="../../../../../../tags/firoozbakht.html">firoozbakht</a></li>
+        <li><a href="../../../../../../tags/ford.html">ford</a></li>
+        <li><a href="../../../../../../tags/ford-circles.html">ford-circles</a></li>
+        <li><a href="../../../../../../tags/fullscreen.html">fullscreen</a></li>
+        <li><a href="../../../../../../tags/gap-triangles.html">gap-triangles</a></li>
+        <li><a href="../../../../../../tags/gaussian-primes.html">gaussian-primes</a></li>
+        <li><a href="../../../../../../tags/goldbach.html">goldbach</a></li>
+        <li><a href="../../../../../../tags/golden-angle.html">golden-angle</a></li>
+        <li><a href="../../../../../../tags/gue.html">gue</a></li>
+        <li><a href="../../../../../../tags/hardy-littlewood.html">hardy-littlewood</a></li>
+        <li><a href="../../../../../../tags/hofstadter.html">hofstadter</a></li>
+        <li><a href="../../../../../../tags/hofstadter-butterfly.html">hofstadter-butterfly</a></li>
+        <li><a href="../../../../../../tags/hpim.html">hpim</a></li>
+        <li><a href="../../../../../../tags/init.html">init</a></li>
+        <li><a href="../../../../../../tags/interference.html">interference</a></li>
+        <li><a href="../../../../../../tags/jagged-surface.html">jagged-surface</a></li>
+        <li><a href="../../../../../../tags/klauber.html">klauber</a></li>
+        <li><a href="../../../../../../tags/legendre.html">legendre</a></li>
+        <li><a href="../../../../../../tags/matiyasevich.html">matiyasevich</a></li>
+        <li><a href="../../../../../../tags/mertens.html">mertens</a></li>
+        <li><a href="../../../../../../tags/moat-problem.html">moat-problem</a></li>
+        <li><a href="../../../../../../tags/modular.html">modular</a></li>
+        <li><a href="../../../../../../tags/modular-arithmetic.html">modular-arithmetic</a></li>
+        <li><a href="../../../../../../tags/nephroid.html">nephroid</a></li>
+        <li><a href="../../../../../../tags/nicomachus.html">nicomachus</a></li>
+        <li><a href="../../../../../../tags/observatory.html">observatory</a></li>
+        <li><a href="../../../../../../tags/one-ring.html">one-ring</a></li>
+        <li><a href="../../../../../../tags/oppermann.html">oppermann</a></li>
+        <li><a href="../../../../../../tags/optics.html">optics</a></li>
+        <li><a href="../../../../../../tags/parabola-sieve.html">parabola-sieve</a></li>
+        <li><a href="../../../../../../tags/phase-ring.html">phase-ring</a></li>
+        <li><a href="../../../../../../tags/philosophers-stone.html">philosophers-stone</a></li>
+        <li><a href="../../../../../../tags/phyllotaxis.html">phyllotaxis</a></li>
+        <li><a href="../../../../../../tags/poincare-disk.html">poincare-disk</a></li>
+        <li><a href="../../../../../../tags/polar-galaxy.html">polar-galaxy</a></li>
+        <li><a href="../../../../../../tags/prime-gaps.html">prime-gaps</a></li>
+        <li><a href="../../../../../../tags/primer.html">primer</a></li>
+        <li><a href="../../../../../../tags/primitive-roots.html">primitive-roots</a></li>
+        <li><a href="../../../../../../tags/primorial.html">primorial</a></li>
+        <li><a href="../../../../../../tags/primorial-wheel.html">primorial-wheel</a></li>
+        <li><a href="../../../../../../tags/pythagorean.html">pythagorean</a></li>
+        <li><a href="../../../../../../tags/quadrance.html">quadrance</a></li>
+        <li><a href="../../../../../../tags/quadratics.html">quadratics</a></li>
+        <li><a href="../../../../../../tags/rational-model.html">rational-model</a></li>
+        <li><a href="../../../../../../tags/rational-trigonometry.html">rational-trigonometry</a></li>
+        <li><a href="../../../../../../tags/redheffer.html">redheffer</a></li>
+        <li><a href="../../../../../../tags/references.html">references</a></li>
+        <li><a href="../../../../../../tags/release.html">release</a></li>
+        <li><a href="../../../../../../tags/riemann.html">riemann</a></li>
+        <li><a href="../../../../../../tags/riemann-hypothesis.html">riemann-hypothesis</a></li>
+        <li><a href="../../../../../../tags/riemann-zeta.html">riemann-zeta</a></li>
+        <li><a href="../../../../../../tags/sacks.html">sacks</a></li>
+        <li><a href="../../../../../../tags/saddles.html">saddles</a></li>
+        <li><a href="../../../../../../tags/simplices.html">simplices</a></li>
+        <li><a href="../../../../../../tags/sonification.html">sonification</a></li>
+        <li><a href="../../../../../../tags/spectral.html">spectral</a></li>
+        <li><a href="../../../../../../tags/spectral-dual.html">spectral-dual</a></li>
+        <li><a href="../../../../../../tags/spirals.html">spirals</a></li>
+        <li><a href="../../../../../../tags/stage-mode.html">stage-mode</a></li>
+        <li><a href="../../../../../../tags/stechkin.html">stechkin</a></li>
+        <li><a href="../../../../../../tags/stern-brocot.html">stern-brocot</a></li>
+        <li><a href="../../../../../../tags/stone-water.html">stone-water</a></li>
+        <li><a href="../../../../../../tags/studio.html">studio</a></li>
+        <li><a href="../../../../../../tags/study.html">study</a></li>
+        <li><a href="../../../../../../tags/tetrahedra.html">tetrahedra</a></li>
+        <li><a href="../../../../../../tags/time-engine.html">time-engine</a></li>
+        <li><a href="../../../../../../tags/totient.html">totient</a></li>
+        <li><a href="../../../../../../tags/ui.html">ui</a></li>
+        <li><a href="../../../../../../tags/ulam.html">ulam</a></li>
+        <li><a href="../../../../../../tags/video.html">video</a></li>
+        <li><a href="../../../../../../tags/vogel.html">vogel</a></li>
+        <li><a href="../../../../../../tags/wave-sieve.html">wave-sieve</a></li>
+        <li><a href="../../../../../../tags/wheel-sieve.html">wheel-sieve</a></li>
+        <li><a href="../../../../../../tags/wildberger.html">wildberger</a></li>
+        <li><a href="../../../../../../tags/youtube.html">youtube</a></li>
+        <li><a href="../../../../../../tags/zeta.html">zeta</a></li>
+        <li><a href="../../../../../../tags/zeta-zeros.html">zeta-zeros</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-categories">
+      <h3>Categories</h3>
+      <ul>
+        <li><a href="../../../../../../categories/01-wave-and-circle-sieves.html">01-wave-and-circle-sieves</a></li>
+        <li><a href="../../../../../../categories/02-parabolic-and-classical-sieves.html">02-parabolic-and-classical-sieves</a></li>
+        <li><a href="../../../../../../categories/03-spirals-and-quadratics.html">03-spirals-and-quadratics</a></li>
+        <li><a href="../../../../../../categories/04-square-root-gap-bounds.html">04-square-root-gap-bounds</a></li>
+        <li><a href="../../../../../../categories/05-complex-lattices-and-spectral.html">05-complex-lattices-and-spectral</a></li>
+        <li><a href="../../../../../../categories/release.html">release</a></li>
+      </ul>
+    </aside>
+    <aside class="aside-types">
+      <h3>Types</h3>
+      <ul>
+        <li><a href="../../../../../../types/book.html">book</a></li>
+        <li><a href="../../../../../../types/construction.html">construction</a></li>
+        <li><a href="../../../../../../types/family.html">family</a></li>
+        <li><a href="../../../../../../types/log.html">log</a></li>
+      </ul>
+    </aside>
+  </div>
+  <footer>
+    <div class="footer-nav">
+      <ul>
+        <li><a href="../../../../../../usage/index.html"  >Usage</a></li>
+        <li><a href="../../../../../../changelog.html"  >Changelog</a></li>
+        <li><a href="../../../../../../demos/index.html"  >Demos</a></li>
+        <li><a href="../../../../../../connect.html"  >Connect</a></li>
+        <li><a href="../../../../../../todos/index.html"  >Todos</a></li>
+        <li><a href="https://github.com/geometor/primes" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/geometor/primes/issues" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </div>
+    <hr />
+    <div role="contentinfo">
+      <p>
+        &copy; Copyright 2026 · GEOMETOR.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../../../../../_static/jquery.js?v=5d32c60e"></script>
+  <script src="../../../../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+  <script src="../../../../../../_static/documentation_options.js?v=1019fba8"></script>
+  <script src="../../../../../../_static/doctools.js?v=fd6eb6e6"></script>
+  <script src="../../../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  <script src="../../../../../../_static/js/collection_controls.js?v=aec22690"></script>
+  <script src="../../../../../../_static/js/collection_directory.js?v=7a037c0e"></script>
+  <script src="../../../../../../_static/js/geometor-stage.js?v=7baf8423"></script>
+  <script src="../../../../../../_static/js/geometor_interactive.js?v=171809dd"></script>
+  <script src="../../../../../../_static/js/margin_notes.js?v=b3cd3304"></script>
+  <script src="../../../../../../_static/js/book_outline.js?v=d1e92592"></script>
+  <script src="../../../../../../_static/js/geometor-time.js?v=d7671eb1"></script>
+  <script src="../../../../../../_static/js/search_highlight.js"></script>
+
+</body>
+</html>

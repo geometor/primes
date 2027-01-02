@@ -26,6 +26,7 @@ Submodules
    /modules/api/src/geometor/primes/goldbach/index
    /modules/api/src/geometor/primes/hofstadter/index
    /modules/api/src/geometor/primes/hpim/index
+   /modules/api/src/geometor/primes/interference/index
    /modules/api/src/geometor/primes/jagged_surface/index
    /modules/api/src/geometor/primes/mertens/index
    /modules/api/src/geometor/primes/modular/index
@@ -109,6 +110,15 @@ Functions
    src.geometor.primes.hpim_page8_residual_identity
    src.geometor.primes.hpim_residual
    src.geometor.primes.hpim_tip_shortfall_exact
+   src.geometor.primes.dirichlet_phasor_chain
+   src.geometor.primes.dual_silence_comparison
+   src.geometor.primes.find_zeta_saddles
+   src.geometor.primes.hardy_Z_approx
+   src.geometor.primes.prime_slit_diffraction
+   src.geometor.primes.riemann_siegel_theta
+   src.geometor.primes.trace_acrylic_caustic_rays
+   src.geometor.primes.zero_slit_prime_spectrum
+   src.geometor.primes.zeta_euler_maclaurin
    src.geometor.primes.atg_birth
    src.geometor.primes.atg_completed_volume_exact
    src.geometor.primes.atg_diameter_budget
@@ -717,6 +727,116 @@ Package Contents
    exact rational Ford-circle abscissa ``p / q`` in ``[0, 1)``.
 
 
+.. py:function:: dirichlet_phasor_chain(sigma: float, t: float, max_n: int = 40) -> list[complex]
+
+   Return partial sums of ``sum_{n=1}^k n^{-sigma} e^{-it ln n}``.
+
+   :param sigma: Real part ``Re(s)``.
+   :param t: Imaginary part ``Im(s)``.
+   :param max_n: Number of phasor steps (must be ``>= 1``).
+
+   :returns: List of length ``max_n + 1`` starting at ``0+0j``.
+
+
+.. py:function:: dual_silence_comparison(n_max: int = 60, t_max: float = 50.0) -> dict[str, Any]
+
+   Pair linear ``1/k`` One Ring prime silence with logarithmic ``ln n`` zeta silence.
+
+   :param n_max: Maximum integer ``n`` for the One Ring return count series.
+   :param t_max: Maximum imaginary height ``t`` for Hardy ``Z(t)`` sampling.
+
+   :returns: Dictionary containing ``n_values``, ``one_ring_returns``, ``prime_silences``,
+             ``t_values``, ``hardy_z``, and ``zeta_zeros``.
+
+
+.. py:function:: find_zeta_saddles(t_max: float = 42.0) -> list[tuple[float, float]]
+
+   Locate and polish critical-strip saddle points where ``zeta'(s) = 0``.
+
+   :param t_max: Maximum imaginary height ``t`` to include.
+
+   :returns: List of ``(sigma, t)`` tuples sorted by ``t`` with ``|zeta'(s)| < 1e-6``.
+
+
+.. py:function:: hardy_Z_approx(t: float, terms: int = 24) -> float
+
+   Evaluate the real-valued Hardy Z-function ``Z(t) = Re(e^{i theta(t)} zeta(1/2 + it))``.
+
+   Changes sign cleanly at every simple nontrivial zero ``gamma_k`` on the
+   critical line.
+
+   :param t: Height along the critical line ``sigma = 1/2``.
+   :param terms: Euler–Maclaurin cutoff passed to :func:`zeta_euler_maclaurin`.
+
+   :returns: Real scalar ``Z(t)``.
+
+
+.. py:function:: prime_slit_diffraction(t: float, max_p: int = 500, sigma: float = 0.5) -> complex
+
+   Compute coherent diffraction amplitude from prime slits positioned at ``ln p``.
+
+   Evaluates ``P(sigma + it) = sum_{p <= max_p} (ln p) * p^{-sigma} * exp(-i t ln p)``,
+   whose negative real peaks align constructively with the Riemann zeros ``gamma_k``.
+
+   :param t: Height along the imaginary axis.
+   :param max_p: Upper bound for prime slits (must be ``>= 2``).
+   :param sigma: Real damping exponent (default ``0.5`` on the critical line).
+
+   :returns: Complex diffraction amplitude.
+
+
+.. py:function:: riemann_siegel_theta(t: float) -> float
+
+   Compute the Riemann–Siegel phase ``theta(t) = Im ln Gamma(1/4 + it/2) - (t/2) ln pi``.
+
+   :param t: Imaginary coordinate along the critical line.
+
+   :returns: Real phase angle ``theta(t)`` in radians.
+
+
+.. py:function:: trace_acrylic_caustic_rays(profile: str = 'cylinder', *, num_rays: int = 40, ior: float = 1.49, bounces: int = 4) -> dict[str, Any]
+
+   Trace 2D meridional Snell-refracted rays inside an acrylic waveguide profile.
+
+   Compares a uniform ``cylinder`` (constant reflection period), a linearly
+   tapered ``cone``, and a logarithmic horn ``r(z) = exp(-1.15 z / L)`` whose
+   width compresses geometrically across multiplicative scales ``r(z_n) = 1/n``.
+
+   :param profile: One of ``"cylinder"``, ``"cone"``, or ``"log_horn"``.
+   :param num_rays: Number of incident rays fanned across the entrance face.
+   :param ior: Index of refraction (default ``1.49`` for optical acrylic / PMMA).
+   :param bounces: Maximum internal wall reflections per ray.
+
+   :returns: Dictionary with ``profile``, ``ior``, ``length``, ``boundary``, ``rays``,
+             and sorted ``bounce_z`` abscissae.
+
+
+.. py:function:: zero_slit_prime_spectrum(x: float, num_zeros: int = 30) -> float
+
+   Evaluate Lanczos-damped Fourier interference from the first ``num_zeros`` Riemann zeros.
+
+   Computes ``-(2 / sqrt(x)) * sum_{k=1}^K sinc(k/(K+1)) * cos(gamma_k * ln x)``,
+   which interferes constructively into sharp spikes at prime powers ``x = p^m``.
+
+   :param x: Positive real coordinate (``x > 1``).
+   :param num_zeros: Number of Riemann zeros from ``RIEMANN_ZEROS_100`` (``1..100``).
+
+   :returns: Real spectral amplitude (peaks positively at primes and prime powers).
+
+
+.. py:function:: zeta_euler_maclaurin(s: complex, terms: int = 24) -> complex
+
+   Evaluate the Riemann zeta function via 5-term Euler–Maclaurin continuation.
+
+   Accurate to ``~1e-12`` near the first Riemann zero and ``~1e-7`` near
+   ``t = 50`` with ``terms = 24`` (pure stdlib complex arithmetic).
+
+   :param s: Complex evaluation point (must avoid the simple pole at ``s = 1``).
+   :param terms: Direct partial-sum cutoff ``N >= 4``.
+
+   :returns: Complex value ``zeta(s)``.
+
+
 .. py:function:: atg_birth(k: int) -> tuple[sympy.Integer, sympy.Integer, sympy.Integer]
 
    Return the exact parabolic birth vertex ``P_k = (k, k, k^2)``.
@@ -1283,6 +1403,6 @@ Package Contents
 
 
 .. py:data:: __version__
-   :value: '0.12.0'
+   :value: '0.13.0'
 
 

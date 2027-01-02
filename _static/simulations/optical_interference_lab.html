@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical Caustics &amp; Prime Interference Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#070b11;color:#ece7dc;font:13px system-ui,-apple-system,sans-serif}
+main{max-width:1120px;margin:auto;padding:14px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:21px;font-weight:500;letter-spacing:-.4px;margin:2px 0}
+.eyebrow{font:10px ui-monospace,monospace;letter-spacing:2.5px;color:#7fa0be}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tab{background:#0e1520;color:#b8c8dc;border:1px solid #283548;border-radius:8px;padding:8px 13px;font:12.5px inherit;cursor:pointer}
+.tab:hover{border-color:#f0be59}
+.tab.active{background:rgba(56,189,248,.18);border-color:#38bdf8;color:#d6f3ff;font-weight:600}
+.panel{margin-top:10px;background:#0d131d;border:1px solid #243144;border-radius:12px;padding:11px 13px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+button,select{background:#121b28;color:#ece7dc;border:1px solid #2c3b50;border-radius:7px;padding:6px 10px;font:12px inherit;cursor:pointer}
+button:hover,select:hover{border-color:#f0be59}
+button.active{background:rgba(240,190,89,.18);border-color:#f0be59;color:#ffe4a1;font-weight:600}
+label{display:flex;align-items:center;gap:6px;color:#9eb2c9;font-size:12px}
+input[type=range]{accent-color:#38bdf8;width:120px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.card{background:#080d14;border:1px solid #233042;border-radius:11px;overflow:hidden;position:relative}
+.card-head{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid #1b2636;font:11px ui-monospace,monospace;color:#8fa6bf;letter-spacing:.06em;text-transform:uppercase}
+.card-head b{color:#f0be59;font-size:11.5px;text-transform:none;letter-spacing:0}
+canvas{display:block;width:100%;height:390px}
+.conf-wrap canvas{height:510px;cursor:crosshair}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:10px}
+.stat{background:#0a1019;border:1px solid #222f40;border-radius:8px;padding:8px 10px}
+.stat small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#8ba0b8}
+.stat b{display:block;font:14px ui-monospace,monospace;color:#f0be59;margin-top:3px}
+.hidden{display:none !important}
+.note{font-size:11.5px;color:#8da2ba;line-height:1.55;margin-top:9px}
+@media(max-width:780px){.split{grid-template-columns:1fr}canvas{height:310px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <div class="eyebrow">GEOMETOR · STUDY #5 · LIGHT &amp; INTERFERENCE</div>
+    <h1>Caustics vs. Coherent Prime Interference</h1>
+  </div>
+  <div class="controls">
+    <button id="audioBtn" type="button">🔇 Audio</button>
+    <button id="fsBtn" type="button" title="Toggle fullscreen">⛶</button>
+  </div>
+</header>
+
+<div class="tabs">
+  <button class="tab active" data-tab="caustics" type="button">1 · Ray Caustics vs. Wave Optics</button>
+  <button class="tab" data-tab="dual" type="button">2 · Dual Silence (1/k ↔ ln n)</button>
+  <button class="tab" data-tab="conformal" type="button">3 · Conformal ζ(s) ↔ L3 Webs</button>
+</div>
+
+<!-- TAB 1: CAUSTICS VS WAVE OPTICS -->
+<section id="pane-caustics">
+  <div class="panel controls">
+    <span style="color:#7fa0be;font:10.5px ui-monospace,monospace;letter-spacing:.08em">GUIDE</span>
+    <button data-prof="cylinder" class="active" type="button">Uniform Cylinder</button>
+    <button data-prof="cone" type="button">Tapered Cone</button>
+    <button data-prof="log_horn" type="button">Logarithmic Horn (ln n)</button>
+    <label>IOR <input id="iorSlider" type="range" min="1.15" max="2.10" step="0.01" value="1.49"><span id="iorVal">1.49</span></label>
+    <label>σ <input id="sigSlider" type="range" min="0.15" max="1.25" step="0.01" value="0.50"><span id="sigVal">0.50</span></label>
+    <button id="snapHalf" type="button">Snap σ=½</button>
+    <label>Slits <input id="slitSlider" type="range" min="20" max="400" step="10" value="200"><span id="slitVal">200</span></label>
+    <label>t <input id="tSlider" type="range" min="10" max="46" step="0.05" value="14.13"><span id="tVal">14.13</span></label>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="card-head"><span>Geometric Optics · Acrylic Guide</span><b id="causticTitle">Uniform Cylinder</b></div>
+      <canvas id="cvCaustic"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>Wave Optics · |ζ(s)|² vs Prime Slits</span><b id="waveTitle">Critical Line σ = 0.50</b></div>
+      <canvas id="cvWave"></canvas>
+    </div>
+  </div>
+  <div class="metrics" id="causticStats"></div>
+</section>
+
+<!-- TAB 2: DUAL SILENCE OBSERVATORY -->
+<section id="pane-dual" class="hidden">
+  <div class="panel controls">
+    <button id="dualPlay" type="button" class="active">Ⅱ Pause</button>
+    <button data-dp="12" type="button">n = 12 (Echo)</button>
+    <button data-dp="13" type="button">n = 13 (Silence)</button>
+    <button data-dp="113" type="button">n = 113 (Silence)</button>
+    <button data-dt="14.1347" type="button">γ₁ = 14.135</button>
+    <button data-dt="21.0220" type="button">γ₂ = 21.022</button>
+    <button data-dt="25.0109" type="button">γ₃ = 25.011</button>
+    <label style="margin-left:auto">Cross-fade <input id="xfade" type="range" min="0" max="1" step="0.01" value="0.50"></label>
+  </div>
+  <div class="split">
+    <div class="card">
+      <div class="card-head"><span>n-Space · Mac's One Ring (1/k)</span><b id="orHead">n = 13 · PRIME SILENCE</b></div>
+      <canvas id="cvRing"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-head"><span>t-Space · Optical Zeta (ln n)</span><b id="ozHead">t = 14.135 · ZERO SILENCE</b></div>
+      <canvas id="cvZetaTank"></canvas>
+    </div>
+  </div>
+  <div class="metrics" id="dualStats"></div>
+</section>
+
+<!-- TAB 3: CONFORMAL ZETA GRID <-> L3 WEBS -->
+<section id="pane-conformal" class="hidden">
+  <div class="panel controls">
+    <label><input id="chkHeat" type="checkbox" checked>log(1+|ζ|²) field</label>
+    <label><input id="chkRe" type="checkbox" checked><span style="color:#38bdf8">Re ζ = c</span></label>
+    <label><input id="chkIm" type="checkbox" checked><span style="color:#f0be59">Im ζ = c</span></label>
+    <label><input id="chkL3" type="checkbox" checked><span style="color:#c084fc">L3 / Elliptic Caustic Web</span></label>
+    <span id="confHover" style="margin-left:auto;font:12px ui-monospace,monospace;color:#cfe7ff">Hover grid to inspect s, ζ(s), |ζ'|</span>
+  </div>
+  <div class="card conf-wrap" style="margin-top:10px">
+    <div class="card-head"><span>Orthogonal Conformal Web · σ ∈ [−0.15, 2.75], t ∈ [10, 42]</span><b><span style="color:#4ade80">● Zeros ρₖ</span> &nbsp; <span style="color:#fb7185">◆ Saddles ζ'(s)=0</span></b></div>
+    <canvas id="cvConf"></canvas>
+  </div>
+  <div class="metrics" id="confStats"></div>
+</section>
+
+<div class="note">
+  Pure geometric refraction produces bright <b>caustic folds</b> (catastrophe envelopes); coherent wave summation produces exact <b>destructive interference</b> at Riemann zeros (<code>ζ(½+iγₖ)=0</code>) dual to constructive diffraction spikes at prime slits (<code>ln p</code>). Live Euler–Maclaurin continuation runs in pure JavaScript (exact to <code>~10⁻¹²</code> near <code>γ₁</code>).
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id),TAU=Math.PI*2;
+const ZEROS=[14.13472514,21.02203964,25.01085758,30.42487613,32.93506159,37.58617816,40.91871901,43.32707328];
+const SADDLES=[[2.4632,23.2983],[1.2865,31.7083],[2.3076,38.4900]];
+const BERN=[[2,1/6,2],[4,-1/30,24],[6,1/42,720],[8,-1/30,40320],[10,5/66,3628800]];
+
+// Complex math helpers
+const cAdd=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+const cSub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
+const cMul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];
+const cDiv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]};
+const cAbs2=a=>a[0]*a[0]+a[1]*a[1];
+const cPowInt=(n,s)=>{const ln=Math.log(n),m=Math.exp(-ln*s[0]),ph=-ln*s[1];return[m*Math.cos(ph),m*Math.sin(ph)]};
+
+function zetaEM(sig,t,N=20){
+  const s=[sig,t];
+  if(Math.hypot(sig-1,t)<1e-6)return[1e6,0];
+  let sum=[0,0];
+  for(let n=1;n<N;n++){const v=cPowInt(n,s);sum[0]+=v[0];sum[1]+=v[1]}
+  const ns=cPowInt(N,s);
+  const intTerm=cDiv(cPowInt(N,[sig-1,t]),cSub(s,[1,0]));
+  sum[0]+=intTerm[0]+0.5*ns[0];
+  sum[1]+=intTerm[1]+0.5*ns[1];
+  const invN2=1/(N*N);
+  let powN=[ns[0]/N,ns[1]/N],coeff=[1,0];
+  for(let i=0;i<BERN.length;i++){
+    const [twoK,b2k,fac]=BERN[i];
+    if(i===0)coeff=[sig,t];
+    else{
+      coeff=cMul(coeff,[sig+twoK-3,t]);
+      coeff=cMul(coeff,[sig+twoK-2,t]);
+      powN=[powN[0]*invN2,powN[1]*invN2];
+    }
+    const w=b2k/fac,term=cMul(coeff,powN);
+    sum[0]+=w*term[0];sum[1]+=w*term[1];
+  }
+  return sum;
+}
+function zetaDeriv(sig,t){
+  const e=1e-4,a=zetaEM(sig+e,t),b=zetaEM(sig-e,t);
+  return[(a[0]-b[0])/(2*e),(a[1]-b[1])/(2*e)];
+}
+const PRIMES=(()=>{
+  const lim=400,sv=new Uint8Array(lim+1).fill(1),out=[];
+  for(let i=2;i<=lim;i++)if(sv[i]){out.push(i);for(let j=i*i;j<=lim;j+=i)sv[j]=0}
+  return out;
+})();
+function primeSlit(t,sig,maxP){
+  let re=0,im=0;
+  for(const p of PRIMES){
+    if(p>maxP)break;
+    const lnp=Math.log(p),amp=lnp*Math.pow(p,-sig),ph=-t*lnp;
+    re+=amp*Math.cos(ph);im+=amp*Math.sin(ph);
+  }
+  return[re,im];
+}
+function properDivs(n){
+  const out=[];
+  for(let d=2;d*d<=n;d++)if(n%d===0){out.push(d);if(d!==n/d)out.push(n/d)}
+  return out.sort((a,b)=>a-b);
+}
+function prepCanvas(cv){
+  const dpr=window.devicePixelRatio||1,r=cv.getBoundingClientRect();
+  const w=Math.max(200,Math.round(r.width*dpr)),h=Math.max(200,Math.round(r.height*dpr));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return{ctx,W:r.width,H:r.height};
+}
+
+// Audio (optional, mute by default)
+let audioOn=false,actx=null;
+function ping(freq,amp=0.06,dur=0.8){
+  if(!audioOn)return;
+  try{
+    if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    const now=actx.currentTime,osc=actx.createOscillator(),g=actx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(freq,now);
+    g.gain.setValueAtTime(0.0001,now);
+    g.gain.exponentialRampToValueAtTime(amp,now+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,now+dur);
+    osc.connect(g);g.connect(actx.destination);osc.start(now);osc.stop(now+dur+0.04);
+  }catch{}
+}
+
+// State
+let activeTab='caustics',profile='cylinder',ior=1.49,sigma=0.50,maxP=200,tCur=14.1347;
+let dualN=13,dualT=14.1347,dualPlaying=true,animPhase=0,confCache=null;
+
+// ── TAB 1: RAY CAUSTICS ──
+function wallR(z,L,prof){
+  const u=z/L;
+  if(prof==='cylinder')return[1,0];
+  if(prof==='cone')return[1-0.55*u,-0.55/L];
+  const r=Math.exp(-1.15*u);return[r,-1.15*r/L];
+}
+function drawCaustics(){
+  const {ctx,W,H}=prepCanvas($('cvCaustic'));
+  ctx.clearRect(0,0,W,H);
+  const L=12.0,nRays=56,bounces=6;
+  const padX=34,padY=34;
+  const scX=(W-2*padX)/(L+1.2),scY=(H*0.56)/2.1;
+  const ox=padX+0.8*scX,oy=H*0.44;
+  const mp=(z,y)=>[ox+z*scX,oy-y*scY];
+
+  // Acrylic boundary
+  ctx.beginPath();
+  for(let i=0;i<=80;i++){const z=L*i/80,[r]=wallR(z,L,profile),[x,y]=mp(z,r);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+  for(let i=80;i>=0;i--){const z=L*i/80,[r]=wallR(z,L,profile),[x,y]=mp(z,-r);ctx.lineTo(x,y)}
+  ctx.closePath();
+  ctx.fillStyle='rgba(56,189,248,0.06)';ctx.fill();
+  ctx.strokeStyle='#4c7698';ctx.lineWidth=1.8;ctx.stroke();
+
+  // Additive ray tracing for luminous caustic folds
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  let bounceCnt=0;
+  for(let ri=0;ri<nRays;ri++){
+    const frac=-0.88+1.76*ri/(nRays-1);
+    let z=0,y=frac*0.92;
+    const inc=0.62*frac+0.24*(ri%2? -1:1);
+    const st=Math.max(-0.98,Math.min(0.98,Math.sin(inc)/ior));
+    let vz=Math.sqrt(1-st*st),vy=st;
+    const pts=[[z-0.75,y-0.75*Math.tan(inc)],[z,y]];
+    const dz=0.04;
+    for(let b=0;b<bounces;b++){
+      let hit=false;
+      while(z+dz<=L){
+        const zn=z+dz,yn=y+vy*(dz/Math.max(vz,0.08)),[rn]=wallR(zn,L,profile);
+        if(Math.abs(yn)>=rn){
+          const [rc]=wallR(z,L,profile),sgn=yn>=0?1:-1;
+          const a=Math.max(0,rc-sgn*y)/Math.max(1e-6,(rc-sgn*y)+(sgn*yn-rn));
+          z+=a*dz;const [rh,dr]=wallR(z,L,profile);y=sgn*rh;
+          pts.push([z,y]);bounceCnt++;
+          let nx=-sgn*dr,ny=sgn,nl=Math.hypot(nx,ny);nx/=nl;ny/=nl;
+          const d=vz*nx+vy*ny;vz-=2*d*nx;vy-=2*d*ny;
+          const vn=Math.hypot(vz,vy);vz/=vn;vy/=vn;
+          if(vz<0.12){vz=0.12;const vn2=Math.hypot(vz,vy);vz/=vn2;vy/=vn2}
+          z+=0.02*vz;y+=0.02*vy;hit=true;break;
+        }
+        z=zn;y=yn;
+      }
+      if(!hit){pts.push([L,y+vy*((L-z)/Math.max(vz,0.08))]);break}
+    }
+    ctx.beginPath();
+    pts.forEach((p,k)=>{const [x,yy]=mp(p[0],p[1]);k?ctx.lineTo(x,yy):ctx.moveTo(x,yy)});
+    ctx.strokeStyle=profile==='log_horn'?'rgba(240,190,89,0.22)':profile==='cone'?'rgba(74,222,128,0.18)':'rgba(56,189,248,0.18)';
+    ctx.lineWidth=1.15;ctx.stroke();
+  }
+  ctx.restore();
+
+  // Bottom mini nephroid cross-section caustic preview
+  const cx=W*0.5,cy=H*0.84,R=Math.min(48,H*0.13);
+  ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.strokeStyle='rgba(120,165,205,0.45)';ctx.lineWidth=1.3;ctx.stroke();
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let i=-14;i<=14;i++){
+    const yy=i/15*R*0.92,th=Math.asin(yy/R),p1x=cx-R*Math.cos(th),p1y=cy-yy;
+    const ang=Math.PI-2*th;
+    const p2x=cx+R*Math.cos(ang),p2y=cy-R*Math.sin(ang);
+    ctx.strokeStyle='rgba(240,190,89,0.24)';ctx.lineWidth=0.9;
+    ctx.beginPath();ctx.moveTo(cx-R*1.4,p1y);ctx.lineTo(p1x,p1y);ctx.lineTo(p2x,p2y);ctx.stroke();
+  }
+  ctx.restore();
+  ctx.fillStyle='#89a3bd';ctx.font='10.5px ui-monospace,monospace';ctx.textAlign='left';
+  ctx.fillText('Cross-section nephroid caustic',cx+R+14,cy+4);
+  ctx.fillText(profile==='log_horn'?'r(z)=exp(−1.15·z/L) · multi-scale folds':profile==='cone'?'r(z)=1−0.55·z/L · linear taper':'r(z)=1.0 · uniform periodic bounces',14,H-14);
+  $('causticTitle').textContent=profile==='log_horn'?'Logarithmic Horn (ln n)':profile==='cone'?'Tapered Cone':'Uniform Cylinder';
+  return bounceCnt;
+}
+
+function drawWavePanel(bounceCnt){
+  const {ctx,W,H}=prepCanvas($('cvWave'));
+  ctx.clearRect(0,0,W,H);
+  const t0=10,t1=46,steps=180;
+  const padL=40,padR=16,padT=20,padB=32,pw=W-padL-padR,ph=H-padT-padB;
+  const zVals=[],pVals=[];
+  let zMax=1e-6,pMax=1e-6;
+  for(let i=0;i<=steps;i++){
+    const t=t0+(t1-t0)*i/steps;
+    const zv=cAbs2(zetaEM(sigma,t,20));
+    const pv=cAbs2(primeSlit(t,sigma,maxP));
+    zVals.push(zv);pVals.push(pv);
+    if(zv>zMax)zMax=zv;if(pv>pMax)pMax=pv;
+  }
+  const toX=t=>padL+(t-t0)/(t1-t0)*pw;
+  // Grid + zero ticks
+  ZEROS.forEach((g,k)=>{
+    if(g<t0||g>t1)return;
+    const x=toX(g);ctx.strokeStyle='rgba(74,222,128,0.22)';ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(x,padT);ctx.lineTo(x,padT+ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#4ade80';ctx.font='9.5px ui-monospace,monospace';ctx.textAlign='center';
+    ctx.fillText(`γ${k+1}`,x,padT+ph+13);
+  });
+  // Plot |zeta|^2 (emerald)
+  ctx.beginPath();
+  zVals.forEach((v,i)=>{const x=padL+pw*i/steps,y=padT+ph*(1-Math.min(1,v/Math.max(1.8,zMax*0.85)));i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+  ctx.strokeStyle='#4ade80';ctx.lineWidth=2.0;ctx.stroke();
+  // Plot |P|^2 prime-slit diffraction (gold)
+  ctx.beginPath();
+  pVals.forEach((v,i)=>{const x=padL+pw*i/steps,y=padT+ph*(1-Math.min(1,v/pMax));i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+  ctx.strokeStyle='rgba(240,190,89,0.88)';ctx.lineWidth=1.55;ctx.stroke();
+
+  // Active t cursor
+  const cx=toX(tCur);
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(cx,padT);ctx.lineTo(cx,padT+ph);ctx.stroke();
+
+  // Dirichlet phasor spiral inset (top-right)
+  const ix=W-88,iy=padT+78,ir=64;
+  ctx.fillStyle='rgba(7,11,17,0.86)';ctx.strokeStyle='#2a394e';ctx.lineWidth=1;
+  ctx.beginPath();ctx.roundRect(ix-ir-10,iy-ir-10,2*ir+20,2*ir+20,8);ctx.fill();ctx.stroke();
+  let ax=0,ay=0;const chain=[[0,0]];let mR=1;
+  for(let n=1;n<=28;n++){const v=cPowInt(n,[sigma,tCur]);ax+=v[0];ay+=v[1];chain.push([ax,ay]);mR=Math.max(mR,Math.hypot(ax,ay))}
+  const psc=ir*0.82/mR;
+  ctx.beginPath();chain.forEach((q,k)=>{const px=ix+q[0]*psc,py=iy-q[1]*psc;k?ctx.lineTo(px,py):ctx.moveTo(px,py)});
+  ctx.strokeStyle='#38bdf8';ctx.lineWidth=1.4;ctx.stroke();
+  ctx.beginPath();ctx.arc(ix,iy,3,0,TAU);ctx.fillStyle='#4ade80';ctx.fill();
+  const endZ=zetaEM(sigma,tCur,24);
+  ctx.beginPath();ctx.arc(ix+endZ[0]*psc,iy-endZ[1]*psc,3.5,0,TAU);ctx.fillStyle='#f0be59';ctx.fill();
+  ctx.fillStyle='#9eb2c9';ctx.font='9.5px ui-monospace,monospace';ctx.textAlign='center';
+  ctx.fillText('Dirichlet spiral',ix,iy+ir+2);
+
+  // Legend
+  ctx.textAlign='left';ctx.font='10.5px ui-monospace,monospace';
+  ctx.fillStyle='#4ade80';ctx.fillText('— |ζ(σ+it)|² (zeros=silence)',padL+6,padT+12);
+  ctx.fillStyle='#f0be59';ctx.fillText('— |P(σ+it)|² (prime-slit peaks)',padL+6,padT+26);
+  $('waveTitle').textContent=`σ = ${sigma.toFixed(2)}${Math.abs(sigma-0.5)<0.015?' · Critical Line':''}`;
+  const pz=primeSlit(tCur,sigma,maxP);
+  $('causticStats').innerHTML=[
+    ['Guide Bounces',`${bounceCnt} hits`],
+    ['Active s',`${sigma.toFixed(2)} + ${tCur.toFixed(2)}i`],
+    ['|ζ(s)|²',cAbs2(endZ).toFixed(4)],
+    ['|P(s)|² (Slits)',cAbs2(pz).toFixed(1)],
+    ['Nearest Zero γₖ',`γ = ${ZEROS.reduce((b,g)=>Math.abs(g-tCur)<Math.abs(b-tCur)?g:b,ZEROS[0]).toFixed(4)}`],
+  ].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');
+}
+
+// ── TAB 2: DUAL SILENCE OBSERVATORY ──
+function drawDual(){
+  const xfade=+$('xfade').value;
+  // Left: Mac's One Ring (n-space)
+  const r1=prepCanvas($('cvRing'));
+  {
+    const {ctx,W,H}=r1;ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=0.35+0.65*(1-xfade*0.5);
+    const cx=W/2,cy=H/2,R=Math.min(W,H)*0.41;
+    const divs=properDivs(dualN),isP=divs.length===0;
+    ctx.strokeStyle=isP?'#4ade80':'#fb7185';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.stroke();
+    // Ripples for each divisor k
+    for(let k=2;k<dualN;k++){
+      const phase=((dualN/k)%1+animPhase*0.25)%1;
+      const rad=R*phase,hit=divs.includes(k);
+      ctx.beginPath();ctx.arc(cx,cy,rad,0,TAU);
+      ctx.strokeStyle=hit?'rgba(251,113,133,0.75)':'rgba(56,189,248,0.22)';
+      ctx.lineWidth=hit?2.0:1.0;ctx.stroke();
+    }
+    ctx.fillStyle=isP?'#4ade80':'#ece7dc';ctx.font='bold 40px ui-monospace,monospace';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(String(dualN),cx,cy);
+    ctx.font='12px ui-monospace,monospace';ctx.fillStyle=isP?'#4ade80':'#fb7185';
+    ctx.fillText(isP?'PRIME SILENCE (0 returns)':`${divs.length} echoes: ${divs.slice(0,5).join(',')}`,cx,cy+R+18);
+    $('orHead').textContent=`n = ${dualN} · ${isP?'PRIME SILENCE':'COMPOSITE ECHO'}`;
+    ctx.globalAlpha=1;
+  }
+  // Right: Optical Zeta Wave Tank (t-space)
+  const r2=prepCanvas($('cvZetaTank'));
+  {
+    const {ctx,W,H}=r2;ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha=0.35+0.65*(0.5+xfade*0.5);
+    const cx=W/2,cy=H/2,R=Math.min(W,H)*0.40;
+    const z=zetaEM(0.5,dualT,24),mag=Math.hypot(z[0],z[1]),isZero=mag<0.08;
+    // Concentric logarithmic-phase rings
+    for(let n=1;n<=18;n++){
+      const ph=(dualT*Math.log(n)+animPhase*0.8)%TAU;
+      const rr=R*(0.15+0.85*(n/18));
+      const amp=Math.pow(n,-0.5);
+      ctx.beginPath();ctx.arc(cx,cy,rr,ph,ph+1.7*amp+0.4);
+      ctx.strokeStyle=isZero?`rgba(74,222,128,${0.25+0.4*amp})`:`rgba(240,190,89,${0.22+0.5*amp})`;
+      ctx.lineWidth=2.1;ctx.stroke();
+    }
+    ctx.strokeStyle=isZero?'#4ade80':'#f0be59';ctx.lineWidth=2.2;
+    ctx.beginPath();ctx.arc(cx,cy,R,0,TAU);ctx.stroke();
+    // Center phasor vector
+    const px=cx+z[0]*R*0.42,py=cy-z[1]*R*0.42;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(px,py);ctx.strokeStyle=isZero?'#4ade80':'#f0be59';ctx.lineWidth=2.5;ctx.stroke();
+    ctx.beginPath();ctx.arc(cx,cy,5,0,TAU);ctx.fillStyle=isZero?'#4ade80':'#ece7dc';ctx.fill();
+    ctx.font='bold 18px ui-monospace,monospace';ctx.fillStyle=isZero?'#4ade80':'#f0be59';ctx.textAlign='center';
+    ctx.fillText(`|ζ| = ${mag.toFixed(3)}`,cx,cy+R+18);
+    $('ozHead').textContent=`t = ${dualT.toFixed(3)} · ${isZero?'ZERO SILENCE':'ACTIVE WAVE'}`;
+    ctx.globalAlpha=1;
+    $('dualStats').innerHTML=[
+      ['One Ring Beat',`n = ${dualN}`],
+      ['Linear 1/k Returns',`${properDivs(dualN).length}`],
+      ['Optical Height',`t = ${dualT.toFixed(4)}`],
+      ['|ζ(½+it)|',mag.toFixed(4)],
+      ['Phase Law','1/k (left) ↔ ln n (right)'],
+    ].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');
+  }
+}
+
+// ── TAB 3: CONFORMAL ZETA WEB <-> L3 ──
+const C_SIG0=-0.15,C_SIG1=2.75,C_T0=10.0,C_T1=42.0,GW=116,GH=128;
+function buildConfCache(){
+  if(confCache)return confCache;
+  const re=new Float32Array(GW*GH),im=new Float32Array(GW*GH),lm=new Float32Array(GW*GH);
+  let maxL=1e-6;
+  for(let j=0;j<GH;j++){
+    const t=C_T0+(C_T1-C_T0)*j/(GH-1);
+    for(let i=0;i<GW;i++){
+      const s=C_SIG0+(C_SIG1-C_SIG0)*i/(GW-1);
+      const z=zetaEM(s,t,20),idx=j*GW+i;
+      re[idx]=z[0];im[idx]=z[1];
+      const v=Math.log1p(cAbs2(z));lm[idx]=v;if(v>maxL)maxL=v;
+    }
+  }
+  confCache={re,im,lm,maxL};return confCache;
+}
+function drawContours(ctx,grid,levels,color,lw,toX,toY){
+  ctx.strokeStyle=color;ctx.lineWidth=lw;
+  for(const lv of levels){
+    ctx.beginPath();
+    for(let j=0;j<GH-1;j++){
+      const t0=C_T0+(C_T1-C_T0)*j/(GH-1),t1=C_T0+(C_T1-C_T0)*(j+1)/(GH-1);
+      for(let i=0;i<GW-1;i++){
+        const s0=C_SIG0+(C_SIG1-C_SIG0)*i/(GW-1),s1=C_SIG0+(C_SIG1-C_SIG0)*(i+1)/(GW-1);
+        const v00=grid[j*GW+i]-lv,v10=grid[j*GW+i+1]-lv,v11=grid[(j+1)*GW+i+1]-lv,v01=grid[(j+1)*GW+i]-lv;
+        const pts=[];
+        if((v00<0)!==(v10<0))pts.push([s0+(s1-s0)*v00/(v00-v10),t0]);
+        if((v10<0)!==(v11<0))pts.push([s1,t0+(t1-t0)*v10/(v10-v11)]);
+        if((v11<0)!==(v01<0))pts.push([s1+(s0-s1)*v11/(v11-v01),t1]);
+        if((v01<0)!==(v00<0))pts.push([s0,t1+(t0-t1)*v01/(v01-v00)]);
+        if(pts.length>=2){ctx.moveTo(toX(pts[0][0]),toY(pts[0][1]));ctx.lineTo(toX(pts[1][0]),toY(pts[1][1]))}
+      }
+    }
+    ctx.stroke();
+  }
+}
+function drawConformal(){
+  const {ctx,W,H}=prepCanvas($('cvConf'));
+  ctx.clearRect(0,0,W,H);
+  const {re,im,lm,maxL}=buildConfCache();
+  const padL=48,padR=20,padT=18,padB=34,pw=W-padL-padR,ph=H-padT-padB;
+  const toX=s=>padL+(s-C_SIG0)/(C_SIG1-C_SIG0)*pw;
+  const toY=t=>padT+(1-(t-C_T0)/(C_T1-C_T0))*ph;
+
+  if($('chkHeat').checked){
+    const cw=pw/(GW-1),ch=ph/(GH-1);
+    for(let j=0;j<GH-1;j++)for(let i=0;i<GW-1;i++){
+      const u=Math.min(1,lm[j*GW+i]/(maxL*0.85));
+      const r=Math.round(8+28*u*u),g=Math.round(14+64*u),b=Math.round(24+110*u);
+      ctx.fillStyle=`rgb(${r},${g},${b})`;
+      ctx.fillRect(padL+i*cw,padT+(GH-2-j)*ch,cw+1,ch+1);
+    }
+  }
+  const lvls=[-2,-1.5,-1,-0.5,0.5,1,1.5,2,2.5];
+  if($('chkRe').checked){drawContours(ctx,re,lvls,'rgba(56,189,248,0.42)',0.9,toX,toY);drawContours(ctx,re,[0],'rgba(56,189,248,0.92)',1.7,toX,toY)}
+  if($('chkIm').checked){drawContours(ctx,im,lvls,'rgba(240,190,89,0.42)',0.9,toX,toY);drawContours(ctx,im,[0],'rgba(240,190,89,0.92)',1.7,toX,toY)}
+
+  // Optional L3 / confocal elliptic caustic overlay
+  if($('chkL3').checked){
+    ctx.save();ctx.strokeStyle='rgba(192,132,252,0.34)';ctx.lineWidth=1.1;ctx.setLineDash([5,5]);
+    const fx=toX(0.5),fy=toY(25.01);
+    for(const rx of [0.22,0.38,0.56,0.78]){
+      ctx.beginPath();ctx.ellipse(fx,fy,rx*pw,rx*ph*0.42,0,0,TAU);ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // Critical line sigma=1/2
+  ctx.strokeStyle='rgba(74,222,128,0.65)';ctx.lineWidth=1.3;ctx.setLineDash([6,4]);
+  ctx.beginPath();ctx.moveTo(toX(0.5),padT);ctx.lineTo(toX(0.5),padT+ph);ctx.stroke();ctx.setLineDash([]);
+
+  // Zeros & saddles
+  ZEROS.forEach((g,k)=>{if(g>=C_T0&&g<=C_T1){
+    const x=toX(0.5),y=toY(g);ctx.fillStyle='#4ade80';ctx.beginPath();ctx.arc(x,y,5,0,TAU);ctx.fill();
+    ctx.font='bold 10.5px ui-monospace,monospace';ctx.textAlign='right';
+    ctx.lineWidth=3.5;ctx.strokeStyle='#070b11ee';ctx.strokeText(`γ${k+1}`,x-9,y+3.5);
+    ctx.fillText(`γ${k+1}`,x-9,y+3.5);
+  }});
+  SADDLES.forEach(([ss,tt],k)=>{
+    const x=toX(ss),y=toY(tt);ctx.fillStyle='#fb7185';
+    ctx.beginPath();ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath();ctx.fill();
+    ctx.textAlign='left';ctx.lineWidth=3.5;ctx.strokeStyle='#070b11ee';ctx.strokeText(`s${k+1}`,x+9,y+3.5);
+    ctx.fillText(`s${k+1}`,x+9,y+3.5);
+  });
+  // Axes labels
+  ctx.fillStyle='#8fa6bf';ctx.font='10.5px ui-monospace,monospace';ctx.textAlign='center';
+  for(const s of [0,0.5,1,1.5,2,2.5])ctx.fillText(s.toFixed(1),toX(s),padT+ph+16);
+  ctx.textAlign='right';
+  for(const t of [10,15,20,25,30,35,40])ctx.fillText(String(t),padL-7,toY(t)+3);
+  $('confStats').innerHTML=[
+    ['Critical Line','σ = 0.50 (emerald)'],
+    ['Zeros Shown',`${ZEROS.filter(g=>g<=C_T1).length} (γ₁–γ₇)`],
+    ['Saddles ζ\'(s)=0','s₁(2.46,23.30) · s₂(1.29,31.71) · s₃(2.31,38.49)'],
+    ['Conformal Rule','Re ζ=c ⊥ Im ζ=c everywhere except ζ\'=0'],
+  ].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${v}</b></div>`).join('');
+}
+
+function renderActive(){
+  if(activeTab==='caustics'){const b=drawCaustics();drawWavePanel(b)}
+  else if(activeTab==='dual')drawDual();
+  else drawConformal();
+}
+function switchTab(tab){
+  activeTab=tab;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  ['caustics','dual','conformal'].forEach(k=>$(`pane-${k}`).classList.toggle('hidden',k!==tab));
+  renderActive();
+}
+
+// Wire controls
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+document.querySelectorAll('[data-prof]').forEach(b=>b.onclick=()=>{
+  profile=b.dataset.prof;
+  document.querySelectorAll('[data-prof]').forEach(x=>x.classList.toggle('active',x===b));
+  renderActive();
+});
+$('iorSlider').oninput=e=>{ior=+e.target.value;$('iorVal').textContent=ior.toFixed(2);renderActive()};
+$('sigSlider').oninput=e=>{sigma=+e.target.value;$('sigVal').textContent=sigma.toFixed(2);renderActive()};
+$('snapHalf').onclick=()=>{sigma=0.5;$('sigSlider').value='0.50';$('sigVal').textContent='0.50';renderActive()};
+$('slitSlider').oninput=e=>{maxP=+e.target.value;$('slitVal').textContent=maxP;renderActive()};
+$('tSlider').oninput=e=>{tCur=+e.target.value;$('tVal').textContent=tCur.toFixed(2);renderActive()};
+$('dualPlay').onclick=()=>{dualPlaying=!dualPlaying;$('dualPlay').textContent=dualPlaying?'Ⅱ Pause':'▶ Play';$('dualPlay').classList.toggle('active',dualPlaying)};
+document.querySelectorAll('[data-dp]').forEach(b=>b.onclick=()=>{dualN=+b.dataset.dp;ping(properDivs(dualN).length?240:440);drawDual()});
+document.querySelectorAll('[data-dt]').forEach(b=>b.onclick=()=>{dualT=+b.dataset.dt;ping(330);drawDual()});
+$('xfade').oninput=drawDual;
+['chkHeat','chkRe','chkIm','chkL3'].forEach(id=>$(id).onchange=drawConformal);
+$('audioBtn').onclick=()=>{audioOn=!audioOn;$('audioBtn').textContent=audioOn?'🔊 Audio':'🔇 Audio';if(audioOn)ping(440)};
+$('fsBtn').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{}};
+$('cvConf').addEventListener('pointermove',ev=>{
+  const r=$('cvConf').getBoundingClientRect(),padL=48,padR=20,padT=18,padB=34;
+  const s=C_SIG0+(ev.clientX-r.left-padL)/(r.width-padL-padR)*(C_SIG1-C_SIG0);
+  const t=C_T1-(ev.clientY-r.top-padT)/(r.height-padT-padB)*(C_T1-C_T0);
+  if(s<C_SIG0||s>C_SIG1||t<C_T0||t>C_T1)return;
+  const z=zetaEM(s,t,20),zd=zetaDeriv(s,t);
+  $('confHover').textContent=`s=${s.toFixed(2)}+${t.toFixed(2)}i  ζ=${z[0].toFixed(2)}${z[1]>=0?'+':''}${z[1].toFixed(2)}i  |ζ|²=${cAbs2(z).toFixed(2)}  |ζ'|=${Math.hypot(zd[0],zd[1]).toFixed(2)}`;
+});
+window.addEventListener('resize',renderActive);
+
+// Query param (?tab=caustics|dual|conformal)
+const qs=new URLSearchParams(location.search);
+const initTab=qs.get('tab');
+if(initTab==='dual'||initTab==='conformal')switchTab(initTab);else switchTab('caustics');
+
+function loop(){
+  if(activeTab==='dual'&&dualPlaying){animPhase+=0.03;drawDual()}
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

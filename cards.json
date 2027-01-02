@@ -902,7 +902,7 @@
       "title": "changelog",
       "url": "https://geometor.github.io/primes/changelog.html",
       "kicker": "GEOMETOR • primes",
-      "description": "Extend Study #4 (studies/gap_triangles/index) with Painted Triad Chains, 4-gap Brahmagupta cyclic quads (62.55% vs 50.0% Cramér · 1,944 integer-area), and 6-gap 3D Cayley–Menger prime-gap tetrahedra (2.87% vs 1.29% Cramér · 2.22× surplus…",
+      "description": "Add Study #5 (`studies/optical_interference/index`) — Light, Caustics & Prime Interference: contrasts geometric ray refraction (uniform cylinder, tapered cone, logarithmic horn) against coherent Riemann wave interference, prime-slit…",
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "changelog"
@@ -1358,6 +1358,31 @@
         ]
       }
     },
+    "log/27.002-110000/index": {
+      "id": "log/27.002-110000/index",
+      "docname": "log/27.002-110000/index",
+      "type": "log",
+      "title": "Release v0.13.0 — Study #5: Light, Caustics & Prime Interference",
+      "url": "https://geometor.github.io/primes/log/27.002-110000/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Unites geometric ray caustics, coherent Riemann wave interference, Mac Baconai’s linear 1/k One Ring, and orthogonal conformal webs into Study #5 (../../studies/optical_interference/index):",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "Release v0.13.0 — Study #5: Light, Caustics & Prime Interference",
+      "facets": {
+        "date": "2027-01-02",
+        "tags": [
+          "study",
+          "interference",
+          "caustics",
+          "riemann-zeta",
+          "conformal",
+          "saddles",
+          "optics",
+          "one-ring"
+        ]
+      }
+    },
     "log/index": {
       "id": "log/index",
       "docname": "log/index",
@@ -1513,6 +1538,18 @@
       "description_source": "fallback",
       "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
       "image_alt": "src.geometor.primes"
+    },
+    "modules/api/src/geometor/primes/interference/index": {
+      "id": "modules/api/src/geometor/primes/interference/index",
+      "docname": "modules/api/src/geometor/primes/interference/index",
+      "type": "article",
+      "title": "src.geometor.primes.interference",
+      "url": "https://geometor.github.io/primes/modules/api/src/geometor/primes/interference/",
+      "kicker": "GEOMETOR • primes",
+      "description": "Optical caustics, coherent Riemann wave interference, and conformal saddles.",
+      "description_source": "fallback",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image_alt": "src.geometor.primes.interference"
     },
     "modules/api/src/geometor/primes/jagged_surface/index": {
       "id": "modules/api/src/geometor/primes/jagged_surface/index",
@@ -1722,6 +1759,26 @@
       "image_hero_width": 960,
       "image_hero_height": 835,
       "image_alt": "One Ring to Rule Them All: Modeling Mac Baconai’s Prime Ripples"
+    },
+    "studies/optical_interference/index": {
+      "id": "studies/optical_interference/index",
+      "docname": "studies/optical_interference/index",
+      "type": "article",
+      "title": "Light, Caustics & Prime Interference",
+      "url": "https://geometor.github.io/primes/studies/optical_interference/",
+      "kicker": "GEOMETOR • primes",
+      "hero_kicker": "Caustics · Coherent Wave Interference · Conformal Webs",
+      "description": "Study #5 contrasts geometric ray caustics (uniform cylinder, cone, and logarithmic horn) against coherent Riemann zeta wave interference, prime-slit diffraction, the Dual Silence Observatory (1/k ↔ ln n), and conformal ζ(s) webs with…",
+      "description_source": "meta",
+      "emblem": "https://geometor.github.io/primes/_static/medallion.svg",
+      "image": "https://geometor.github.io/primes/_images/zeta_conformal_saddles_plate.png",
+      "image_thumb": "https://geometor.github.io/primes/_thumbs/zeta_conformal_saddles_plate_thumb_831acda410.webp",
+      "image_thumb_width": 480,
+      "image_thumb_height": 227,
+      "image_hero": "https://geometor.github.io/primes/_thumbs/zeta_conformal_saddles_plate_hero_6eb0fe0fe5.webp",
+      "image_hero_width": 960,
+      "image_hero_height": 453,
+      "image_alt": "Light, Caustics & Prime Interference"
     },
     "todos/index": {
       "id": "todos/index",
